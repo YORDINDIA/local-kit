@@ -1,0 +1,9 @@
+{
+  "extends": "../../tsconfig.app.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "../node_modules/.tmp/tsconfig.ui.tsbuildinfo",
+    "noEmit": true,
+    "incremental": false
+  },
+  "include": ["./**/*", "../core/**/*", "../sourceCatalog.json", "../vite-env.d.ts"]
+}

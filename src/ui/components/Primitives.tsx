@@ -1,0 +1,157 @@
+import type { ReactNode } from "react";
+import { ArrowUpRight, Check, Star } from "lucide-react";
+import type { CategoryId, ToolSpec } from "../../core/types";
+import { asset } from "../../core/routes";
+import { useApp } from "../lib/context";
+import { count } from "../lib/format";
+import { registry } from "../lib/bridge";
+
+/** One italic accent word per heading. The last word is the accent. */
+export function AccentHeading({ children, as: Tag = "h2", className = "" }: {
+  children: string;
+  as?: "h1" | "h2" | "h3";
+  className?: string;
+}) {
+  const words = children.split(" ");
+  const last = words.pop() ?? "";
+  return (
+    <Tag className={className}>
+      {words.length > 0 && <>{words.join(" ")} </>}
+      <i>{last}</i>
+    </Tag>
+  );
+}
+
+export function SectionHead({ title, detail, action }: { title: string; detail?: string | null; action?: ReactNode }) {
+  return (
+    <div className="section-head">
+      <div>
+        <AccentHeading as="h2">{title}</AccentHeading>
+        {detail && <p className="muted">{detail}</p>}
+      </div>
+      {action}
+    </div>
+  );
+}
+
+export function StatusPulse({ once = false, label }: { once?: boolean; label?: string }) {
+  return <span className={`pulse-dot${once ? " pulse-dot--once" : ""}`} role="img" aria-label={label ?? "Local status"} />;
+}
+
+export function CoverArt({ category, label, className = "" }: { category: CategoryId; label: string; className?: string }) {
+  return (
+    <div className={`folder ${className}`} aria-hidden="true">
+      <span className="folder__tab" />
+      <div className="folder__face">
+        <img
+          src={asset(`/art/cover-${category}.webp`)}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          onError={(event) => { event.currentTarget.style.visibility = "hidden"; }}
+        />
+        <span className="folder__grain" />
+        <span className="folder__caption cover-label">{label}</span>
+      </div>
+    </div>
+  );
+}
+
+export function CategoryBadge({ id, label }: { id: CategoryId; label?: string }) {
+  const categories = useCategories();
+  const meta = categories.find((category) => category.id === id);
+  return (
+    <span className="category-badge" style={{ background: meta?.tint, color: meta?.accent }}>
+      <span className="category-badge__dot" style={{ background: meta?.accent }} />
+      {label ?? meta?.label ?? id}
+    </span>
+  );
+}
+
+function useCategories() { return registry().CATEGORY_META; }
+
+export function kindLabel(kind: ToolSpec["input"]): string {
+  switch (kind) {
+    case "text": return "Text";
+    case "file": return "File";
+    case "files": return "Files";
+    case "folder": return "Folder";
+    case "camera": return "Camera";
+    case "microphone": return "Mic";
+    case "screen": return "Screen";
+    case "none": return "Browser";
+  }
+}
+
+export function ToolRow({ tool, index, showStar = true, showCategory = false }: {
+  tool: ToolSpec;
+  index?: number;
+  showStar?: boolean;
+  showCategory?: boolean;
+}) {
+  const { favorites, toggleFavorite, openTool } = useApp();
+  const favorite = favorites.includes(tool.id);
+  const categories = useCategories();
+  const category = categories.find((item) => item.id === tool.category);
+  return (
+    <div className="tool-row card--lift">
+      {index !== undefined && <span className="tool-row__index tnum">{String(index + 1).padStart(2, "0")}</span>}
+      <button className="tool-row__main" onClick={() => openTool(tool.id)}>
+        <span className="tool-row__title">{tool.name}{tool.featured && <span className="tag tag--accent">Featured</span>}{tool.popular && <span className="tag">Popular</span>}</span>
+        <span className="tool-row__description">{tool.description}</span>
+      </button>
+      {showCategory && (
+        <span className="category-badge" style={{ background: category?.tint, color: category?.accent }}>
+          {category?.label ?? tool.category}
+        </span>
+      )}
+      <span className="tool-row__kind micro">{kindLabel(tool.input)}</span>
+      {showStar && (
+        <button
+          className={`star-btn${favorite ? " is-starred" : ""}`}
+          onClick={() => toggleFavorite(tool.id)}
+          aria-label={`${favorite ? "Remove" : "Add"} ${tool.name} ${favorite ? "from" : "to"} favorites`}
+          aria-pressed={favorite}
+        >
+          {favorite ? <Check size={15} /> : <Star size={15} />}
+        </button>
+      )}
+      <button className="row-open" onClick={() => openTool(tool.id)} aria-label={`Open ${tool.name}`}><ArrowUpRight size={17} /></button>
+    </div>
+  );
+}
+
+export function EmptyState({ icon, title, detail, action, art }: {
+  icon: ReactNode;
+  title: string;
+  detail: string;
+  action?: ReactNode;
+  art?: boolean;
+}) {
+  return (
+    <div className="empty-state card">
+      {art && <img className="empty-state__art" src={asset("/art/empty.webp")} alt="" />}
+      <span className="empty-state__icon">{icon}</span>
+      <strong>{title}</strong>
+      <p className="muted">{detail}</p>
+      {action}
+    </div>
+  );
+}
+
+export function StatStrip({ items }: { items: Array<{ value: string; label: string }> }) {
+  return (
+    <div className="stat-strip">
+      {items.map((item) => (
+        <div className="stat-strip__item" key={item.label}>
+          <strong className="tnum">{item.value}</strong>
+          <span className="micro">{item.label}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export function CategoryCount({ value }: { value: number }) {
+  return <span className="tnum">{count(value)}</span>;
+}

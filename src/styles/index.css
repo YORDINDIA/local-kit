@@ -1,0 +1,11 @@
+@import "@fontsource-variable/dm-sans/index.css";
+@import "@fontsource-variable/fraunces/index.css";
+@import "@fontsource-variable/jetbrains-mono/index.css";
+
+@import "./tokens.css";
+@import "./base.css";
+@import "./shell.css";
+@import "./home.css";
+@import "./category.css";
+@import "./workspace.css";
+@import "./pages.css";

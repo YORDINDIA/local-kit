@@ -1,0 +1,32 @@
+name: Tool request
+description: Request a new tool or a missing capability in an existing tool.
+title: "[Tool]: "
+labels: ["enhancement"]
+body:
+  - type: input
+    id: tool
+    attributes:
+      label: Tool name
+      placeholder: PDF page sorter
+    validations:
+      required: true
+  - type: textarea
+    id: use
+    attributes:
+      label: What would you use it for?
+      description: Describe the input, the action, and the expected download.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Current workaround
+    validations:
+      required: false
+  - type: checkboxes
+    id: local
+    attributes:
+      label: Constraints
+      options:
+        - label: This can run entirely in the browser.
+          required: true

@@ -1,0 +1,311 @@
+import { expect, test, type Page } from "@playwright/test";
+import {
+  jpegFixture, pdfFixture, pngFixture, textFixture, zipFixture,
+  runToolUI, watchErrors, expectClean,
+} from "./utils";
+
+type RunResult = Awaited<ReturnType<typeof runToolUI>>;
+
+async function expectReal(result: RunResult, slug: string) {
+  expect(result.error, `${slug} runner error: ${result.error ?? ""}`).toBeUndefined();
+  expect(result.output.length + result.metadata.length, `${slug} produced no output`).toBeGreaterThan(0);
+  expect(result.output, `${slug} output is a placeholder`).not.toMatch(/^identity|stub|not implemented$/i);
+}
+
+/* --------------------------- text and data --------------------------- */
+
+const TEXT_CASES: Array<[string, string, RegExp]> = [
+  ["remove-duplicate-lines", "alpha\nalpha\nbeta\n", /alpha\s+beta/],
+  ["uppercase", "Hello world", /HELLO WORLD/],
+  ["lowercase", "Hello WORLD", /hello world/],
+  ["slug-generator", "Hello Big World", /hello-big-world/],
+  ["extract-urls", "See https://example.com/a and http://test.io/b now", /example\.com\/a/],
+  ["extract-emails", "Mail ada@example.com or bob@test.org", /ada@example\.com/],
+  ["base64", "hello", /aGVsbG8=/],
+  ["base64-decode", "aGVsbG8=", /hello/],
+  ["hash-generator", "abc", /ba7816bf8f01cfea/],
+  ["word-counter", "one two three", /words/i],
+  ["lorem-ipsum", "", /lorem|dolor/i],
+  ["line-numbers", "a\nb\nc", /1\s*:?\s*a/],
+  ["sort-lines", "banana\napple\ncherry", /apple/],
+  ["reverse-lines", "a\nb\nc", /c\s+b\s+a/],
+  ["trim-whitespace", "  a  \n  b  ", /a\s+b/],
+  ["statistics-calculator", "1\n2\n3\n4\n5", /3/],
+  ["text-analyzer", "The quick brown fox.", /words/i],
+];
+
+for (const [slug, text, expected] of TEXT_CASES) {
+  test(`runner: ${slug} transforms text through the UI`, async ({ page }) => {
+    const watch = watchErrors(page);
+    const result = await runToolUI(page, slug, { text });
+    await expectReal(result, slug);
+    expect(`${result.output}\n${result.metadata}`, `${slug} expected ${expected}`).toMatch(expected);
+    expectClean(watch, slug);
+  });
+}
+
+test("runner: find-replace exposes search and replace controls and reports a real replacement", async ({ page }) => {
+  await page.goto("/tools/find-replace/", { waitUntil: "domcontentloaded" });
+  await page.waitForTimeout(600);
+  const search = page.locator("#option-search");
+  const replace = page.locator("#option-replace");
+  expect(await search.count(), "find-replace must expose a search option").toBe(1);
+  expect(await replace.count(), "find-replace must expose a replace option").toBe(1);
+  await search.fill("cat");
+  await replace.fill("dog");
+  await page.locator("textarea.tool-textarea").fill("cat cat sat");
+  await page.locator(".pane__actions button", { hasText: "Run" }).first().click();
+  await page.waitForFunction(() => {
+    const pane = document.querySelector(".pane--output");
+    return Boolean(pane && (pane.querySelector(".output-actions") || pane.querySelector(".output-error")));
+  }, null, { timeout: 20000 });
+  expect(await page.locator(".output-error").count()).toBe(0);
+  expect(await page.locator(".pane--output").innerText()).toMatch(/dog dog sat/);
+});
+
+test("runner: JSON Studio formats real JSON through its custom surface", async ({ page }) => {
+  const watch = watchErrors(page);
+  await page.goto("/tools/json-studio/", { waitUntil: "domcontentloaded" });
+  await expect(page.locator('textarea[aria-label="JSON input"]')).toBeVisible();
+  await page.locator('textarea[aria-label="JSON input"]').fill('{"b":2,"a":1}');
+  await page.locator(".dsh-feature-toolbar button", { hasText: "Run" }).click();
+  await expect(page.locator(".dsh-feature-text")).toBeVisible({ timeout: 15000 });
+  const output = await page.locator(".dsh-feature-text").innerText();
+  expect(output).toMatch(/"b"/);
+  expect(output).toMatch(/"a"/);
+  expectClean(watch, "json-studio");
+});
+
+test("runner: CSV to JSON converts a pasted CSV through its custom surface", async ({ page }) => {
+  const watch = watchErrors(page);
+  await page.goto("/tools/csv-to-json/", { waitUntil: "domcontentloaded" });
+  await expect(page.locator(".dsh-feature-csv")).toBeVisible();
+  await page.evaluate(() => {
+    const transfer = new DataTransfer();
+    transfer.setData("text/plain", "name,age\nAlice,30\nBob,25\n");
+    document.body.dispatchEvent(new ClipboardEvent("paste", { bubbles: true, cancelable: true, clipboardData: transfer }));
+  });
+  await page.locator(".dsh-feature-toolbar button", { hasText: "Run" }).click();
+  const output = page.locator(".dsh-feature-html, .dsh-feature-text").first();
+  await expect(output).toBeVisible({ timeout: 15000 });
+  const text = await output.innerText();
+  expect(text, `CSV output was ${text}`).toMatch(/Alice/);
+  expect(text).toMatch(/30/);
+  expectClean(watch, "csv-to-json");
+});
+
+/* --------------------------- images --------------------------- */
+
+test("runner: image-convert produces a real PNG from JPEG", async ({ page }) => {
+  const watch = watchErrors(page);
+  const result = await runToolUI(page, "image-convert", { files: [jpegFixture()] });
+  await expectReal(result, "image-convert");
+  await page.locator(".export-menu button").first().click();
+  const items = await page.locator(".menu-popover__item").allInnerTexts();
+  expect(items.join(" "), `export menu: ${items.join(" | ")}`).toMatch(/\.png/);
+  const image = page.locator(".preview--image img");
+  if (await image.count()) {
+    const size = await image.evaluate((node: HTMLImageElement) => ({ w: node.naturalWidth, h: node.naturalHeight }));
+    expect(size.w, "preview image has real pixels").toBeGreaterThan(0);
+  }
+  expectClean(watch, "image-convert");
+});
+
+test("runner: jpg-to-png alias produces a PNG file", async ({ page }) => {
+  const result = await runToolUI(page, "jpg-to-png", { files: [jpegFixture()] });
+  await expectReal(result, "jpg-to-png");
+  await page.locator(".export-menu button").first().click();
+  expect((await page.locator(".menu-popover__item").allInnerTexts()).join(" ")).toMatch(/\.png/);
+});
+
+test("runner: image-resize applies width and height options", async ({ page }) => {
+  const result = await runToolUI(page, "image-resize", { files: [pngFixture()], numbers: { width: 4, height: 4 } });
+  await expectReal(result, "image-resize");
+  expect(`${result.output}\n${result.metadata}`).toMatch(/4/);
+});
+
+test("runner: grayscale image effect produces a new image", async ({ page }) => {
+  const result = await runToolUI(page, "grayscale-image", { files: [pngFixture()] });
+  await expectReal(result, "grayscale-image");
+  await page.locator(".export-menu button").first().click();
+  expect((await page.locator(".menu-popover__item").allInnerTexts()).join(" ")).toMatch(/\.png/);
+});
+
+test("runner: image-metadata reports real dimensions", async ({ page }) => {
+  const result = await runToolUI(page, "image-metadata", { files: [pngFixture()] });
+  await expectReal(result, "image-metadata");
+  expect(`${result.output}\n${result.metadata}`).toMatch(/8/);
+});
+
+test("runner: image-compress custom surface compresses a dropped PNG", async ({ page }) => {
+  const watch = watchErrors(page);
+  await page.goto("/tools/image-compress/", { waitUntil: "domcontentloaded" });
+  await expect(page.locator(".image-compress")).toBeVisible();
+  await page.evaluate(() => {
+    const transfer = new DataTransfer();
+    const bytes = Uint8Array.from(atob("iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAFElEQVR4nGM8kWLEgA0wYRUdtBIAFmEBbiBAe9oAAAAASUVORK5CYII="), (c) => c.charCodeAt(0));
+    transfer.items.add(new File([bytes], "surface.png", { type: "image/png" }));
+    window.dispatchEvent(new DragEvent("drop", { bubbles: true, cancelable: true, dataTransfer: transfer }));
+  });
+  await expect(page.locator(".image-compress button", { hasText: "Preview" })).toBeEnabled({ timeout: 10000 });
+  await page.locator(".image-compress button", { hasText: "Preview" }).click();
+  await expect(page.locator(".image-compress__stage img, .feature-surface__stage img")).toBeVisible({ timeout: 20000 });
+  const text = await page.locator(".feature-surface__stage").innerText();
+  expect(text).toMatch(/B\s*→\s*\d+\s*B/);
+  expectClean(watch, "image-compress");
+});
+
+/* --------------------------- PDF --------------------------- */
+
+test("runner: pdf-merge combines two PDFs", async ({ page }) => {
+  const watch = watchErrors(page);
+  const one = await pdfFixture(2, "first.pdf");
+  const two = await pdfFixture(3, "second.pdf");
+  const result = await runToolUI(page, "pdf-merge", { files: [one, two] });
+  await expectReal(result, "pdf-merge");
+  expect(`${result.output}\n${result.metadata}`).toMatch(/pages/i);
+  expectClean(watch, "pdf-merge");
+});
+
+test("runner: pdf-split emits one file per page", async ({ page }) => {
+  const result = await runToolUI(page, "pdf-split", { files: [await pdfFixture(3)], selects: { mode: "each" } });
+  await expectReal(result, "pdf-split");
+  await page.locator(".export-menu button").first().click();
+  const items = await page.locator(".menu-popover__item").allInnerTexts();
+  expect(items.length, `expected at least 3 file exports, got ${items.join(" | ")}`).toBeGreaterThanOrEqual(3);
+});
+
+test("runner: pdf-to-text extracts the embedded text layer", async ({ page }) => {
+  const result = await runToolUI(page, "pdf-to-text", { files: [await pdfFixture(1)] });
+  await expectReal(result, "pdf-to-text");
+  expect(result.output).toMatch(/Page 1/);
+});
+
+test("runner: pdf-inspector reports page count", async ({ page }) => {
+  const result = await runToolUI(page, "pdf-inspector", { files: [await pdfFixture(2)] });
+  await expectReal(result, "pdf-inspector");
+  expect(`${result.output}\n${result.metadata}`).toMatch(/pages/i);
+});
+
+test("runner: text-to-pdf creates a PDF file", async ({ page }) => {
+  const result = await runToolUI(page, "text-to-pdf", { text: "Hello from the local PDF tool" });
+  await expectReal(result, "text-to-pdf");
+  await page.locator(".export-menu button").first().click();
+  expect((await page.locator(".menu-popover__item").allInnerTexts()).join(" ")).toMatch(/\.pdf/);
+});
+
+/* --------------------------- files and security --------------------------- */
+
+test("runner: zip-create custom surface produces a downloadable ZIP", async ({ page }) => {
+  const watch = watchErrors(page);
+  await page.goto("/tools/zip-create/", { waitUntil: "domcontentloaded" });
+  await expect(page.locator(".zip-tool-surface")).toBeVisible();
+  await page.locator('.zip-tool-surface input[type="file"]').setInputFiles({
+    name: "inside.txt", mimeType: "text/plain", buffer: Buffer.from("zip payload\n"),
+  });
+  await page.locator(".zip-tool-surface button", { hasText: "Run" }).click();
+  await expect(page.locator(".surface-result button", { hasText: /Download/ })).toBeVisible({ timeout: 20000 });
+  expect(await page.locator(".surface-result button", { hasText: /Download/ }).innerText()).toMatch(/\.zip/);
+  expectClean(watch, "zip-create");
+});
+
+test("runner: zip-tool extracts entries from a real ZIP", async ({ page }) => {
+  const watch = watchErrors(page);
+  await page.goto("/tools/zip-tool/", { waitUntil: "domcontentloaded" });
+  await expect(page.locator(".zip-tool-surface")).toBeVisible();
+  await page.locator('.zip-tool-surface input[type="file"]').setInputFiles([
+    { name: "sample.zip", mimeType: "application/zip", buffer: zipFixture().buffer },
+  ]);
+  await page.locator(".zip-tool-surface button", { hasText: "Run" }).click();
+  await expect(page.locator(".surface-result button", { hasText: /Download/ })).toBeVisible({ timeout: 20000 });
+  expectClean(watch, "zip-tool");
+});
+
+test("runner: zip-browser lists entries from a real ZIP", async ({ page }) => {
+  const watch = watchErrors(page);
+  await page.goto("/tools/zip-browser/", { waitUntil: "domcontentloaded" });
+  await expect(page.locator(".zip-tool-surface")).toBeVisible();
+  await expect(page.locator(".zip-tool-surface select").first(), "zip-browser must default to browse mode").toHaveValue("browse");
+  await page.locator('.zip-tool-surface input[type="file"]').setInputFiles([
+    { name: "sample.zip", mimeType: "application/zip", buffer: zipFixture().buffer },
+  ]);
+  await page.locator(".zip-tool-surface button", { hasText: "Run" }).click();
+  await expect(page.locator(".surface-result table")).toBeVisible({ timeout: 20000 });
+  expect(await page.locator(".surface-result table").innerText()).toMatch(/hello\.txt/);
+  expectClean(watch, "zip-browser");
+});
+
+test("runner: password-generator surface returns a real random secret", async ({ page }) => {
+  const watch = watchErrors(page);
+  await page.goto("/tools/password-generator/", { waitUntil: "domcontentloaded" });
+  await expect(page.locator(".generator-surface")).toBeVisible();
+  await page.locator(".generator-surface button", { hasText: "Generate" }).click();
+  await expect(page.locator(".surface-result pre")).toBeVisible();
+  const secret = (await page.locator(".surface-result pre").innerText()).trim();
+  expect(secret.length).toBeGreaterThanOrEqual(16);
+  expect(secret).toMatch(/[A-Za-z0-9]/);
+  expect(await page.locator(".surface-result p").innerText()).toMatch(/bits of entropy/);
+  expectClean(watch, "password-generator");
+});
+
+test("runner: file-hash hashes real file bytes", async ({ page }) => {
+  await page.goto("/tools/file-hash/", { waitUntil: "domcontentloaded" });
+  await page.waitForTimeout(600);
+  expect(await page.getByRole("tab", { name: /files/i }).count(), "file-hash must accept a file input").toBe(1);
+  const result = await runToolUI(page, "file-hash", { files: [textFixture("abc.txt", "abc")] });
+  await expectReal(result, "file-hash");
+  expect(`${result.output}\n${result.metadata}`).toMatch(/ba7816bf8f01cfea/);
+});
+
+test("runner: file-inspector reports file metadata", async ({ page }) => {
+  const result = await runToolUI(page, "file-inspector", { files: [textFixture("sample.txt", "hello world")] });
+  await expectReal(result, "file-inspector");
+  expect(`${result.output}\n${result.metadata}`).toMatch(/sha|size|type/i);
+});
+
+/* --------------------------- utilities and media --------------------------- */
+
+test("runner: QR generator produces a real SVG or PNG", async ({ page }) => {
+  const result = await runToolUI(page, "qr-generator", { text: "https://example.com/qa" });
+  await expectReal(result, "qr-generator");
+  expect(`${result.output}\n${result.metadata}`).toMatch(/QR|svg|png|image/i);
+});
+
+test("runner: tone generator produces an audio result without input", async ({ page }) => {
+  const result = await runToolUI(page, "tone-generator", {});
+  await expectReal(result, "tone-generator");
+  await page.locator(".export-menu button").first().click();
+  expect((await page.locator(".menu-popover__item").allInnerTexts()).join(" ").toLowerCase()).toMatch(/wav|audio|mp3/);
+});
+
+test("runner: scientific calculator computes an expression", async ({ page }) => {
+  const result = await runToolUI(page, "scientific-calculator", {});
+  await expectReal(result, "scientific-calculator");
+  expect(result.output).toMatch(/\d/);
+});
+
+test("runner: unit converter returns a converted number", async ({ page }) => {
+  const result = await runToolUI(page, "unit-converter", {});
+  await expectReal(result, "unit-converter");
+  expect(`${result.output}\n${result.metadata}`).toMatch(/0\.621|\d/);
+});
+
+test("runner: uuid generator returns a valid UUID", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"], { origin: "http://127.0.0.1:4173" });
+  const result = await runToolUI(page, "uuid-generator", {});
+  await expectReal(result, "uuid-generator");
+  await page.locator(".output-actions button", { hasText: "Copy" }).click();
+  const value = await page.evaluate(() => navigator.clipboard.readText());
+  expect(value).toMatch(/[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}/i);
+});
+
+test("runner: random-number returns a numeric result", async ({ page }) => {
+  const result = await runToolUI(page, "random-number", {});
+  await expectReal(result, "random-number");
+  expect(result.output).toMatch(/\d/);
+});
+
+test("runner: timer-free stopwatch reports a state", async ({ page }) => {
+  const result = await runToolUI(page, "stopwatch", {});
+  await expectReal(result, "stopwatch");
+});

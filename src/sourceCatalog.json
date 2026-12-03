@@ -1,0 +1,6942 @@
+[
+  {
+    "category": "images",
+    "id": "images-photo-editor",
+    "title": "Photo Editor",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-screenshot-studio",
+    "title": "Screenshot Studio",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-image-compress",
+    "title": "Image Compress",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-image-convert",
+    "title": "Image Convert",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-image-resize",
+    "title": "Image Resize",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-pdf-to-images",
+    "title": "PDF To Images",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-remove-metadata",
+    "title": "Remove Metadata",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-images-to-pdf",
+    "title": "Images To PDF",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-image-crop",
+    "title": "Image Crop",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-image-rotate",
+    "title": "Image Rotate",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-image-metadata",
+    "title": "Image Metadata",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-image-optimizer",
+    "title": "Image Optimizer",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-batch-resize",
+    "title": "Batch Resize",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-batch-convert",
+    "title": "Batch Convert",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-batch-compress",
+    "title": "Batch Compress",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-image-redact",
+    "title": "Image Redact",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-image-pixelate",
+    "title": "Image Pixelate",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-image-split",
+    "title": "Image Split",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-image-combine",
+    "title": "Image Combine",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-contact-sheet",
+    "title": "Contact Sheet",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-color-extractor",
+    "title": "Color Extractor",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-image-palette",
+    "title": "Image Palette",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-image-dimensions",
+    "title": "Image Dimensions",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-image-compare",
+    "title": "Image Compare",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-image-watermark",
+    "title": "Image Watermark",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-image-filters",
+    "title": "Image Filters",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-image-effects",
+    "title": "Image Effects",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-grayscale-image",
+    "title": "Grayscale Image",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-sepia-filter",
+    "title": "Sepia Filter",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-invert-image",
+    "title": "Invert Image",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-duotone-generator",
+    "title": "Duotone Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-posterize-image",
+    "title": "Posterize Image",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-threshold-image",
+    "title": "Threshold Image",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-emboss-image",
+    "title": "Emboss Image",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-edge-detection",
+    "title": "Edge Detection",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-photo-to-sketch",
+    "title": "Photo To Sketch",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-halftone-generator",
+    "title": "Halftone Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-pixel-art-maker",
+    "title": "Pixel Art Maker",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-colorize-image",
+    "title": "Colorize Image",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-vignette-effect",
+    "title": "Vignette Effect",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-film-grain",
+    "title": "Film Grain",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-blur-image",
+    "title": "Blur Image",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-sharpen-image",
+    "title": "Sharpen Image",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-gamma-correction",
+    "title": "Gamma Correction",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-hue-shift",
+    "title": "Hue Shift",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-solarize-image",
+    "title": "Solarize Image",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-image-color-blindness",
+    "title": "Image Color Blindness",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-image-viewer",
+    "title": "Image Viewer",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-image-transform",
+    "title": "Image Transform",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-image-flip",
+    "title": "Image Flip",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-batch-rotate",
+    "title": "Batch Rotate",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-batch-crop",
+    "title": "Batch Crop",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-image-border",
+    "title": "Image Border",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-rounded-corners",
+    "title": "Rounded Corners",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-circle-crop",
+    "title": "Circle Crop",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-screenshot-stitch-vertical",
+    "title": "Screenshot Stitch Vertical",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-screenshot-stitch-horizontal",
+    "title": "Screenshot Stitch Horizontal",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-browser-mockup",
+    "title": "Browser Mockup",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-macos-window-frame",
+    "title": "Macos Window Frame",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-windows-window-frame",
+    "title": "Windows Window Frame",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-phone-mockup",
+    "title": "Phone Mockup",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-laptop-mockup",
+    "title": "Laptop Mockup",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-jpg-to-png",
+    "title": "JPG To PNG",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-png-to-jpg",
+    "title": "PNG To JPG",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-jpg-to-webp",
+    "title": "JPG To WebP",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-png-to-webp",
+    "title": "PNG To WebP",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-webp-to-jpg",
+    "title": "WebP To JPG",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-webp-to-png",
+    "title": "WebP To PNG",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-avif-to-jpg",
+    "title": "AVIF To JPG",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-avif-to-png",
+    "title": "AVIF To PNG",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-bmp-to-png",
+    "title": "BMP To PNG",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-gif-to-png",
+    "title": "GIF To PNG",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-gif-maker",
+    "title": "GIF Maker",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-favicon-generator",
+    "title": "Favicon Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-text-favicon",
+    "title": "Text Favicon",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-image-to-ico",
+    "title": "Image To Ico",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-app-icon-generator",
+    "title": "App Icon Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-remove-background",
+    "title": "Remove Background",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-remove-white-background",
+    "title": "Remove White Background",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-signature-extractor",
+    "title": "Signature Extractor",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-green-screen-remover",
+    "title": "Green Screen Remover",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-meme-generator",
+    "title": "Meme Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-add-caption",
+    "title": "Add Caption",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-add-text-to-image",
+    "title": "Add Text To Image",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-image-to-ascii",
+    "title": "Image To ASCII",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-sprite-sheet-generator",
+    "title": "Sprite Sheet Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-placeholder-image",
+    "title": "Placeholder Image",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-image-to-base64",
+    "title": "Image To Base64",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-batch-images",
+    "title": "Batch Images",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-pdf-images",
+    "title": "PDF Images",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-svg-to-png",
+    "title": "SVG To PNG",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-color-blindness-simulator",
+    "title": "Color Blindness Simulator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-background-generator",
+    "title": "Background Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-mesh-gradient-generator",
+    "title": "Mesh Gradient Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-pattern-generator",
+    "title": "Pattern Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-noise-texture-generator",
+    "title": "Noise Texture Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-css-pattern-generator",
+    "title": "CSS Pattern Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-gif-frames",
+    "title": "GIF Frames",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "images",
+    "id": "images-webcam-photo",
+    "title": "Webcam Photo",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "pdf",
+    "id": "pdf-pdf-studio",
+    "title": "PDF Studio",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "pdf",
+    "id": "pdf-pdf-compress",
+    "title": "PDF Compress",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "pdf",
+    "id": "pdf-pdf-merge",
+    "title": "PDF Merge",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "pdf",
+    "id": "pdf-pdf-editor",
+    "title": "PDF Editor",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "pdf",
+    "id": "pdf-pdf-split",
+    "title": "PDF Split",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "pdf",
+    "id": "pdf-pdf-unlock",
+    "title": "PDF Unlock",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "pdf",
+    "id": "pdf-pdf-to-images",
+    "title": "PDF To Images",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "pdf",
+    "id": "pdf-pdf-redact",
+    "title": "PDF Redact",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "pdf",
+    "id": "pdf-images-to-pdf",
+    "title": "Images To PDF",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "pdf",
+    "id": "pdf-pdf-viewer",
+    "title": "PDF Viewer",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "pdf",
+    "id": "pdf-pdf-extract",
+    "title": "PDF Extract",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "pdf",
+    "id": "pdf-pdf-delete-pages",
+    "title": "PDF Delete Pages",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "pdf",
+    "id": "pdf-pdf-reorder",
+    "title": "PDF Reorder",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "pdf",
+    "id": "pdf-pdf-rotate",
+    "title": "PDF Rotate",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "pdf",
+    "id": "pdf-pdf-duplicate",
+    "title": "PDF Duplicate",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "pdf",
+    "id": "pdf-pdf-reverse",
+    "title": "PDF Reverse",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "pdf",
+    "id": "pdf-pdf-organizer",
+    "title": "PDF Organizer",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "pdf",
+    "id": "pdf-pdf-annotate",
+    "title": "PDF Annotate",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "pdf",
+    "id": "pdf-pdf-sign",
+    "title": "PDF Sign",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "pdf",
+    "id": "pdf-pdf-to-text",
+    "title": "PDF To Text",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "pdf",
+    "id": "pdf-pdf-inspector",
+    "title": "PDF Inspector",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "pdf",
+    "id": "pdf-pdf-remove-metadata",
+    "title": "PDF Remove Metadata",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "pdf",
+    "id": "pdf-pdf-size-analyzer",
+    "title": "PDF Size Analyzer",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "pdf",
+    "id": "pdf-pdf-watermark",
+    "title": "PDF Watermark",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "pdf",
+    "id": "pdf-pdf-page-numbers",
+    "title": "PDF Page Numbers",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "pdf",
+    "id": "pdf-pdf-images",
+    "title": "PDF Images",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "pdf",
+    "id": "pdf-pdf-screenshot",
+    "title": "PDF Screenshot",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "pdf",
+    "id": "pdf-pdf-delete-blank",
+    "title": "PDF Delete Blank",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "pdf",
+    "id": "pdf-pdf-compare",
+    "title": "PDF Compare",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "pdf",
+    "id": "pdf-pdf-header-footer",
+    "title": "PDF Header Footer",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "pdf",
+    "id": "pdf-pdf-add-date",
+    "title": "PDF Add Date",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "pdf",
+    "id": "pdf-pdf-bates",
+    "title": "PDF Bates",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "pdf",
+    "id": "pdf-pdf-flatten",
+    "title": "PDF Flatten",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "pdf",
+    "id": "pdf-pdf-structure",
+    "title": "PDF Structure",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "pdf",
+    "id": "pdf-pdf-page-counter",
+    "title": "PDF Page Counter",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "pdf",
+    "id": "pdf-pdf-page-dimensions",
+    "title": "PDF Page Dimensions",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "pdf",
+    "id": "pdf-pdf-version",
+    "title": "PDF Version",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "pdf",
+    "id": "pdf-pdf-fonts",
+    "title": "PDF Fonts",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "pdf",
+    "id": "pdf-pdf-attachments",
+    "title": "PDF Attachments",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "pdf",
+    "id": "pdf-pdf-color-space",
+    "title": "PDF Color Space",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "pdf",
+    "id": "pdf-text-to-pdf",
+    "title": "Text To PDF",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "pdf",
+    "id": "pdf-markdown-to-pdf",
+    "title": "Markdown To PDF",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "pdf",
+    "id": "pdf-docx-to-pdf",
+    "title": "Docx To PDF",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "pdf",
+    "id": "pdf-pptx-to-pdf",
+    "title": "Pptx To PDF",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "pdf",
+    "id": "pdf-html-to-pdf",
+    "title": "HTML To PDF",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "pdf",
+    "id": "pdf-pdf-word-counter",
+    "title": "PDF Word Counter",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "pdf",
+    "id": "pdf-pdf-to-html",
+    "title": "PDF To HTML",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "pdf",
+    "id": "pdf-pdf-presentation",
+    "title": "PDF Presentation",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "pdf",
+    "id": "pdf-pdf-to-webp",
+    "title": "PDF To WebP",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "pdf",
+    "id": "pdf-pdf-to-jpg",
+    "title": "PDF To JPG",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "pdf",
+    "id": "pdf-pdf-to-png",
+    "title": "PDF To PNG",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "pdf",
+    "id": "pdf-pdf-extract-odd-even",
+    "title": "PDF Extract Odd Even",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "pdf",
+    "id": "pdf-pdf-protect",
+    "title": "PDF Protect",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "pdf",
+    "id": "pdf-pdf-change-password",
+    "title": "PDF Change Password",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "pdf",
+    "id": "pdf-pdf-restrict",
+    "title": "PDF Restrict",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "pdf",
+    "id": "pdf-pdf-n-up",
+    "title": "PDF N Up",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "pdf",
+    "id": "pdf-pdf-booklet",
+    "title": "PDF Booklet",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "pdf",
+    "id": "pdf-pdf-crop",
+    "title": "PDF Crop",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "pdf",
+    "id": "pdf-pdf-resize",
+    "title": "PDF Resize",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "pdf",
+    "id": "pdf-pdf-margins",
+    "title": "PDF Margins",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "pdf",
+    "id": "pdf-pdf-interleave",
+    "title": "PDF Interleave",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "data",
+    "id": "data-csv-studio",
+    "title": "CSV Studio",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "data",
+    "id": "data-json-studio",
+    "title": "JSON Studio",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "data",
+    "id": "data-json-formatter",
+    "title": "JSON Formatter",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "data",
+    "id": "data-mock-data-generator",
+    "title": "Mock Data Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "data",
+    "id": "data-csv-analyzer",
+    "title": "CSV Analyzer",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "data",
+    "id": "data-csv-cleaner",
+    "title": "CSV Cleaner",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "data",
+    "id": "data-csv-chart",
+    "title": "CSV Chart",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "data",
+    "id": "data-csv-duplicates",
+    "title": "CSV Duplicates",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "data",
+    "id": "data-csv-missing",
+    "title": "CSV Missing",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "data",
+    "id": "data-csv-split-column",
+    "title": "CSV Split Column",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "data",
+    "id": "data-csv-merge-columns",
+    "title": "CSV Merge Columns",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "data",
+    "id": "data-csv-sort-filter",
+    "title": "CSV Sort Filter",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "data",
+    "id": "data-csv-to-json",
+    "title": "CSV To JSON",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "data",
+    "id": "data-json-to-csv",
+    "title": "JSON To CSV",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "data",
+    "id": "data-json-validator",
+    "title": "JSON Validator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "data",
+    "id": "data-json-viewer",
+    "title": "JSON Viewer",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "data",
+    "id": "data-json-schema",
+    "title": "JSON Schema",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "data",
+    "id": "data-json-diff",
+    "title": "JSON Diff",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "data",
+    "id": "data-tsv-to-csv",
+    "title": "Tsv To CSV",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "data",
+    "id": "data-csv-to-tsv",
+    "title": "CSV To Tsv",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "data",
+    "id": "data-csv-delimiter-converter",
+    "title": "CSV Delimiter Converter",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "data",
+    "id": "data-csv-validator",
+    "title": "CSV Validator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "data",
+    "id": "data-csv-formatter",
+    "title": "CSV Formatter",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "data",
+    "id": "data-statistics-calculator",
+    "title": "Statistics Calculator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "data",
+    "id": "data-standard-deviation",
+    "title": "Standard Deviation",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "data",
+    "id": "data-percentile-calculator",
+    "title": "Percentile Calculator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "data",
+    "id": "data-yaml-json",
+    "title": "YAML JSON",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "data",
+    "id": "data-json-minifier",
+    "title": "JSON Minifier",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "data",
+    "id": "data-json-sort-keys",
+    "title": "JSON Sort Keys",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "data",
+    "id": "data-json-flatten",
+    "title": "JSON Flatten",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "data",
+    "id": "data-json-unflatten",
+    "title": "JSON Unflatten",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "data",
+    "id": "data-json-escape",
+    "title": "JSON Escape",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "data",
+    "id": "data-json-unescape",
+    "title": "JSON Unescape",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "data",
+    "id": "data-json-path",
+    "title": "JSON Path",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "data",
+    "id": "data-json-to-typescript",
+    "title": "JSON To Typescript",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "data",
+    "id": "data-csv-to-sql",
+    "title": "CSV To SQL",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "data",
+    "id": "data-json-to-sql",
+    "title": "JSON To SQL",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "data",
+    "id": "data-mock-csv",
+    "title": "Mock CSV",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-regex-tester",
+    "title": "Regex Tester",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-diff-checker",
+    "title": "Diff Checker",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-jwt-decoder",
+    "title": "JWT Decoder",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-json-formatter",
+    "title": "JSON Formatter",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-uuid-generator",
+    "title": "UUID Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-base64",
+    "title": "Base64",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-timestamp-converter",
+    "title": "Timestamp Converter",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-color-tools",
+    "title": "Color Tools",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-mock-data-generator",
+    "title": "Mock Data Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-contrast-checker",
+    "title": "Contrast Checker",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-url-cleaner",
+    "title": "URL Cleaner",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-regex-library",
+    "title": "Regex Library",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-base64-decode",
+    "title": "Base64 Decode",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-url-encoder",
+    "title": "URL Encoder",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-url-decoder",
+    "title": "URL Decoder",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-html-entities",
+    "title": "HTML Entities",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-html-decode",
+    "title": "HTML Decode",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-hash-generator",
+    "title": "Hash Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-nanoid-generator",
+    "title": "Nanoid Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-sql-formatter",
+    "title": "SQL Formatter",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-sql-minifier",
+    "title": "SQL Minifier",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-yaml-formatter",
+    "title": "YAML Formatter",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-yaml-json",
+    "title": "YAML JSON",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-xml-formatter",
+    "title": "XML Formatter",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-xml-validator",
+    "title": "XML Validator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-cron-helper",
+    "title": "Cron Helper",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-http-status",
+    "title": "HTTP Status",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-mime-lookup",
+    "title": "MIME Lookup",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-user-agent",
+    "title": "User Agent",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-browser-info",
+    "title": "Browser Info",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-keyboard-tester",
+    "title": "Keyboard Tester",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-hex-encoder",
+    "title": "Hex Encoder",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-hex-decoder",
+    "title": "Hex Decoder",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-binary-converter",
+    "title": "Binary Converter",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-ascii-converter",
+    "title": "ASCII Converter",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-octal-converter",
+    "title": "Octal Converter",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-unicode-converter",
+    "title": "Unicode Converter",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-code-point-converter",
+    "title": "Code Point Converter",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-base32-encoder",
+    "title": "Base32 Encoder",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-rot13",
+    "title": "Rot13",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-morse-code",
+    "title": "Morse Code",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-unicode-inspector",
+    "title": "Unicode Inspector",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-json-minifier",
+    "title": "JSON Minifier",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-json-sort-keys",
+    "title": "JSON Sort Keys",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-json-flatten",
+    "title": "JSON Flatten",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-json-unflatten",
+    "title": "JSON Unflatten",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-json-escape",
+    "title": "JSON Escape",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-json-unescape",
+    "title": "JSON Unescape",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-json-path",
+    "title": "JSON Path",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-json-to-typescript",
+    "title": "JSON To Typescript",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-url-parser",
+    "title": "URL Parser",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-utm-cleaner",
+    "title": "UTM Cleaner",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-query-string-builder",
+    "title": "Query String Builder",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-query-string-parser",
+    "title": "Query String Parser",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-utm-builder",
+    "title": "UTM Builder",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-http-client",
+    "title": "HTTP Client",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-curl-converter",
+    "title": "Curl Converter",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-curl-generator",
+    "title": "Curl Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-fetch-generator",
+    "title": "Fetch Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-axios-generator",
+    "title": "Axios Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-httpie-generator",
+    "title": "Httpie Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-http-headers-reference",
+    "title": "HTTP Headers Reference",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-git-commands",
+    "title": "Git Commands",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-ascii-table",
+    "title": "ASCII Table",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-gitignore-generator",
+    "title": "Gitignore Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-conventional-commit",
+    "title": "Conventional Commit",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-git-branch-name",
+    "title": "Git Branch Name",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-semver-calculator",
+    "title": "Semver Calculator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-semver-parser",
+    "title": "Semver Parser",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-github-url-parser",
+    "title": "Github URL Parser",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-csv-to-sql",
+    "title": "CSV To SQL",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-json-to-sql",
+    "title": "JSON To SQL",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-sql-insert-generator",
+    "title": "SQL Insert Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-sql-in-clause",
+    "title": "SQL In Clause",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-mock-json",
+    "title": "Mock JSON",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-mock-csv",
+    "title": "Mock CSV",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-html-formatter",
+    "title": "HTML Formatter",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-html-minifier",
+    "title": "HTML Minifier",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-css-formatter",
+    "title": "CSS Formatter",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-css-minifier",
+    "title": "CSS Minifier",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-html-playground",
+    "title": "HTML Playground",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-css-playground",
+    "title": "CSS Playground",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-javascript-playground",
+    "title": "Javascript Playground",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-regex-escape",
+    "title": "Regex Escape",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-regex-splitter",
+    "title": "Regex Splitter",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-regex-match-extractor",
+    "title": "Regex Match Extractor",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-jwt-generator",
+    "title": "JWT Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-subnet-calculator",
+    "title": "Subnet Calculator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-cidr-splitter",
+    "title": "CIDR Splitter",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-ip-range-to-cidr",
+    "title": "IP Range To CIDR",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-ipv6-calculator",
+    "title": "Ipv6 Calculator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-ip-converter",
+    "title": "IP Converter",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-chmod-calculator",
+    "title": "Chmod Calculator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-code-to-image",
+    "title": "Code To Image",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-favicon-generator",
+    "title": "Favicon Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-app-icon-generator",
+    "title": "App Icon Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-sprite-sheet-generator",
+    "title": "Sprite Sheet Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-placeholder-image",
+    "title": "Placeholder Image",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-image-to-base64",
+    "title": "Image To Base64",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-html-to-pdf",
+    "title": "HTML To PDF",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-json-studio",
+    "title": "JSON Studio",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-json-validator",
+    "title": "JSON Validator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-json-viewer",
+    "title": "JSON Viewer",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-json-schema",
+    "title": "JSON Schema",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-json-diff",
+    "title": "JSON Diff",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-unix-timestamp",
+    "title": "Unix Timestamp",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-camel-case",
+    "title": "Camel Case",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-pascal-case",
+    "title": "Pascal Case",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-snake-case",
+    "title": "Snake Case",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-kebab-case",
+    "title": "Kebab Case",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-slug-generator",
+    "title": "Slug Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-whitespace-visualizer",
+    "title": "Whitespace Visualizer",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-constant-case",
+    "title": "Constant Case",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-dot-case",
+    "title": "Dot Case",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-path-case",
+    "title": "Path Case",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-lowercase",
+    "title": "Lowercase",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-uppercase",
+    "title": "Uppercase",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-title-case",
+    "title": "Title Case",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-sentence-case",
+    "title": "Sentence Case",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-clamp-generator",
+    "title": "Clamp Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-hex-viewer",
+    "title": "Hex Viewer",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-px-to-rem",
+    "title": "Px To Rem",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-viewport-calculator",
+    "title": "Viewport Calculator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-grid-calculator",
+    "title": "Grid Calculator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-golden-ratio",
+    "title": "Golden Ratio",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-number-base-converter",
+    "title": "Number Base Converter",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-random-string",
+    "title": "Random String",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-secret-generator",
+    "title": "Secret Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-file-hash",
+    "title": "File Hash",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-totp-generator",
+    "title": "TOTP Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-key-pair-generator",
+    "title": "Key Pair Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-ssh-key-generator",
+    "title": "SSH Key Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-rsa-key-generator",
+    "title": "RSA Key Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "developer",
+    "id": "developer-og-image-maker",
+    "title": "Og Image Maker",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "text",
+    "id": "text-markdown-editor",
+    "title": "Markdown Editor",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "text",
+    "id": "text-text-cleaner",
+    "title": "Text Cleaner",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "text",
+    "id": "text-word-counter",
+    "title": "Word Counter",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "text",
+    "id": "text-case-converter",
+    "title": "Case Converter",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "text",
+    "id": "text-markdown-preview",
+    "title": "Markdown Preview",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "text",
+    "id": "text-text-analyzer",
+    "title": "Text Analyzer",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "text",
+    "id": "text-character-counter",
+    "title": "Character Counter",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "text",
+    "id": "text-reading-time",
+    "title": "Reading Time",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "text",
+    "id": "text-remove-duplicate-lines",
+    "title": "Remove Duplicate Lines",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "text",
+    "id": "text-sort-lines",
+    "title": "Sort Lines",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "text",
+    "id": "text-reverse-lines",
+    "title": "Reverse Lines",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "text",
+    "id": "text-remove-empty-lines",
+    "title": "Remove Empty Lines",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "text",
+    "id": "text-extract-urls",
+    "title": "Extract Urls",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "text",
+    "id": "text-extract-emails",
+    "title": "Extract Emails",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "text",
+    "id": "text-extract-hashtags",
+    "title": "Extract Hashtags",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "text",
+    "id": "text-extract-mentions",
+    "title": "Extract Mentions",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "text",
+    "id": "text-camel-case",
+    "title": "Camel Case",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "text",
+    "id": "text-pascal-case",
+    "title": "Pascal Case",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "text",
+    "id": "text-snake-case",
+    "title": "Snake Case",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "text",
+    "id": "text-kebab-case",
+    "title": "Kebab Case",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "text",
+    "id": "text-slug-generator",
+    "title": "Slug Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "text",
+    "id": "text-lorem-ipsum",
+    "title": "Lorem Ipsum",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "text",
+    "id": "text-text-diff",
+    "title": "Text Diff",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "text",
+    "id": "text-find-replace",
+    "title": "Find Replace",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "text",
+    "id": "text-line-numbers",
+    "title": "Line Numbers",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "text",
+    "id": "text-whitespace-visualizer",
+    "title": "Whitespace Visualizer",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "text",
+    "id": "text-markdown-to-html",
+    "title": "Markdown To HTML",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "text",
+    "id": "text-html-to-markdown",
+    "title": "HTML To Markdown",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "text",
+    "id": "text-markdown-toc",
+    "title": "Markdown Toc",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "text",
+    "id": "text-markdown-link-extractor",
+    "title": "Markdown Link Extractor",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "text",
+    "id": "text-markdown-formatter",
+    "title": "Markdown Formatter",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "text",
+    "id": "text-duplicate-word-finder",
+    "title": "Duplicate Word Finder",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "text",
+    "id": "text-repeated-phrase-finder",
+    "title": "Repeated Phrase Finder",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "text",
+    "id": "text-shuffle-lines",
+    "title": "Shuffle Lines",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "text",
+    "id": "text-trim-whitespace",
+    "title": "Trim Whitespace",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "text",
+    "id": "text-remove-extra-spaces",
+    "title": "Remove Extra Spaces",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "text",
+    "id": "text-strip-html-tags",
+    "title": "Strip HTML Tags",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "text",
+    "id": "text-smart-quotes",
+    "title": "Smart Quotes",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "text",
+    "id": "text-extract-numbers",
+    "title": "Extract Numbers",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "text",
+    "id": "text-extract-phone-numbers",
+    "title": "Extract Phone Numbers",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "text",
+    "id": "text-constant-case",
+    "title": "Constant Case",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "text",
+    "id": "text-dot-case",
+    "title": "Dot Case",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "text",
+    "id": "text-path-case",
+    "title": "Path Case",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "text",
+    "id": "text-lowercase",
+    "title": "Lowercase",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "text",
+    "id": "text-uppercase",
+    "title": "Uppercase",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "text",
+    "id": "text-title-case",
+    "title": "Title Case",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "text",
+    "id": "text-sentence-case",
+    "title": "Sentence Case",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "text",
+    "id": "text-sentence-counter",
+    "title": "Sentence Counter",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "text",
+    "id": "text-paragraph-counter",
+    "title": "Paragraph Counter",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "text",
+    "id": "text-line-counter",
+    "title": "Line Counter",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "text",
+    "id": "text-markdown-diff",
+    "title": "Markdown Diff",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "text",
+    "id": "text-fancy-text-generator",
+    "title": "Fancy Text Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "text",
+    "id": "text-bold-text-generator",
+    "title": "Bold Text Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "text",
+    "id": "text-italic-text-generator",
+    "title": "Italic Text Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "text",
+    "id": "text-cursive-text-generator",
+    "title": "Cursive Text Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "text",
+    "id": "text-strikethrough-text",
+    "title": "Strikethrough Text",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "text",
+    "id": "text-upside-down-text",
+    "title": "Upside Down Text",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "text",
+    "id": "text-small-caps-text",
+    "title": "Small Caps Text",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "text",
+    "id": "text-bubble-text",
+    "title": "Bubble Text",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "text",
+    "id": "text-fancy-to-plain-text",
+    "title": "Fancy To Plain Text",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "text",
+    "id": "text-image-to-ascii",
+    "title": "Image To ASCII",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "text",
+    "id": "text-pdf-to-text",
+    "title": "PDF To Text",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "text",
+    "id": "text-text-to-pdf",
+    "title": "Text To PDF",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "text",
+    "id": "text-markdown-to-pdf",
+    "title": "Markdown To PDF",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "text",
+    "id": "text-unicode-inspector",
+    "title": "Unicode Inspector",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "text",
+    "id": "text-text-redactor",
+    "title": "Text Redactor",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "text",
+    "id": "text-encrypt-text",
+    "title": "Encrypt Text",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "text",
+    "id": "text-decrypt-text",
+    "title": "Decrypt Text",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "design",
+    "id": "design-color-tools",
+    "title": "Color Tools",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "design",
+    "id": "design-gradient-generator",
+    "title": "Gradient Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "design",
+    "id": "design-svg-tools",
+    "title": "SVG Tools",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "design",
+    "id": "design-contrast-checker",
+    "title": "Contrast Checker",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "design",
+    "id": "design-palette-generator",
+    "title": "Palette Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "design",
+    "id": "design-css-shadow",
+    "title": "CSS Shadow",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "design",
+    "id": "design-border-radius",
+    "title": "Border Radius",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "design",
+    "id": "design-type-scale",
+    "title": "Type Scale",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "design",
+    "id": "design-font-pairing",
+    "title": "Font Pairing",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "design",
+    "id": "design-font-inspector",
+    "title": "Font Inspector",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "design",
+    "id": "design-svg-optimizer",
+    "title": "SVG Optimizer",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "design",
+    "id": "design-svg-to-png",
+    "title": "SVG To PNG",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "design",
+    "id": "design-svg-inspector",
+    "title": "SVG Inspector",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "design",
+    "id": "design-spacing-calculator",
+    "title": "Spacing Calculator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "design",
+    "id": "design-text-shadow-generator",
+    "title": "Text Shadow Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "design",
+    "id": "design-glassmorphism-generator",
+    "title": "Glassmorphism Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "design",
+    "id": "design-neumorphism-generator",
+    "title": "Neumorphism Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "design",
+    "id": "design-neo-brutalism-generator",
+    "title": "Neo Brutalism Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "design",
+    "id": "design-css-button-generator",
+    "title": "CSS Button Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "design",
+    "id": "design-css-blob-generator",
+    "title": "CSS Blob Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "design",
+    "id": "design-css-noise-generator",
+    "title": "CSS Noise Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "design",
+    "id": "design-clamp-generator",
+    "title": "Clamp Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "design",
+    "id": "design-responsive-font-calculator",
+    "title": "Responsive Font Calculator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "design",
+    "id": "design-color-blindness-simulator",
+    "title": "Color Blindness Simulator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "design",
+    "id": "design-background-generator",
+    "title": "Background Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "design",
+    "id": "design-mesh-gradient-generator",
+    "title": "Mesh Gradient Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "design",
+    "id": "design-pattern-generator",
+    "title": "Pattern Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "design",
+    "id": "design-noise-texture-generator",
+    "title": "Noise Texture Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "design",
+    "id": "design-css-pattern-generator",
+    "title": "CSS Pattern Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "design",
+    "id": "design-px-to-rem",
+    "title": "Px To Rem",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "design",
+    "id": "design-viewport-calculator",
+    "title": "Viewport Calculator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "design",
+    "id": "design-grid-calculator",
+    "title": "Grid Calculator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "design",
+    "id": "design-golden-ratio",
+    "title": "Golden Ratio",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "design",
+    "id": "design-color-extractor",
+    "title": "Color Extractor",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "design",
+    "id": "design-image-palette",
+    "title": "Image Palette",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "design",
+    "id": "design-favicon-generator",
+    "title": "Favicon Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "design",
+    "id": "design-text-favicon",
+    "title": "Text Favicon",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "design",
+    "id": "design-sprite-sheet-generator",
+    "title": "Sprite Sheet Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "design",
+    "id": "design-placeholder-image",
+    "title": "Placeholder Image",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "design",
+    "id": "design-css-formatter",
+    "title": "CSS Formatter",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "design",
+    "id": "design-css-playground",
+    "title": "CSS Playground",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "design",
+    "id": "design-code-to-image",
+    "title": "Code To Image",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "design",
+    "id": "design-lorem-ipsum",
+    "title": "Lorem Ipsum",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "design",
+    "id": "design-aspect-ratio",
+    "title": "Aspect Ratio",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "design",
+    "id": "design-dpi-calculator",
+    "title": "Dpi Calculator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "files",
+    "id": "files-file-inspector",
+    "title": "File Inspector",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "files",
+    "id": "files-zip-tool",
+    "title": "Zip Tool",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "files",
+    "id": "files-batch-images",
+    "title": "Batch Images",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "files",
+    "id": "files-zip-create",
+    "title": "Zip Create",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "files",
+    "id": "files-file-type-detector",
+    "title": "File Type Detector",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "files",
+    "id": "files-file-size-analyzer",
+    "title": "File Size Analyzer",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "files",
+    "id": "files-batch-rename",
+    "title": "Batch Rename",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "files",
+    "id": "files-duplicate-files",
+    "title": "Duplicate Files",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "files",
+    "id": "files-file-compare",
+    "title": "File Compare",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "files",
+    "id": "files-folder-inspector",
+    "title": "Folder Inspector",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "files",
+    "id": "files-zip-browser",
+    "title": "Zip Browser",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "files",
+    "id": "files-hex-viewer",
+    "title": "Hex Viewer",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "files",
+    "id": "files-contact-sheet",
+    "title": "Contact Sheet",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "files",
+    "id": "files-mime-lookup",
+    "title": "MIME Lookup",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "files",
+    "id": "files-file-hash",
+    "title": "File Hash",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "files",
+    "id": "files-encrypt-file",
+    "title": "Encrypt File",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "files",
+    "id": "files-decrypt-file",
+    "title": "Decrypt File",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-unit-converter",
+    "title": "Unit Converter",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-compound-interest",
+    "title": "Compound Interest",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-qr-generator",
+    "title": "QR Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-timestamp-converter",
+    "title": "Timestamp Converter",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-unix-timestamp",
+    "title": "Unix Timestamp",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-aspect-ratio",
+    "title": "Aspect Ratio",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-length-converter",
+    "title": "Length Converter",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-weight-converter",
+    "title": "Weight Converter",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-temperature-converter",
+    "title": "Temperature Converter",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-speed-converter",
+    "title": "Speed Converter",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-area-converter",
+    "title": "Area Converter",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-volume-converter",
+    "title": "Volume Converter",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-bytes-converter",
+    "title": "Bytes Converter",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-percentage-calculator",
+    "title": "Percentage Calculator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-percentage-change",
+    "title": "Percentage Change",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-ratio-calculator",
+    "title": "Ratio Calculator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-cagr-calculator",
+    "title": "Cagr Calculator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-loan-calculator",
+    "title": "Loan Calculator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-emi-calculator",
+    "title": "Emi Calculator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-discount-calculator",
+    "title": "Discount Calculator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-tip-calculator",
+    "title": "Tip Calculator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-time-calculator",
+    "title": "Time Calculator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-date-difference",
+    "title": "Date Difference",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-timezone-converter",
+    "title": "Timezone Converter",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-dpi-calculator",
+    "title": "Dpi Calculator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-resolution-calculator",
+    "title": "Resolution Calculator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-scientific-calculator",
+    "title": "Scientific Calculator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-simple-interest",
+    "title": "Simple Interest",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-sip-calculator",
+    "title": "Sip Calculator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-inflation-calculator",
+    "title": "Inflation Calculator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-savings-goal",
+    "title": "Savings Goal",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-rule-of-72",
+    "title": "Rule Of 72",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-unit-price",
+    "title": "Unit Price",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-vat-calculator",
+    "title": "Vat Calculator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-average-calculator",
+    "title": "Average Calculator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-weighted-average",
+    "title": "Weighted Average",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-prime-checker",
+    "title": "Prime Checker",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-gcd-lcm",
+    "title": "Gcd Lcm",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-factorial-calculator",
+    "title": "Factorial Calculator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-exponent-calculator",
+    "title": "Exponent Calculator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-logarithm-calculator",
+    "title": "Logarithm Calculator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-modulo-calculator",
+    "title": "Modulo Calculator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-quadratic-solver",
+    "title": "Quadratic Solver",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-fraction-calculator",
+    "title": "Fraction Calculator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-split-bill",
+    "title": "Split Bill",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-proportion-calculator",
+    "title": "Proportion Calculator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-mortgage-calculator",
+    "title": "Mortgage Calculator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-world-clock",
+    "title": "World Clock",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-wifi-qr",
+    "title": "Wifi QR",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-vcard-qr",
+    "title": "Vcard QR",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-qr-scanner",
+    "title": "QR Scanner",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-barcode-generator",
+    "title": "Barcode Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-ean-barcode",
+    "title": "Ean Barcode",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-upc-barcode",
+    "title": "Upc Barcode",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-week-number",
+    "title": "Week Number",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-iso-8601-formatter",
+    "title": "Iso 8601 Formatter",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-relative-time",
+    "title": "Relative Time",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-countdown-timer",
+    "title": "Countdown Timer",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-duration-calculator",
+    "title": "Duration Calculator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-working-days",
+    "title": "Working Days",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-add-days",
+    "title": "Add Days",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-random-number",
+    "title": "Random Number",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-random-color",
+    "title": "Random Color",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-random-name",
+    "title": "Random Name",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-random-picker",
+    "title": "Random Picker",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-dice-roller",
+    "title": "Dice Roller",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-number-base-converter",
+    "title": "Number Base Converter",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-roman-numerals",
+    "title": "Roman Numerals",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-number-to-words",
+    "title": "Number To Words",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-amount-in-words",
+    "title": "Amount In Words",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-stopwatch",
+    "title": "Stopwatch",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-timer",
+    "title": "Timer",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-pomodoro-timer",
+    "title": "Pomodoro Timer",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-bmi-calculator",
+    "title": "Bmi Calculator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-calorie-calculator",
+    "title": "Calorie Calculator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-age-calculator",
+    "title": "Age Calculator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-fuel-cost-calculator",
+    "title": "Fuel Cost Calculator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-electricity-cost-calculator",
+    "title": "Electricity Cost Calculator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-pace-calculator",
+    "title": "Pace Calculator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-statistics-calculator",
+    "title": "Statistics Calculator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-px-to-rem",
+    "title": "Px To Rem",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-viewport-calculator",
+    "title": "Viewport Calculator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-grid-calculator",
+    "title": "Grid Calculator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-golden-ratio",
+    "title": "Golden Ratio",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-tone-generator",
+    "title": "Tone Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-noise-generator",
+    "title": "Noise Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-metronome",
+    "title": "Metronome",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-salary-calculator",
+    "title": "Salary Calculator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-roi-calculator",
+    "title": "Roi Calculator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "utilities",
+    "id": "utilities-freelance-rate-calculator",
+    "title": "Freelance Rate Calculator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "business",
+    "id": "business-invoice-generator",
+    "title": "Invoice Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "business",
+    "id": "business-receipt-generator",
+    "title": "Receipt Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "business",
+    "id": "business-quote-generator",
+    "title": "Quote Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "business",
+    "id": "business-qr-generator",
+    "title": "QR Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "business",
+    "id": "business-bill-generator",
+    "title": "Bill Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "business",
+    "id": "business-expense-report",
+    "title": "Expense Report",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "business",
+    "id": "business-packing-slip",
+    "title": "Packing Slip",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "business",
+    "id": "business-profit-margin",
+    "title": "Profit Margin",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "business",
+    "id": "business-markup-calculator",
+    "title": "Markup Calculator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "business",
+    "id": "business-break-even-calculator",
+    "title": "Break Even Calculator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "business",
+    "id": "business-revenue-calculator",
+    "title": "Revenue Calculator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "business",
+    "id": "business-commission-calculator",
+    "title": "Commission Calculator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "business",
+    "id": "business-salary-calculator",
+    "title": "Salary Calculator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "business",
+    "id": "business-roi-calculator",
+    "title": "Roi Calculator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "business",
+    "id": "business-roas-calculator",
+    "title": "Roas Calculator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "business",
+    "id": "business-conversion-rate",
+    "title": "Conversion Rate",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "business",
+    "id": "business-ctr-calculator",
+    "title": "Ctr Calculator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "business",
+    "id": "business-cpm-calculator",
+    "title": "Cpm Calculator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "business",
+    "id": "business-cpc-calculator",
+    "title": "Cpc Calculator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "business",
+    "id": "business-invoice-hours",
+    "title": "Invoice Hours",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "business",
+    "id": "business-purchase-order",
+    "title": "Purchase Order",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "business",
+    "id": "business-proforma-invoice",
+    "title": "Proforma Invoice",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "business",
+    "id": "business-credit-note",
+    "title": "Credit Note",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "business",
+    "id": "business-freelance-rate-calculator",
+    "title": "Freelance Rate Calculator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "business",
+    "id": "business-signature-extractor",
+    "title": "Signature Extractor",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "business",
+    "id": "business-utm-builder",
+    "title": "UTM Builder",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "business",
+    "id": "business-simple-interest",
+    "title": "Simple Interest",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "business",
+    "id": "business-vat-calculator",
+    "title": "Vat Calculator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "business",
+    "id": "business-mortgage-calculator",
+    "title": "Mortgage Calculator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "business",
+    "id": "business-vcard-qr",
+    "title": "Vcard QR",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "business",
+    "id": "business-barcode-generator",
+    "title": "Barcode Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "business",
+    "id": "business-amount-in-words",
+    "title": "Amount In Words",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "social",
+    "id": "social-social-image-maker",
+    "title": "Social Image Maker",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "social",
+    "id": "social-social-character-counter",
+    "title": "Social Character Counter",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "social",
+    "id": "social-caption-formatter",
+    "title": "Caption Formatter",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "social",
+    "id": "social-qr-generator",
+    "title": "QR Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "social",
+    "id": "social-url-cleaner",
+    "title": "URL Cleaner",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "social",
+    "id": "social-social-image-resizer",
+    "title": "Social Image Resizer",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "social",
+    "id": "social-instagram-post-image",
+    "title": "Instagram Post Image",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "social",
+    "id": "social-instagram-story-image",
+    "title": "Instagram Story Image",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "social",
+    "id": "social-x-post-image",
+    "title": "X Post Image",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "social",
+    "id": "social-x-header-image",
+    "title": "X Header Image",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "social",
+    "id": "social-linkedin-post-image",
+    "title": "Linkedin Post Image",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "social",
+    "id": "social-linkedin-banner-image",
+    "title": "Linkedin Banner Image",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "social",
+    "id": "social-youtube-thumbnail-image",
+    "title": "Youtube Thumbnail Image",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "social",
+    "id": "social-youtube-banner-image",
+    "title": "Youtube Banner Image",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "social",
+    "id": "social-og-image-maker",
+    "title": "Og Image Maker",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "social",
+    "id": "social-profile-picture-maker",
+    "title": "Profile Picture Maker",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "social",
+    "id": "social-line-break-formatter",
+    "title": "Line Break Formatter",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "social",
+    "id": "social-hashtag-formatter",
+    "title": "Hashtag Formatter",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "social",
+    "id": "social-thread-splitter",
+    "title": "Thread Splitter",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "social",
+    "id": "social-meme-generator",
+    "title": "Meme Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "social",
+    "id": "social-add-caption",
+    "title": "Add Caption",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "social",
+    "id": "social-utm-builder",
+    "title": "UTM Builder",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "social",
+    "id": "social-code-to-image",
+    "title": "Code To Image",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "social",
+    "id": "social-extract-hashtags",
+    "title": "Extract Hashtags",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "social",
+    "id": "social-extract-mentions",
+    "title": "Extract Mentions",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "social",
+    "id": "social-fancy-text-generator",
+    "title": "Fancy Text Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "social",
+    "id": "social-bold-text-generator",
+    "title": "Bold Text Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "social",
+    "id": "social-italic-text-generator",
+    "title": "Italic Text Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "social",
+    "id": "social-cursive-text-generator",
+    "title": "Cursive Text Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "social",
+    "id": "social-strikethrough-text",
+    "title": "Strikethrough Text",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "social",
+    "id": "social-upside-down-text",
+    "title": "Upside Down Text",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "social",
+    "id": "social-small-caps-text",
+    "title": "Small Caps Text",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "social",
+    "id": "social-bubble-text",
+    "title": "Bubble Text",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "security",
+    "id": "security-password-generator",
+    "title": "Password Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "security",
+    "id": "security-text-redactor",
+    "title": "Text Redactor",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "security",
+    "id": "security-pdf-unlock",
+    "title": "PDF Unlock",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "security",
+    "id": "security-uuid-generator",
+    "title": "UUID Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "security",
+    "id": "security-base64",
+    "title": "Base64",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "security",
+    "id": "security-remove-metadata",
+    "title": "Remove Metadata",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "security",
+    "id": "security-jwt-decoder",
+    "title": "JWT Decoder",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "security",
+    "id": "security-url-cleaner",
+    "title": "URL Cleaner",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "security",
+    "id": "security-pdf-redact",
+    "title": "PDF Redact",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "security",
+    "id": "security-hash-generator",
+    "title": "Hash Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "security",
+    "id": "security-passphrase-generator",
+    "title": "Passphrase Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "security",
+    "id": "security-random-string",
+    "title": "Random String",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "security",
+    "id": "security-secret-generator",
+    "title": "Secret Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "security",
+    "id": "security-exif-viewer",
+    "title": "EXIF Viewer",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "security",
+    "id": "security-exif-remover",
+    "title": "EXIF Remover",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "security",
+    "id": "security-jwt-inspect",
+    "title": "JWT Inspect",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "security",
+    "id": "security-random-hex",
+    "title": "Random Hex",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "security",
+    "id": "security-random-base64",
+    "title": "Random Base64",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "security",
+    "id": "security-pin-generator",
+    "title": "Pin Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "security",
+    "id": "security-file-hash",
+    "title": "File Hash",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "security",
+    "id": "security-encrypt-file",
+    "title": "Encrypt File",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "security",
+    "id": "security-decrypt-file",
+    "title": "Decrypt File",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "security",
+    "id": "security-encrypt-text",
+    "title": "Encrypt Text",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "security",
+    "id": "security-decrypt-text",
+    "title": "Decrypt Text",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "security",
+    "id": "security-totp-generator",
+    "title": "TOTP Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "security",
+    "id": "security-key-pair-generator",
+    "title": "Key Pair Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "security",
+    "id": "security-ssh-key-generator",
+    "title": "SSH Key Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "security",
+    "id": "security-rsa-key-generator",
+    "title": "RSA Key Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "security",
+    "id": "security-image-metadata",
+    "title": "Image Metadata",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "security",
+    "id": "security-image-redact",
+    "title": "Image Redact",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "security",
+    "id": "security-pdf-remove-metadata",
+    "title": "PDF Remove Metadata",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "security",
+    "id": "security-pdf-protect",
+    "title": "PDF Protect",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "security",
+    "id": "security-pdf-change-password",
+    "title": "PDF Change Password",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "security",
+    "id": "security-pdf-restrict",
+    "title": "PDF Restrict",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "security",
+    "id": "security-jwt-generator",
+    "title": "JWT Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "security",
+    "id": "security-file-inspector",
+    "title": "File Inspector",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "media",
+    "id": "media-audio-inspector",
+    "title": "Audio Inspector",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "media",
+    "id": "media-audio-trimmer",
+    "title": "Audio Trimmer",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "media",
+    "id": "media-video-frames",
+    "title": "Video Frames",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "media",
+    "id": "media-video-trim",
+    "title": "Video Trim",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "media",
+    "id": "media-audio-waveform",
+    "title": "Audio Waveform",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "media",
+    "id": "media-video-inspector",
+    "title": "Video Inspector",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "media",
+    "id": "media-video-thumbnails",
+    "title": "Video Thumbnails",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "media",
+    "id": "media-video-to-gif",
+    "title": "Video To GIF",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "media",
+    "id": "media-gif-frames",
+    "title": "GIF Frames",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "media",
+    "id": "media-audio-spectrogram",
+    "title": "Audio Spectrogram",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "media",
+    "id": "media-extract-audio",
+    "title": "Extract Audio",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "media",
+    "id": "media-audio-volume",
+    "title": "Audio Volume",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "media",
+    "id": "media-audio-fade",
+    "title": "Audio Fade",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "media",
+    "id": "media-video-crop",
+    "title": "Video Crop",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "media",
+    "id": "media-video-compress",
+    "title": "Video Compress",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "media",
+    "id": "media-video-resize",
+    "title": "Video Resize",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "media",
+    "id": "media-mute-video",
+    "title": "Mute Video",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "media",
+    "id": "media-gif-maker-media",
+    "title": "GIF Maker Media",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "media",
+    "id": "media-screen-recorder",
+    "title": "Screen Recorder",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "media",
+    "id": "media-webcam-recorder",
+    "title": "Webcam Recorder",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "media",
+    "id": "media-voice-recorder",
+    "title": "Voice Recorder",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "media",
+    "id": "media-webcam-photo",
+    "title": "Webcam Photo",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "media",
+    "id": "media-audio-speed",
+    "title": "Audio Speed",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "media",
+    "id": "media-audio-tempo",
+    "title": "Audio Tempo",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "media",
+    "id": "media-audio-pitch",
+    "title": "Audio Pitch",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "media",
+    "id": "media-reverse-audio",
+    "title": "Reverse Audio",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "media",
+    "id": "media-normalize-audio",
+    "title": "Normalize Audio",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "media",
+    "id": "media-remove-silence",
+    "title": "Remove Silence",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "media",
+    "id": "media-stereo-to-mono",
+    "title": "Stereo To Mono",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "media",
+    "id": "media-audio-converter",
+    "title": "Audio Converter",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "media",
+    "id": "media-audio-joiner",
+    "title": "Audio Joiner",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "media",
+    "id": "media-tone-generator",
+    "title": "Tone Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "media",
+    "id": "media-noise-generator",
+    "title": "Noise Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "media",
+    "id": "media-frequency-sweep",
+    "title": "Frequency Sweep",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "media",
+    "id": "media-binaural-beats",
+    "title": "Binaural Beats",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "media",
+    "id": "media-dtmf-generator",
+    "title": "Dtmf Generator",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "media",
+    "id": "media-metronome",
+    "title": "Metronome",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "media",
+    "id": "media-video-rotate",
+    "title": "Video Rotate",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "media",
+    "id": "media-video-speed",
+    "title": "Video Speed",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "media",
+    "id": "media-video-converter",
+    "title": "Video Converter",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  },
+  {
+    "category": "media",
+    "id": "media-gif-maker",
+    "title": "GIF Maker",
+    "description": "Runs locally in your browser.",
+    "runner": "identity",
+    "inputKinds": [
+      "text"
+    ]
+  }
+]
