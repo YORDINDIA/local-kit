@@ -1,7 +1,9 @@
-import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, ClipboardPaste, FileUp, FolderUp, Sparkles, Upload } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { ArrowUpRight, ClipboardPaste, FileUp, FolderUp, Upload } from "lucide-react";
+import { asset } from "../../core/routes";
 import { useApp } from "../lib/context";
 import { storage } from "../lib/bridge";
+import { toolIcon } from "../lib/categoryMeta";
 import { bytes } from "../lib/format";
 import { detectFiles, recommendTools } from "../lib/recommend";
 
@@ -13,6 +15,19 @@ export function UniversalDrop() {
   const fileRef = useRef<HTMLInputElement>(null);
   const folderRef = useRef<HTMLInputElement>(null);
 
+  const paste = useCallback(async () => {
+    try {
+      const pasted = await navigator.clipboard.readText();
+      if (pasted) {
+        setText(pasted);
+        setFiles([]);
+        setHandoff({ text: pasted, source: "paste", at: Date.now() });
+      }
+    } catch {
+      setText("Press ⌘V or Ctrl+V to paste here.");
+    }
+  }, [setHandoff]);
+
   useEffect(() => {
     const onPaste = (event: ClipboardEvent) => {
       const target = event.target as HTMLElement | null;
@@ -23,9 +38,14 @@ export function UniversalDrop() {
       setFiles([]);
       setHandoff({ text: pasted, source: "paste", at: Date.now() });
     };
+    const onPasteNow = (event: Event) => { event.preventDefault(); void paste(); };
     window.addEventListener("paste", onPaste);
-    return () => window.removeEventListener("paste", onPaste);
-  }, [setHandoff]);
+    window.addEventListener("lk:paste-now", onPasteNow);
+    return () => {
+      window.removeEventListener("paste", onPaste);
+      window.removeEventListener("lk:paste-now", onPasteNow);
+    };
+  }, [setHandoff, paste]);
 
   const acceptFiles = async (incoming: File[], source: "drop" | "picker") => {
     if (!incoming.length) return;
@@ -41,27 +61,16 @@ export function UniversalDrop() {
     void storage.addRecentFile(incoming.slice(0, 8), "home").then(() => { void refreshRecentFiles(); });
   };
 
-  const paste = async () => {
-    try {
-      const pasted = await navigator.clipboard.readText();
-      if (pasted) {
-        setText(pasted);
-        setFiles([]);
-        setHandoff({ text: pasted, source: "paste", at: Date.now() });
-      }
-    } catch {
-      setText("Press ⌘V or Ctrl+V to paste here.");
-    }
-  };
-
   const detected = detectFiles(files);
   const handoff = files.length ? { files, source: "drop" as const, at: Date.now() } : text ? { text, source: "paste" as const, at: Date.now() } : null;
   const recommended = recommendTools(handoff);
+  const hasInput = files.length > 0 || Boolean(text);
 
   return (
     <div className={`universal-drop card${hot ? " is-hot" : ""}`}>
       <div className="universal-drop__main">
-        <div className={`drop-target${hot ? " is-hot" : ""}`}
+        <div
+          className={`drop-target${hot ? " is-hot" : ""}`}
           onDragEnter={(event) => { event.preventDefault(); setHot(true); }}
           onDragOver={(event) => { event.preventDefault(); setHot(true); }}
           onDragLeave={(event) => { event.preventDefault(); if (!event.currentTarget.contains(event.relatedTarget as Node)) setHot(false); }}
@@ -69,21 +78,30 @@ export function UniversalDrop() {
         >
           <input ref={fileRef} type="file" multiple className="sr-only" aria-label="Choose files" onChange={(event) => void acceptFiles(Array.from(event.target.files ?? []), "picker")} />
           <input ref={folderRef} type="file" multiple className="sr-only" aria-label="Choose folder" {...{ webkitdirectory: "" }} onChange={(event) => void acceptFiles(Array.from(event.target.files ?? []), "picker")} />
-          <span className="drop-target__icon"><Upload size={24} /></span>
-          <strong>{files.length ? `${files.length} file${files.length === 1 ? "" : "s"} ready` : text ? "Text ready" : t("action.dropFiles")}</strong>
+          <div className="drop-target__head">
+            <span className="drop-target__icon"><Upload size={22} /></span>
+            {!hasInput && (
+              <img className="drop-target__spot" src={asset("/art/spot-drop.webp")} alt="" decoding="async" />
+            )}
+          </div>
+          <strong>
+            {files.length
+              ? (files.length === 1 ? t("drop.readyFile") : t("drop.readyFiles", { count: files.length }))
+              : text ? t("drop.readyText") : t("action.dropFiles")}
+          </strong>
           <span className="muted">
             {files.length
-              ? `${bytes(files.reduce((total, file) => total + file.size, 0))} · nothing uploaded`
-              : text ? `${text.length} characters from your clipboard` : "Drop anywhere on this page, or choose below."}
+              ? `${bytes(files.reduce((total, file) => total + file.size, 0))} · ${t("drop.nothingUploaded")}`
+              : text ? `${text.length} characters from your clipboard` : t("drop.pasteHint")}
           </span>
           <div className="drop-target__actions">
-            <button className="btn btn--primary btn--sm" onClick={() => fileRef.current?.click()}><FileUp size={15} /> Choose files</button>
-            <button className="btn btn--quiet btn--sm" onClick={() => folderRef.current?.click()}><FolderUp size={15} /> Choose folder</button>
+            <button className="btn btn--primary btn--sm" onClick={() => fileRef.current?.click()}><FileUp size={15} /> {t("action.upload")}</button>
+            <button className="btn btn--quiet btn--sm" onClick={() => folderRef.current?.click()}><FolderUp size={15} /> {t("drop.chooseFolder")}</button>
             <button className="btn btn--quiet btn--sm" onClick={() => void paste()}><ClipboardPaste size={15} /> {t("action.paste")}</button>
           </div>
         </div>
         <div className="universal-drop__side">
-          <p className="micro">Detected input</p>
+          <p className="micro">{t("drop.detectedInput")}</p>
           {detected.length || text ? (
             <ul className="detected-list">
               {detected.map((kind) => (
@@ -97,20 +115,23 @@ export function UniversalDrop() {
               {text && <li><span className="detected-list__dot" /><strong>Text</strong><span className="muted">Clipboard</span><em className="tnum">1</em></li>}
             </ul>
           ) : (
-            <p className="muted universal-drop__hint">Images, PDFs, spreadsheets, JSON, folders or plain text. Kinds are detected on this device.</p>
+            <p className="muted universal-drop__hint">{t("drop.hint")}</p>
           )}
-          <p className="micro">Recommended tools</p>
+          <p className="micro">{t("drop.recommendedTools")}</p>
           <div className="recommend-list">
-            {recommended.map((tool) => (
-              <button key={tool.id} className="recommend-list__item" onClick={() => { if (handoff) setHandoff({ ...handoff, source: "recommend" }); openTool(tool.id); }}>
-                <Sparkles size={14} />
-                <span>{tool.name}</span>
-                <ArrowUpRight size={14} />
-              </button>
-            ))}
+            {recommended.map((tool) => {
+              const Icon = toolIcon(tool);
+              return (
+                <button key={tool.id} className="recommend-list__item" onClick={() => { if (handoff) setHandoff({ ...handoff, source: "recommend" }); openTool(tool.id); }}>
+                  <Icon size={14} />
+                  <span>{tool.name}</span>
+                  <ArrowUpRight size={14} />
+                </button>
+              );
+            })}
           </div>
-          {(files.length > 0 || text) && (
-            <button className="link btn btn--sm" onClick={() => navigate("/recent")}>See recent files <ArrowUpRight size={13} /></button>
+          {hasInput && (
+            <button className="link btn btn--sm" onClick={() => navigate("/recent")}>{t("drop.seeRecentFiles")} <ArrowUpRight size={13} /></button>
           )}
         </div>
       </div>

@@ -213,7 +213,7 @@ const BG_REMOVE = {
 const SVG_MODE = { "svg-tools": "view", "svg-optimizer": "optimize", "svg-inspector": "inspect", "svg-to-png": "rasterize" };
 const GIF = { "gif-maker": "images", "gif-maker-media": "images", "gif-frames": "frames", "video-to-gif": "video" };
 const TIMER = { stopwatch: "stopwatch", timer: "timer", "pomodoro-timer": "pomodoro" };
-const QR = { "qr-generator": "link", "wifi-qr": "wifi", "vcard-qr": "vcard", "qr-scanner": "scan" };
+const QR = { "qr-generator": "text", "wifi-qr": "wifi-qr", "vcard-qr": "vcard-qr", "qr-scanner": "qr-scanner" };
 const BARCODE = { "barcode-generator": "code128", "ean-barcode": "ean13", "upc-barcode": "upca" };
 const LANG = {
   "html-formatter": "html", "html-minifier": "html", "css-formatter": "css",
@@ -320,13 +320,13 @@ function presetFor(mode, slug) {
     case "markdown": return { mode: slug };
     case "fancy": return { style: slug };
     case "finance": return { mode: slug };
-    case "unit": return { kind: slug.replace(/-converter$/, "") || "unit" };
+    case "unit": return slug === "unit-converter" ? undefined : { kind: slug };
     case "number": return { mode: slug };
     case "dateTime": return { mode: slug };
     case "random": return { mode: slug };
     case "timer": return { mode: TIMER[slug] ?? "timer" };
     case "health": return { mode: slug };
-    case "qr": return { kind: QR[slug] ?? "link" };
+    case "qr": return slug === "qr-generator" ? undefined : { kind: QR[slug] ?? slug };
     case "barcode": return { format: BARCODE[slug] ?? "code128" };
     case "tone": return { mode: slug };
     case "document": return { kind: slug };
@@ -389,14 +389,79 @@ const OPTIONS = {
     { key: "sortKeys", label: "Sort keys", type: "boolean", default: false },
   ],
   password: [
-    { key: "mode", label: "Mode", type: "select", default: "password", options: [{ value: "password", label: "Password" }, { value: "passphrase", label: "Passphrase" }, { value: "string", label: "Random string" }, { value: "secret", label: "Secret key" }] },
-    { key: "length", label: "Length", type: "number", default: 16, min: 4, max: 256 },
-    { key: "avoidLookalikes", label: "Avoid look-alike characters", type: "boolean", default: true },
+    { key: "length", label: "Length", type: "number", default: 20, min: 4, max: 256 },
+    { key: "howMany", label: "How many", type: "number", default: 1, min: 1, max: 50 },
+    { key: "lower", label: "Lowercase (a–z)", type: "boolean", default: true },
+    { key: "upper", label: "Uppercase (A–Z)", type: "boolean", default: true },
+    { key: "digits", label: "Digits (0–9)", type: "boolean", default: true },
+    { key: "symbols", label: "Symbols", type: "boolean", default: false },
+    { key: "avoidAmbiguous", label: "Avoid look-alike characters", type: "boolean", default: true },
+  ],
+  passphrase: [
+    { key: "words", label: "Words", type: "number", default: 4, min: 2, max: 20 },
+    { key: "howMany", label: "How many", type: "number", default: 1, min: 1, max: 50 },
+    { key: "separator", label: "Separator", type: "text", default: "-" },
+    { key: "capitalize", label: "Capitalize words", type: "boolean", default: false },
+    { key: "addDigit", label: "Append digit", type: "boolean", default: false },
+  ],
+  pinGenerator: [
+    { key: "length", label: "Digits", type: "number", default: 6, min: 3, max: 16 },
+    { key: "howMany", label: "How many", type: "number", default: 1, min: 1, max: 50 },
+  ],
+  randomString: [
+    { key: "length", label: "Length", type: "number", default: 32, min: 8, max: 256 },
+    { key: "howMany", label: "How many", type: "number", default: 1, min: 1, max: 50 },
+    { key: "charset", label: "Character set", type: "text", default: "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz-" },
+  ],
+  secretGenerator: [
+    { key: "bytes", label: "Random bytes", type: "number", default: 32, min: 1, max: 128 },
+    { key: "encoding", label: "Encoding", type: "select", default: "base64url", options: [{ value: "base64url", label: "Base64URL" }, { value: "hex", label: "Hex" }] },
+    { key: "howMany", label: "How many", type: "number", default: 1, min: 1, max: 50 },
+  ],
+  randomBytes: [
+    { key: "bytes", label: "Random bytes", type: "number", default: 32, min: 1, max: 128 },
+    { key: "howMany", label: "How many", type: "number", default: 1, min: 1, max: 50 },
   ],
   unit: [
+    { key: "dimension", label: "Dimension", type: "select", default: "length", options: [{ value: "length", label: "Length" }, { value: "weight", label: "Weight" }, { value: "speed", label: "Speed" }, { value: "area", label: "Area" }, { value: "volume", label: "Volume" }, { value: "data", label: "Data" }] },
+    { key: "value", label: "Value", type: "number", default: 1 },
     { key: "from", label: "From unit", type: "text", default: "km" },
     { key: "to", label: "To unit", type: "text", default: "mi" },
-    { key: "precision", label: "Decimal places", type: "number", default: 6, min: 0, max: 15 },
+  ],
+  unitLength: [
+    { key: "value", label: "Value", type: "number", default: 1 },
+    { key: "from", label: "From", type: "select", default: "m", options: ["mm", "cm", "m", "km", "in", "ft", "yd", "mi", "nmi", "micron", "nm", "angstrom", "fathom", "furlong", "mil"].map((value) => ({ value, label: value })) },
+    { key: "to", label: "To", type: "select", default: "ft", options: ["mm", "cm", "m", "km", "in", "ft", "yd", "mi", "nmi", "micron", "nm", "angstrom", "fathom", "furlong", "mil"].map((value) => ({ value, label: value })) },
+  ],
+  unitWeight: [
+    { key: "value", label: "Value", type: "number", default: 1 },
+    { key: "from", label: "From", type: "select", default: "kg", options: ["mg", "g", "kg", "t", "tonne", "ug", "ct", "oz", "lb", "st", "us_ton", "uk_ton", "grain"].map((value) => ({ value, label: value })) },
+    { key: "to", label: "To", type: "select", default: "lb", options: ["mg", "g", "kg", "t", "tonne", "ug", "ct", "oz", "lb", "st", "us_ton", "uk_ton", "grain"].map((value) => ({ value, label: value })) },
+  ],
+  unitTemperature: [
+    { key: "value", label: "Value", type: "number", default: 0 },
+    { key: "from", label: "From", type: "select", default: "c", options: [{ value: "c", label: "Celsius (°C)" }, { value: "f", label: "Fahrenheit (°F)" }, { value: "k", label: "Kelvin (K)" }, { value: "r", label: "Rankine (°R)" }] },
+    { key: "to", label: "To", type: "select", default: "f", options: [{ value: "c", label: "Celsius (°C)" }, { value: "f", label: "Fahrenheit (°F)" }, { value: "k", label: "Kelvin (K)" }, { value: "r", label: "Rankine (°R)" }] },
+  ],
+  unitSpeed: [
+    { key: "value", label: "Value", type: "number", default: 1 },
+    { key: "from", label: "From", type: "select", default: "km/h", options: ["m/s", "km/h", "mph", "knot", "ft/s", "mach"].map((value) => ({ value, label: value })) },
+    { key: "to", label: "To", type: "select", default: "mph", options: ["m/s", "km/h", "mph", "knot", "ft/s", "mach"].map((value) => ({ value, label: value })) },
+  ],
+  unitArea: [
+    { key: "value", label: "Value", type: "number", default: 1 },
+    { key: "from", label: "From", type: "select", default: "m²", options: ["mm²", "cm²", "m²", "km²", "in²", "ft²", "yd²", "acre", "hectare", "mi²"].map((value) => ({ value, label: value })) },
+    { key: "to", label: "To", type: "select", default: "ft²", options: ["mm²", "cm²", "m²", "km²", "in²", "ft²", "yd²", "acre", "hectare", "mi²"].map((value) => ({ value, label: value })) },
+  ],
+  unitVolume: [
+    { key: "value", label: "Value", type: "number", default: 1 },
+    { key: "from", label: "From", type: "select", default: "l", options: ["ml", "l", "m³", "cm³", "mm³", "tsp", "tbsp", "floz", "cup", "pint", "quart", "gallon", "in³", "ft³"].map((value) => ({ value, label: value })) },
+    { key: "to", label: "To", type: "select", default: "gallon", options: ["ml", "l", "m³", "cm³", "mm³", "tsp", "tbsp", "floz", "cup", "pint", "quart", "gallon", "in³", "ft³"].map((value) => ({ value, label: value })) },
+  ],
+  unitBytes: [
+    { key: "value", label: "Value", type: "number", default: 1 },
+    { key: "from", label: "From", type: "select", default: "MB", options: ["bit", "B", "KB", "kB", "MB", "GB", "TB", "PB", "KiB", "MiB", "GiB", "TiB"].map((value) => ({ value, label: value })) },
+    { key: "to", label: "To", type: "select", default: "MiB", options: ["bit", "B", "KB", "kB", "MB", "GB", "TB", "PB", "KiB", "MiB", "GiB", "TiB"].map((value) => ({ value, label: value })) },
   ],
   zip: [
     { key: "tab", label: "Mode", type: "select", default: "create", options: [{ value: "create", label: "Create" }, { value: "extract", label: "Extract" }, { value: "browse", label: "Browse" }] },
@@ -407,8 +472,36 @@ const OPTIONS = {
     { key: "readingSpeed", label: "Words per minute", type: "number", default: 200, min: 1 },
   ],
   qr: [
-    { key: "kind", label: "Content", type: "select", default: "link", options: [{ value: "link", label: "Link" }, { value: "text", label: "Text" }, { value: "wifi", label: "Wi-Fi" }, { value: "vcard", label: "Contact" }] },
-    { key: "size", label: "Image size (px)", type: "number", default: 256, min: 64, max: 2048 },
+    { key: "mode", label: "Content", type: "select", default: "text", options: [{ value: "text", label: "Text / URL" }, { value: "wifi", label: "Wi-Fi" }, { value: "vcard", label: "Contact" }] },
+    { key: "size", label: "Image size (px)", type: "number", default: 512, min: 64, max: 2048 },
+    { key: "format", label: "Format", type: "select", default: "png", options: [{ value: "png", label: "PNG" }, { value: "svg", label: "SVG" }] },
+    { key: "errorCorrection", label: "Error correction", type: "select", default: "M", options: [{ value: "L", label: "L (7%)" }, { value: "M", label: "M (15%)" }, { value: "Q", label: "Q (25%)" }, { value: "H", label: "H (30%)" }] },
+    { key: "ssid", label: "Network name (SSID)", type: "text", default: "", showWhen: { key: "mode", equals: "wifi" } },
+    { key: "password", label: "Wi-Fi password", type: "text", default: "", showWhen: { key: "mode", equals: "wifi" } },
+    { key: "encryption", label: "Security", type: "select", default: "WPA", options: [{ value: "WPA", label: "WPA/WPA2" }, { value: "WEP", label: "WEP" }, { value: "nopass", label: "None" }], showWhen: { key: "mode", equals: "wifi" } },
+    { key: "hidden", label: "Hidden network", type: "boolean", default: false, showWhen: { key: "mode", equals: "wifi" } },
+    { key: "name", label: "Full name", type: "text", default: "", showWhen: { key: "mode", equals: "vcard" } },
+    { key: "organization", label: "Organization", type: "text", default: "", showWhen: { key: "mode", equals: "vcard" } },
+    { key: "phone", label: "Phone", type: "text", default: "", showWhen: { key: "mode", equals: "vcard" } },
+    { key: "email", label: "Email", type: "text", default: "", showWhen: { key: "mode", equals: "vcard" } },
+    { key: "url", label: "Website", type: "text", default: "", showWhen: { key: "mode", equals: "vcard" } },
+  ],
+  wifiQr: [
+    { key: "ssid", label: "Network name (SSID)", type: "text", default: "" },
+    { key: "password", label: "Password", type: "text", default: "" },
+    { key: "encryption", label: "Security", type: "select", default: "WPA", options: [{ value: "WPA", label: "WPA/WPA2" }, { value: "WEP", label: "WEP" }, { value: "nopass", label: "None" }] },
+    { key: "hidden", label: "Hidden network", type: "boolean", default: false },
+    { key: "size", label: "Image size (px)", type: "number", default: 512, min: 64, max: 2048 },
+  ],
+  vcardQr: [
+    { key: "name", label: "Full name", type: "text", default: "" },
+    { key: "organization", label: "Organization", type: "text", default: "" },
+    { key: "title", label: "Title", type: "text", default: "" },
+    { key: "phone", label: "Phone", type: "text", default: "" },
+    { key: "email", label: "Email", type: "text", default: "" },
+    { key: "url", label: "Website", type: "text", default: "" },
+    { key: "address", label: "Address", type: "text", default: "" },
+    { key: "size", label: "Image size (px)", type: "number", default: 512, min: 64, max: 2048 },
     { key: "format", label: "Format", type: "select", default: "png", options: [{ value: "png", label: "PNG" }, { value: "svg", label: "SVG" }] },
   ],
   audioEdit: [
@@ -421,10 +514,203 @@ const OPTIONS = {
     { key: "start", label: "Start (seconds)", type: "number", default: 0, min: 0 },
   ],
   color: [
-    { key: "format", label: "Color format", type: "select", default: "hex", options: [{ value: "hex", label: "HEX" }, { value: "rgb", label: "RGB" }, { value: "hsl", label: "HSL" }, { value: "oklch", label: "OKLCH" }] },
+    { key: "color", label: "Color", type: "color", default: "#3366cc" },
+  ],
+  paletteGen: [
+    { key: "color", label: "Base color", type: "color", default: "#3366cc" },
+    { key: "harmony", label: "Harmony", type: "select", default: "analogous", options: [{ value: "analogous", label: "Analogous" }, { value: "complementary", label: "Complementary" }, { value: "triadic", label: "Triadic" }, { value: "split-complementary", label: "Split complementary" }, { value: "tetradic", label: "Tetradic" }, { value: "monochromatic", label: "Monochromatic" }] },
+    { key: "count", label: "Palette colors", type: "number", default: 5, min: 1, max: 12 },
+    { key: "steps", label: "Shade steps", type: "number", default: 10, min: 2, max: 20 },
+  ],
+  contrastChecker: [
+    { key: "foreground", label: "Foreground", type: "color", default: "#111827" },
+    { key: "background", label: "Background", type: "color", default: "#ffffff" },
   ],
   codeGen: [
-    { key: "language", label: "Target", type: "select", default: "javascript", options: [{ value: "javascript", label: "JavaScript" }, { value: "python", label: "Python" }, { value: "go", label: "Go" }, { value: "php", label: "PHP" }] },
+    { key: "language", label: "SQL dialect", type: "select", default: "sql", options: [{ value: "sql", label: "Standard SQL" }, { value: "postgresql", label: "PostgreSQL" }, { value: "mysql", label: "MySQL" }, { value: "sqlite", label: "SQLite" }] },
+  ],
+  sqlInsert: [
+    { key: "dialect", label: "Dialect", type: "select", default: "postgres", options: [{ value: "postgres", label: "PostgreSQL" }, { value: "mysql", label: "MySQL" }, { value: "mssql", label: "SQL Server" }] },
+    { key: "table", label: "Table name", type: "text", default: "data" },
+  ],
+  playground: [
+    { key: "mode", label: "Output mode", type: "select", default: "preview", options: [{ value: "preview", label: "Preview" }, { value: "code", label: "Code" }] },
+    { key: "markup", label: "Sample HTML (CSS playground)", type: "textarea", default: "<h1>Hello</h1><p>Style this text.</p>" },
+  ],
+  codeImage: [
+    { key: "code", label: "Code or text", type: "textarea", default: "const greeting = 'Hello, local.kit!';\nconsole.log(greeting);", placeholder: "Paste code or text to render" },
+    { key: "title", label: "Title", type: "text", default: "", placeholder: "Optional title" },
+    { key: "width", label: "Width (px)", type: "number", default: 900, min: 320, max: 4096 },
+    { key: "height", label: "Height (px)", type: "number", default: 480, min: 200, max: 4096 },
+    { key: "padding", label: "Padding (px)", type: "number", default: 40, min: 12, max: 200 },
+    { key: "fontSize", label: "Font size (px)", type: "number", default: 18, min: 9, max: 64 },
+    { key: "background", label: "Background", type: "color", default: "#111827" },
+    { key: "accent", label: "Accent bar", type: "color", default: "#ff8a5b" },
+  ],
+  ogImage: [
+    { key: "title", label: "Title", type: "text", default: "local.kit", placeholder: "Open Graph title" },
+    { key: "code", label: "Subtitle or description", type: "textarea", default: "Free, private browser tools. Nothing leaves your device.", placeholder: "Card body text" },
+    { key: "width", label: "Width (px)", type: "number", default: 1200, min: 320, max: 4096 },
+    { key: "height", label: "Height (px)", type: "number", default: 630, min: 200, max: 4096 },
+    { key: "padding", label: "Padding (px)", type: "number", default: 72, min: 12, max: 200 },
+    { key: "fontSize", label: "Font size (px)", type: "number", default: 34, min: 9, max: 64 },
+    { key: "background", label: "Background", type: "color", default: "#111820" },
+    { key: "accent", label: "Accent bar", type: "color", default: "#ff8a5b" },
+  ],
+  cssBorderRadius: [
+    { key: "tl", label: "Top left", type: "number", default: 16, min: 0 },
+    { key: "tr", label: "Top right", type: "number", default: 16, min: 0 },
+    { key: "br", label: "Bottom right", type: "number", default: 16, min: 0 },
+    { key: "bl", label: "Bottom left", type: "number", default: 16, min: 0 },
+    { key: "unit", label: "Unit", type: "select", default: "px", options: [{ value: "px", label: "px" }, { value: "rem", label: "rem" }, { value: "%", label: "%" }] },
+  ],
+  cssTypeScale: [
+    { key: "base", label: "Base size (px)", type: "number", default: 16, min: 1, max: 200 },
+    { key: "ratio", label: "Scale ratio", type: "number", default: 1.25, min: 1.01, max: 3, step: 0.01 },
+    { key: "steps", label: "Steps", type: "number", default: 8, min: 1, max: 20 },
+  ],
+  cssSpacing: [
+    { key: "base", label: "Base unit (px)", type: "number", default: 8, min: 1, max: 100 },
+    { key: "steps", label: "Steps", type: "number", default: 8, min: 1, max: 24 },
+  ],
+  cssGlass: [
+    { key: "blur", label: "Blur (px)", type: "range", default: 16, min: 0, max: 100, step: 1 },
+    { key: "opacity", label: "Opacity", type: "number", default: 0.15, min: 0, max: 1, step: 0.01 },
+    { key: "radius", label: "Border radius (px)", type: "number", default: 20, min: 0, max: 200 },
+    { key: "borderColor", label: "Border color", type: "text", default: "rgba(255, 255, 255, 0.35)" },
+    { key: "background", label: "Background override", type: "text", default: "", placeholder: "Optional CSS color" },
+  ],
+  cssNeumorphism: [
+    { key: "shape", label: "Surface shape", type: "select", default: "flat", options: [{ value: "flat", label: "Flat" }, { value: "concave", label: "Concave" }, { value: "convex", label: "Convex" }, { value: "pressed", label: "Pressed" }] },
+    { key: "background", label: "Background", type: "color", default: "#e8eef5" },
+    { key: "size", label: "Distance (px)", type: "number", default: 14, min: 1, max: 80 },
+    { key: "radius", label: "Border radius (px)", type: "number", default: 18, min: 0, max: 100 },
+  ],
+  cssNeoBrutal: [
+    { key: "border", label: "Border width (px)", type: "number", default: 3, min: 1, max: 20 },
+    { key: "offset", label: "Shadow offset (px)", type: "number", default: 6, min: 0, max: 40 },
+    { key: "radius", label: "Border radius (px)", type: "number", default: 0, min: 0, max: 50 },
+    { key: "background", label: "Background", type: "color", default: "#fffdf6" },
+    { key: "borderColor", label: "Border color", type: "color", default: "#111111" },
+    { key: "shadowColor", label: "Shadow color", type: "color", default: "#111111" },
+  ],
+  cssButton: [
+    { key: "variant", label: "Variant", type: "select", default: "solid", options: [{ value: "solid", label: "Solid" }, { value: "outline", label: "Outline" }, { value: "soft", label: "Soft" }, { value: "neo-brutal", label: "Neo-brutal" }] },
+    { key: "background", label: "Background", type: "color", default: "#155e75" },
+    { key: "color", label: "Text color", type: "color", default: "#ffffff" },
+    { key: "radius", label: "Border radius (px)", type: "number", default: 10, min: 0, max: 100 },
+    { key: "paddingY", label: "Vertical padding (px)", type: "number", default: 12, min: 0, max: 100 },
+    { key: "paddingX", label: "Horizontal padding (px)", type: "number", default: 22, min: 0, max: 100 },
+    { key: "border", label: "Border width (px)", type: "number", default: 1, min: 0, max: 20 },
+    { key: "borderColor", label: "Border color", type: "color", default: "#155e75" },
+  ],
+  cssBlob: [
+    { key: "seed", label: "Seed", type: "number", default: 1, min: 1 },
+    { key: "points", label: "Control points", type: "number", default: 8, min: 4, max: 16 },
+  ],
+  cssResponsiveFont: [
+    { key: "minPx", label: "Min font size (px)", type: "number", default: 16, min: 1, max: 500 },
+    { key: "maxPx", label: "Max font size (px)", type: "number", default: 36, min: 1, max: 500 },
+    { key: "minVw", label: "Min viewport (px)", type: "number", default: 360, min: 100, max: 10000 },
+    { key: "maxVw", label: "Max viewport (px)", type: "number", default: 1200, min: 101, max: 10000 },
+  ],
+  bgWallpaper: [
+    { key: "style", label: "Style", type: "select", default: "wallpaper", options: [{ value: "wallpaper", label: "Wallpaper" }, { value: "linear", label: "Linear gradient" }, { value: "mesh", label: "Mesh gradient" }, { value: "pattern", label: "Pattern" }, { value: "noise", label: "Noise" }] },
+    { key: "width", label: "Width (px)", type: "number", default: 1920, min: 1, max: 16384 },
+    { key: "height", label: "Height (px)", type: "number", default: 1080, min: 1, max: 16384 },
+    { key: "colors", label: "Colors (comma-separated)", type: "text", default: "#ff8a5b, #3b82f6, #111827" },
+    { key: "angle", label: "Angle (deg)", type: "number", default: 135, min: 0, max: 360 },
+    { key: "noise", label: "Add subtle grain", type: "boolean", default: true },
+  ],
+  bgMesh: [
+    { key: "width", label: "Width (px)", type: "number", default: 1920, min: 1, max: 16384 },
+    { key: "height", label: "Height (px)", type: "number", default: 1080, min: 1, max: 16384 },
+    { key: "colors", label: "Colors (comma-separated)", type: "text", default: "#ff8a5b, #3b82f6, #111827" },
+    { key: "layers", label: "Mesh layers", type: "number", default: 5, min: 2, max: 16 },
+    { key: "seed", label: "Seed", type: "number", default: 1, min: 0, max: 9999 },
+  ],
+  bgPattern: [
+    { key: "width", label: "Width (px)", type: "number", default: 1920, min: 1, max: 16384 },
+    { key: "height", label: "Height (px)", type: "number", default: 1080, min: 1, max: 16384 },
+    { key: "pattern", label: "Pattern", type: "select", default: "dots", options: [{ value: "dots", label: "Dots" }, { value: "grid", label: "Grid" }, { value: "stripes", label: "Stripes" }, { value: "checks", label: "Checks" }] },
+    { key: "colors", label: "Colors (comma-separated)", type: "text", default: "#1d2430, #f6f3ec" },
+    { key: "size", label: "Tile size (px)", type: "number", default: 48, min: 4, max: 500 },
+  ],
+  bgCssPattern: [
+    { key: "pattern", label: "Pattern", type: "select", default: "dots", options: [{ value: "dots", label: "Dots" }, { value: "grid", label: "Grid" }, { value: "stripes", label: "Stripes" }, { value: "checks", label: "Checks" }, { value: "waves", label: "Waves" }] },
+    { key: "size", label: "Tile size (px)", type: "number", default: 24, min: 2, max: 500 },
+  ],
+  bgNoise: [
+    { key: "width", label: "Width (px)", type: "number", default: 1920, min: 1, max: 16384 },
+    { key: "height", label: "Height (px)", type: "number", default: 1080, min: 1, max: 16384 },
+    { key: "intensity", label: "Intensity", type: "range", default: 60, min: 0, max: 255, step: 1 },
+    { key: "scale", label: "Grain scale (px)", type: "number", default: 1, min: 1, max: 20 },
+    { key: "monochrome", label: "Monochrome", type: "boolean", default: true },
+  ],
+  bgCssNoise: [
+    { key: "type", label: "Noise type", type: "select", default: "fractalNoise", options: [{ value: "fractalNoise", label: "Fractal noise" }, { value: "turbulence", label: "Turbulence" }] },
+    { key: "frequency", label: "Base frequency", type: "number", default: 0.75, min: 0.01, max: 4, step: 0.05 },
+    { key: "octaves", label: "Octaves", type: "number", default: 3, min: 1, max: 8 },
+    { key: "seed", label: "Seed", type: "number", default: 1, min: 0, max: 9999 },
+    { key: "opacity", label: "Opacity", type: "number", default: 0.35, min: 0, max: 1, step: 0.05 },
+  ],
+  bgCssGradient: [
+    { key: "type", label: "Gradient type", type: "select", default: "linear", options: [{ value: "linear", label: "Linear" }, { value: "radial", label: "Radial" }] },
+    { key: "angle", label: "Angle (deg)", type: "number", default: 135, min: 0, max: 360, showWhen: { key: "type", equals: "linear" } },
+  ],
+  fontPairing: [
+    { key: "index", label: "Pairing preset", type: "select", default: "", options: [{ value: "", label: "All pairings" }, { value: "0", label: "Warm editorial (Fraunces + DM Sans)" }, { value: "1", label: "Technical (Inter + JetBrains Mono)" }, { value: "2", label: "Classic (Playfair Display + Source Sans 3)" }, { value: "3", label: "Modern product (Space Grotesk + IBM Plex Sans)" }, { value: "4", label: "Reading (Newsreader + Inter)" }] },
+  ],
+  favicon: [
+    { key: "background", label: "Background", type: "color", default: "#151922" },
+    { key: "foreground", label: "Foreground (text icons)", type: "color", default: "#ffffff" },
+    { key: "radius", label: "Corner radius (0–1)", type: "range", default: 0.22, min: 0, max: 1, step: 0.02 },
+  ],
+  placeholderImage: [
+    { key: "width", label: "Width (px)", type: "number", default: 1200, min: 1, max: 16384 },
+    { key: "height", label: "Height (px)", type: "number", default: 630, min: 1, max: 16384 },
+    { key: "text", label: "Label text", type: "text", default: "", placeholder: "Defaults to W × H" },
+    { key: "format", label: "Format", type: "select", default: "png", options: [{ value: "png", label: "PNG" }, { value: "jpeg", label: "JPEG" }, { value: "webp", label: "WebP" }, { value: "svg", label: "SVG" }] },
+    { key: "background", label: "Background", type: "color", default: "#e9e5dc" },
+    { key: "color", label: "Text color", type: "color", default: "#2a3542" },
+    { key: "quality", label: "Quality (JPEG/WebP)", type: "number", default: 0.95, min: 0.01, max: 1, step: 0.01 },
+  ],
+  totp: [
+    { key: "secret", label: "Base32 secret", type: "text", default: "JBSWY3DPEHPK3PXP", placeholder: "Base32 secret or paste otpauth:// URI as input" },
+    { key: "issuer", label: "Issuer", type: "text", default: "Example" },
+    { key: "label", label: "Account label", type: "text", default: "user@example.com" },
+    { key: "digits", label: "Digits", type: "select", default: "6", options: [{ value: "6", label: "6 digits" }, { value: "7", label: "7 digits" }, { value: "8", label: "8 digits" }] },
+    { key: "period", label: "Period (seconds)", type: "number", default: 30, min: 1 },
+    { key: "algorithm", label: "Algorithm", type: "select", default: "SHA-1", options: [{ value: "SHA-1", label: "SHA-1" }, { value: "SHA-256", label: "SHA-256" }, { value: "SHA-512", label: "SHA-512" }] },
+    { key: "counter", label: "HOTP counter", type: "number", default: 0, min: 0 },
+  ],
+  uuidGen: [
+    { key: "version", label: "UUID version", type: "select", default: "v4", options: [{ value: "v4", label: "UUID v4 (random)" }, { value: "v7", label: "UUID v7 (time-ordered)" }] },
+    { key: "howMany", label: "How many", type: "number", default: 5, min: 1, max: 500 },
+  ],
+  nanoidGen: [
+    { key: "howMany", label: "How many", type: "number", default: 5, min: 1, max: 500 },
+    { key: "length", label: "Length", type: "number", default: 21, min: 1, max: 64 },
+    { key: "alphabet", label: "Alphabet", type: "text", default: "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz-" },
+  ],
+  keyPairGeneric: [
+    { key: "algorithm", label: "Algorithm", type: "select", default: "ed25519", options: [{ value: "ed25519", label: "Ed25519" }, { value: "rsa", label: "RSA" }, { value: "ecdsa", label: "ECDSA (P-256)" }] },
+    { key: "bits", label: "RSA key size (bits)", type: "select", default: "2048", options: [{ value: "2048", label: "2048" }, { value: "3072", label: "3072" }, { value: "4096", label: "4096" }], showWhen: { key: "algorithm", equals: "rsa" } },
+  ],
+  keyPairSsh: [
+    { key: "algorithm", label: "Algorithm", type: "select", default: "ed25519", options: [{ value: "ed25519", label: "Ed25519" }, { value: "rsa", label: "RSA" }] },
+    { key: "bits", label: "RSA key size (bits)", type: "select", default: "2048", options: [{ value: "2048", label: "2048" }, { value: "3072", label: "3072" }, { value: "4096", label: "4096" }], showWhen: { key: "algorithm", equals: "rsa" } },
+  ],
+  keyPairRsa: [
+    { key: "bits", label: "Key size (bits)", type: "select", default: "2048", options: [{ value: "2048", label: "2048" }, { value: "3072", label: "3072" }, { value: "4096", label: "4096" }] },
+  ],
+  refQuery: [
+    { key: "query", label: "Filter", type: "text", default: "", placeholder: "Type to filter entries…" },
+  ],
+  semverCalc: [
+    { key: "bump", label: "Bump", type: "select", default: "none", options: [{ value: "none", label: "None" }, { value: "major", label: "Major" }, { value: "minor", label: "Minor" }, { value: "patch", label: "Patch" }] },
+    { key: "compare", label: "Compare against", type: "text", default: "", placeholder: "e.g. 1.2.3" },
+    { key: "range", label: "Check range", type: "text", default: "", placeholder: "e.g. ^1.0.0" },
   ],
   request: [
     { key: "url", label: "Request URL", type: "text", default: "https://example.com", placeholder: "https://example.com" },
@@ -439,10 +725,199 @@ const OPTIONS = {
     { key: "regex", label: "Use regular expression", type: "boolean", default: false },
     { key: "flags", label: "Flags", type: "text", default: "g", placeholder: "gimsuy" },
   ],
-  finance: [{ key: "precision", label: "Decimal places", type: "number", default: 2, min: 0, max: 8 }],
+  finance: [
+    { key: "principal", label: "Principal", type: "number", default: 1000, min: 0 },
+    { key: "rate", label: "Annual rate (%)", type: "number", default: 5, min: 0, step: 0.1 },
+    { key: "years", label: "Years", type: "number", default: 10, min: 0 },
+    { key: "compounds", label: "Compounds per year", type: "number", default: 12, min: 1 },
+    { key: "contribution", label: "Contribution per period", type: "number", default: 0, min: 0 },
+  ],
+  finPercentCalc: [
+    { key: "a", label: "Value", type: "number", default: 200 },
+    { key: "b", label: "Percent (%)", type: "number", default: 15, step: 0.1 },
+  ],
+  finPercentChange: [
+    { key: "before", label: "Before", type: "number", default: 100 },
+    { key: "after", label: "After", type: "number", default: 125 },
+  ],
+  finRatio: [
+    { key: "a", label: "A", type: "number", default: 4 },
+    { key: "b", label: "B", type: "number", default: 6 },
+    { key: "c", label: "Target C (solve X)", type: "number", default: 0 },
+    { key: "d", label: "Check D", type: "number", default: 0 },
+  ],
+  finCagr: [
+    { key: "begin", label: "Starting value", type: "number", default: 1000, min: 0.01 },
+    { key: "end", label: "Ending value", type: "number", default: 2000 },
+    { key: "years", label: "Years", type: "number", default: 10, min: 0.01 },
+  ],
+  finLoan: [
+    { key: "principal", label: "Loan amount", type: "number", default: 250000, min: 0 },
+    { key: "rate", label: "Annual rate (%)", type: "number", default: 6.5, min: 0, step: 0.1 },
+    { key: "years", label: "Term (years)", type: "number", default: 30, min: 1 },
+  ],
+  finEmi: [
+    { key: "principal", label: "Loan amount", type: "number", default: 100000, min: 0 },
+    { key: "rate", label: "Annual rate (%)", type: "number", default: 8, min: 0, step: 0.1 },
+    { key: "years", label: "Term (years)", type: "number", default: 5, min: 1 },
+  ],
+  finDiscount: [
+    { key: "price", label: "Original price", type: "number", default: 100, min: 0 },
+    { key: "percent", label: "Discount (%)", type: "number", default: 20, min: 0, max: 100, step: 0.1 },
+    { key: "second", label: "Stacked discount (%)", type: "number", default: 0, min: 0, max: 100, step: 0.1 },
+  ],
+  finTip: [
+    { key: "bill", label: "Bill amount", type: "number", default: 100, min: 0 },
+    { key: "percent", label: "Tip (%)", type: "number", default: 15, min: 0, step: 0.5 },
+    { key: "people", label: "People", type: "number", default: 2, min: 1 },
+  ],
+  finSimpleInterest: [
+    { key: "principal", label: "Principal", type: "number", default: 1000, min: 0 },
+    { key: "rate", label: "Annual rate (%)", type: "number", default: 5, min: 0, step: 0.1 },
+    { key: "years", label: "Years", type: "number", default: 3, min: 0 },
+  ],
+  finSip: [
+    { key: "monthly", label: "Monthly investment", type: "number", default: 500, min: 0 },
+    { key: "rate", label: "Expected return (% p.a.)", type: "number", default: 12, min: 0, step: 0.1 },
+    { key: "years", label: "Years", type: "number", default: 10, min: 1 },
+  ],
+  finInflation: [
+    { key: "amount", label: "Amount", type: "number", default: 100, min: 0 },
+    { key: "rate", label: "Inflation rate (%)", type: "number", default: 3, min: 0, step: 0.1 },
+    { key: "years", label: "Years", type: "number", default: 10, min: 0 },
+  ],
+  finSavingsGoal: [
+    { key: "goal", label: "Savings goal", type: "number", default: 10000, min: 0 },
+    { key: "current", label: "Current savings", type: "number", default: 1000, min: 0 },
+    { key: "monthly", label: "Monthly deposit", type: "number", default: 500, min: 0 },
+    { key: "rate", label: "Annual rate (%)", type: "number", default: 5, min: 0, step: 0.1 },
+  ],
+  finRuleOf72: [
+    { key: "rate", label: "Annual return (%)", type: "number", default: 8, min: 0.01, step: 0.1 },
+    { key: "start", label: "Starting amount", type: "number", default: 1000, min: 0 },
+  ],
+  finUnitPrice: [
+    { key: "items", label: "Items (Name | Price | Qty per line)", type: "textarea", default: "Pack A | 4.99 | 500\nPack B | 7.49 | 1000" },
+    { key: "unit", label: "Unit label", type: "text", default: "g" },
+  ],
+  finVat: [
+    { key: "amount", label: "Net amount", type: "number", default: 100, min: 0 },
+    { key: "rate", label: "VAT / tax rate (%)", type: "number", default: 20, min: 0, step: 0.1 },
+  ],
+  finSplitBill: [
+    { key: "bill", label: "Bill amount", type: "number", default: 120, min: 0 },
+    { key: "tipPercent", label: "Tip (%)", type: "number", default: 15, min: 0, step: 0.5 },
+    { key: "tax", label: "Tax amount", type: "number", default: 0, min: 0 },
+    { key: "people", label: "People", type: "number", default: 3, min: 1 },
+  ],
+  finProportion: [
+    { key: "a", label: "A", type: "number", default: 2 },
+    { key: "b", label: "B", type: "number", default: 3 },
+    { key: "c", label: "C", type: "number", default: 10 },
+    { key: "d", label: "D (optional check)", type: "number", default: 0 },
+  ],
+  finFuelCost: [
+    { key: "distanceKm", label: "Distance (km)", type: "number", default: 300, min: 0 },
+    { key: "economy", label: "Fuel economy (L / 100km)", type: "number", default: 7, min: 0.1, step: 0.1 },
+    { key: "pricePerLitre", label: "Price per litre", type: "number", default: 1.8, min: 0, step: 0.01 },
+  ],
+  finElectricityCost: [
+    { key: "watts", label: "Power (Watts)", type: "number", default: 1000, min: 0 },
+    { key: "hours", label: "Hours per day", type: "number", default: 8, min: 0, max: 24, step: 0.5 },
+    { key: "ratePerKwh", label: "Rate per kWh", type: "number", default: 0.25, min: 0, step: 0.01 },
+  ],
+  finSalary: [
+    { key: "rate", label: "Pay rate", type: "number", default: 30, min: 0 },
+    { key: "period", label: "Pay period", type: "select", default: "hourly", options: [{ value: "hourly", label: "Hourly" }, { value: "daily", label: "Daily" }, { value: "monthly", label: "Monthly" }, { value: "annual", label: "Annual" }] },
+    { key: "hours", label: "Hours per week", type: "number", default: 40, min: 1 },
+    { key: "weeks", label: "Weeks per year", type: "number", default: 52, min: 1, max: 52 },
+  ],
+  finRoi: [
+    { key: "cost", label: "Cost / investment", type: "number", default: 1000, min: 0.01 },
+    { key: "gain", label: "Final value / return", type: "number", default: 1500 },
+    { key: "years", label: "Years", type: "number", default: 1, min: 0.01 },
+  ],
+  finFreelance: [
+    { key: "incomeGoal", label: "Annual income goal", type: "number", default: 80000, min: 0 },
+    { key: "costs", label: "Annual business costs", type: "number", default: 6000, min: 0 },
+    { key: "taxPercent", label: "Effective tax (%)", type: "number", default: 25, min: 0, max: 95 },
+    { key: "billableHours", label: "Billable hours / year", type: "number", default: 1000, min: 1 },
+    { key: "billableDays", label: "Billable days / year", type: "number", default: 125, min: 1 },
+  ],
+  finProfitMargin: [
+    { key: "cost", label: "Cost", type: "number", default: 60, min: 0 },
+    { key: "price", label: "Selling price", type: "number", default: 100, min: 0 },
+  ],
+  finMarkup: [
+    { key: "cost", label: "Cost", type: "number", default: 100, min: 0 },
+    { key: "markup", label: "Markup (%)", type: "number", default: 25, step: 0.1 },
+  ],
+  finBreakEven: [
+    { key: "fixedCosts", label: "Fixed costs", type: "number", default: 10000, min: 0 },
+    { key: "price", label: "Unit price", type: "number", default: 50, min: 0 },
+    { key: "variableCost", label: "Variable cost / unit", type: "number", default: 30, min: 0 },
+  ],
+  finRevenue: [
+    { key: "customers", label: "Starting customers", type: "number", default: 1000, min: 0 },
+    { key: "arpu", label: "ARPU", type: "number", default: 25, min: 0 },
+    { key: "growth", label: "Monthly growth (%)", type: "number", default: 5, step: 0.1 },
+    { key: "months", label: "Months", type: "number", default: 12, min: 1, max: 120 },
+  ],
+  finCommission: [
+    { key: "sales", label: "Sales amount", type: "number", default: 100000, min: 0 },
+    { key: "rate", label: "Base rate (%)", type: "number", default: 5, min: 0, step: 0.1 },
+    { key: "tierRate", label: "Bonus tier rate (%)", type: "number", default: 0, min: 0, step: 0.1 },
+    { key: "threshold", label: "Bonus threshold", type: "number", default: 0, min: 0 },
+  ],
+  finRoas: [
+    { key: "revenue", label: "Ad revenue", type: "number", default: 5000, min: 0 },
+    { key: "spend", label: "Ad spend", type: "number", default: 1000, min: 0.01 },
+  ],
+  finConversion: [
+    { key: "conversions", label: "Conversions", type: "number", default: 50, min: 0 },
+    { key: "visitors", label: "Visitors", type: "number", default: 1000, min: 1 },
+  ],
+  finCtr: [
+    { key: "clicks", label: "Clicks", type: "number", default: 250, min: 0 },
+    { key: "impressions", label: "Impressions", type: "number", default: 10000, min: 1 },
+  ],
+  finCpm: [
+    { key: "cost", label: "Campaign cost", type: "number", default: 500, min: 0 },
+    { key: "impressions", label: "Impressions", type: "number", default: 100000, min: 1 },
+  ],
+  finCpc: [
+    { key: "cost", label: "Campaign cost", type: "number", default: 500, min: 0 },
+    { key: "clicks", label: "Clicks", type: "number", default: 250, min: 1 },
+  ],
+  statValues: [
+    { key: "values", label: "Values", type: "textarea", default: "10, 20, 30, 40, 50", placeholder: "Enter numbers separated by commas or newlines" },
+  ],
   docGen: [
+    { key: "number", label: "Document number", type: "text", default: "DOC-001" },
+    { key: "date", label: "Issue date", type: "text", default: "", placeholder: "YYYY-MM-DD (defaults to today)" },
+    { key: "dueDate", label: "Due date", type: "text", default: "", placeholder: "YYYY-MM-DD (optional)" },
+    { key: "from", label: "From", type: "textarea", default: "Your company\n123 Business Street\nCity, State" },
+    { key: "to", label: "Bill / Ship to", type: "textarea", default: "Customer\nAddress" },
+    { key: "items", label: "Line items (Description | Qty | Rate | Tax %)", type: "textarea", default: "Consulting services | 1 | 500 | 0" },
     { key: "currency", label: "Currency", type: "text", default: "USD" },
     { key: "taxRate", label: "Tax rate (%)", type: "number", default: 0, min: 0, max: 100 },
+    { key: "discount", label: "Discount (%)", type: "number", default: 0, min: 0, max: 100 },
+    { key: "notes", label: "Notes", type: "textarea", default: "" },
+    { key: "footer", label: "Footer", type: "text", default: "Generated locally. No data was sent to a server." },
+  ],
+  docGenHours: [
+    { key: "number", label: "Invoice number", type: "text", default: "INV-001" },
+    { key: "date", label: "Issue date", type: "text", default: "", placeholder: "YYYY-MM-DD" },
+    { key: "dueDate", label: "Due date", type: "text", default: "", placeholder: "YYYY-MM-DD" },
+    { key: "from", label: "From", type: "textarea", default: "Your company\n123 Business Street\nCity, State" },
+    { key: "to", label: "Bill to", type: "textarea", default: "Customer\nAddress" },
+    { key: "description", label: "Service description", type: "text", default: "Professional services" },
+    { key: "hours", label: "Hours", type: "number", default: 10, min: 0, step: 0.5 },
+    { key: "rate", label: "Hourly rate", type: "number", default: 75, min: 0 },
+    { key: "currency", label: "Currency", type: "text", default: "USD" },
+    { key: "taxRate", label: "Tax rate (%)", type: "number", default: 0, min: 0, max: 100 },
+    { key: "discount", label: "Discount (%)", type: "number", default: 0, min: 0, max: 100 },
+    { key: "notes", label: "Notes", type: "textarea", default: "" },
   ],
   socialImage: [
     { key: "platform", label: "Platform size", type: "select", default: "instagram-post", options: [{ value: "instagram-post", label: "Instagram post" }, { value: "instagram-story", label: "Instagram story" }, { value: "x-post", label: "X post" }, { value: "linkedin-post", label: "LinkedIn post" }, { value: "youtube-thumbnail", label: "YouTube thumbnail" }] },
@@ -456,40 +931,447 @@ const OPTIONS = {
     { key: "algorithm", label: "Algorithm", type: "select", default: "SHA-256", options: [{ value: "SHA-1", label: "SHA-1" }, { value: "SHA-256", label: "SHA-256" }, { value: "SHA-384", label: "SHA-384" }, { value: "SHA-512", label: "SHA-512" }] },
   ],
   codeFormat: [{ key: "indent", label: "Indent", type: "select", default: "2", options: [{ value: "2", label: "2 spaces" }, { value: "4", label: "4 spaces" }, { value: "tab", label: "Tab" }] }],
-  random: [{ key: "count", label: "How many", type: "number", default: 1, min: 1, max: 1000 }],
-  dateTime: [{ key: "timeZone", label: "Time zone", type: "text", default: "UTC", placeholder: "UTC, Asia/Kolkata, America/New_York" }],
+  random: [
+    { key: "min", label: "Minimum", type: "number", default: 1 },
+    { key: "max", label: "Maximum", type: "number", default: 100 },
+    { key: "count", label: "How many", type: "number", default: 1, min: 1, max: 1000 },
+    { key: "integer", label: "Integers only", type: "boolean", default: true },
+    { key: "unique", label: "Unique values", type: "boolean", default: false },
+    { key: "sorted", label: "Sort ascending", type: "boolean", default: false },
+  ],
+  randomCount: [
+    { key: "count", label: "How many", type: "number", default: 5, min: 1, max: 100 },
+  ],
+  randomPicker: [
+    { key: "count", label: "Pick count", type: "number", default: 1, min: 1, max: 100 },
+    { key: "shuffleAll", label: "Include full shuffled list", type: "boolean", default: false },
+  ],
+  diceRoller: [
+    { key: "sides", label: "Sides per die", type: "number", default: 6, min: 2, max: 100 },
+    { key: "count", label: "Number of dice", type: "number", default: 1, min: 1, max: 100 },
+  ],
+  stopwatch: [
+    { key: "elapsedMs", label: "Elapsed time (ms)", type: "number", default: 0, min: 0 },
+    { key: "laps", label: "Lap times (ms, comma-separated)", type: "text", default: "", placeholder: "1000, 2500, 4200" },
+  ],
+  timer: [
+    { key: "minutes", label: "Minutes", type: "number", default: 5, min: 0 },
+    { key: "seconds", label: "Seconds", type: "number", default: 0, min: 0, max: 59 },
+    { key: "alarm", label: "Enable completion alarm", type: "boolean", default: true },
+  ],
+  pomodoro: [
+    { key: "focus", label: "Focus (minutes)", type: "number", default: 25, min: 1 },
+    { key: "shortBreak", label: "Short break (minutes)", type: "number", default: 5, min: 1 },
+    { key: "longBreak", label: "Long break (minutes)", type: "number", default: 15, min: 1 },
+    { key: "cycles", label: "Cycles", type: "number", default: 4, min: 1, max: 20 },
+  ],
+  bmi: [
+    { key: "heightCm", label: "Height (cm)", type: "number", default: 175, min: 1 },
+    { key: "weightKg", label: "Weight (kg)", type: "number", default: 70, min: 1 },
+  ],
+  calorie: [
+    { key: "weightKg", label: "Weight (kg)", type: "number", default: 70, min: 1 },
+    { key: "heightCm", label: "Height (cm)", type: "number", default: 175, min: 1 },
+    { key: "age", label: "Age (years)", type: "number", default: 30, min: 1 },
+    { key: "sex", label: "Sex", type: "select", default: "male", options: [{ value: "male", label: "Male" }, { value: "female", label: "Female" }] },
+    { key: "activity", label: "Activity level", type: "select", default: "1.55", options: [{ value: "1.2", label: "Sedentary" }, { value: "1.375", label: "Lightly active" }, { value: "1.55", label: "Moderately active" }, { value: "1.725", label: "Very active" }, { value: "1.9", label: "Extra active" }] },
+    { key: "goal", label: "Goal", type: "select", default: "maintain", options: [{ value: "maintain", label: "Maintain" }, { value: "lose", label: "Lose weight (-500 kcal)" }, { value: "gain", label: "Gain weight (+500 kcal)" }] },
+  ],
+  ageCalc: [
+    { key: "birthDate", label: "Birth date", type: "text", default: "1995-01-01", placeholder: "YYYY-MM-DD" },
+  ],
+  paceCalc: [
+    { key: "distanceKm", label: "Distance (km)", type: "number", default: 42.195, min: 0.01, step: 0.001 },
+    { key: "hours", label: "Hours", type: "number", default: 3, min: 0 },
+    { key: "minutes", label: "Minutes", type: "number", default: 30, min: 0, max: 59 },
+    { key: "seconds", label: "Seconds", type: "number", default: 0, min: 0, max: 59 },
+  ],
+  sciCalc: [
+    { key: "operation", label: "Operation", type: "select", default: "sin", options: ["sin", "cos", "tan", "asin", "acos", "atan", "sqrt", "cbrt", "ln", "log10", "log2", "exp", "abs", "floor", "ceil", "round", "power", "reciprocal", "sinh", "cosh", "tanh"].map((value) => ({ value, label: value })) },
+    { key: "x", label: "X", type: "number", default: 45, step: 0.1 },
+    { key: "y", label: "Y (for power)", type: "number", default: 2, showWhen: { key: "operation", equals: "power" } },
+    { key: "degrees", label: "Use degrees", type: "boolean", default: true },
+  ],
+  primeChecker: [
+    { key: "number", label: "Integer", type: "number", default: 97, min: 0 },
+  ],
+  gcdLcm: [
+    { key: "numbers", label: "Integers (comma-separated)", type: "text", default: "24, 36, 60" },
+  ],
+  factorialCalc: [
+    { key: "number", label: "Integer (0–10000)", type: "number", default: 20, min: 0, max: 10000 },
+  ],
+  exponentCalc: [
+    { key: "base", label: "Base", type: "number", default: 2 },
+    { key: "exponent", label: "Exponent", type: "number", default: 8 },
+    { key: "root", label: "Root degree", type: "number", default: 2 },
+  ],
+  logCalc: [
+    { key: "value", label: "Value", type: "number", default: 100, min: 0.0001 },
+    { key: "base", label: "Base", type: "number", default: 10, min: 0.0001 },
+  ],
+  moduloCalc: [
+    { key: "dividend", label: "Dividend", type: "number", default: 17 },
+    { key: "divisor", label: "Divisor", type: "number", default: 5 },
+  ],
+  quadraticSolver: [
+    { key: "a", label: "a", type: "number", default: 1 },
+    { key: "b", label: "b", type: "number", default: -3 },
+    { key: "c", label: "c", type: "number", default: 2 },
+  ],
+  fractionCalc: [
+    { key: "first", label: "First fraction", type: "text", default: "1/2" },
+    { key: "second", label: "Second fraction", type: "text", default: "1/3" },
+    { key: "operation", label: "Operation", type: "select", default: "add", options: [{ value: "add", label: "Add (+)" }, { value: "subtract", label: "Subtract (-)" }, { value: "multiply", label: "Multiply (×)" }, { value: "divide", label: "Divide (÷)" }] },
+  ],
+  romanNumerals: [
+    { key: "direction", label: "Direction", type: "select", default: "to", options: [{ value: "to", label: "Number → Roman" }, { value: "from", label: "Roman → Number" }] },
+    { key: "value", label: "Value", type: "text", default: "2026" },
+  ],
+  numberToWords: [
+    { key: "value", label: "Number", type: "text", default: "1234" },
+  ],
+  amountInWords: [
+    { key: "amount", label: "Amount", type: "number", default: 1250.5, step: 0.01 },
+    { key: "currency", label: "Currency code", type: "text", default: "USD" },
+  ],
+  toneGen: [
+    { key: "frequency", label: "Frequency (Hz)", type: "number", default: 440, min: 20, max: 20000 },
+    { key: "duration", label: "Duration (seconds)", type: "number", default: 2, min: 0.05, max: 60, step: 0.1 },
+    { key: "waveform", label: "Waveform", type: "select", default: "sine", options: [{ value: "sine", label: "Sine" }, { value: "square", label: "Square" }, { value: "saw", label: "Sawtooth" }, { value: "triangle", label: "Triangle" }] },
+    { key: "amplitude", label: "Amplitude", type: "range", default: 0.5, min: 0, max: 1, step: 0.05 },
+    { key: "sampleRate", label: "Sample rate (Hz)", type: "select", default: "44100", options: [{ value: "44100", label: "44100" }, { value: "48000", label: "48000" }, { value: "22050", label: "22050" }] },
+  ],
+  noiseGen: [
+    { key: "kind", label: "Noise color", type: "select", default: "white", options: [{ value: "white", label: "White" }, { value: "pink", label: "Pink" }, { value: "brown", label: "Brown" }] },
+    { key: "duration", label: "Duration (seconds)", type: "number", default: 10, min: 0.05, max: 120, step: 0.5 },
+    { key: "sampleRate", label: "Sample rate (Hz)", type: "select", default: "44100", options: [{ value: "44100", label: "44100" }, { value: "48000", label: "48000" }, { value: "22050", label: "22050" }] },
+  ],
+  freqSweep: [
+    { key: "start", label: "Start frequency (Hz)", type: "number", default: 100, min: 20 },
+    { key: "end", label: "End frequency (Hz)", type: "number", default: 10000, min: 21 },
+    { key: "duration", label: "Duration (seconds)", type: "number", default: 5, min: 0.1, max: 60, step: 0.1 },
+    { key: "logarithmic", label: "Logarithmic sweep", type: "boolean", default: true },
+    { key: "amplitude", label: "Amplitude", type: "range", default: 0.4, min: 0, max: 1, step: 0.05 },
+    { key: "sampleRate", label: "Sample rate (Hz)", type: "select", default: "44100", options: [{ value: "44100", label: "44100" }, { value: "48000", label: "48000" }, { value: "22050", label: "22050" }] },
+  ],
+  binauralBeats: [
+    { key: "leftFrequency", label: "Base / left frequency (Hz)", type: "number", default: 200, min: 20, max: 2000 },
+    { key: "beatFrequency", label: "Beat difference (Hz)", type: "number", default: 10, min: 0.5, max: 40, step: 0.5 },
+    { key: "duration", label: "Duration (seconds)", type: "number", default: 30, min: 0.1, max: 120, step: 0.5 },
+    { key: "amplitude", label: "Amplitude", type: "range", default: 0.4, min: 0, max: 1, step: 0.05 },
+    { key: "sampleRate", label: "Sample rate (Hz)", type: "select", default: "44100", options: [{ value: "44100", label: "44100" }, { value: "48000", label: "48000" }, { value: "22050", label: "22050" }] },
+  ],
+  dtmfGen: [
+    { key: "digits", label: "DTMF digits (0–9, A–D, *, #)", type: "text", default: "1234567890#" },
+    { key: "toneSeconds", label: "Tone duration (s)", type: "number", default: 0.2, min: 0.02, max: 2, step: 0.01 },
+    { key: "gapSeconds", label: "Gap duration (s)", type: "number", default: 0.1, min: 0, max: 2, step: 0.01 },
+    { key: "sampleRate", label: "Sample rate (Hz)", type: "select", default: "44100", options: [{ value: "44100", label: "44100" }, { value: "48000", label: "48000" }, { value: "22050", label: "22050" }] },
+  ],
+  metronome: [
+    { key: "bpm", label: "Tempo (BPM)", type: "number", default: 120, min: 30, max: 260 },
+    { key: "beats", label: "Total beats", type: "number", default: 16, min: 1, max: 256 },
+    { key: "accentEvery", label: "Accent every N beats", type: "number", default: 4, min: 1, max: 16 },
+    { key: "sampleRate", label: "Sample rate (Hz)", type: "select", default: "44100", options: [{ value: "44100", label: "44100" }, { value: "48000", label: "48000" }, { value: "22050", label: "22050" }] },
+  ],
+  dateTime: [
+    { key: "hours", label: "Hours", type: "number", default: 1 },
+    { key: "minutes", label: "Minutes", type: "number", default: 30 },
+    { key: "seconds", label: "Seconds", type: "number", default: 0 },
+    { key: "operation", label: "Operation", type: "select", default: "add", options: [{ value: "add", label: "Add" }, { value: "subtract", label: "Subtract" }] },
+  ],
+  dateDiff: [
+    { key: "from", label: "From date", type: "text", default: "2026-01-01", placeholder: "YYYY-MM-DD" },
+    { key: "to", label: "To date", type: "text", default: "2026-12-31", placeholder: "YYYY-MM-DD" },
+  ],
+  dateSingle: [
+    { key: "date", label: "Date", type: "text", default: "", placeholder: "YYYY-MM-DD (leave empty for today)" },
+  ],
+  durationCalc: [
+    { key: "durations", label: "Durations (one per line)", type: "textarea", default: "1h 30m\n45m" },
+    { key: "second", label: "Extra duration", type: "text", default: "", placeholder: "Optional e.g. 15m 20s" },
+  ],
+  workingDays: [
+    { key: "from", label: "From date", type: "text", default: "2026-01-01", placeholder: "YYYY-MM-DD" },
+    { key: "to", label: "To date", type: "text", default: "2026-01-31", placeholder: "YYYY-MM-DD" },
+    { key: "holidays", label: "Holidays (YYYY-MM-DD, comma-separated)", type: "text", default: "", placeholder: "2026-01-01" },
+  ],
+  addDays: [
+    { key: "date", label: "Start date", type: "text", default: "", placeholder: "YYYY-MM-DD (leave empty for today)" },
+    { key: "days", label: "Days to add (negative to subtract)", type: "number", default: 7 },
+  ],
+  worldClock: [
+    { key: "zones", label: "Time zones (comma-separated)", type: "textarea", default: "UTC, America/New_York, America/Los_Angeles, Europe/London, Europe/Berlin, Asia/Kolkata, Asia/Tokyo, Australia/Sydney" },
+  ],
+  timezoneConv: [
+    { key: "time", label: "Source date/time", type: "text", default: "", placeholder: "ISO string (leave empty for now)" },
+    { key: "zones", label: "Target time zones", type: "textarea", default: "UTC, Asia/Kolkata, America/New_York, Europe/London" },
+  ],
   text: [{ key: "wrap", label: "Wrap output", type: "boolean", default: false }],
-  layout: [{ key: "rootSize", label: "Root font size (px)", type: "number", default: 16, min: 1 }],
+  layout: [
+    { key: "value", label: "Pixels (px)", type: "number", default: 24 },
+    { key: "root", label: "Root font size (px)", type: "number", default: 16, min: 1, max: 100 },
+  ],
+  layoutClamp: [
+    { key: "minPx", label: "Min size (px)", type: "number", default: 16, min: 1 },
+    { key: "maxPx", label: "Max size (px)", type: "number", default: 36, min: 1 },
+    { key: "minVw", label: "Min viewport (px)", type: "number", default: 360, min: 100 },
+    { key: "maxVw", label: "Max viewport (px)", type: "number", default: 1200, min: 101 },
+    { key: "root", label: "Root font size (px)", type: "number", default: 16, min: 1, max: 100 },
+  ],
+  layoutViewport: [
+    { key: "vw", label: "Viewport width (vw)", type: "number", default: 50, min: 0 },
+    { key: "viewportWidth", label: "Viewport width (px)", type: "number", default: 1440, min: 1 },
+    { key: "px", label: "Pixels (px)", type: "number", default: 720, min: 0 },
+    { key: "vh", label: "Viewport height (vh)", type: "number", default: 50, min: 0 },
+    { key: "viewportHeight", label: "Viewport height (px)", type: "number", default: 900, min: 1 },
+  ],
+  layoutGrid: [
+    { key: "grid", label: "Grid step (px)", type: "number", default: 8, min: 1, max: 200 },
+    { key: "value", label: "Value to snap (px)", type: "number", default: 30 },
+    { key: "root", label: "Root font size (px)", type: "number", default: 16, min: 1, max: 100 },
+  ],
+  layoutGolden: [
+    { key: "value", label: "Total size", type: "number", default: 1000, min: 1 },
+    { key: "base", label: "Type scale base (px)", type: "number", default: 16, min: 1 },
+  ],
+  layoutNumberBase: [
+    { key: "value", label: "Value", type: "text", default: "255" },
+    { key: "from", label: "From base (2–36)", type: "number", default: 10, min: 2, max: 36 },
+    { key: "to", label: "Custom target base (2–36)", type: "number", default: 16, min: 0, max: 36 },
+  ],
+  layoutAspectRatio: [
+    { key: "width", label: "Width", type: "number", default: 1920, min: 1 },
+    { key: "height", label: "Height", type: "number", default: 1080, min: 1 },
+    { key: "targetHeight", label: "Scale to target height (px)", type: "number", default: 0, min: 0 },
+  ],
+  layoutDpi: [
+    { key: "width", label: "Width (px)", type: "number", default: 3000, min: 1 },
+    { key: "height", label: "Height (px)", type: "number", default: 2000, min: 1 },
+    { key: "dpi", label: "DPI", type: "number", default: 300, min: 1 },
+    { key: "targetInches", label: "Target print width (in)", type: "number", default: 8, min: 0.1 },
+  ],
+  layoutResolution: [
+    { key: "width", label: "Width (px)", type: "number", default: 3840, min: 1 },
+    { key: "height", label: "Height (px)", type: "number", default: 2160, min: 1 },
+    { key: "diagonal", label: "Screen diagonal (in)", type: "number", default: 27, min: 1, max: 200 },
+  ],
+  barcode: [
+    { key: "value", label: "Barcode value", type: "text", default: "HELLO-123" },
+    { key: "symbology", label: "Symbology", type: "select", default: "code128", options: [{ value: "code128", label: "Code 128" }, { value: "code39", label: "Code 39" }, { value: "ean13", label: "EAN-13" }, { value: "ean8", label: "EAN-8" }, { value: "upca", label: "UPC-A" }, { value: "itf14", label: "ITF-14" }] },
+    { key: "scale", label: "Scale", type: "number", default: 3, min: 1, max: 20 },
+    { key: "height", label: "Bar height (mm)", type: "number", default: 12, min: 5, max: 100 },
+    { key: "includeText", label: "Show human-readable text", type: "boolean", default: true },
+  ],
+  barcodeEan: [
+    { key: "value", label: "12 digits (EAN-13)", type: "text", default: "400638133393" },
+    { key: "scale", label: "Scale", type: "number", default: 3, min: 1, max: 20 },
+    { key: "height", label: "Bar height (mm)", type: "number", default: 12, min: 5, max: 100 },
+    { key: "includeText", label: "Show digits", type: "boolean", default: true },
+  ],
+  barcodeUpc: [
+    { key: "value", label: "11 digits (UPC-A)", type: "text", default: "03600029145" },
+    { key: "scale", label: "Scale", type: "number", default: 3, min: 1, max: 20 },
+    { key: "height", label: "Bar height (mm)", type: "number", default: 12, min: 5, max: 100 },
+    { key: "includeText", label: "Show digits", type: "boolean", default: true },
+  ],
   pdfMergeExtra: [],
+};
+
+const SLUG_OPTIONS = {
+  // Unit converter aliases
+  "length-converter": "unitLength",
+  "weight-converter": "unitWeight",
+  "temperature-converter": "unitTemperature",
+  "speed-converter": "unitSpeed",
+  "area-converter": "unitArea",
+  "volume-converter": "unitVolume",
+  "bytes-converter": "unitBytes",
+  // Finance & business calculators
+  "percentage-calculator": "finPercentCalc",
+  "percentage-change": "finPercentChange",
+  "ratio-calculator": "finRatio",
+  "cagr-calculator": "finCagr",
+  "loan-calculator": "finLoan",
+  "emi-calculator": "finEmi",
+  "discount-calculator": "finDiscount",
+  "tip-calculator": "finTip",
+  "simple-interest": "finSimpleInterest",
+  "sip-calculator": "finSip",
+  "inflation-calculator": "finInflation",
+  "savings-goal": "finSavingsGoal",
+  "rule-of-72": "finRuleOf72",
+  "unit-price": "finUnitPrice",
+  "vat-calculator": "finVat",
+  "split-bill": "finSplitBill",
+  "proportion-calculator": "finProportion",
+  "mortgage-calculator": "finLoan",
+  "fuel-cost-calculator": "finFuelCost",
+  "electricity-cost-calculator": "finElectricityCost",
+  "salary-calculator": "finSalary",
+  "roi-calculator": "finRoi",
+  "freelance-rate-calculator": "finFreelance",
+  "profit-margin": "finProfitMargin",
+  "markup-calculator": "finMarkup",
+  "break-even-calculator": "finBreakEven",
+  "revenue-calculator": "finRevenue",
+  "commission-calculator": "finCommission",
+  "roas-calculator": "finRoas",
+  "conversion-rate": "finConversion",
+  "ctr-calculator": "finCtr",
+  "cpm-calculator": "finCpm",
+  "cpc-calculator": "finCpc",
+  "average-calculator": "statValues",
+  "weighted-average": "statValues",
+  // Date & time
+  "date-difference": "dateDiff",
+  "week-number": "dateSingle",
+  "iso-8601-formatter": "dateSingle",
+  "relative-time": "dateSingle",
+  "countdown-timer": "dateSingle",
+  "duration-calculator": "durationCalc",
+  "working-days": "workingDays",
+  "add-days": "addDays",
+  "world-clock": "worldClock",
+  "timezone-converter": "timezoneConv",
+  // CSS generators
+  "css-shadow": "pdfMergeExtra",
+  "text-shadow-generator": "pdfMergeExtra",
+  "border-radius": "cssBorderRadius",
+  "type-scale": "cssTypeScale",
+  "spacing-calculator": "cssSpacing",
+  "glassmorphism-generator": "cssGlass",
+  "neumorphism-generator": "cssNeumorphism",
+  "neo-brutalism-generator": "cssNeoBrutal",
+  "css-button-generator": "cssButton",
+  "css-blob-generator": "cssBlob",
+  "responsive-font-calculator": "cssResponsiveFont",
+  // Code & OG image
+  "code-to-image": "codeImage",
+  "og-image-maker": "ogImage",
+  // Layout & measurement
+  "clamp-generator": "layoutClamp",
+  "viewport-calculator": "layoutViewport",
+  "grid-calculator": "layoutGrid",
+  "golden-ratio": "layoutGolden",
+  "number-base-converter": "layoutNumberBase",
+  "aspect-ratio": "layoutAspectRatio",
+  "dpi-calculator": "layoutDpi",
+  "resolution-calculator": "layoutResolution",
+  // Background generators
+  "background-generator": "bgWallpaper",
+  "mesh-gradient-generator": "bgMesh",
+  "pattern-generator": "bgPattern",
+  "css-pattern-generator": "bgCssPattern",
+  "noise-texture-generator": "bgNoise",
+  "css-noise-generator": "bgCssNoise",
+  "gradient-generator": "bgCssGradient",
+  // Design & image utilities
+  "palette-generator": "paletteGen",
+  "contrast-checker": "contrastChecker",
+  "font-pairing": "fontPairing",
+  "favicon-generator": "favicon",
+  "text-favicon": "favicon",
+  "image-to-ico": "favicon",
+  "app-icon-generator": "favicon",
+  "placeholder-image": "placeholderImage",
+  // Security & IDs
+  "totp-generator": "totp",
+  "uuid-generator": "uuidGen",
+  "nanoid-generator": "nanoidGen",
+  "key-pair-generator": "keyPairGeneric",
+  "ssh-key-generator": "keyPairSsh",
+  "rsa-key-generator": "keyPairRsa",
+  "passphrase-generator": "passphrase",
+  "pin-generator": "pinGenerator",
+  "random-string": "randomString",
+  "secret-generator": "secretGenerator",
+  "random-hex": "randomBytes",
+  "random-base64": "randomBytes",
+  // Developer reference & tools
+  "http-status": "refQuery",
+  "http-headers-reference": "refQuery",
+  "git-commands": "refQuery",
+  "semver-calculator": "semverCalc",
+  "sql-minifier": "pdfMergeExtra",
+  "sql-in-clause": "pdfMergeExtra",
+  "sql-insert-generator": "sqlInsert",
+  "html-playground": "playground",
+  "css-playground": "playground",
+  "javascript-playground": "playground",
+  // Scientific & math
+  "scientific-calculator": "sciCalc",
+  "prime-checker": "primeChecker",
+  "gcd-lcm": "gcdLcm",
+  "factorial-calculator": "factorialCalc",
+  "exponent-calculator": "exponentCalc",
+  "logarithm-calculator": "logCalc",
+  "modulo-calculator": "moduloCalc",
+  "quadratic-solver": "quadraticSolver",
+  "fraction-calculator": "fractionCalc",
+  "roman-numerals": "romanNumerals",
+  "number-to-words": "numberToWords",
+  "amount-in-words": "amountInWords",
+  // Health
+  "bmi-calculator": "bmi",
+  "calorie-calculator": "calorie",
+  "age-calculator": "ageCalc",
+  "pace-calculator": "paceCalc",
+  // Timers
+  "stopwatch": "stopwatch",
+  "timer": "timer",
+  "pomodoro-timer": "pomodoro",
+  // Random
+  "random-color": "randomCount",
+  "random-name": "randomCount",
+  "random-picker": "randomPicker",
+  "dice-roller": "diceRoller",
+  // Audio synthesis
+  "tone-generator": "toneGen",
+  "noise-generator": "noiseGen",
+  "frequency-sweep": "freqSweep",
+  "binaural-beats": "binauralBeats",
+  "dtmf-generator": "dtmfGen",
+  "metronome": "metronome",
+  // QR & Barcodes
+  "wifi-qr": "wifiQr",
+  "vcard-qr": "vcardQr",
+  "qr-scanner": "pdfMergeExtra",
+  "barcode-generator": "barcode",
+  "ean-barcode": "barcodeEan",
+  "upc-barcode": "barcodeUpc",
+  // Business documents
+  "invoice-hours": "docGenHours",
+  // Media
+  "extract-audio": "audioEdit",
 };
 
 const NO_INPUT_IMAGES = new Set([
   "background-generator", "mesh-gradient-generator", "pattern-generator",
   "css-pattern-generator", "noise-texture-generator", "css-noise-generator",
-  "gradient-generator", "placeholder-image", "text-favicon",
+  "gradient-generator", "placeholder-image",
 ]);
 const MULTI_IMAGES = new Set([
   "batch-resize", "batch-convert", "batch-compress", "batch-images", "batch-rotate",
   "batch-crop", "image-combine", "contact-sheet", "screenshot-stitch-vertical",
   "screenshot-stitch-horizontal", "sprite-sheet-generator", "gif-maker",
-  "gif-maker-media", "gif-frames", "images-to-pdf", "pdf-to-images", "pdf-images",
-  "video-to-gif",
+  "gif-maker-media", "images-to-pdf", "video-to-gif",
 ]);
 const FOLDER_INPUT = new Set(["batch-images", "folder-inspector", "file-size-analyzer", "duplicate-files"]);
 const PDF_TEXT_INPUT = new Set(["text-to-pdf", "markdown-to-pdf", "docx-to-pdf", "pptx-to-pdf", "html-to-pdf"]);
 const PDF_MULTI = new Set(["pdf-merge", "pdf-interleave", "pdf-n-up", "pdf-booklet"]);
 const DEV_NO_INPUT = new Set([
-  "http-status", "http-headers-reference", "mime-lookup", "ascii-table", "browser-info",
+  "http-status", "http-headers-reference", "ascii-table", "browser-info",
   "keyboard-tester", "git-commands", "uuid-generator", "nanoid-generator",
   "random-string", "secret-generator", "key-pair-generator", "ssh-key-generator",
-  "rsa-key-generator", "totp-generator", "exif-viewer", "code-to-image", "og-image-maker",
+  "rsa-key-generator", "totp-generator", "code-to-image", "og-image-maker",
 ]);
 const DESIGN_FILE = new Set(["svg-tools", "svg-optimizer", "svg-inspector", "svg-to-png", "font-inspector"]);
 const FILES_FOLDER = new Set(["folder-inspector", "file-size-analyzer", "duplicate-files", "batch-images"]);
 const FILES_MULTI = new Set(["zip-create", "file-compare"]);
 const UTIL_TEXT = new Set([
   "qr-generator", "barcode-generator", "ean-barcode", "upc-barcode", "random-picker",
-  "qr-scanner", "wifi-qr", "vcard-qr",
+  "wifi-qr", "vcard-qr",
 ]);
 const SOCIAL_TEXT = new Set([
   "social-character-counter", "caption-formatter", "line-break-formatter",
@@ -528,8 +1410,12 @@ const STOP_WORDS = new Set([
 
 function inputFor(slug, cat) {
   if (slug === "file-hash") return "file";
+  if (slug === "exif-viewer" || slug === "exif-remover") return "file";
+  if (slug === "qr-scanner") return "file";
   if (cat === "images") {
     if (slug === "webcam-photo") return "camera";
+    if (slug === "text-favicon") return "text";
+    if (slug === "pdf-to-images" || slug === "pdf-images") return "file";
     if (FOLDER_INPUT.has(slug)) return "folder";
     if (MULTI_IMAGES.has(slug)) return "files";
     if (NO_INPUT_IMAGES.has(slug)) return "none";
@@ -557,6 +1443,7 @@ function inputFor(slug, cat) {
     if (slug === "webcam-recorder") return "camera";
     if (slug === "voice-recorder") return "microphone";
     if (slug === "screen-recorder") return "screen";
+    if (slug === "gif-maker-media") return "files";
     if (MEDIA_NO_INPUT.has(slug)) return "none";
     return "file";
   }
@@ -566,19 +1453,27 @@ function inputFor(slug, cat) {
 function acceptsFor(slug, cat, input) {
   if (input === "folder") return ["*/*"];
   if (input === "files") {
+    if (slug === "gif-maker-media") return ["image/*"];
     if (cat === "images") return ["image/*"];
     if (cat === "pdf") return ["application/pdf"];
     return ["*/*"];
   }
   if (input === "file") {
+    if (slug === "exif-viewer" || slug === "exif-remover") return ["image/*"];
+    if (slug === "qr-scanner") return ["image/*"];
     if (cat === "images") {
+      if (slug === "pdf-to-images" || slug === "pdf-images") return ["application/pdf"];
+      if (slug === "gif-frames") return ["image/gif"];
       if (slug.startsWith("svg-") || slug === "svg-tools") return ["image/svg+xml", ".svg"];
       return ["image/*"];
     }
     if (cat === "pdf") return ["application/pdf"];
     if (cat === "design") return ["image/svg+xml", ".svg", ".woff", ".woff2", ".ttf"];
     if (cat === "files") return slug.startsWith("zip") ? [".zip"] : ["*/*"];
-    if (cat === "media") return MEDIA_AUDIO.has(slug) ? ["audio/*"] : ["video/*"];
+    if (cat === "media") {
+      if (slug === "extract-audio") return ["video/*"];
+      return MEDIA_AUDIO.has(slug) ? ["audio/*"] : ["video/*"];
+    }
     if (cat === "utilities") return [".png", ".jpg", ".jpeg", ".webp"];
     return ["*/*"];
   }
@@ -845,6 +1740,7 @@ export function buildCatalogData() {
     }
     const input = inputFor(slug, primary);
     const keywords = keywordsFor(info.name, slug, info.description);
+    const optKey = SLUG_OPTIONS[slug] ?? family?.opts;
     const tool = {
       id: slug,
       name: info.name,
@@ -857,7 +1753,7 @@ export function buildCatalogData() {
       ...(input === "files" || input === "folder" ? { multiple: true } : {}),
       impl,
       ...(preset ? { preset } : {}),
-      ...(family?.opts && OPTIONS[family.opts]?.length ? { options: family.opts } : {}),
+      ...(optKey && OPTIONS[optKey]?.length ? { options: optKey } : {}),
       preview: previewFor(slug, primary),
       exports: exportsFor(slug, primary),
       ...(FEATURED_IDS.includes(slug) ? { featured: true, quick: true } : {}),

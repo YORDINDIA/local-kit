@@ -15,6 +15,94 @@ const IMPL_FILE = "impl-manifest.generated.ts";
 const SURFACE_FILE = "surface-manifest.generated.ts";
 const SKIP_DIRS = new Set(["helpers", "shared", "internal", "utils", "_shared", "node_modules"]);
 
+// Implementations that require browser main-thread APIs (DOM canvas, Web Audio,
+// MediaRecorder, navigator.mediaDevices, DOMParser, pdfjs nested worker, window/screen).
+const DOM_DEPENDENT_IMPLS = [
+  "app-icon-generator",
+  "audio-converter",
+  "audio-fade",
+  "audio-inspector",
+  "audio-joiner",
+  "audio-pitch",
+  "audio-spectrogram",
+  "audio-speed",
+  "audio-tempo",
+  "audio-trimmer",
+  "audio-volume",
+  "barcode-generator",
+  "browser-info",
+  "docx-to-pdf",
+  "ean-barcode",
+  "extract-audio",
+  "favicon-generator",
+  "gif-frames",
+  "gif-maker-media",
+  "html-to-pdf",
+  "image-to-ico",
+  "instagram-post-image",
+  "instagram-story-image",
+  "keyboard-tester",
+  "linkedin-banner-image",
+  "linkedin-post-image",
+  "markdown-to-pdf",
+  "mute-video",
+  "normalize-audio",
+  "pdf-compare",
+  "pdf-compress",
+  "pdf-images",
+  "pdf-presentation",
+  "pdf-redact",
+  "pdf-screenshot",
+  "pdf-studio",
+  "pdf-to-html",
+  "pdf-to-images",
+  "pdf-to-jpg",
+  "pdf-to-png",
+  "pdf-to-text",
+  "pdf-to-webp",
+  "pdf-unlock",
+  "pdf-word-counter",
+  "pptx-to-pdf",
+  "profile-picture-maker",
+  "qr-generator",
+  "qr-scanner",
+  "remove-silence",
+  "reverse-audio",
+  "screen-recorder",
+  "social-image-maker",
+  "social-image-resizer",
+  "stereo-to-mono",
+  "svg-inspector",
+  "svg-optimizer",
+  "svg-to-png",
+  "svg-tools",
+  "text-favicon",
+  "text-to-pdf",
+  "totp-generator",
+  "upc-barcode",
+  "user-agent",
+  "vcard-qr",
+  "video-compress",
+  "video-converter",
+  "video-crop",
+  "video-frames",
+  "video-inspector",
+  "video-resize",
+  "video-rotate",
+  "video-speed",
+  "video-thumbnails",
+  "video-to-gif",
+  "video-trim",
+  "voice-recorder",
+  "webcam-photo",
+  "webcam-recorder",
+  "wifi-qr",
+  "x-header-image",
+  "x-post-image",
+  "youtube-banner-image",
+  "youtube-thumbnail-image",
+];
+
 async function walk(dir) {
   let entries;
   try {
@@ -92,6 +180,9 @@ async function main() {
     if (!isSurface && content.split(/\r?\n/).slice(0, 5).some((line) => line.includes("// @main-thread"))) {
       mainThread.push(id);
     }
+  }
+  for (const id of DOM_DEPENDENT_IMPLS) {
+    if (impls.has(id)) mainThread.push(id);
   }
 
   checkDuplicates(impls, "implementation");

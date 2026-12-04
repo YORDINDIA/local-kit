@@ -30,7 +30,7 @@ export interface AppContextValue {
   toggleTheme: () => void;
   setHandoff: (handoff: Handoff | null) => void;
   refreshRecentFiles: () => Promise<void>;
-  t: (key: string) => string;
+  t: (key: string, vars?: Record<string, string | number>) => string;
 }
 
 export const AppContext = createContext<AppContextValue | null>(null);

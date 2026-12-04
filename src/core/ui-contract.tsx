@@ -19,14 +19,29 @@ export interface FeatureSurfaceProps {
   copy: (text?: string) => void;
 }
 
-export type FeatureSurface = ComponentType<FeatureSurfaceProps>;
+export interface FeatureSurfaceMeta {
+  managesOptions?: boolean;
+}
+
+export type FeatureSurface = ComponentType<FeatureSurfaceProps> & { managesOptions?: boolean };
 
 const surfaces = new Map<string, FeatureSurface>();
+const surfaceMeta = new Map<string, FeatureSurfaceMeta>();
+const metaBySurface = new WeakMap<FeatureSurface, FeatureSurfaceMeta>();
 
-export function registerSurface(implId: string, surface: FeatureSurface): void {
+export function registerSurface(implId: string, surface: FeatureSurface, meta?: FeatureSurfaceMeta): void {
   surfaces.set(implId, surface);
+  if (meta) {
+    surfaceMeta.set(implId, meta);
+    metaBySurface.set(surface, meta);
+  }
 }
 
 export function getSurface(implId: string): FeatureSurface | undefined {
   return surfaces.get(implId);
+}
+
+export function surfaceManagesOptions(surface?: FeatureSurface): boolean {
+  if (!surface) return false;
+  return Boolean(surface.managesOptions ?? metaBySurface.get(surface)?.managesOptions);
 }

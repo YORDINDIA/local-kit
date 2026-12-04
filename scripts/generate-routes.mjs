@@ -8,7 +8,7 @@ import { loadRegistry } from "./validate-catalog.mjs";
 
 const DIST = new URL("../dist/", import.meta.url);
 const ENTRY = new URL("index.html", DIST);
-const SITE_URL = (process.env.SITE_URL || "https://local.kit").replace(/\/+$/, "");
+const SITE_URL = (process.env.SITE_URL || "https://toolkit.love").replace(/\/+$/, "");
 const BASE_PATH = (process.env.BASE_PATH || process.env.VITE_BASE || "").replace(/\/+$/, "");
 const publicUrl = (path) => `${BASE_PATH}${path === "/" ? "/" : path.startsWith("/") ? path : `/${path}`}`;
 // SITE_URL may be the origin or the full Pages URL. Avoid doubling the base.
@@ -200,8 +200,8 @@ async function main() {
   }
   if (dryRun && sample) {
     for (const expected of [
-      '<html lang="zh" dir="ltr">', "<title>Word Counter", 'rel="canonical" href="https://local.kit/zh/tools/word-counter/"',
-      'hreflang="ar" href="https://local.kit/ar/tools/word-counter/"', 'hreflang="x-default"',
+      '<html lang="zh" dir="ltr">', "<title>Word Counter", 'rel="canonical" href="https://toolkit.love/zh/tools/word-counter/"',
+      'hreflang="ar" href="https://toolkit.love/ar/tools/word-counter/"', 'hreflang="x-default"',
       'src="../../../assets/index-', 'name="description"',
     ]) {
       if (!sample.includes(expected)) throw new Error(`Dry-run HTML missing: ${expected}`);

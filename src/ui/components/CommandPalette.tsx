@@ -74,7 +74,7 @@ export function CommandPalette() {
             autoComplete="off"
             spellCheck={false}
           />
-          <kbd>ESC</kbd>
+          <kbd>Esc</kbd>
         </div>
         <div className="palette__results" id="palette-results" ref={listRef} role="listbox">
           {result.groups.map((group) => (

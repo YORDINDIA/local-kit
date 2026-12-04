@@ -11,7 +11,9 @@ const impl: ToolImplementation = async (input, ctx): Promise<ToolResult> => {
   const files = getFiles(input, 1, batch ? 500 : 1);
   const images = await loadImages(files, ctx.signal, ctx);
   let format = parseFormat(options.format ?? options.to, "jpeg");
-  const quality = parseNumber(options.quality, options.optimize ? 0.82 : 0.86, 0.01, 1);
+  const rawQuality = Number(options.quality);
+  const normalizedQuality = Number.isFinite(rawQuality) && rawQuality > 1 ? rawQuality / 100 : options.quality;
+  const quality = parseNumber(normalizedQuality, options.optimize ? 0.82 : 0.86, 0.01, 1);
   let notice: string | undefined;
   const caps = await getCapabilities();
   if (caps.encode[format] === false) {
