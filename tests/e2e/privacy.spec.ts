@@ -47,17 +47,17 @@ test("HTTP Client sends no request without explicit user action", async ({ page,
   let bad = external(requests.seen);
   expect(bad, `passive load sent ${bad.join(", ")}`).toEqual([]);
 
-  const area = page.locator("textarea.tool-textarea").first();
+  const area = page.locator('[data-qa="tool-input"]').first();
   if (await area.count()) await area.fill("https://example.invalid/api?q=1");
-  await page.locator(".pane__actions button", { hasText: "Run" }).first().click();
+  await page.locator('[data-qa="tool-run"]').first().click();
   await page.waitForFunction(() => {
-    const pane = document.querySelector(".pane--output");
-    return Boolean(pane && (pane.querySelector(".output-actions") || pane.querySelector(".output-error")));
+    const pane = document.querySelector('[data-qa="tool-output"]');
+    return Boolean(pane && (pane.querySelector('[data-qa="tool-output-actions"]') || pane.querySelector('[data-qa="tool-error"]')));
   }, null, { timeout: 20000 });
   await page.waitForTimeout(1200);
   bad = external(requests.seen);
   expect(bad, `explicit Run sent ${bad.join(", ")}`).toEqual([]);
-  const output = await page.locator(".pane--output").innerText();
+  const output = await page.locator('[data-qa="tool-output"]').innerText();
   expect(output, "HTTP Client must produce generated request code, not a stub").toMatch(/fetch\(|curl|axios|Request/);
   requests.stop();
 });

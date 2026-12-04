@@ -67,7 +67,7 @@ function ZipToolSurface({ spec, input, result, status, progress, error, setInput
   const actionLabel = tab === "create" ? "Create ZIP" : tab === "browse" ? "Browse archive" : selected.length ? `Extract (${selected.length})` : "Extract all";
 
   return (
-    <section className="feature-surface zip-tool-surface" aria-label="ZIP archive studio">
+    <section className="feature-surface zip-tool-surface" data-qa="feature-zip" aria-label="ZIP archive studio">
       <input
         ref={fileRef}
         type="file"

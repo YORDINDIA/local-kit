@@ -70,7 +70,7 @@ export function UniversalDrop() {
     <div className={`universal-drop card${hot ? " is-hot" : ""}`}>
       <div className="universal-drop__main">
         <div
-          className={`drop-target${hot ? " is-hot" : ""}`}
+          data-qa="universal-drop" className={`drop-target${hot ? " is-hot" : ""}`}
           onDragEnter={(event) => { event.preventDefault(); setHot(true); }}
           onDragOver={(event) => { event.preventDefault(); setHot(true); }}
           onDragLeave={(event) => { event.preventDefault(); if (!event.currentTarget.contains(event.relatedTarget as Node)) setHot(false); }}

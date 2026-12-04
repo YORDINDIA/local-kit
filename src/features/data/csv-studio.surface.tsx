@@ -348,7 +348,7 @@ function CsvStudioSurface(props: FeatureSurfaceProps) {
   };
 
   return (
-    <section className="feature-surface dsh-feature-surface dsh-feature-csv" aria-label="CSV Studio">
+    <section className="feature-surface dsh-feature-surface dsh-feature-csv" data-qa="feature-csv" aria-label="CSV Studio">
       <input
         ref={fileRef}
         type="file"

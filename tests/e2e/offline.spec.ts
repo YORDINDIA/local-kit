@@ -41,14 +41,14 @@ test("offline reload renders home and a cached tool route", async ({ page, conte
   await context.setOffline(true);
 
   await page.reload({ waitUntil: "domcontentloaded" });
-  await expect(page.locator(".app-shell")).toBeVisible({ timeout: 15000 });
+  await expect(page.locator('[data-qa="app-shell"]')).toBeVisible({ timeout: 15000 });
   await expect(page.locator("h1").first()).toBeVisible();
-  await expect(page.locator(".universal-drop")).toBeVisible();
+  await expect(page.locator('[data-qa="universal-drop"]')).toBeVisible();
 
   let navigationError = "";
   try {
     await page.goto("/tools/json-studio/", { waitUntil: "domcontentloaded", timeout: 15000 });
-    await expect(page.locator(".app-shell")).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('[data-qa="app-shell"]')).toBeVisible({ timeout: 10000 });
     await expect(page.locator("h1").first()).toBeVisible({ timeout: 10000 });
     await expect(page.locator("button:visible").filter({ hasText: /Run|Preview|Generate|Redact/i }).first()).toBeVisible({ timeout: 10000 });
   } catch (error) {
@@ -65,7 +65,7 @@ test("offline tool reload works when that tool route was the last online navigat
   await page.waitForTimeout(300);
   await context.setOffline(true);
   await page.reload({ waitUntil: "domcontentloaded" });
-  await expect(page.locator(".app-shell")).toBeVisible({ timeout: 15000 });
+  await expect(page.locator('[data-qa="app-shell"]')).toBeVisible({ timeout: 15000 });
   await expect(page.locator("h1").first()).toBeVisible();
   await context.setOffline(false);
 });

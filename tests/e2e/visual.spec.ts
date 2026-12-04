@@ -29,7 +29,7 @@ async function layoutReport(page: Page) {
     await document.fonts.ready;
   });
   return page.evaluate(() => {
-    const wrap = document.querySelector(".content-wrap") as HTMLElement | null;
+    const wrap = document.querySelector('[data-qa="content"]') as HTMLElement | null;
     const style = wrap ? getComputedStyle(wrap) : null;
     const images = Array.from(document.querySelectorAll("img"));
     const sections = Array.from(document.querySelectorAll("main section"));
@@ -69,9 +69,9 @@ for (const [sizeName, width, height] of SIZES) {
 
 test("hover and press motion are present and reduced motion disables them", async ({ page }) => {
   await page.goto("/", { waitUntil: "domcontentloaded" });
-  await expect(page.locator(".universal-drop")).toBeVisible();
+  await expect(page.locator('[data-qa="universal-drop"]')).toBeVisible();
   const normal = await page.evaluate(() => {
-    const card = document.querySelector(".card--lift") as HTMLElement | null;
+    const card = document.querySelector('[data-qa="card-lift"]') as HTMLElement | null;
     const button = document.querySelector(".btn--primary") as HTMLElement | null;
     return {
       cardTransition: card ? getComputedStyle(card).transitionDuration : "missing",
@@ -81,7 +81,7 @@ test("hover and press motion are present and reduced motion disables them", asyn
   expect(normal.cardTransition, "card must have hover transition").not.toBe("0s");
   expect(normal.buttonTransition, "button must have hover/press transition").not.toBe("0s");
 
-  const card = page.locator(".card--lift").first();
+  const card = page.locator('[data-qa="card-lift"]').first();
   const before = await card.evaluate((node) => getComputedStyle(node).transform);
   await card.hover();
   await page.waitForTimeout(260);
@@ -91,9 +91,9 @@ test("hover and press motion are present and reduced motion disables them", asyn
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.reload({ waitUntil: "domcontentloaded" });
   await expect(page.locator("html")).toHaveAttribute("data-reduced-motion", "true");
-  await expect(page.locator(".card--lift").first()).toBeVisible();
+  await expect(page.locator('[data-qa="card-lift"]').first()).toBeVisible();
   const reduced = await page.evaluate(() => {
-    const card = document.querySelector(".card--lift") as HTMLElement | null;
+    const card = document.querySelector('[data-qa="card-lift"]') as HTMLElement | null;
     return card ? getComputedStyle(card).transitionDuration : "missing";
   });
   expect(Number.parseFloat(reduced), `reduced motion transition ${reduced}`).toBeLessThanOrEqual(0.001);

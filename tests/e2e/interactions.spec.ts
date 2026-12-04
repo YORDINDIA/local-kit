@@ -5,7 +5,7 @@ test("universal drop handles a generated text file", async ({ page }) => {
   const watch = await gotoClean(page, "/", "home");
   await page.waitForTimeout(600);
   await page.evaluate(() => {
-    const target = document.querySelector(".drop-target") as HTMLElement;
+    const target = document.querySelector('[data-qa="universal-drop"]') as HTMLElement;
     const transfer = new DataTransfer();
     transfer.items.add(new File(["drop fixture line one\ndrop fixture line two\n"], "dropped-note.txt", { type: "text/plain" }));
     target.dispatchEvent(new DragEvent("dragenter", { bubbles: true, cancelable: true, dataTransfer: transfer }));
@@ -23,7 +23,7 @@ test("universal drop handles a generated text file", async ({ page }) => {
 test("universal drop hands a file to the recommended tool", async ({ page }) => {
   await gotoClean(page, "/");
   await page.evaluate(() => {
-    const target = document.querySelector(".drop-target") as HTMLElement;
+    const target = document.querySelector('[data-qa="universal-drop"]') as HTMLElement;
     const transfer = new DataTransfer();
     transfer.items.add(new File(["alpha\nbeta\n"], "handoff.txt", { type: "text/plain" }));
     target.dispatchEvent(new DragEvent("drop", { bubbles: true, cancelable: true, dataTransfer: transfer }));
@@ -32,48 +32,48 @@ test("universal drop hands a file to the recommended tool", async ({ page }) => 
   await page.locator(".recommend-list button", { hasText: "Text Cleaner" }).first().click();
   await expect(page).toHaveURL(/\/tools\/text-cleaner\/?$/);
   // A recommended text tool must be able to consume the handed-off text file.
-  await expect(page.locator("textarea.tool-textarea")).toHaveValue(/alpha/);
-  await page.locator(".pane__actions button", { hasText: "Run" }).first().click();
+  await expect(page.locator('[data-qa="tool-input"]')).toHaveValue(/alpha/);
+  await page.locator('[data-qa="tool-run"]').first().click();
   await page.waitForFunction(() => {
-    const pane = document.querySelector(".pane--output");
-    return Boolean(pane && (pane.querySelector(".output-actions") || pane.querySelector(".output-error")));
+    const pane = document.querySelector('[data-qa="tool-output"]');
+    return Boolean(pane && (pane.querySelector('[data-qa="tool-output-actions"]') || pane.querySelector('[data-qa="tool-error"]')));
   }, null, { timeout: 20000 });
-  await expect(page.locator(".output-error"), "handed-off text file should run in recommended tool").toHaveCount(0);
-  await expect(page.locator(".pane--output")).toContainText("alpha");
+  await expect(page.locator('[data-qa="tool-error"]'), "handed-off text file should run in recommended tool").toHaveCount(0);
+  await expect(page.locator('[data-qa="tool-output"]')).toContainText("alpha");
 });
 
-test("clipboard paste reaches the universal drop and the tool input", async ({ page, context }) => {
-  await context.grantPermissions(["clipboard-read", "clipboard-write"], { origin: "http://127.0.0.1:4173" });
+test("clipboard paste reaches the universal drop and the tool input", async ({ page, context, baseURL }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"], { origin: new URL(baseURL ?? "http://127.0.0.1:4173").origin });
   const watch = await gotoClean(page, "/");
   await page.evaluate(() => {
     const transfer = new DataTransfer();
     transfer.setData("text/plain", "pasted fixture text");
     document.body.dispatchEvent(new ClipboardEvent("paste", { bubbles: true, cancelable: true, clipboardData: transfer }));
   });
-  await expect(page.locator(".drop-target")).toContainText("Text ready");
-  await expect(page.locator(".drop-target")).toContainText("19 characters from your clipboard");
+  await expect(page.locator('[data-qa="universal-drop"]')).toContainText("Text ready");
+  await expect(page.locator('[data-qa="universal-drop"]')).toContainText("19 characters from your clipboard");
 
   await page.evaluate(() => navigator.clipboard.writeText("keyboard paste fixture"));
   await page.keyboard.press("ControlOrMeta+V");
-  await expect(page.locator(".drop-target")).toContainText("22 characters from your clipboard", { timeout: 10000 });
+  await expect(page.locator('[data-qa="universal-drop"]')).toContainText("22 characters from your clipboard", { timeout: 10000 });
 
   await page.goto("/tools/text-cleaner/");
   await page.evaluate(() => navigator.clipboard.writeText("second paste fixture"));
   await page.locator("body").click({ position: { x: 2, y: 2 } });
   await page.keyboard.press("ControlOrMeta+V");
-  await expect(page.locator("textarea.tool-textarea")).toHaveValue("second paste fixture", { timeout: 10000 });
+  await expect(page.locator('[data-qa="tool-input"]')).toHaveValue("second paste fixture", { timeout: 10000 });
   expectClean(watch, "paste");
 });
 
 test("Cmd+K palette supports search, arrow keys, Enter and Escape", async ({ page }) => {
   const watch = await gotoClean(page, "/");
   await page.keyboard.press("ControlOrMeta+K");
-  const dialog = page.locator('.palette[role="dialog"]');
+  const dialog = page.locator('[data-qa="palette"]');
   await expect(dialog).toBeVisible();
   const input = dialog.locator("input");
   await expect(input).toBeFocused();
   await input.fill("word counter");
-  const options = dialog.locator('[role="option"]');
+  const options = dialog.locator('[data-qa="palette-item"]');
   await expect(options.first()).toContainText("Word Counter");
   const first = await dialog.locator('[aria-selected="true"]').innerText();
   await page.keyboard.press("ArrowDown");
@@ -146,7 +146,7 @@ test("favorites and recent tools persist across reload", async ({ page }) => {
 
 test("settings controls change theme, sidebar and history", async ({ page }) => {
   const watch = await gotoClean(page, "/settings/");
-  await page.locator('.segmented[aria-label="Theme"] button', { hasText: "dark" }).click();
+  await page.locator('[data-qa="theme-option"]', { hasText: "dark" }).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await page.reload({ waitUntil: "domcontentloaded" });
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
@@ -155,17 +155,17 @@ test("settings controls change theme, sidebar and history", async ({ page }) => 
   await expect(sidebar).toHaveAttribute("aria-checked", "true");
   await sidebar.click();
   await expect(sidebar).toHaveAttribute("aria-checked", "false");
-  await expect(page.locator(".app-shell")).toHaveClass(/is-rail-collapsed/);
+  await expect(page.locator('[data-qa="app-shell"]')).toHaveClass(/is-rail-collapsed/);
 
-  await page.locator("button", { hasText: "Clear history" }).click();
-  await expect(page.locator(".settings-notice")).toContainText("Local history cleared.");
+  await page.locator('[data-qa="settings-clear"]').click();
+  await expect(page.locator('[data-qa="settings-notice"]')).toContainText("Local history cleared.");
 
   await page.locator("button", { hasText: "Erase all local data" }).click();
   await expect(page.getByRole("dialog", { name: /erase all local data/i })).toBeVisible();
-  await page.locator("button", { hasText: "Keep my data" }).click();
+  await page.locator('[data-qa="erase-keep"]').click();
   await expect(page.getByRole("dialog", { name: /erase all local data/i })).toHaveCount(0);
 
-  await page.locator('.segmented[aria-label="Theme"] button', { hasText: "light" }).click();
+  await page.locator('[data-qa="theme-option"]', { hasText: "light" }).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   expectClean(watch, "settings");
 });

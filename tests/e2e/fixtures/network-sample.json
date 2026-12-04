@@ -1,0 +1,2967 @@
+{
+ "rule": "see spec header",
+ "count": 367,
+ "categoryCoverage": {
+  "images": "screenshot-studio",
+  "pdf": "pdf-to-images",
+  "data": "mock-csv",
+  "developer": "favicon-generator",
+  "text": "image-to-ascii",
+  "design": "color-extractor",
+  "career": "NO GENERIC TOOL (category has no generic tools)",
+  "files": "contact-sheet",
+  "utilities": "add-days",
+  "business": "signature-extractor",
+  "social": "meme-generator",
+  "security": "remove-metadata",
+  "media": "gif-maker"
+ },
+ "tools": [
+  {
+   "id": "add-caption",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "add-days",
+   "surface": false,
+   "input": "none",
+   "reasons": [
+    "category:utilities"
+   ]
+  },
+  {
+   "id": "add-text-to-image",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "amount-in-words",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "app-icon-generator",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "area-converter",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "audio-converter",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "audio-fade",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "audio-inspector",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "audio-joiner",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "audio-pitch",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "audio-spectrogram",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "audio-speed",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "audio-tempo",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "audio-trimmer",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "audio-volume",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "audio-waveform",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "avif-to-jpg",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "avif-to-png",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "background-generator",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "batch-compress",
+   "surface": true,
+   "input": "files",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "batch-convert",
+   "surface": false,
+   "input": "files",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "batch-crop",
+   "surface": false,
+   "input": "files",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "batch-images",
+   "surface": false,
+   "input": "folder",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "batch-rename",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "batch-resize",
+   "surface": false,
+   "input": "files",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "batch-rotate",
+   "surface": false,
+   "input": "files",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "bill-generator",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "binaural-beats",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "blur-image",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "bmp-to-png",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "border-radius",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "break-even-calculator",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "browser-info",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "browser-mockup",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "bytes-converter",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "cagr-calculator",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "circle-crop",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "color-blindness-simulator",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "color-extractor",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input",
+    "category:design"
+   ]
+  },
+  {
+   "id": "colorize-image",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "commission-calculator",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "compound-interest",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "contact-sheet",
+   "surface": false,
+   "input": "files",
+   "reasons": [
+    "file-input",
+    "category:files"
+   ]
+  },
+  {
+   "id": "conversion-rate",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "cpc-calculator",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "cpm-calculator",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "credit-note",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "css-blob-generator",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "css-button-generator",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "css-noise-generator",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "css-pattern-generator",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "css-playground",
+   "surface": true,
+   "input": "text",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "css-shadow",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "csv-analyzer",
+   "surface": true,
+   "input": "text",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "csv-chart",
+   "surface": true,
+   "input": "text",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "csv-cleaner",
+   "surface": true,
+   "input": "text",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "csv-delimiter-converter",
+   "surface": true,
+   "input": "text",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "csv-duplicates",
+   "surface": true,
+   "input": "text",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "csv-formatter",
+   "surface": true,
+   "input": "text",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "csv-merge-columns",
+   "surface": true,
+   "input": "text",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "csv-missing",
+   "surface": true,
+   "input": "text",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "csv-sort-filter",
+   "surface": true,
+   "input": "text",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "csv-split-column",
+   "surface": true,
+   "input": "text",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "csv-studio",
+   "surface": true,
+   "input": "text",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "csv-to-json",
+   "surface": true,
+   "input": "text",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "csv-to-sql",
+   "surface": true,
+   "input": "text",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "csv-to-tsv",
+   "surface": true,
+   "input": "text",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "csv-validator",
+   "surface": true,
+   "input": "text",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "ctr-calculator",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "decrypt-file",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "diff-checker",
+   "surface": true,
+   "input": "text",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "discount-calculator",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "dtmf-generator",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "duotone-generator",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "duplicate-files",
+   "surface": false,
+   "input": "folder",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "edge-detection",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "electricity-cost-calculator",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "emboss-image",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "emi-calculator",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "encrypt-file",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "exif-remover",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "exif-viewer",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "expense-report",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "exponent-calculator",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "extract-audio",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "factorial-calculator",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "favicon-generator",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input",
+    "category:developer"
+   ]
+  },
+  {
+   "id": "file-compare",
+   "surface": false,
+   "input": "files",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "file-hash",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "file-inspector",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "file-size-analyzer",
+   "surface": false,
+   "input": "folder",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "file-type-detector",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "film-grain",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "folder-inspector",
+   "surface": false,
+   "input": "folder",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "font-inspector",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "fraction-calculator",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "freelance-rate-calculator",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "frequency-sweep",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "fuel-cost-calculator",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "gamma-correction",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "gcd-lcm",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "gif-frames",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "gif-maker",
+   "surface": false,
+   "input": "files",
+   "reasons": [
+    "file-input",
+    "category:media"
+   ]
+  },
+  {
+   "id": "gif-maker-media",
+   "surface": false,
+   "input": "files",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "gif-to-png",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "glassmorphism-generator",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "gradient-generator",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "grayscale-image",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "green-screen-remover",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "halftone-generator",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "html-playground",
+   "surface": true,
+   "input": "text",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "html-to-markdown",
+   "surface": true,
+   "input": "text",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "hue-shift",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "image-border",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "image-color-blindness",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "image-combine",
+   "surface": false,
+   "input": "files",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "image-compare",
+   "surface": true,
+   "input": "file",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "image-compress",
+   "surface": true,
+   "input": "file",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "image-convert",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "image-crop",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "image-dimensions",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "image-effects",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "image-filters",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "image-flip",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "image-metadata",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "image-optimizer",
+   "surface": true,
+   "input": "file",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "image-palette",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "image-pixelate",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "image-redact",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "image-resize",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "image-rotate",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "image-split",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "image-to-ascii",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input",
+    "category:text"
+   ]
+  },
+  {
+   "id": "image-to-base64",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "image-to-ico",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "image-transform",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "image-viewer",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "image-watermark",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "images-to-pdf",
+   "surface": false,
+   "input": "files",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "inflation-calculator",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "instagram-post-image",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "instagram-story-image",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "invert-image",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "invoice-generator",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "invoice-hours",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "javascript-playground",
+   "surface": true,
+   "input": "text",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "jpg-to-png",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "jpg-to-webp",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "json-diff",
+   "surface": true,
+   "input": "text",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "json-escape",
+   "surface": true,
+   "input": "text",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "json-flatten",
+   "surface": true,
+   "input": "text",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "json-formatter",
+   "surface": true,
+   "input": "text",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "json-minifier",
+   "surface": true,
+   "input": "text",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "json-path",
+   "surface": true,
+   "input": "text",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "json-schema",
+   "surface": true,
+   "input": "text",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "json-sort-keys",
+   "surface": true,
+   "input": "text",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "json-studio",
+   "surface": true,
+   "input": "text",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "json-to-csv",
+   "surface": true,
+   "input": "text",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "json-to-sql",
+   "surface": true,
+   "input": "text",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "json-to-typescript",
+   "surface": true,
+   "input": "text",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "json-unescape",
+   "surface": true,
+   "input": "text",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "json-unflatten",
+   "surface": true,
+   "input": "text",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "json-validator",
+   "surface": true,
+   "input": "text",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "json-viewer",
+   "surface": true,
+   "input": "text",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "key-pair-generator",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "keyboard-tester",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "laptop-mockup",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "length-converter",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "linkedin-banner-image",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "linkedin-post-image",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "loan-calculator",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "logarithm-calculator",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "macos-window-frame",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "markdown-diff",
+   "surface": true,
+   "input": "text",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "markdown-editor",
+   "surface": true,
+   "input": "text",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "markdown-formatter",
+   "surface": true,
+   "input": "text",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "markdown-preview",
+   "surface": true,
+   "input": "text",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "markdown-to-html",
+   "surface": true,
+   "input": "text",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "markdown-toc",
+   "surface": true,
+   "input": "text",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "markup-calculator",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "meme-generator",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input",
+    "category:social"
+   ]
+  },
+  {
+   "id": "mesh-gradient-generator",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "metronome",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "mock-csv",
+   "surface": false,
+   "input": "text",
+   "reasons": [
+    "category:data"
+   ]
+  },
+  {
+   "id": "modulo-calculator",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "mortgage-calculator",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "mute-video",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "neo-brutalism-generator",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "neumorphism-generator",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "noise-generator",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "noise-texture-generator",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "normalize-audio",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "number-to-words",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "packing-slip",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "passphrase-generator",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "password-generator",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "pattern-generator",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "pdf-add-date",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "pdf-annotate",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "pdf-attachments",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "pdf-bates",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "pdf-booklet",
+   "surface": false,
+   "input": "files",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "pdf-change-password",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "pdf-color-space",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "pdf-compare",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "pdf-compress",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "pdf-crop",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "pdf-delete-blank",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "pdf-delete-pages",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "pdf-duplicate",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "pdf-editor",
+   "surface": true,
+   "input": "file",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "pdf-extract",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "pdf-extract-odd-even",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "pdf-flatten",
+   "surface": true,
+   "input": "file",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "pdf-fonts",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "pdf-header-footer",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "pdf-images",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "pdf-inspector",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "pdf-interleave",
+   "surface": false,
+   "input": "files",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "pdf-margins",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "pdf-merge",
+   "surface": false,
+   "input": "files",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "pdf-n-up",
+   "surface": false,
+   "input": "files",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "pdf-organizer",
+   "surface": true,
+   "input": "file",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "pdf-page-counter",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "pdf-page-dimensions",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "pdf-page-numbers",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "pdf-presentation",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "pdf-protect",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "pdf-redact",
+   "surface": true,
+   "input": "file",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "pdf-remove-metadata",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "pdf-reorder",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "pdf-resize",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "pdf-restrict",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "pdf-reverse",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "pdf-rotate",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "pdf-screenshot",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "pdf-sign",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "pdf-size-analyzer",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "pdf-split",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "pdf-structure",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "pdf-studio",
+   "surface": true,
+   "input": "file",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "pdf-to-html",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "pdf-to-images",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input",
+    "category:pdf"
+   ]
+  },
+  {
+   "id": "pdf-to-jpg",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "pdf-to-png",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "pdf-to-text",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "pdf-to-webp",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "pdf-unlock",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "pdf-version",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "pdf-viewer",
+   "surface": true,
+   "input": "file",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "pdf-watermark",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "pdf-word-counter",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "percentage-calculator",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "percentage-change",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "phone-mockup",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "photo-editor",
+   "surface": true,
+   "input": "file",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "photo-to-sketch",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "pin-generator",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "pixel-art-maker",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "png-to-jpg",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "png-to-webp",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "pomodoro-timer",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "posterize-image",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "prime-checker",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "profile-picture-maker",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "profit-margin",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "proforma-invoice",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "proportion-calculator",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "purchase-order",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "qr-generator",
+   "surface": true,
+   "input": "text",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "qr-scanner",
+   "surface": true,
+   "input": "file",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "quadratic-solver",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "quote-generator",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "random-base64",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "random-hex",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "random-string",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "ratio-calculator",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "receipt-generator",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "regex-escape",
+   "surface": true,
+   "input": "text",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "regex-library",
+   "surface": true,
+   "input": "text",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "regex-match-extractor",
+   "surface": true,
+   "input": "text",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "regex-splitter",
+   "surface": true,
+   "input": "text",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "regex-tester",
+   "surface": true,
+   "input": "text",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "remove-background",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "remove-metadata",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input",
+    "category:security"
+   ]
+  },
+  {
+   "id": "remove-silence",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "remove-white-background",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "responsive-font-calculator",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "revenue-calculator",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "reverse-audio",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "roas-calculator",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "roi-calculator",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "roman-numerals",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "rounded-corners",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "rsa-key-generator",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "rule-of-72",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "salary-calculator",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "savings-goal",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "scientific-calculator",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "screen-recorder",
+   "surface": true,
+   "input": "screen",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "screenshot-stitch-horizontal",
+   "surface": false,
+   "input": "files",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "screenshot-stitch-vertical",
+   "surface": false,
+   "input": "files",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "screenshot-studio",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input",
+    "category:images"
+   ]
+  },
+  {
+   "id": "secret-generator",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "sepia-filter",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "sharpen-image",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "signature-extractor",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input",
+    "category:business"
+   ]
+  },
+  {
+   "id": "simple-interest",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "sip-calculator",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "social-image-maker",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "social-image-resizer",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "solarize-image",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "spacing-calculator",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "speed-converter",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "split-bill",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "sprite-sheet-generator",
+   "surface": false,
+   "input": "files",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "ssh-key-generator",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "stereo-to-mono",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "stopwatch",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "svg-inspector",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "svg-optimizer",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "svg-to-png",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "svg-tools",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "temperature-converter",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "text-diff",
+   "surface": true,
+   "input": "text",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "text-shadow-generator",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "threshold-image",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "timer",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "tip-calculator",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "tone-generator",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "tsv-to-csv",
+   "surface": true,
+   "input": "text",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "type-scale",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "unit-converter",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "unit-price",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "user-agent",
+   "surface": true,
+   "input": "text",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "vat-calculator",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "vcard-qr",
+   "surface": true,
+   "input": "text",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "video-compress",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "video-converter",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "video-crop",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "video-frames",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "video-inspector",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "video-resize",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "video-rotate",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "video-speed",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "video-thumbnails",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "video-to-gif",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "video-trim",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "vignette-effect",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "voice-recorder",
+   "surface": true,
+   "input": "microphone",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "volume-converter",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "webcam-photo",
+   "surface": true,
+   "input": "camera",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "webcam-recorder",
+   "surface": true,
+   "input": "camera",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "webp-to-jpg",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "webp-to-png",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "weight-converter",
+   "surface": true,
+   "input": "none",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "wifi-qr",
+   "surface": true,
+   "input": "text",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "windows-window-frame",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "x-header-image",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "x-post-image",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "yaml-json",
+   "surface": true,
+   "input": "text",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "youtube-banner-image",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "youtube-thumbnail-image",
+   "surface": false,
+   "input": "file",
+   "reasons": [
+    "file-input"
+   ]
+  },
+  {
+   "id": "zip-browser",
+   "surface": true,
+   "input": "file",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "zip-create",
+   "surface": true,
+   "input": "files",
+   "reasons": [
+    "surface"
+   ]
+  },
+  {
+   "id": "zip-tool",
+   "surface": true,
+   "input": "file",
+   "reasons": [
+    "surface"
+   ]
+  }
+ ]
+}

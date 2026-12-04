@@ -225,7 +225,7 @@ export function TopBar({ onOpenDrawer }: { onOpenDrawer: () => void }) {
             </div>
           )}
         </div>
-        <button className="icon-btn" onClick={toggleThemeSafe} aria-label="Toggle theme" title="Toggle theme">
+        <button className="icon-btn" onClick={toggleThemeSafe} aria-label="Toggle theme" title="Toggle theme" data-qa="theme-toggle">
           <ThemeIcon />
         </button>
         <button className="icon-btn topbar__shortcuts" onClick={() => setShortcutsOpen(true)} aria-label="Keyboard shortcuts" title="Keyboard shortcuts (Shift + ?)"><Keyboard size={17} /></button>

@@ -1,0 +1,22 @@
+{
+ "axeVersion": "4.14.1",
+ "generatedFrom": "11b2b42 2026-12-04",
+ "rules": {
+  "surface-tool": {},
+  "generic-tool": {},
+  "home": {
+   "focus-indicator": 0
+  },
+  "category": {},
+  "contact": {},
+  "settings": {},
+  "not-found": {
+   "landmark-one-main": 1,
+   "page-has-heading-one": 1,
+   "region": 1
+  },
+  "command-palette": {
+   "aria-input-field-name": 1
+  }
+ }
+}

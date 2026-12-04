@@ -114,17 +114,17 @@ export async function runToolUI(
   // The bridge swaps the registry after async init; the workspace resets its
   // state when the spec identity changes. Wait for that before entering input.
   await page.waitForTimeout(600);
-  const runButton = page.locator(".pane__actions button", { hasText: "Run" }).first();
+  const runButton = page.locator('[data-qa="tool-run"]').first();
   await expect(runButton, `${slug} Run button`).toBeVisible();
 
   if (options.files?.length) {
-    const fileTab = page.getByRole("tab", { name: /files/i });
+    const fileTab = page.locator('[data-qa="tool-tab-files"]');
     if (await fileTab.count()) await fileTab.click();
-    const chooser = page.locator('input[aria-label="Choose files"]').first();
+    const chooser = page.locator('[data-qa="tool-file-input"]').first();
     await expect(chooser, `${slug} file input`).toHaveCount(1);
     await chooser.setInputFiles(options.files.map(asFilePayload));
   } else if (options.text !== undefined) {
-    const area = page.locator("textarea.tool-textarea").first();
+    const area = page.locator('[data-qa="tool-input"]').first();
     if (await area.count()) await area.fill(options.text);
   }
 
@@ -142,18 +142,18 @@ export async function runToolUI(
   }
 
   await runButton.click();
-  await expect(page.locator(".tool-status__state")).toHaveAttribute("class", /tool-status__state/, { timeout: 2000 }).catch(() => undefined);
+  await expect(page.locator('[data-qa="tool-status"]')).toHaveAttribute("class", /tool-status/, { timeout: 2000 }).catch(() => undefined);
   await page.waitForFunction(() => {
-    const pane = document.querySelector(".pane--output");
-    return Boolean(pane && (pane.querySelector(".output-actions") || pane.querySelector(".output-error")));
+    const pane = document.querySelector('[data-qa="tool-output"]');
+    return Boolean(pane && (pane.querySelector('[data-qa="tool-output-actions"]') || pane.querySelector('[data-qa="tool-error"]')));
   }, null, { timeout: 30000 });
-  const errorNode = page.locator(".output-error");
+  const errorNode = page.locator('[data-qa="tool-error"]');
   if (await errorNode.count()) {
     return { output: "", metadata: "", files: 0, error: (await errorNode.innerText()).trim() };
   }
-  const output = (await page.locator(".pane--output").innerText()).trim();
-  const metadata = await page.locator(".metadata-grid").count() ? (await page.locator(".metadata-grid").innerText()).trim() : "";
-  const files = await page.locator(".export-menu .menu-popover__item").count();
+  const output = (await page.locator('[data-qa="tool-output"]').innerText()).trim();
+  const metadata = await page.locator('[data-qa="tool-metadata"]').count() ? (await page.locator('[data-qa="tool-metadata"]').innerText()).trim() : "";
+  const files = await page.locator('[data-qa="tool-export-item"]').count();
   return { output, metadata, files };
 }
 

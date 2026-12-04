@@ -70,7 +70,7 @@ function ScientificCalculatorSurface({ spec, input, result, status, error, setIn
     : [];
 
   return (
-    <section className="feature-surface scientific-calculator" aria-label="Math & scientific calculator">
+    <section className="feature-surface scientific-calculator" data-qa="feature-calc" aria-label="Math & scientific calculator">
       <div className="generic-surface">
         <div className="pane pane--input" style={{ gap: 14 }}>
           <div className="pane__head" style={{ marginBottom: 0 }}>

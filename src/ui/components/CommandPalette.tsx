@@ -55,7 +55,7 @@ export function CommandPalette() {
   return (
     <div className="palette-backdrop" onMouseDown={() => setPaletteOpen(false)}>
       <div
-        className="palette"
+        data-qa="palette" className="palette"
         role="dialog"
         aria-modal="true"
         aria-label={t("palette.title")}
@@ -87,7 +87,7 @@ export function CommandPalette() {
                 return (
                   <button
                     key={`${group.id}-${item.id}`}
-                    data-index={itemIndex}
+                    data-index={itemIndex} data-qa="palette-item"
                     role="option"
                     aria-selected={itemIndex === activeIndex}
                     className={`palette__item${itemIndex === activeIndex ? " is-active" : ""}`}

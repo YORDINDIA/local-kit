@@ -283,7 +283,7 @@ function QrGeneratorSurface({ spec, input, result, status, error, setInput, run,
   }
 
   return (
-    <section className="feature-surface qr-generator" aria-label="QR code generator studio">
+    <section className="feature-surface qr-generator" data-qa="feature-qr" aria-label="QR code generator studio">
       <div className="generic-surface">
         <div className="pane pane--input">
           <div className="pane__head">

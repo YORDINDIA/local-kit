@@ -103,7 +103,7 @@ export function Home() {
             return (
               <button
                 key={tool.id}
-                className={`quick-card card card--lift${tool.featured ? " is-featured" : ""}`}
+                data-qa="card-lift" className={`quick-card card card--lift${tool.featured ? " is-featured" : ""}`}
                 onClick={() => openTool(tool.id)}
               >
                 <span className="quick-card__index micro">{String(index + 1).padStart(2, "0")}</span>
@@ -175,7 +175,7 @@ export function Home() {
         />
         <div className="most-used">
           {mostUsed.slice(0, 16).map((tool, index) => (
-            <button key={tool.id} className="most-used__item card--lift" onClick={() => openTool(tool.id)}>
+            <button key={tool.id} data-qa="card-lift" className="most-used__item card--lift" onClick={() => openTool(tool.id)}>
               <span className="micro tnum">{String(index + 1).padStart(2, "0")}</span>
               <strong>{tool.name}</strong>
               <span className="muted">{registry().CATEGORY_META.find((category) => category.id === tool.category)?.label ?? tool.category}</span>

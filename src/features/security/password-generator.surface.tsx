@@ -53,7 +53,7 @@ function PasswordGeneratorSurface(props: FeatureSurfaceProps) {
   };
 
   return (
-    <section className="feature-surface generator-surface" aria-label="Secrets generator">
+    <section className="feature-surface generator-surface" data-qa="feature-secret" aria-label="Secrets generator">
       <div className="pane__head" style={{ marginBottom: 4 }}>
         <div>
           <span className="micro">WebCrypto CSPRNG</span>

@@ -53,14 +53,14 @@ test("runner: find-replace exposes search and replace controls and reports a rea
   expect(await replace.count(), "find-replace must expose a replace option").toBe(1);
   await search.fill("cat");
   await replace.fill("dog");
-  await page.locator("textarea.tool-textarea").fill("cat cat sat");
-  await page.locator(".pane__actions button", { hasText: "Run" }).first().click();
+  await page.locator('[data-qa="tool-input"]').fill("cat cat sat");
+  await page.locator('[data-qa="tool-run"]').first().click();
   await page.waitForFunction(() => {
-    const pane = document.querySelector(".pane--output");
-    return Boolean(pane && (pane.querySelector(".output-actions") || pane.querySelector(".output-error")));
+    const pane = document.querySelector('[data-qa="tool-output"]');
+    return Boolean(pane && (pane.querySelector('[data-qa="tool-output-actions"]') || pane.querySelector('[data-qa="tool-error"]')));
   }, null, { timeout: 20000 });
-  expect(await page.locator(".output-error").count()).toBe(0);
-  expect(await page.locator(".pane--output").innerText()).toMatch(/dog dog sat/);
+  expect(await page.locator('[data-qa="tool-error"]').count()).toBe(0);
+  expect(await page.locator('[data-qa="tool-output"]').innerText()).toMatch(/dog dog sat/);
 });
 
 test("runner: JSON Studio formats real JSON through its custom surface", async ({ page }) => {
@@ -79,7 +79,7 @@ test("runner: JSON Studio formats real JSON through its custom surface", async (
 test("runner: CSV to JSON converts a pasted CSV through its custom surface", async ({ page }) => {
   const watch = watchErrors(page);
   await page.goto("/tools/csv-to-json/", { waitUntil: "domcontentloaded" });
-  await expect(page.locator(".dsh-feature-csv")).toBeVisible();
+  await expect(page.locator('[data-qa="feature-csv"]')).toBeVisible();
   await page.evaluate(() => {
     const transfer = new DataTransfer();
     transfer.setData("text/plain", "name,age\nAlice,30\nBob,25\n");
@@ -100,8 +100,8 @@ test("runner: image-convert produces a real PNG from JPEG", async ({ page }) => 
   const watch = watchErrors(page);
   const result = await runToolUI(page, "image-convert", { files: [jpegFixture()] });
   await expectReal(result, "image-convert");
-  await page.locator(".export-menu button").first().click();
-  const items = await page.locator(".menu-popover__item").allInnerTexts();
+  await page.locator('[data-qa="tool-export"] > button').first().click();
+  const items = await page.locator('[data-qa="tool-export-item"]').allInnerTexts();
   expect(items.join(" "), `export menu: ${items.join(" | ")}`).toMatch(/\.png/);
   const image = page.locator(".preview--image img");
   if (await image.count()) {
@@ -114,8 +114,8 @@ test("runner: image-convert produces a real PNG from JPEG", async ({ page }) => 
 test("runner: jpg-to-png alias produces a PNG file", async ({ page }) => {
   const result = await runToolUI(page, "jpg-to-png", { files: [jpegFixture()] });
   await expectReal(result, "jpg-to-png");
-  await page.locator(".export-menu button").first().click();
-  expect((await page.locator(".menu-popover__item").allInnerTexts()).join(" ")).toMatch(/\.png/);
+  await page.locator('[data-qa="tool-export"] > button').first().click();
+  expect((await page.locator('[data-qa="tool-export-item"]').allInnerTexts()).join(" ")).toMatch(/\.png/);
 });
 
 test("runner: image-resize applies width and height options", async ({ page }) => {
@@ -127,8 +127,8 @@ test("runner: image-resize applies width and height options", async ({ page }) =
 test("runner: grayscale image effect produces a new image", async ({ page }) => {
   const result = await runToolUI(page, "grayscale-image", { files: [pngFixture()] });
   await expectReal(result, "grayscale-image");
-  await page.locator(".export-menu button").first().click();
-  expect((await page.locator(".menu-popover__item").allInnerTexts()).join(" ")).toMatch(/\.png/);
+  await page.locator('[data-qa="tool-export"] > button').first().click();
+  expect((await page.locator('[data-qa="tool-export-item"]').allInnerTexts()).join(" ")).toMatch(/\.png/);
 });
 
 test("runner: image-metadata reports real dimensions", async ({ page }) => {
@@ -165,8 +165,8 @@ test("runner: pdf-merge combines two PDFs", async ({ page }) => {
 test("runner: pdf-split emits one file per page", async ({ page }) => {
   const result = await runToolUI(page, "pdf-split", { files: [await pdfFixture(3)], selects: { mode: "each" } });
   await expectReal(result, "pdf-split");
-  await page.locator(".export-menu button").first().click();
-  const items = await page.locator(".menu-popover__item").allInnerTexts();
+  await page.locator('[data-qa="tool-export"] > button').first().click();
+  const items = await page.locator('[data-qa="tool-export-item"]').allInnerTexts();
   expect(items.length, `expected at least 3 file exports, got ${items.join(" | ")}`).toBeGreaterThanOrEqual(3);
 });
 
@@ -185,8 +185,8 @@ test("runner: pdf-inspector reports page count", async ({ page }) => {
 test("runner: text-to-pdf creates a PDF file", async ({ page }) => {
   const result = await runToolUI(page, "text-to-pdf", { text: "Hello from the local PDF tool" });
   await expectReal(result, "text-to-pdf");
-  await page.locator(".export-menu button").first().click();
-  expect((await page.locator(".menu-popover__item").allInnerTexts()).join(" ")).toMatch(/\.pdf/);
+  await page.locator('[data-qa="tool-export"] > button').first().click();
+  expect((await page.locator('[data-qa="tool-export-item"]').allInnerTexts()).join(" ")).toMatch(/\.pdf/);
 });
 
 /* --------------------------- files and security --------------------------- */
@@ -194,47 +194,47 @@ test("runner: text-to-pdf creates a PDF file", async ({ page }) => {
 test("runner: zip-create custom surface produces a downloadable ZIP", async ({ page }) => {
   const watch = watchErrors(page);
   await page.goto("/tools/zip-create/", { waitUntil: "domcontentloaded" });
-  await expect(page.locator(".zip-tool-surface")).toBeVisible();
-  await page.locator('.zip-tool-surface input[type="file"]').first().setInputFiles({
+  await expect(page.locator('[data-qa="feature-zip"]')).toBeVisible();
+  await page.locator('[data-qa="feature-zip"] input[type="file"]').first().setInputFiles({
     name: "inside.txt", mimeType: "text/plain", buffer: Buffer.from("zip payload\n"),
   });
-  await page.locator(".zip-tool-surface .pane__actions button", { hasText: /Create ZIP/ }).click();
-  await expect(page.locator(".zip-tool-surface .output-actions button", { hasText: /Download/ })).toBeVisible({ timeout: 20000 });
-  expect(await page.locator(".zip-tool-surface .output-actions button", { hasText: /Download/ }).innerText()).toMatch(/\.zip/);
+  await page.locator('[data-qa="feature-zip"] .pane__actions button', { hasText: /Create ZIP/ }).click();
+  await expect(page.locator('[data-qa="feature-zip"] .output-actions button', { hasText: /Download/ })).toBeVisible({ timeout: 20000 });
+  expect(await page.locator('[data-qa="feature-zip"] .output-actions button', { hasText: /Download/ }).innerText()).toMatch(/\.zip/);
   expectClean(watch, "zip-create");
 });
 
 test("runner: zip-tool extracts entries from a real ZIP", async ({ page }) => {
   const watch = watchErrors(page);
   await page.goto("/tools/zip-tool/", { waitUntil: "domcontentloaded" });
-  await expect(page.locator(".zip-tool-surface")).toBeVisible();
-  await page.locator('.zip-tool-surface input[type="file"]').first().setInputFiles([
+  await expect(page.locator('[data-qa="feature-zip"]')).toBeVisible();
+  await page.locator('[data-qa="feature-zip"] input[type="file"]').first().setInputFiles([
     { name: "sample.zip", mimeType: "application/zip", buffer: zipFixture().buffer },
   ]);
-  await page.locator(".zip-tool-surface .pane__actions button", { hasText: /Extract/ }).click();
-  await expect(page.locator(".zip-tool-surface .output-actions button", { hasText: /Download/ }).first()).toBeVisible({ timeout: 20000 });
+  await page.locator('[data-qa="feature-zip"] .pane__actions button', { hasText: /Extract/ }).click();
+  await expect(page.locator('[data-qa="feature-zip"] .output-actions button', { hasText: /Download/ }).first()).toBeVisible({ timeout: 20000 });
   expectClean(watch, "zip-tool");
 });
 
 test("runner: zip-browser lists entries from a real ZIP", async ({ page }) => {
   const watch = watchErrors(page);
   await page.goto("/tools/zip-browser/", { waitUntil: "domcontentloaded" });
-  await expect(page.locator(".zip-tool-surface")).toBeVisible();
-  await expect(page.locator('.zip-tool-surface [role="tab"][aria-selected="true"]'), "zip-browser must default to browse tab").toContainText("Browse");
-  await page.locator('.zip-tool-surface input[type="file"]').first().setInputFiles([
+  await expect(page.locator('[data-qa="feature-zip"]')).toBeVisible();
+  await expect(page.locator('[data-qa="feature-zip"] [role="tab"][aria-selected="true"]'), "zip-browser must default to browse tab").toContainText("Browse");
+  await page.locator('[data-qa="feature-zip"] input[type="file"]').first().setInputFiles([
     { name: "sample.zip", mimeType: "application/zip", buffer: zipFixture().buffer },
   ]);
-  await page.locator(".zip-tool-surface .pane__actions button", { hasText: /Browse archive/ }).click();
-  await expect(page.locator(".zip-tool-surface table")).toBeVisible({ timeout: 20000 });
-  expect(await page.locator(".zip-tool-surface table").innerText()).toMatch(/hello\.txt/);
+  await page.locator('[data-qa="feature-zip"] .pane__actions button', { hasText: /Browse archive/ }).click();
+  await expect(page.locator('[data-qa="feature-zip"] table')).toBeVisible({ timeout: 20000 });
+  expect(await page.locator('[data-qa="feature-zip"] table').innerText()).toMatch(/hello\.txt/);
   expectClean(watch, "zip-browser");
 });
 
 test("runner: password-generator surface returns a real random secret", async ({ page }) => {
   const watch = watchErrors(page);
   await page.goto("/tools/password-generator/", { waitUntil: "domcontentloaded" });
-  await expect(page.locator(".generator-surface")).toBeVisible();
-  await page.locator(".generator-surface button", { hasText: "Generate" }).first().click();
+  await expect(page.locator('[data-qa="feature-secret"]')).toBeVisible();
+  await page.locator('[data-qa="feature-secret"] button', { hasText: "Generate" }).first().click();
   await expect(page.locator(".surface-result pre")).toBeVisible();
   const secret = (await page.locator(".surface-result pre").innerText()).trim();
   expect(secret.length).toBeGreaterThanOrEqual(16);
@@ -246,7 +246,7 @@ test("runner: password-generator surface returns a real random secret", async ({
 test("runner: file-hash hashes real file bytes", async ({ page }) => {
   await page.goto("/tools/file-hash/", { waitUntil: "domcontentloaded" });
   await page.waitForTimeout(600);
-  expect(await page.getByRole("tab", { name: /files/i }).count(), "file-hash must accept a file input").toBe(1);
+  expect(await page.locator('[data-qa="tool-tab-files"]').count(), "file-hash must accept a file input").toBe(1);
   const result = await runToolUI(page, "file-hash", { files: [textFixture("abc.txt", "abc")] });
   await expectReal(result, "file-hash");
   expect(`${result.output}\n${result.metadata}`).toMatch(/ba7816bf8f01cfea/);
@@ -263,11 +263,11 @@ test("runner: file-inspector reports file metadata", async ({ page }) => {
 test("runner: QR generator produces a real SVG or PNG", async ({ page }) => {
   const watch = watchErrors(page);
   await page.goto("/tools/qr-generator/", { waitUntil: "domcontentloaded" });
-  await expect(page.locator(".qr-generator")).toBeVisible();
-  await page.locator('.qr-generator input[type="url"]').fill("https://example.com/qa");
-  await expect(page.locator(".qr-generator .feature-surface__stage svg")).toBeVisible({ timeout: 10000 });
-  await page.locator(".qr-generator .pane__actions button", { hasText: "Generate" }).click();
-  await expect(page.locator(".qr-generator .preview")).toContainText("https://example.com/qa");
+  await expect(page.locator('[data-qa="feature-qr"]')).toBeVisible();
+  await page.locator('[data-qa="feature-qr"] input[type="url"]').fill("https://example.com/qa");
+  await expect(page.locator('[data-qa="feature-qr"] .feature-surface__stage svg')).toBeVisible({ timeout: 10000 });
+  await page.locator('[data-qa="feature-qr"] .pane__actions button', { hasText: "Generate" }).click();
+  await expect(page.locator('[data-qa="feature-qr"] .preview')).toContainText("https://example.com/qa");
   expectClean(watch, "qr-generator");
 });
 
@@ -284,26 +284,26 @@ test("runner: tone generator produces an audio result without input", async ({ p
 test("runner: scientific calculator computes an expression", async ({ page }) => {
   const watch = watchErrors(page);
   await page.goto("/tools/scientific-calculator/", { waitUntil: "domcontentloaded" });
-  await expect(page.locator(".scientific-calculator")).toBeVisible();
-  await page.locator(".scientific-calculator button", { hasText: "Calculate" }).click();
-  await expect(page.locator(".scientific-calculator .pane--output")).toContainText(/\d/, { timeout: 10000 });
+  await expect(page.locator('[data-qa="feature-calc"]')).toBeVisible();
+  await page.locator('[data-qa="feature-calc"] button', { hasText: "Calculate" }).click();
+  await expect(page.locator('[data-qa="feature-calc"] .pane--output')).toContainText(/\d/, { timeout: 10000 });
   expectClean(watch, "scientific-calculator");
 });
 
 test("runner: unit converter returns a converted number", async ({ page }) => {
   const watch = watchErrors(page);
   await page.goto("/tools/unit-converter/", { waitUntil: "domcontentloaded" });
-  await expect(page.locator(".unit-converter")).toBeVisible();
-  await page.locator(".unit-converter button", { hasText: "Calculate" }).click();
-  await expect(page.locator(".unit-converter .pane--output")).toContainText(/ft|mi|\d/, { timeout: 10000 });
+  await expect(page.locator('[data-qa="feature-unit"]')).toBeVisible();
+  await page.locator('[data-qa="feature-unit"] button', { hasText: "Calculate" }).click();
+  await expect(page.locator('[data-qa="feature-unit"] .pane--output')).toContainText(/ft|mi|\d/, { timeout: 10000 });
   expectClean(watch, "unit-converter");
 });
 
-test("runner: uuid generator returns a valid UUID", async ({ page, context }) => {
-  await context.grantPermissions(["clipboard-read", "clipboard-write"], { origin: "http://127.0.0.1:4173" });
+test("runner: uuid generator returns a valid UUID", async ({ page, context, baseURL }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"], { origin: new URL(baseURL ?? "http://127.0.0.1:4173").origin });
   const result = await runToolUI(page, "uuid-generator", {});
   await expectReal(result, "uuid-generator");
-  await page.locator(".output-actions button", { hasText: "Copy" }).click();
+  await page.locator('[data-qa="tool-output-actions"] button', { hasText: "Copy" }).click();
   const value = await page.evaluate(() => navigator.clipboard.readText());
   expect(value).toMatch(/[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}/i);
 });
@@ -317,13 +317,13 @@ test("runner: random-number returns a numeric result", async ({ page }) => {
 test("runner: timer-free stopwatch reports a state", async ({ page }) => {
   const watch = watchErrors(page);
   await page.goto("/tools/stopwatch/", { waitUntil: "domcontentloaded" });
-  await expect(page.locator(".stopwatch-surface")).toBeVisible();
-  await page.locator(".stopwatch-surface button", { hasText: "Start" }).click();
+  await expect(page.locator('[data-qa="feature-stopwatch"]')).toBeVisible();
+  await page.locator('[data-qa="feature-stopwatch"] button', { hasText: "Start" }).click();
   await page.waitForTimeout(150);
-  await page.locator(".stopwatch-surface button", { hasText: "Lap" }).click();
-  await expect(page.locator(".stopwatch-surface table")).toBeVisible();
-  await page.locator(".stopwatch-surface button", { hasText: "Save summary" }).click();
-  await expect(page.locator(".stopwatch-surface pre.preview")).toBeVisible({ timeout: 10000 });
+  await page.locator('[data-qa="feature-stopwatch"] button', { hasText: "Lap" }).click();
+  await expect(page.locator('[data-qa="feature-stopwatch"] table')).toBeVisible();
+  await page.locator('[data-qa="feature-stopwatch"] button', { hasText: "Save summary" }).click();
+  await expect(page.locator('[data-qa="feature-stopwatch"] pre.preview')).toBeVisible({ timeout: 10000 });
   expectClean(watch, "stopwatch");
 });
 

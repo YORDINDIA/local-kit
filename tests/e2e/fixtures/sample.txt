@@ -1,0 +1,3 @@
+Hello from local.kit.
+Second line for testing.
+Third line 123.

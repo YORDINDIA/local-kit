@@ -141,7 +141,7 @@ function FeaturedCard({ tool, index }: { tool: ToolSpec; index: number }) {
   const { openTool, t } = useApp();
   const Icon = toolIcon(tool);
   return (
-    <button className="featured-card card card--lift is-featured" onClick={() => openTool(tool.id)}>
+    <button data-qa="card-lift" className="featured-card card card--lift is-featured" onClick={() => openTool(tool.id)}>
       <span className="featured-card__top">
         <span className="micro tnum">{String(index + 1).padStart(2, "0")}</span>
         <span className="featured-card__mark"><Icon size={18} /></span>

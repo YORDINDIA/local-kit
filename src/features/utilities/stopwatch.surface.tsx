@@ -183,7 +183,7 @@ function StopwatchSurface({ spec, input, result, setInput, run }: FeatureSurface
   const pomoPct = Math.max(0, Math.min(100, (pomoRemaining / pomoTotalMs) * 100));
 
   return (
-    <section className="feature-surface stopwatch-surface" aria-label="Time & focus studio">
+    <section className="feature-surface stopwatch-surface" data-qa="feature-stopwatch" aria-label="Time & focus studio">
       <div className="pane" style={{ gap: 18 }}>
         <div className="pane__head" style={{ marginBottom: 0 }}>
           <div className="pane__tabs" style={{ marginBottom: 0, width: 320 }}>

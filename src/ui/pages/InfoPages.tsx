@@ -140,9 +140,9 @@ export function SettingsPage() {
         <div className="settings-card card">
           <SectionHead title={t("pages.settingsAppearance")} detail={t("pages.settingsAppearanceDetail")} />
           <SettingRow label={t("nav.theme")} help={t("pages.settingsThemeHelp")}>
-            <div className="segmented" role="group" aria-label="Theme">
+            <div className="segmented" role="group" aria-label="Theme" data-qa="theme-group">
               {([["light", Sun, t("common.light")], ["dark", Moon, t("common.dark")], ["system", Monitor, t("common.system")]] as const).map(([value, Icon, label]) => (
-                <button key={value} className={prefs.theme === value ? "is-active" : ""} onClick={() => set("theme", value)} aria-pressed={prefs.theme === value}><Icon size={14} /> {label}</button>
+                <button key={value} data-qa="theme-option" className={prefs.theme === value ? "is-active" : ""} onClick={() => set("theme", value)} aria-pressed={prefs.theme === value}><Icon size={14} /> {label}</button>
               ))}
             </div>
           </SettingRow>
@@ -166,7 +166,7 @@ export function SettingsPage() {
             <span className="setting-value micro">{count(Object.keys(prefs.exportFormats ?? {}).length)} saved</span>
           </SettingRow>
           <div className="settings-actions">
-            <button className="btn btn--quiet btn--sm" onClick={() => void clearHistory()}><Trash2 size={14} /> Clear history</button>
+            <button className="btn btn--quiet btn--sm" data-qa="settings-clear" onClick={() => void clearHistory()}><Trash2 size={14} /> Clear history</button>
             <button className="btn btn--quiet btn--sm" onClick={() => void dropCopies()}><HardDrive size={14} /> Drop file copies</button>
           </div>
         </div>
@@ -185,15 +185,15 @@ export function SettingsPage() {
         </div>
       </section>
 
-      {notice && <p className="settings-notice" role="status"><Check size={14} /> {notice}</p>}
+      {notice && <p className="settings-notice" data-qa="settings-notice" role="status"><Check size={14} /> {notice}</p>}
 
       {confirmErase && (
         <div className="modal-backdrop" onMouseDown={() => setConfirmErase(false)}>
-          <div className="modal card" role="dialog" aria-modal="true" aria-label="Erase all local data" onMouseDown={(event) => event.stopPropagation()}>
+          <div className="modal card" data-qa="erase-dialog" role="dialog" aria-modal="true" aria-label="Erase all local data" onMouseDown={(event) => event.stopPropagation()}>
             <h2>{t("pages.settingsConfirmEraseTitle")}</h2>
             <p className="muted">{t("pages.settingsConfirmEraseBody")}</p>
             <div className="modal__actions">
-              <button className="btn btn--quiet" onClick={() => setConfirmErase(false)}>Keep my data</button>
+              <button className="btn btn--quiet" data-qa="erase-keep" onClick={() => setConfirmErase(false)}>Keep my data</button>
               <button className="btn btn--danger" onClick={() => void erase()}>Erase everything</button>
             </div>
           </div>

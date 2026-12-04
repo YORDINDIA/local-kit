@@ -136,7 +136,7 @@ function UnitConverterSurface({ spec, input, error, setInput, run, copy }: Featu
   };
 
   return (
-    <section className="feature-surface unit-converter" aria-label="Unit converter studio">
+    <section className="feature-surface unit-converter" data-qa="feature-unit" aria-label="Unit converter studio">
       <div className="generic-surface">
         <div className="pane pane--input" style={{ gap: 14 }}>
           <div className="pane__head" style={{ marginBottom: 0 }}>

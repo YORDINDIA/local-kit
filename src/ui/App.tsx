@@ -246,11 +246,11 @@ export default function App() {
 
   return (
     <AppContext.Provider value={context}>
-      <div className={`app-shell${prefs.sidebarCollapsed ? " is-rail-collapsed" : ""}`} dir={isRTL(locale) ? "rtl" : undefined}>
+      <div className={`app-shell${prefs.sidebarCollapsed ? " is-rail-collapsed" : ""}`} dir={isRTL(locale) ? "rtl" : undefined} data-qa="app-shell">
         <Rail />
         <main className="main-content" id="main">
           <TopBar onOpenDrawer={() => setDrawerOpen(true)} />
-          <div className="content-wrap">
+          <div className="content-wrap" data-qa="content">
             <RouteErrorBoundary key={routeKey} onGoHome={() => navigate("/")}>
               {content}
             </RouteErrorBoundary>

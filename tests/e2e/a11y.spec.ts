@@ -19,11 +19,11 @@ interface Violation {
 async function setTheme(page: Page, theme: "light" | "dark") {
   await page.goto("/settings/", { waitUntil: "domcontentloaded" });
   if (theme === "light") {
-    await page.locator('.segmented[aria-label="Theme"] button', { hasText: "light" }).click();
+    await page.locator('[data-qa="theme-option"]', { hasText: "light" }).click();
     await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   }
   if (theme === "dark") {
-    await page.locator('.segmented[aria-label="Theme"] button', { hasText: "dark" }).click();
+    await page.locator('[data-qa="theme-option"]', { hasText: "dark" }).click();
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   }
 }

@@ -332,7 +332,7 @@ export function ToolWorkspace({ spec }: { spec: ToolSpec }) {
         )}
       </section>
 
-      <div className="tool-status" role="status" aria-live="polite">
+      <div className="tool-status" role="status" aria-live="polite" data-qa="tool-status">
         <span className="tool-status__state">
           <StatusPulse once={status === "done"} label={t("status.local")} />
           {status === "running" ? t("status.running") : status === "done" ? t("status.done") : status === "error" ? t("status.error") : t("status.ready")}
@@ -351,7 +351,7 @@ export function ToolWorkspace({ spec }: { spec: ToolSpec }) {
           </div>
           <div className="related-grid">
             {related.map((tool) => (
-              <button key={tool.id} className="related-item card card--lift" onClick={() => openTool(tool.id)}>
+              <button key={tool.id} className="related-item card card--lift" data-qa="card-lift" onClick={() => openTool(tool.id)}>
                 <strong>{tool.name}</strong><span className="muted">{tool.description}</span><ArrowUpRight size={14} />
               </button>
             ))}
@@ -456,7 +456,7 @@ function GenericToolSurface(props: GenericProps) {
   return (
     <div className="generic-surface">
       <div className="pane pane--input">
-        <input ref={fileRef} type="file" multiple={multiple} className="sr-only" onChange={addFiles} aria-label="Choose files" />
+        <input ref={fileRef} type="file" multiple={multiple} className="sr-only" onChange={addFiles} aria-label="Choose files" data-qa="tool-file-input" />
         <input ref={folderRef} type="file" multiple className="sr-only" {...{ webkitdirectory: "" }} onChange={addFiles} aria-label="Choose folder" />
         <div className="pane__head">
           <div><span className="micro">{t("tool.input")}</span><strong>{spec.input === "none" ? t("tool.readyToRun") : t("tool.input")}</strong></div>
@@ -467,12 +467,12 @@ function GenericToolSurface(props: GenericProps) {
         ) : (
           <>
             <div className="pane__tabs" role="tablist" aria-label="Input type">
-              {canText && <button role="tab" aria-selected={activeTab === "text"} className={activeTab === "text" ? "is-active" : ""} onClick={() => setActiveTab("text")}>{t("tool.textTab")}</button>}
-              {canFiles && <button role="tab" aria-selected={activeTab === "files"} className={activeTab === "files" ? "is-active" : ""} onClick={() => setActiveTab("files")}>{t("tool.files")}{files.length ? ` (${files.length})` : ""}</button>}
+              {canText && <button role="tab" data-qa="tool-tab-text" aria-selected={activeTab === "text"} className={activeTab === "text" ? "is-active" : ""} onClick={() => setActiveTab("text")}>{t("tool.textTab")}</button>}
+              {canFiles && <button role="tab" data-qa="tool-tab-files" aria-selected={activeTab === "files"} className={activeTab === "files" ? "is-active" : ""} onClick={() => setActiveTab("files")}>{t("tool.files")}{files.length ? ` (${files.length})` : ""}</button>}
             </div>
             {activeTab === "text" && canText ? (
               <textarea
-                className="field tool-textarea"
+                className="field tool-textarea" data-qa="tool-input"
                 value={text}
                 onChange={(event) => setText(event.target.value)}
                 placeholder="Type, paste, or press ⌘V anywhere on this page…"
@@ -509,7 +509,7 @@ function GenericToolSurface(props: GenericProps) {
           {status === "running" ? (
             <button className="btn btn--quiet" onClick={cancel}><Square size={14} /> {t("action.cancel")}</button>
           ) : (
-            <button className="btn btn--primary" onClick={run}><Play size={15} /> {t("action.run")}</button>
+            <button className="btn btn--primary" data-qa="tool-run" onClick={run}><Play size={15} /> {t("action.run")}</button>
           )}
           <span className="micro"><kbd>⌘</kbd><kbd>↵</kbd> {t("tool.runShortcut")}</span>
           {(status === "done" || files.length > 0 || text) && <button className="icon-btn" onClick={() => { setText(""); setFiles([]); }} aria-label={t("tool.resetInput")} title={t("tool.resetInput")}><RotateCcw size={15} /></button>}
@@ -522,11 +522,11 @@ function GenericToolSurface(props: GenericProps) {
         )}
       </div>
 
-      <div className="pane pane--output" aria-live="polite">
+      <div className="pane pane--output" aria-live="polite" data-qa="tool-output">
         <div className="pane__head">
           <div><span className="micro">{t("tool.output")}</span><strong>{status === "done" ? t("tool.outputReady") : status === "error" ? t("tool.outputError") : t("tool.outputWaiting")}</strong></div>
           {status === "done" && (
-            <div className="export-menu" ref={exportRef}>
+            <div className="export-menu" data-qa="tool-export" ref={exportRef}>
               <button
                 className="btn btn--quiet btn--sm"
                 onClick={() => menuOpen(!menuIsOpen)}
@@ -538,10 +538,10 @@ function GenericToolSurface(props: GenericProps) {
               {menuIsOpen && (
                 <div className="menu-popover" role="menu">
                   {result?.files?.map((file, index) => (
-                    <button key={`${file.name}-${index}`} className="menu-popover__item" role="menuitem" onClick={() => download(index)}>{file.name}<span>{bytes(file.blob.size)}</span></button>
+                    <button key={`${file.name}-${index}`} className="menu-popover__item" role="menuitem" data-qa="tool-export-item" data-format={fileExtension(file.name).toLowerCase()} onClick={() => download(index)}>{file.name}<span>{bytes(file.blob.size)}</span></button>
                   ))}
                   {(spec.exports ?? ["txt"]).map((format) => (
-                    <button key={format} className="menu-popover__item" role="menuitem" onClick={() => download(undefined, format)}>{format.toUpperCase()}<span>{t("action.save")}</span></button>
+                    <button key={format} className="menu-popover__item" role="menuitem" data-qa="tool-export-item" data-format={format} onClick={() => download(undefined, format)}>{format.toUpperCase()}<span>{t("action.save")}</span></button>
                   ))}
                 </div>
               )}
@@ -549,17 +549,17 @@ function GenericToolSurface(props: GenericProps) {
           )}
         </div>
         {status === "error" ? (
-          <div className="output-error card"><strong>{t("tool.outputRunnerStopped")}</strong><p className="muted">{error}</p><button className="btn btn--quiet btn--sm" onClick={run}>{t("action.tryAgain")} <RotateCcw size={13} /></button></div>
+          <div className="output-error card" data-qa="tool-error"><strong>{t("tool.outputRunnerStopped")}</strong><p className="muted">{error}</p><button className="btn btn--quiet btn--sm" onClick={run}>{t("action.tryAgain")} <RotateCcw size={13} /></button></div>
         ) : status === "done" ? (
           <>
-            <div className="output-actions">
+            <div className="output-actions" data-qa="tool-output-actions">
               <button className="btn btn--quiet btn--sm" onClick={() => void copy()}><Copy size={14} /> {copied ? t("tool.copied") : t("action.copy")}</button>
               <button className="btn btn--primary btn--sm" onClick={() => download(0)}><Download size={14} /> {t("action.download")}</button>
             </div>
             {result?.notice && <p className="output-notice">{result.notice}</p>}
             <Preview spec={spec} result={result} />
             {result?.metadata && Object.keys(result.metadata).length > 0 && (
-              <dl className="metadata-grid">
+              <dl className="metadata-grid" data-qa="tool-metadata">
                 {Object.entries(result.metadata).slice(0, 8).map(([key, value]) => <div key={key}><dt className="micro">{key.replace(/([A-Z])/g, " $1")}</dt><dd className="tnum">{String(value)}</dd></div>)}
               </dl>
             )}
@@ -647,7 +647,7 @@ function OptionField({ option, value, set }: { option: OptionSpec; value: unknow
       control = <input id={id} className="field" type="file" onChange={(event) => set(event.target.files?.[0] ?? null)} />;
       break;
   }
-  return <div className="option-field">{label}{control}{help}{option.resettable && <button className="link micro" onClick={() => set(option.default ?? "")}>Reset</button>}</div>;
+  return <div className="option-field" data-qa="tool-option">{label}{control}{help}{option.resettable && <button className="link micro" onClick={() => set(option.default ?? "")}>Reset</button>}</div>;
 }
 
 /* ------------------------------- preview ---------------------------------- */
