@@ -7,48 +7,56 @@ import { toolIcon } from "../lib/categoryMeta";
 import { bytes } from "../lib/format";
 import { detectFiles, recommendTools } from "../lib/recommend";
 
+export type ClipboardRead =
+  | { kind: "files"; files: File[] }
+  | { kind: "text"; text: string }
+  | { kind: "empty" }
+  | { kind: "blocked" };
+
+/** Read the clipboard. Try files and text first, then text only. A denied read returns "blocked". */
+export async function readClipboard(): Promise<ClipboardRead> {
+  if (typeof navigator === "undefined" || !navigator.clipboard) return { kind: "blocked" };
+  try {
+    const items = await navigator.clipboard.read();
+    const files: File[] = [];
+    let text = "";
+    for (const item of items) {
+      for (const type of item.types) {
+        if (type === "text/plain") {
+          if (!text) text = await (await item.getType(type)).text();
+        } else if (!type.startsWith("text/")) {
+          const blob = await item.getType(type);
+          const extension = type.split("/")[1]?.split("+")[0] || "bin";
+          files.push(new File([blob], `clipboard-${files.length + 1}.${extension}`, { type }));
+        }
+      }
+    }
+    if (files.length) return { kind: "files", files };
+    if (text) return { kind: "text", text };
+    return { kind: "empty" };
+  } catch {
+    // read() needs permission and is missing in some browsers. Try text only.
+  }
+  try {
+    const text = await navigator.clipboard.readText();
+    return text ? { kind: "text", text } : { kind: "empty" };
+  } catch {
+    return { kind: "blocked" };
+  }
+}
+
 export function UniversalDrop() {
   const { setHandoff, openTool, t, navigate, refreshRecentFiles } = useApp();
   const [files, setFiles] = useState<File[]>([]);
   const [text, setText] = useState("");
+  const [notice, setNotice] = useState("");
   const [hot, setHot] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
   const folderRef = useRef<HTMLInputElement>(null);
 
-  const paste = useCallback(async () => {
-    try {
-      const pasted = await navigator.clipboard.readText();
-      if (pasted) {
-        setText(pasted);
-        setFiles([]);
-        setHandoff({ text: pasted, source: "paste", at: Date.now() });
-      }
-    } catch {
-      setText("Press ⌘V or Ctrl+V to paste here.");
-    }
-  }, [setHandoff]);
-
-  useEffect(() => {
-    const onPaste = (event: ClipboardEvent) => {
-      const target = event.target as HTMLElement | null;
-      if (target && (target.isContentEditable || ["INPUT", "TEXTAREA"].includes(target.tagName))) return;
-      const pasted = event.clipboardData?.getData("text/plain");
-      if (!pasted) return;
-      setText(pasted);
-      setFiles([]);
-      setHandoff({ text: pasted, source: "paste", at: Date.now() });
-    };
-    const onPasteNow = (event: Event) => { event.preventDefault(); void paste(); };
-    window.addEventListener("paste", onPaste);
-    window.addEventListener("lk:paste-now", onPasteNow);
-    return () => {
-      window.removeEventListener("paste", onPaste);
-      window.removeEventListener("lk:paste-now", onPasteNow);
-    };
-  }, [setHandoff, paste]);
-
-  const acceptFiles = async (incoming: File[], source: "drop" | "picker") => {
+  const acceptFiles = useCallback(async (incoming: File[], source: "drop" | "picker") => {
     if (!incoming.length) return;
+    setNotice("");
     setFiles(incoming);
     setText("");
     const first = incoming[0];
@@ -59,7 +67,50 @@ export function UniversalDrop() {
     }
     setHandoff({ files: incoming, text: content || undefined, source, at: Date.now() });
     void storage.addRecentFile(incoming.slice(0, 8), "home").then(() => { void refreshRecentFiles(); });
-  };
+  }, [setHandoff, refreshRecentFiles]);
+
+  const paste = useCallback(async () => {
+    const result = await readClipboard();
+    if (result.kind === "files") {
+      await acceptFiles(result.files, "drop");
+      return;
+    }
+    if (result.kind === "text") {
+      setNotice("");
+      setText(result.text);
+      setFiles([]);
+      setHandoff({ text: result.text, source: "paste", at: Date.now() });
+      return;
+    }
+    setNotice(t(result.kind === "blocked" ? "drop.clipboardBlocked" : "drop.clipboardEmpty"));
+  }, [acceptFiles, setHandoff, t]);
+
+  useEffect(() => {
+    const onPaste = (event: ClipboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      if (target && (target.isContentEditable || ["INPUT", "TEXTAREA"].includes(target.tagName))) return;
+      const incoming = Array.from(event.clipboardData?.files ?? []);
+      if (incoming.length) {
+        event.preventDefault();
+        void acceptFiles(incoming, "drop");
+        return;
+      }
+      const pasted = event.clipboardData?.getData("text/plain");
+      if (!pasted) return;
+      setNotice("");
+      setText(pasted);
+      setFiles([]);
+      setHandoff({ text: pasted, source: "paste", at: Date.now() });
+    };
+    // App sends this when Cmd+V or Ctrl+V is pressed. Cancelling the event tells the shell not to read the clipboard again.
+    const onPasteRequest = (event: Event) => { event.preventDefault(); void paste(); };
+    window.addEventListener("paste", onPaste);
+    window.addEventListener("lk:paste-request", onPasteRequest);
+    return () => {
+      window.removeEventListener("paste", onPaste);
+      window.removeEventListener("lk:paste-request", onPasteRequest);
+    };
+  }, [setHandoff, paste, acceptFiles]);
 
   const detected = detectFiles(files);
   const handoff = files.length ? { files, source: "drop" as const, at: Date.now() } : text ? { text, source: "paste" as const, at: Date.now() } : null;
@@ -99,6 +150,7 @@ export function UniversalDrop() {
             <button className="btn btn--quiet btn--sm" onClick={() => folderRef.current?.click()}><FolderUp size={15} /> {t("drop.chooseFolder")}</button>
             <button className="btn btn--quiet btn--sm" onClick={() => void paste()}><ClipboardPaste size={15} /> {t("action.paste")}</button>
           </div>
+          {notice && <p className="drop-notice" role="status">{notice}</p>}
         </div>
         <div className="universal-drop__side">
           <p className="micro">{t("drop.detectedInput")}</p>

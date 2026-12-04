@@ -385,7 +385,6 @@ const SHORTCUTS: Array<{ keys: string[]; label: string; scope: "global" | "works
   { keys: ["⌘", "V"], label: "Paste text into the current tool", scope: "workspace" },
   { keys: ["⌘", "↵"], label: "Run the current tool", scope: "workspace" },
   { keys: ["⌘", "E"], label: "Export the result", scope: "workspace" },
-  { keys: ["⌘", "S"], label: "Save the current preferences", scope: "workspace" },
 ];
 
 export function ShortcutTable() {

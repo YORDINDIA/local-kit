@@ -119,11 +119,11 @@ export function Rail() {
   ].filter(Boolean).join(" ");
 
   return (
-    <aside className="rail" aria-label="Main navigation">
-      <button className="rail__brand" onClick={() => navigate("/")} aria-label="local.kit home"><span>l</span></button>
+    <aside className="rail" aria-label={t("shell.mainNav")}>
+      <button className="rail__brand" onClick={() => navigate("/")} aria-label={t("shell.homeLabel")}><span>l</span></button>
       <div className={scrollClass} ref={scrollRef} onScroll={updateFade}>
         <div className="rail__group">
-          <p className="rail__label micro">Go</p>
+          <p className="rail__label micro">{t("shell.go")}</p>
           {item("/", t("nav.home"), Home)}
           {item("/favorites", t("nav.favorites"), Heart, favorites.length)}
           {item("/recent", t("nav.recent"), BookOpen, recentTools.length)}
@@ -166,7 +166,7 @@ export function TopBar({ onOpenDrawer }: { onOpenDrawer: () => void }) {
   return (
     <header className="topbar">
       <button className="icon-btn menu-trigger" onClick={onOpenDrawer} aria-label="Open navigation"><Menu size={18} /></button>
-      <button className="wordmark" onClick={() => navigate("/")} aria-label="local.kit home">
+      <button className="wordmark" onClick={() => navigate("/")} aria-label={t("shell.homeLabel")}>
         local<i>.</i>kit
       </button>
       <span className="divider-slash" aria-hidden="true">/</span>
@@ -212,8 +212,9 @@ export function TopBar({ onOpenDrawer }: { onOpenDrawer: () => void }) {
           )}
         </div>
         <div className="local-badge" ref={local.ref}>
-          <button className="icon-btn" onClick={() => local.setOpen(!local.open)} aria-label="Local processing details" aria-expanded={local.open} aria-haspopup="dialog">
-            <span className="pulse-dot" />
+          <button className="local-pill" onClick={() => local.setOpen(!local.open)} aria-expanded={local.open} aria-haspopup="dialog">
+            <span className="pulse-dot" aria-hidden="true" />
+            <span>{t("status.local")}</span>
           </button>
           {local.open && (
             <div className="menu-popover menu-popover--wide" role="dialog" aria-label="Local processing">

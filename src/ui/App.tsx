@@ -1,5 +1,5 @@
-import { Component, useCallback, useEffect, useMemo, useState, type ErrorInfo, type ReactNode } from "react";
-import { RotateCcw, UploadCloud } from "lucide-react";
+import { Component, useCallback, useEffect, useMemo, useRef, useState, type ErrorInfo, type ReactNode } from "react";
+import { RotateCcw, UploadCloud, X } from "lucide-react";
 import { DEFAULT_PREFERENCES, type CategoryId, type Preferences, type RecentFileRecord } from "../core/types";
 import { parsePath, navigate as routeNavigate, type Locale, type ParsedLocation } from "../core/routes";
 import { isRTL } from "../core/i18n";
@@ -8,10 +8,14 @@ import { AppContext, type Handoff } from "./lib/context";
 import { collectDroppedFiles } from "./lib/recommend";
 import { Rail, TopBar, MobileBar, Drawer } from "./components/Shell";
 import { CommandPalette } from "./components/CommandPalette";
+import { readClipboard } from "./components/UniversalDrop";
 import { Home } from "./pages/Home";
 import { CategoryPage } from "./pages/Category";
 import { ToolWorkspace } from "./pages/ToolWorkspace";
 import { ContactPage, PrivacyPage, SavedPage, SettingsPage, ShortcutsDialog, ShortcutsPage } from "./pages/InfoPages";
+
+/** Input kinds that open a file chooser. Other kinds focus the text box instead. */
+const FILE_INPUTS: readonly string[] = ["file", "files", "folder", "camera", "microphone", "screen", "mixed"];
 
 class RouteErrorBoundary extends Component<
   { children: ReactNode; onGoHome: () => void },
@@ -65,6 +69,9 @@ export default function App() {
   const [shortcutsOpen, setShortcutsOpen] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [dragging, setDragging] = useState(false);
+  const [notice, setNotice] = useState<string | null>(null);
+  const routeRef = useRef(location.route);
+  routeRef.current = location.route;
   const [systemDark, setSystemDark] = useState(() => window.matchMedia("(prefers-color-scheme: dark)").matches);
 
   const locale = location.locale;
@@ -156,37 +163,66 @@ export default function App() {
   const openCategory = useCallback((id: CategoryId) => navigate(`/${id}`), [navigate]);
 
   useEffect(() => {
-    const onToggle = () => toggleTheme();
-    const onPasteEvent = () => {
-      const ev = new CustomEvent("lk:paste-now", { cancelable: true });
-      const unhandled = window.dispatchEvent(ev);
-      if (unhandled && navigator.clipboard?.readText) {
-        void navigator.clipboard.readText().then((pasted) => {
-          if (pasted) setHandoff({ text: pasted, source: "paste", at: Date.now() });
-        }).catch(() => undefined);
+    if (!notice) return undefined;
+    const timer = window.setTimeout(() => setNotice(null), 6000);
+    return () => window.clearTimeout(timer);
+  }, [notice]);
+
+  // Read the clipboard once for the shell and hand the result to the active page.
+  const pasteIntoShell = useCallback(async () => {
+    const result = await readClipboard();
+    const at = Date.now();
+    if (result.kind === "files") {
+      setNotice(null);
+      setHandoff({ files: result.files, source: "paste", at });
+      return;
+    }
+    if (result.kind === "text") {
+      setNotice(null);
+      setHandoff({ text: result.text, source: "paste", at });
+      return;
+    }
+    setNotice(translate(result.kind === "blocked" ? "drop.clipboardBlocked" : "drop.clipboardEmpty", locale));
+  }, [locale]);
+
+  const handlePasteShortcut = useCallback(() => {
+    // The drop card on home cancels this event and reads the clipboard itself.
+    const unhandled = window.dispatchEvent(new CustomEvent("lk:paste-request", { cancelable: true }));
+    if (unhandled) void pasteIntoShell();
+  }, [pasteIntoShell]);
+
+  // Ctrl+O or Cmd+O: open the file chooser of the active tool, or the drop card's chooser on home.
+  const openFromShortcut = useCallback(() => {
+    const route = routeRef.current;
+    if (route.kind === "tool") {
+      const spec = registry().findTool(route.id);
+      if (spec && FILE_INPUTS.includes(spec.input)) {
+        document.querySelector<HTMLInputElement>('[data-qa="tool-file-input"]')?.click();
+      } else {
+        document.querySelector<HTMLTextAreaElement>(".tool-textarea")?.focus();
       }
-    };
+      return;
+    }
+    if (route.kind === "home") {
+      document.querySelector<HTMLInputElement>('[data-qa="universal-drop"] input[aria-label="Choose files"]')?.click();
+    }
+  }, []);
+
+  useEffect(() => {
+    const onToggle = () => toggleTheme();
     window.addEventListener("lk:toggle-theme", onToggle);
-    window.addEventListener("lk:paste", onPasteEvent);
+    window.addEventListener("lk:paste", handlePasteShortcut);
     return () => {
       window.removeEventListener("lk:toggle-theme", onToggle);
-      window.removeEventListener("lk:paste", onPasteEvent);
+      window.removeEventListener("lk:paste", handlePasteShortcut);
     };
-  }, [toggleTheme]);
+  }, [toggleTheme, handlePasteShortcut]);
 
   useEffect(() => installShortcuts({
     onSearch: () => setPaletteOpen((open) => !open),
     onFocusSearch: () => setPaletteOpen(true),
-    onOpen: () => window.dispatchEvent(new Event("lk:open-file")),
-    onPaste: () => {
-      const ev = new CustomEvent("lk:paste-now", { cancelable: true });
-      const unhandled = window.dispatchEvent(ev);
-      if (unhandled && navigator.clipboard?.readText) {
-        void navigator.clipboard.readText().then((pasted) => {
-          if (pasted) setHandoff({ text: pasted, source: "paste", at: Date.now() });
-        }).catch(() => undefined);
-      }
-    },
+    onOpen: openFromShortcut,
+    onPaste: handlePasteShortcut,
     onShortcuts: () => setShortcutsOpen((open) => !open),
     onHome: () => navigate("/"),
     onEscape: () => { setPaletteOpen(false); setShortcutsOpen(false); setDrawerOpen(false); },
@@ -194,8 +230,7 @@ export default function App() {
     onToggleTheme: toggleTheme,
     onRun: () => window.dispatchEvent(new Event("lk:run-tool")),
     onExport: () => document.querySelector<HTMLButtonElement>(".export-menu button")?.click(),
-    onSave: () => window.dispatchEvent(new Event("lk:save")),
-  }), [navigate, toggleTheme]);
+  }), [navigate, toggleTheme, openFromShortcut, handlePasteShortcut]);
 
   useEffect(() => {
     const onDragOver = (event: DragEvent) => {
@@ -269,6 +304,12 @@ export default function App() {
         <Drawer open={drawerOpen} onClose={() => setDrawerOpen(false)} />
         {paletteOpen && <CommandPalette />}
         {shortcutsOpen && <ShortcutsDialog />}
+        {notice && (
+          <div className="shell-toast" role="status" data-qa="shell-toast">
+            <span>{notice}</span>
+            <button className="icon-btn" onClick={() => setNotice(null)} aria-label={translate("action.close", locale)}><X size={14} /></button>
+          </div>
+        )}
         {dragging && (
           <div className="global-drop" aria-hidden="true">
             <div className="global-drop__inner card"><UploadCloud size={34} /><strong>Drop to work locally</strong><span>Files are read in this tab. Nothing is uploaded.</span></div>
