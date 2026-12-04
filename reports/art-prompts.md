@@ -64,7 +64,9 @@ The initial `hero-v4` had a warm yellow-cream background (`#E7E0D3`–`#EBE4D4`)
 
 ---
 
-## Category covers (`public/art/cover-*.webp`) — 1K, 4:3 (`1152x864`)
+## Category covers (`public/art/cover-*.webp`) — 1K, 3:4 portrait (`864x1152`)
+
+**P6 close-out:** All 13 covers are 864x1152 portrait. The `cover-media` and `cover-career` paper is #F5F4ED. The 11 sibling covers are recoloured in place to #F5F4ED (developer: frame only, inner card unchanged). The prompts in this section were written before P6 and say 4:3 and 1152x864. The P6 note governs.
 
 ### Shared initial prefix (retained covers: `data`, `developer`, `utilities`, `social`, `media`, `career`)
 > FLAT HAND-CUT PAPER COLLAGE with fine hand-drawn ink-line detail on warm paper. Completely flat matte paper shapes, no shading, no gradients, no 3D, no glow, no photorealism. Limited palette only: warm paper E8E6E1 background, card FCFBF8, ink 1D1C1A, muted cyan 2E8F96 and signal orange FF5A1F as small accents. One centered single line-art motif, generous empty margin around it, quiet handmade workshop feeling, subtle fine paper grain. Absolutely NO text, NO letters, NO words, NO numbers, NO logos, NO purple, NO gradient blobs.
@@ -74,19 +76,19 @@ Audited all 13 `cover-*.webp` files. Six covers (`career`, `data`, `developer`, 
 
 | Category | Status | Prompt / Motif | Rejected variants & notes |
 |---|---|---|---|
-| `images` | Regenerated (`11,522` B) | "Minimalist architectural ink-line and flat cut-paper category icon centered with generous empty margin on a uniform, seamless #F5F3EE warm cream paper background (zero borders, zero vignette). Motif: a crisp #FCFBF8 paper photo frame containing a simple landscape drawn ONLY in uniform #1D1C1A thin ink outlines: a circular sun outline with short rays (unfilled, NOT colored) and two hills, plus one small muted cyan #2E8F96 L-shaped crop corner mark and one small signal orange #FF5A1F circular dot beside the frame. Zero stray marks, zero circles outside the motif, zero gradients. Absolutely NO text, NO letters, NO numbers." | Prior `cover-images.webp` had faint stray artifact and yellow `#ECE6D3` bg; `cover-images-v2` rejected (frame too large/vertical for 4:5 crop). `v1` accepted. |
-| `pdf` | Regenerated (`10,582` B) | "Minimalist architectural ink-line and flat cut-paper category motif centered with generous empty margin on uniform #F5F3EE warm cream paper (zero borders, zero vignette). Motif: a tidy stack of two #FCFBF8 paper document sheets with crisp #1D1C1A ink outlines, the top sheet having a folded top-right corner and four simple horizontal #1D1C1A ruled ink lines, one small muted cyan #2E8F96 index tab on the right edge, and one flat matte signal orange #FF5A1F circular seal dot. Flat architectural look, no 3D gloss, no gradients. NO text, NO letters, NO numbers." | Prior `cover-pdf.webp` had 3D glossy wax seal and yellow `#EFE7CE` bg. `v2` timed out on API; `v1` accepted cleanly. |
-| `text` | Regenerated (`48,146` B) | "Clean architectural line-art and flat paper-cut motif centered with wide margin on uniform #F5F3EE warm cream paper. Motif: a flat open #FCFBF8 notebook with clean #1D1C1A ink outlines and minimal blank ruled lines, paired with a crisp #1D1C1A ink-line fountain pen, one small muted cyan #2E8F96 corner tab, and one small signal orange #FF5A1F ink dot. Uniform crisp ink linework, zero sketchy cross-hatching. NO text, NO letters, NO numbers." | Prior `cover-text.webp` used cyan outlines and sketchy pen hatching. `cover-text-v1` rejected (had two orange dots). `v2` accepted. |
-| `security` | Regenerated (`9,184` B) | "Clean architectural line-art and flat paper-cut motif centered with wide margin on uniform #F5F3EE warm cream paper. Motif: a geometric padlock drawn in crisp single-weight #1D1C1A dark ink outlines, featuring a flat muted cyan #2E8F96 shackle, #FCFBF8 ivory card body, and one flat signal orange #FF5A1F keyhole. Clean uniform linework, zero sketchy double strokes, zero gradients. NO text, NO letters, NO numbers." | Prior `cover-security.webp` had scratchy double-stroke outlines and white paper base strip. `cover-security-v1` rejected (slightly uneven bottom-right line weight). `v2` accepted. |
-| `design` | Regenerated (`25,694` B) | "Minimalist architectural ink-line and flat cut-paper category motif centered with generous empty margin on uniform #F5F3EE warm cream paper (zero borders, zero vignette). Motif: a clean fan of four #FCFBF8 ivory paper swatch cards drawn with crisp #1D1C1A ink outlines (one card accented with a small muted cyan #2E8F96 stripe, one card with a single signal orange #FF5A1F dot), paired with a crisp #1D1C1A ink-line drafting triangle ruler and compass. Uniform single-weight architectural ink lines, flat matte paper shapes, no gradients. NO text, NO letters, NO numbers." | Prior `cover-design.webp` had huge solid un-outlined color blocks and faint double lines. `cover-design-v2` rejected (ruler overlapped cards awkwardly). `v1` accepted. |
-| `files` | Regenerated (`13,062` B) | "Minimalist architectural ink-line and flat cut-paper category motif centered with generous empty margin on uniform #F5F3EE warm cream paper (zero borders, zero vignette). Motif: a tidy #FCFBF8 ivory paper file folder with a top tab, slightly open with two blank #FCFBF8 document sheets peeking out, crisp uniform #1D1C1A dark ink outlines, one small muted cyan #2E8F96 tab clip, and one flat signal orange #FF5A1F circular dot. Flat matte architectural paper style, no bright tan/yellow folder fill, no 3D gloss. NO text, NO letters, NO numbers." | Prior `cover-files.webp` had saturated tan fill and 3D drop shadow. `cover-files-v2` rejected (orange dot sat outside right edge, risking 4:5 crop). `v1` accepted. |
-| `business` | Regenerated (`13,140` B) | "Minimalist architectural ink-line and flat cut-paper category motif centered with generous empty margin on uniform #F5F3EE warm cream paper (zero borders, zero vignette). Motif: a crisp #FCFBF8 blank paper invoice slip with perforated top and bottom edges and two simple horizontal ink lines, drawn in uniform #1D1C1A dark ink outlines, with one small muted cyan #2E8F96 stamp mark and one flat signal orange #FF5A1F circular coin/dot beside it. Flat matte paper style, no gradients, no writing. NO text, NO letters, NO numbers." | Prior `cover-business.webp` lacked a cyan mark and had yellow `#F5EED9` bg. `cover-business-v2` rejected (cyan/orange accents placed outside right edge). `v1` accepted. |
-| `data` | Kept (`10,314` B) | "Square-ish 4:3 category cover. Motif: a paper spreadsheet grid drawn in thin ink lines with three simple bar chart columns, one cyan bar, one orange bar, one ink bar, and a few empty grid cells. Simple, iconic, centered." | Clean ink grid, exact palette, centered. |
-| `developer` | Kept (`14,648` B) | "Square-ish 4:3 category cover. Motif: a pair of large hand-drawn angle brackets and a forward slash made of ink lines, with a small cyan cursor mark and one orange dot. Pure abstract symbol, no code, no characters. Simple, iconic, centered." | Clean `</>` architectural outlines, cyan cursor, orange dot. |
-| `utilities` | Kept (`17,396` B) | "Square-ish 4:3 category cover. Motif: a simple pocket calculator drawn in thin ink lines with blank round keys, one cyan key and one orange key, and a short ink-line ruler below it. All keys blank, no digits. Simple, iconic, centered." | Crisp `#1D1C1A` ink lines, zero digits, clean accents. |
-| `social` | Kept (`21,292` B) | "Square-ish 4:3 category cover. Motif: three overlapping paper speech-bubble cards drawn as ink outlines with one small cyan dot and one orange heart outline inside them, absolutely no letters or words. Simple, iconic, centered." | Clean speech bubbles, zero text, crisp ink lines. |
-| `media` | Kept (`16,664` B) | "Square-ish 4:3 category cover. Motif: a short paper film strip with small sprocket holes along both edges and a single ink-line play triangle in the middle frame, one cyan frame and one orange frame. Simple, iconic, centered." | Crisp filmstrip, exact palette, centered. |
-| `career` | Kept (`28,896` B) | Plain compass, blank folded map, and luggage/briefcase tag with cyan dot and orange dot, zero glyphs. (First initial variant had compass letters and was rejected.) | Crisp architectural linework on `#F5F3EE` cream paper. |
+| `images` | Regenerated (`38,472` B) | "Minimalist architectural ink-line and flat cut-paper category icon centered with generous empty margin on a uniform, seamless #F5F3EE warm cream paper background (zero borders, zero vignette). Motif: a crisp #FCFBF8 paper photo frame containing a simple landscape drawn ONLY in uniform #1D1C1A thin ink outlines: a circular sun outline with short rays (unfilled, NOT colored) and two hills, plus one small muted cyan #2E8F96 L-shaped crop corner mark and one small signal orange #FF5A1F circular dot beside the frame. Zero stray marks, zero circles outside the motif, zero gradients. Absolutely NO text, NO letters, NO numbers." | Prior `cover-images.webp` had faint stray artifact and yellow `#ECE6D3` bg; `cover-images-v2` rejected (frame too large/vertical for 4:5 crop). `v1` accepted. |
+| `pdf` | Regenerated (`16,672` B) | "Minimalist architectural ink-line and flat cut-paper category motif centered with generous empty margin on uniform #F5F3EE warm cream paper (zero borders, zero vignette). Motif: a tidy stack of two #FCFBF8 paper document sheets with crisp #1D1C1A ink outlines, the top sheet having a folded top-right corner and four simple horizontal #1D1C1A ruled ink lines, one small muted cyan #2E8F96 index tab on the right edge, and one flat matte signal orange #FF5A1F circular seal dot. Flat architectural look, no 3D gloss, no gradients. NO text, NO letters, NO numbers." | Prior `cover-pdf.webp` had 3D glossy wax seal and yellow `#EFE7CE` bg. `v2` timed out on API; `v1` accepted cleanly. |
+| `text` | Regenerated (`37,052` B) | "Clean architectural line-art and flat paper-cut motif centered with wide margin on uniform #F5F3EE warm cream paper. Motif: a flat open #FCFBF8 notebook with clean #1D1C1A ink outlines and minimal blank ruled lines, paired with a crisp #1D1C1A ink-line fountain pen, one small muted cyan #2E8F96 corner tab, and one small signal orange #FF5A1F ink dot. Uniform crisp ink linework, zero sketchy cross-hatching. NO text, NO letters, NO numbers." | Prior `cover-text.webp` used cyan outlines and sketchy pen hatching. `cover-text-v1` rejected (had two orange dots). `v2` accepted. |
+| `security` | Regenerated (`12,424` B) | "Clean architectural line-art and flat paper-cut motif centered with wide margin on uniform #F5F3EE warm cream paper. Motif: a geometric padlock drawn in crisp single-weight #1D1C1A dark ink outlines, featuring a flat muted cyan #2E8F96 shackle, #FCFBF8 ivory card body, and one flat signal orange #FF5A1F keyhole. Clean uniform linework, zero sketchy double strokes, zero gradients. NO text, NO letters, NO numbers." | Prior `cover-security.webp` had scratchy double-stroke outlines and white paper base strip. `cover-security-v1` rejected (slightly uneven bottom-right line weight). `v2` accepted. |
+| `design` | Regenerated (`25,974` B) | "Minimalist architectural ink-line and flat cut-paper category motif centered with generous empty margin on uniform #F5F3EE warm cream paper (zero borders, zero vignette). Motif: a clean fan of four #FCFBF8 ivory paper swatch cards drawn with crisp #1D1C1A ink outlines (one card accented with a small muted cyan #2E8F96 stripe, one card with a single signal orange #FF5A1F dot), paired with a crisp #1D1C1A ink-line drafting triangle ruler and compass. Uniform single-weight architectural ink lines, flat matte paper shapes, no gradients. NO text, NO letters, NO numbers." | Prior `cover-design.webp` had huge solid un-outlined color blocks and faint double lines. `cover-design-v2` rejected (ruler overlapped cards awkwardly). `v1` accepted. |
+| `files` | Regenerated (`18,084` B) | "Minimalist architectural ink-line and flat cut-paper category motif centered with generous empty margin on uniform #F5F3EE warm cream paper (zero borders, zero vignette). Motif: a tidy #FCFBF8 ivory paper file folder with a top tab, slightly open with two blank #FCFBF8 document sheets peeking out, crisp uniform #1D1C1A dark ink outlines, one small muted cyan #2E8F96 tab clip, and one flat signal orange #FF5A1F circular dot. Flat matte architectural paper style, no bright tan/yellow folder fill, no 3D gloss. NO text, NO letters, NO numbers." | Prior `cover-files.webp` had saturated tan fill and 3D drop shadow. `cover-files-v2` rejected (orange dot sat outside right edge, risking 4:5 crop). `v1` accepted. |
+| `business` | Regenerated (`17,806` B) | "Minimalist architectural ink-line and flat cut-paper category motif centered with generous empty margin on uniform #F5F3EE warm cream paper (zero borders, zero vignette). Motif: a crisp #FCFBF8 blank paper invoice slip with perforated top and bottom edges and two simple horizontal ink lines, drawn in uniform #1D1C1A dark ink outlines, with one small muted cyan #2E8F96 stamp mark and one flat signal orange #FF5A1F circular coin/dot beside it. Flat matte paper style, no gradients, no writing. NO text, NO letters, NO numbers." | Prior `cover-business.webp` lacked a cyan mark and had yellow `#F5EED9` bg. `cover-business-v2` rejected (cyan/orange accents placed outside right edge). `v1` accepted. |
+| `data` | Kept (`13,644` B) | "Square-ish 4:3 category cover. Motif: a paper spreadsheet grid drawn in thin ink lines with three simple bar chart columns, one cyan bar, one orange bar, one ink bar, and a few empty grid cells. Simple, iconic, centered." | Clean ink grid, exact palette, centered. |
+| `developer` | Kept (`16,728` B) | "Square-ish 4:3 category cover. Motif: a pair of large hand-drawn angle brackets and a forward slash made of ink lines, with a small cyan cursor mark and one orange dot. Pure abstract symbol, no code, no characters. Simple, iconic, centered." | Clean `</>` architectural outlines, cyan cursor, orange dot. |
+| `utilities` | Kept (`23,656` B) | "Square-ish 4:3 category cover. Motif: a simple pocket calculator drawn in thin ink lines with blank round keys, one cyan key and one orange key, and a short ink-line ruler below it. All keys blank, no digits. Simple, iconic, centered." | Crisp `#1D1C1A` ink lines, zero digits, clean accents. |
+| `social` | Kept (`18,432` B) | "Square-ish 4:3 category cover. Motif: three overlapping paper speech-bubble cards drawn as ink outlines with one small cyan dot and one orange heart outline inside them, absolutely no letters or words. Simple, iconic, centered." | Clean speech bubbles, zero text, crisp ink lines. |
+| `media` | Kept (`12,590` B) | "Square-ish 4:3 category cover. Motif: a short paper film strip with small sprocket holes along both edges and a single ink-line play triangle in the middle frame, one cyan frame and one orange frame. Simple, iconic, centered." | Crisp filmstrip, exact palette, centered. |
+| `career` | Kept (`15,588` B) | Plain compass, blank folded map, and luggage/briefcase tag with cyan dot and orange dot, zero glyphs. (First initial variant had compass letters and was rejected.) | Crisp architectural linework on `#F5F3EE` cream paper. |
 
 ---
 
@@ -107,24 +109,87 @@ Audited all 13 `cover-*.webp` files. Six covers (`career`, `data`, `developer`, 
 
 | File | Bytes | Pixels | Mode |
 |---|---:|---|---|
-| `cover-business.webp` | 13,140 | 1152x864 | `0644` |
-| `cover-career.webp` | 28,896 | 1152x864 | `0644` |
-| `cover-data.webp` | 10,314 | 1152x864 | `0644` |
-| `cover-design.webp` | 25,694 | 1152x864 | `0644` |
-| `cover-developer.webp` | 14,648 | 1152x864 | `0644` |
-| `cover-files.webp` | 13,062 | 1152x864 | `0644` |
-| `cover-images.webp` | 11,522 | 1152x864 | `0644` |
-| `cover-media.webp` | 16,664 | 1152x864 | `0644` |
-| `cover-pdf.webp` | 10,582 | 1152x864 | `0644` |
-| `cover-security.webp` | 9,184 | 1152x864 | `0644` |
-| `cover-social.webp` | 21,292 | 1152x864 | `0644` |
-| `cover-text.webp` | 48,146 | 1152x864 | `0644` |
-| `cover-utilities.webp` | 17,396 | 1152x864 | `0644` |
+| `cover-business.webp` | 17,806 | 864x1152 | `0644` |
+| `cover-career.webp` | 15,588 | 864x1152 | `0644` |
+| `cover-data.webp` | 13,644 | 864x1152 | `0644` |
+| `cover-design.webp` | 25,974 | 864x1152 | `0644` |
+| `cover-developer.webp` | 16,728 | 864x1152 | `0644` |
+| `cover-files.webp` | 18,084 | 864x1152 | `0644` |
+| `cover-images.webp` | 38,472 | 864x1152 | `0644` |
+| `cover-media.webp` | 12,590 | 864x1152 | `0644` |
+| `cover-pdf.webp` | 16,672 | 864x1152 | `0644` |
+| `cover-security.webp` | 12,424 | 864x1152 | `0644` |
+| `cover-social.webp` | 18,432 | 864x1152 | `0644` |
+| `cover-text.webp` | 37,052 | 864x1152 | `0644` |
+| `cover-utilities.webp` | 23,656 | 864x1152 | `0644` |
+| `contact.webp` | 12,458 | 1152x864 | `0644` |
+| `empty-state.webp` | 11,160 | 1152x864 | `0644` |
 | `empty.webp` | 33,026 | 1152x864 | `0644` |
 | `favicon.svg` | 693 | 64x64 viewBox | `0644` |
+| `hero-dark.webp` | 39,032 | 1312x736 | `0644` |
 | `hero.webp` | 80,782 | 2624x1472 | `0644` |
+| `no-match.webp` | 24,520 | 1152x864 | `0644` |
+| `not-found.webp` | 8,168 | 1152x864 | `0644` |
 | `og.webp` | 78,064 | 2400x1260 | `0644` |
+| `settings.webp` | 7,214 | 1152x864 | `0644` |
 | `spot-drop.webp` | 33,446 | 1152x864 | `0644` |
 | `spot-privacy.webp` | 10,558 | 1152x864 | `0644` |
 
-**Total `public/art/` size:** `477,109` bytes (`465.9 KB`). All temporary PNGs and `agnes-out/` drafts were deleted, and `public/art/PROMPTS.md` was removed after migrating to `reports/art-prompts.md`.
+**Total `public/art/` size:** `606,243` bytes (`592.0 KB`), all 25 files including the six P6 files. All temporary PNGs and `agnes-out/` drafts were deleted, and `public/art/PROMPTS.md` was removed after migrating to `reports/art-prompts.md`.
+
+---
+
+## P6 images (`public/art/*.webp`, six new files)
+
+The prompts below come from the agent session transcripts that ran each generation. Each prompt is the exact text the generation call sent. The model and tier come from the manifest header. No seed is recorded in the manifest.
+
+### `contact.webp` (`1152x864`, 12,458 bytes)
+
+- Model: `agnes-image-2.5-flash`
+- Seed or settings: tier 1K (`--size 1K`)
+- Manifest row: `reports/ui-redesign/art-manifest.md` (`contact`)
+- Prompt:
+  > An open blank paper envelope with an ink outline and a cyan wax-free flap, one orange dot beside it, centred with lots of empty paper space. Flat hand-cut paper collage with fine ink-line detail. Warm paper background #E8E6E1, card #FCFBF8, ink #1D1C1A, muted cyan #2E8F96 and signal orange #FF5A1F as small accents only. Flat matte shapes, no shading, no gradients, no 3D, no glow, no purple. Absolutely no text, no letters, no numbers, no words, no logos, no watermark.
+
+### `empty-state.webp` (`1152x864`, 11,160 bytes)
+
+- Model: `agnes-image-2.5-flash`
+- Seed or settings: tier 1K (`--size 1K`)
+- Manifest row: `reports/ui-redesign/art-manifest.md` (`empty-state`)
+- Prompt:
+  > A single open empty folder-case in card colour sits alone in the centre, one small cyan status dot above it, one tiny orange corner tab. Lots of empty paper space. Flat hand-cut paper collage with fine ink-line detail. Warm paper background #E8E6E1, card #FCFBF8, ink #1D1C1A, muted cyan #2E8F96 and signal orange #FF5A1F as small accents only. Flat matte shapes, no shading, no gradients, no 3D, no glow, no purple. Absolutely no text, no letters, no numbers, no words, no logos, no watermark.
+
+### `hero-dark.webp` (`1312x736`, 39,032 bytes)
+
+- Model: `agnes-image-2.5-flash`
+- Seed or settings: tier 1K (`--size 1K`)
+- Manifest row: `reports/ui-redesign/art-manifest.md` (`hero-dark`)
+- Prompt:
+  > Dark ground: solid charcoal #1C1B19 across the entire frame, flat colour, no gradient, no vignette, no light source. Subject: an open toolbox in the right third of the frame, holding a pair of scissors, a ruler, a pen, and a few blank cards. Left half of the frame stays empty for hero copy. Line art in cream #EEEBE4. Accents in teal #62C1C6 and signal orange #FF5A1F. No text, no letters, no numerals. The ruler has plain tick marks only. Flat editorial illustration style. The background must be a solid dark charcoal, not light.
+
+- Note: This prompt wrote the shipped file. An earlier retry prompt wrote a file that a later rerun overwrote. See the manifest rows for attempt 0 and retry 1.
+
+### `no-match.webp` (`1152x864`, 24,520 bytes)
+
+- Model: `agnes-image-2.5-flash`
+- Seed or settings: tier 1K (`--size 1K`)
+- Manifest row: `reports/ui-redesign/art-manifest.md` (`no-match`)
+- Prompt:
+  > A magnifying glass drawn in ink outlines over an empty paper tray, the lens empty and plain, one cyan dot and one orange dot. Centred, lots of empty paper space. Flat hand-cut paper collage with fine ink-line detail. Warm paper background #E8E6E1, card #FCFBF8, ink #1D1C1A, muted cyan #2E8F96 and signal orange #FF5A1F as small accents only. Flat matte shapes, no shading, no gradients, no 3D, no glow, no purple. Absolutely no text, no letters, no numbers, no words, no logos, no watermark.
+
+### `not-found.webp` (`1152x864`, 8,168 bytes)
+
+- Model: `agnes-image-2.5-flash`
+- Seed or settings: tier 1K (`--size 1K`)
+- Manifest row: `reports/ui-redesign/art-manifest.md` (`not-found`)
+- Prompt:
+  > A single blank paper sheet with one corner torn away and a small ink dashed outline where a missing page would sit, one cyan dot and one orange dot beside it. Centred, lots of empty paper space. Flat hand-cut paper collage with fine ink-line detail. Warm paper background #E8E6E1, card #FCFBF8, ink #1D1C1A, muted cyan #2E8F96 and signal orange #FF5A1F as small accents only. Flat matte shapes, no shading, no gradients, no 3D, no glow, no purple. Absolutely no text, no letters, no numbers, no words, no logos, no watermark.
+
+### `settings.webp` (`1152x864`, 7,214 bytes)
+
+- Model: `agnes-image-2.5-flash`
+- Seed or settings: tier 1K (`--size 1K`)
+- Manifest row: `reports/ui-redesign/art-manifest.md` (`settings`)
+- Prompt:
+  > Three simple sliders drawn as ink lines on a paper card, each with a cyan knob and one orange knob, centred with lots of empty paper space. Flat hand-cut paper collage with fine ink-line detail. Warm paper background #E8E6E1, card #FCFBF8, ink #1D1C1A, muted cyan #2E8F96 and signal orange #FF5A1F as small accents only. Flat matte shapes, no shading, no gradients, no 3D, no glow, no purple. Absolutely no text, no letters, no numbers, no words, no logos, no watermark.
+
