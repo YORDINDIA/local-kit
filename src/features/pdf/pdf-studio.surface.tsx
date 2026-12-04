@@ -295,11 +295,11 @@ function PdfStudioSurface({ spec, input, result, status, progress, error, setInp
               <div style={{ display: "grid", gap: 12 }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
                   <button type="button" className="btn btn--quiet btn--sm" disabled={activePage <= 1} onClick={() => setActivePage((p) => Math.max(1, p - 1))}>
-                    <ArrowLeft size={13} /> Prev
+                    <ArrowLeft className="icon-flip" size={13} /> Prev
                   </button>
                   <span className="micro tnum">Page {activePage} of {pageInfos.length || thumbs.length}</span>
                   <button type="button" className="btn btn--quiet btn--sm" disabled={activePage >= (pageInfos.length || thumbs.length)} onClick={() => setActivePage((p) => p + 1)}>
-                    Next <ArrowRight size={13} />
+                    Next <ArrowRight className="icon-flip" size={13} />
                   </button>
                   <span style={{ marginLeft: "auto", display: "inline-flex", gap: 4 }}>
                     {[0.75, 1, 1.4].map((z) => (
@@ -364,11 +364,11 @@ function PdfStudioSurface({ spec, input, result, status, progress, error, setInp
                         <div style={{ display: "flex", justifyContent: "space-between", gap: 4 }}>
                           <button type="button" className="btn btn--quiet btn--sm" style={{ minHeight: 26, padding: "0 8px" }} disabled={idx === 0}
                             onClick={() => moveOrder(idx, -1)} aria-label={`Move page ${pageNum} earlier`}>
-                            <ArrowLeft size={12} />
+                            <ArrowLeft className="icon-flip" size={12} />
                           </button>
                           <button type="button" className="btn btn--quiet btn--sm" style={{ minHeight: 26, padding: "0 8px" }} disabled={idx === pageOrder.length - 1}
                             onClick={() => moveOrder(idx, 1)} aria-label={`Move page ${pageNum} later`}>
-                            <ArrowRight size={12} />
+                            <ArrowRight className="icon-flip" size={12} />
                           </button>
                         </div>
                       )}

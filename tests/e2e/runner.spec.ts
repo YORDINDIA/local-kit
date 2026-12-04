@@ -49,8 +49,8 @@ test("runner: find-replace exposes search and replace controls and reports a rea
   await page.waitForTimeout(600);
   const search = page.locator("#option-search");
   const replace = page.locator("#option-replace");
-  expect(await search.count(), "find-replace must expose a search option").toBe(1);
-  expect(await replace.count(), "find-replace must expose a replace option").toBe(1);
+  await expect(search, "find-replace must expose a search option").toHaveCount(1);
+  await expect(replace, "find-replace must expose a replace option").toHaveCount(1);
   await search.fill("cat");
   await replace.fill("dog");
   await page.locator('[data-qa="tool-input"]').fill("cat cat sat");
@@ -246,7 +246,7 @@ test("runner: password-generator surface returns a real random secret", async ({
 test("runner: file-hash hashes real file bytes", async ({ page }) => {
   await page.goto("/tools/file-hash/", { waitUntil: "domcontentloaded" });
   await page.waitForTimeout(600);
-  expect(await page.locator('[data-qa="tool-tab-files"]').count(), "file-hash must accept a file input").toBe(1);
+  await expect(page.locator('[data-qa="tool-tab-files"]'), "file-hash must accept a file input").toHaveCount(1);
   const result = await runToolUI(page, "file-hash", { files: [textFixture("abc.txt", "abc")] });
   await expectReal(result, "file-hash");
   expect(`${result.output}\n${result.metadata}`).toMatch(/ba7816bf8f01cfea/);

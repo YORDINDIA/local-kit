@@ -134,7 +134,7 @@ export function ToolRow({ tool, index, showStar = true, showCategory = false, pi
         </button>
       )}
       <button className="row-open" onClick={() => openTool(tool.id)} aria-label={`Open ${tool.name}`}>
-        <ArrowUpRight size={17} />
+        <ArrowUpRight className="icon-flip" size={17} />
       </button>
     </div>
   );

@@ -102,6 +102,15 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const onChange = (event: MediaQueryListEvent) => {
+      document.documentElement.dataset.reducedMotion = String(event.matches);
+    };
+    media.addEventListener("change", onChange);
+    return () => media.removeEventListener("change", onChange);
+  }, []);
+
+  useEffect(() => {
     const root = document.documentElement;
     root.dataset.theme = effectiveTheme;
     root.dataset.reducedMotion = String(window.matchMedia("(prefers-reduced-motion: reduce)").matches);

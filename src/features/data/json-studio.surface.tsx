@@ -172,7 +172,7 @@ function JsonTreeNode({
           aria-expanded={open}
           style={{ display: "inline-flex", alignItems: "center", gap: 4, color: "var(--ink)", fontWeight: 600 }}
         >
-          {open ? <ChevronDown size={13} /> : <ChevronRight size={13} />}
+          {open ? <ChevronDown size={13} /> : <ChevronRight className="icon-flip" size={13} />}
           {name !== undefined ? <span>{JSON.stringify(name)}:</span> : <span>$</span>}
         </button>
         <button

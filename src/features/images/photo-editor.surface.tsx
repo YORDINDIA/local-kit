@@ -269,10 +269,10 @@ function PhotoEditorSurface({ input, result, status, progress, error, setInput, 
             <Sparkles size={14} /> Sample
           </button>
           <button type="button" className="btn btn--quiet btn--sm" disabled={histIdx <= 0} onClick={undo} title="Undo (⌘Z)">
-            <Undo2 size={14} /> Undo
+            <Undo2 className="icon-flip" size={14} /> Undo
           </button>
           <button type="button" className="btn btn--quiet btn--sm" disabled={histIdx >= history.length - 1} onClick={redo} title="Redo (⌘⇧Z)">
-            <Redo2 size={14} /> Redo
+            <Redo2 className="icon-flip" size={14} /> Redo
           </button>
           <button type="button" className="btn btn--quiet btn--sm" disabled={!sourceFile} onClick={resetEdits}>
             <RotateCcw size={14} /> Reset

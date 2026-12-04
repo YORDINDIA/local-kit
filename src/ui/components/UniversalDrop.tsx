@@ -125,13 +125,13 @@ export function UniversalDrop() {
                 <button key={tool.id} className="recommend-list__item" onClick={() => { if (handoff) setHandoff({ ...handoff, source: "recommend" }); openTool(tool.id); }}>
                   <Icon size={14} />
                   <span>{tool.name}</span>
-                  <ArrowUpRight size={14} />
+                  <ArrowUpRight className="icon-flip" size={14} />
                 </button>
               );
             })}
           </div>
           {hasInput && (
-            <button className="link btn btn--sm" onClick={() => navigate("/recent")}>{t("drop.seeRecentFiles")} <ArrowUpRight size={13} /></button>
+            <button className="link btn btn--sm" onClick={() => navigate("/recent")}>{t("drop.seeRecentFiles")} <ArrowUpRight className="icon-flip" size={13} /></button>
           )}
         </div>
       </div>

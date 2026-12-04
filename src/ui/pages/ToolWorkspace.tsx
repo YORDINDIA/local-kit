@@ -252,7 +252,7 @@ export function ToolWorkspace({ spec }: { spec: ToolSpec }) {
   return (
     <>
       <section className="tool-hero">
-        <button className="back-link" onClick={() => navigate(`/${spec.category}`)}><ArrowLeft size={15} /> {category?.label ?? t("common.tools")}</button>
+        <button className="back-link" onClick={() => navigate(`/${spec.category}`)}><ArrowLeft className="icon-flip" size={15} /> {category?.label ?? t("common.tools")}</button>
         <div className="tool-hero__row">
           <div>
             <p className="micro" style={{ color: eyebrowColor }}>{category?.label ?? spec.category} / local tool</p>
@@ -293,14 +293,14 @@ export function ToolWorkspace({ spec }: { spec: ToolSpec }) {
                           >
                             <Icon size={14} />
                             <span>{tool.name}</span>
-                            <ArrowUpRight size={13} />
+                            <ArrowUpRight className="icon-flip" size={13} />
                           </button>
                         );
                       })}
                     </div>
                     <div className="related-popover__foot">
                       <button className="link" onClick={() => { setRelatedOpen(false); navigate(`/${spec.category}`); }}>
-                        All {category?.label ?? spec.category} tools <ArrowUpRight size={13} />
+                        All {category?.label ?? spec.category} tools <ArrowUpRight className="icon-flip" size={13} />
                       </button>
                     </div>
                   </div>
@@ -347,12 +347,12 @@ export function ToolWorkspace({ spec }: { spec: ToolSpec }) {
         <section className="section section--tight">
           <div className="section-head">
             <AccentHeading as="h2">{t("tool.related")}</AccentHeading>
-            <button className="link" onClick={() => navigate(`/${spec.category}`)}>All {category?.label ?? spec.category} tools <ArrowUpRight size={13} /></button>
+            <button className="link" onClick={() => navigate(`/${spec.category}`)}>All {category?.label ?? spec.category} tools <ArrowUpRight className="icon-flip" size={13} /></button>
           </div>
           <div className="related-grid">
             {related.map((tool) => (
               <button key={tool.id} className="related-item card card--lift" data-qa="card-lift" onClick={() => openTool(tool.id)}>
-                <strong>{tool.name}</strong><span className="muted">{tool.description}</span><ArrowUpRight size={14} />
+                <strong>{tool.name}</strong><span className="muted">{tool.description}</span><ArrowUpRight className="icon-flip" size={14} />
               </button>
             ))}
           </div>

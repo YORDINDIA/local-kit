@@ -99,7 +99,7 @@ export function CommandPalette() {
                       <strong>{item.label}</strong>
                       {item.subtitle && <small>{item.subtitle}</small>}
                     </span>
-                    {itemIndex === activeIndex ? <CornerDownLeft size={15} /> : <ArrowUpRight size={15} />}
+                    {itemIndex === activeIndex ? <CornerDownLeft className="icon-flip" size={15} /> : <ArrowUpRight className="icon-flip" size={15} />}
                   </button>
                 );
               })}

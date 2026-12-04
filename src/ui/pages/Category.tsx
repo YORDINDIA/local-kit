@@ -44,7 +44,7 @@ export function CategoryPage({ id }: { id: CategoryId }) {
   return (
     <>
       <section className="category-hero card" style={{ "--tint": meta?.tint, "--accent": meta?.accent } as CSSProperties}>
-        <button className="back-link" onClick={() => navigate("/")}><ArrowLeft size={15} /> {t("category.allTools")}</button>
+        <button className="back-link" onClick={() => navigate("/")}><ArrowLeft className="icon-flip" size={15} /> {t("category.allTools")}</button>
         <div className="category-hero__grid">
           <div>
             <p className="micro eyebrow">{t("nav.categories")} / {String((meta?.index ?? 0) + 1).padStart(2, "0")}</p>
@@ -67,7 +67,7 @@ export function CategoryPage({ id }: { id: CategoryId }) {
             icon={<Sparkles size={22} />}
             title={t("category.emptyTitle")}
             detail={t("category.emptyDetail")}
-            action={<button className="btn btn--primary btn--sm" onClick={() => navigate("/images")}>{t("nav.browseAll")} <ArrowRight size={14} /></button>}
+            action={<button className="btn btn--primary btn--sm" onClick={() => navigate("/images")}>{t("nav.browseAll")} <ArrowRight className="icon-flip" size={14} /></button>}
           />
         </section>
       ) : (
@@ -87,7 +87,7 @@ export function CategoryPage({ id }: { id: CategoryId }) {
               <div className="popular-links">
                 {popular.map((tool) => (
                   <button key={tool.id} className="popular-link" onClick={() => openTool(tool.id)}>
-                    <span>{tool.name}</span><ArrowUpRight size={14} />
+                    <span>{tool.name}</span><ArrowUpRight className="icon-flip" size={14} />
                   </button>
                 ))}
               </div>
@@ -148,7 +148,7 @@ function FeaturedCard({ tool, index }: { tool: ToolSpec; index: number }) {
       </span>
       <strong className="tile-title">{tool.name}</strong>
       <span className="muted">{tool.description}</span>
-      <span className="featured-card__foot micro">{t("action.open")} <ArrowUpRight size={12} /></span>
+      <span className="featured-card__foot micro">{t("action.open")} <ArrowUpRight className="icon-flip" size={12} /></span>
     </button>
   );
 }

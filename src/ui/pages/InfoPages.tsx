@@ -39,7 +39,7 @@ export function SavedPage({ kind }: { kind: "favorites" | "recent" }) {
         <AccentHeading as="h1">{title}</AccentHeading>
         <p className="lede">{kind === "favorites" ? "Pinned tools, kept only in this browser." : "The tools you opened recently. Tool names and times are local metadata."}</p>
         <div className="simple-hero__actions">
-          <button className="btn btn--primary" onClick={() => navigate("/")}>{t("nav.browseAll")} <ArrowRight size={15} /></button>
+          <button className="btn btn--primary" onClick={() => navigate("/")}>{t("nav.browseAll")} <ArrowRight className="icon-flip" size={15} /></button>
           {kind === "recent" && recentFiles.length > 0 && <button className="btn btn--quiet" onClick={() => navigate("/settings")}>Manage history <Trash2 size={14} /></button>}
         </div>
       </section>
@@ -57,7 +57,7 @@ export function SavedPage({ kind }: { kind: "favorites" | "recent" }) {
             icon={kind === "favorites" ? <Star size={22} /> : <Keyboard size={22} />}
             title={kind === "favorites" ? "Nothing saved yet" : "No recent tools yet"}
             detail={kind === "favorites" ? "Star a tool and it will appear here." : "Open a tool and it will appear here."}
-            action={<button className="btn btn--primary btn--sm" onClick={() => navigate("/images")}>Find a tool <ArrowUpRight size={13} /></button>}
+            action={<button className="btn btn--primary btn--sm" onClick={() => navigate("/images")}>Find a tool <ArrowUpRight className="icon-flip" size={13} /></button>}
           />
         )}
       </section>
@@ -76,7 +76,7 @@ export function SavedPage({ kind }: { kind: "favorites" | "recent" }) {
                   </span>
                 </span>
                 <button className="btn btn--quiet btn--sm" onClick={() => void reopenFile(record)}>
-                  {t("home.reopen")} <ArrowUpRight size={12} />
+                  {t("home.reopen")} <ArrowUpRight className="icon-flip" size={12} />
                 </button>
                 <button
                   className="icon-btn"
@@ -289,7 +289,7 @@ export function PrivacyPage() {
           <AccentHeading as="h1">{t("pages.privacyTitle")}</AccentHeading>
           <p className="lede">{t("pages.privacyBody")}</p>
           <div className="simple-hero__actions">
-            <button className="btn btn--quiet" onClick={() => navigate("/settings")}>Review local storage <ArrowRight size={15} /></button>
+            <button className="btn btn--quiet" onClick={() => navigate("/settings")}>Review local storage <ArrowRight className="icon-flip" size={15} /></button>
             <span className={`offline-pill${online ? " is-online" : " is-offline"}`} role="status">
               {online ? <Wifi size={14} /> : <WifiOff size={14} />}
               <span>{online ? t("status.online") : t("status.offline")}</span>
@@ -343,7 +343,7 @@ export function PrivacyPage() {
           <li><ShieldCheck size={15} /> Optional recent file names, thumbnails, and file copies only when you enable them in Settings.</li>
           <li><X size={15} /> Never raw file contents by default, secrets or clipboard history.</li>
         </ul>
-        <button className="link" onClick={() => navigate("/settings")}>Erase local data in Settings <ArrowUpRight size={13} /></button>
+        <button className="link" onClick={() => navigate("/settings")}>Erase local data in Settings <ArrowUpRight className="icon-flip" size={13} /></button>
       </section>
     </>
   );
@@ -411,7 +411,7 @@ export function ShortcutsPage() {
         <p className="lede">{t("pages.shortcutsLede")}</p>
       </section>
       <section className="section section--tight"><ShortcutTable /></section>
-      <section className="section section--tight"><button className="btn btn--quiet" onClick={() => navigate("/")}>{t("nav.home")} <ArrowRight size={15} /></button></section>
+      <section className="section section--tight"><button className="btn btn--quiet" onClick={() => navigate("/")}>{t("nav.home")} <ArrowRight className="icon-flip" size={15} /></button></section>
     </>
   );
 }

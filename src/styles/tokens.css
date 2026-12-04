@@ -33,6 +33,12 @@
   --select-bg: #1d1c1a;
   --select-fg: #fcfbf8;
   --select-faint: rgba(252, 251, 248, .84);
+  --focus: #a5360b;
+  --field-line: #7f7a71;
+  --field-line-hover: #625e57;
+  --warning: #b45309;
+  --warning-ink: #92400e;
+  --warning-soft: rgba(180, 83, 9, 0.10);
 
   --shadow-1: 0 1px 1px rgba(60, 48, 30, 0.06), 0 2px 4px rgba(60, 48, 30, 0.06);
   --shadow-2: 0 1px 2px rgba(60, 48, 30, 0.07), 0 12px 24px rgba(60, 48, 30, 0.10);
@@ -60,6 +66,7 @@
   --shell-gap: 16px;
   --dashboard: 1240px;
   --reading: 880px;
+  --dir: 1;
 }
 
 :root[data-theme="dark"] {
@@ -94,6 +101,12 @@
   --select-bg: #eeebe4;
   --select-fg: #1d1c1a;
   --select-faint: rgba(29, 28, 26, .8);
+  --focus: #ff8a5b;
+  --field-line: #827d74;
+  --field-line-hover: #9a958c;
+  --warning: #fbbf24;
+  --warning-ink: #fbbf24;
+  --warning-soft: rgba(251, 191, 36, 0.12);
 
   --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.30);
   --shadow-2: 0 1px 2px rgba(0, 0, 0, 0.34), 0 12px 24px rgba(0, 0, 0, 0.32);
@@ -132,8 +145,35 @@
     --select-bg: #eeebe4;
     --select-fg: #1d1c1a;
     --select-faint: rgba(29, 28, 26, .8);
+    --focus: #ff8a5b;
+    --field-line: #827d74;
+    --field-line-hover: #9a958c;
+    --warning: #fbbf24;
+    --warning-ink: #fbbf24;
+    --warning-soft: rgba(251, 191, 36, 0.12);
     --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.30);
     --shadow-2: 0 1px 2px rgba(0, 0, 0, 0.34), 0 12px 24px rgba(0, 0, 0, 0.32);
     --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.38), 0 14px 28px rgba(0, 0, 0, 0.42);
   }
+}
+
+/* Direction. Mirrored offsets use calc(Npx * var(--dir)). */
+html[dir="rtl"] { --dir: -1; }
+
+/* Locale font stacks. Latin keeps the variable faces. CJK and Arabic use installed system faces. No downloads. */
+:root:lang(zh) {
+  --font-sans: "DM Sans Variable", "DM Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+  --font-display: var(--font-sans);
+}
+:root:lang(ja) {
+  --font-sans: "DM Sans Variable", "DM Sans", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", "Noto Sans CJK JP", system-ui, sans-serif;
+  --font-display: var(--font-sans);
+}
+:root:lang(hi) {
+  --font-sans: "DM Sans Variable", "DM Sans", "Kohinoor Devanagari", "Devanagari Sangam MN", "Nirmala UI", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-display: var(--font-sans);
+}
+:root:lang(ar) {
+  --font-sans: "DM Sans Variable", "DM Sans", "Geeza Pro", "Segoe UI", "Tahoma", "Noto Sans Arabic", system-ui, sans-serif;
+  --font-display: var(--font-sans);
 }

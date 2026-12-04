@@ -47,7 +47,7 @@ export function Home() {
           <p className="lede">{t("home.lede")}</p>
           <div className="hero__actions">
             <button className="btn btn--primary" onClick={() => navigate("/developer")}>
-              {t("home.browseTools", { count: api.TOOLS.length })} <ArrowRight size={16} />
+              {t("home.browseTools", { count: api.TOOLS.length })} <ArrowRight className="icon-flip" size={16} />
             </button>
             <button className="btn btn--quiet" onClick={() => navigate("/favorites")}>
               {t("home.yourTools")} <Star size={15} />
@@ -79,7 +79,7 @@ export function Home() {
         <SectionHead
           title={t("home.pickCategory")}
           detail={t("home.pickCategoryDetail")}
-          action={<button className="link" onClick={() => navigate("/settings")}>{t("home.setDefaults")} <ArrowUpRight size={13} /></button>}
+          action={<button className="link" onClick={() => navigate("/settings")}>{t("home.setDefaults")} <ArrowUpRight className="icon-flip" size={13} /></button>}
         />
         <div className="chip-row">
           {categories.map((category) => (
@@ -95,7 +95,7 @@ export function Home() {
         <SectionHead
           title={t("home.quick")}
           detail={t("home.quickActionsDetail")}
-          action={<span className="swipe-hint micro" aria-hidden="true">Swipe to browse <ArrowRight size={12} /></span>}
+          action={<span className="swipe-hint micro" aria-hidden="true">Swipe to browse <ArrowRight className="icon-flip" size={12} /></span>}
         />
         <div className="quick-grid">
           {quickTools.map((tool, index) => {
@@ -110,7 +110,7 @@ export function Home() {
                 <span className="quick-card__icon"><Icon size={17} /></span>
                 <strong className="tile-title">{tool.name}</strong>
                 <span className="muted">{tool.description}</span>
-                <span className="quick-card__foot micro">{t("action.open")} <ArrowUpRight size={12} /></span>
+                <span className="quick-card__foot micro">{t("action.open")} <ArrowUpRight className="icon-flip" size={12} /></span>
               </button>
             );
           })}
@@ -131,7 +131,7 @@ export function Home() {
                   <span className="micro">{fileExtension(record.name)} · {bytes(record.size)} · {timeAgo(record.openedAt, locale)}{record.blob ? " · Saved copy" : ""}</span>
                 </span>
                 <CategoryBadge id={(registry().findTool(record.toolId)?.category ?? "images") as CategoryId} />
-                <button className="btn btn--quiet btn--sm" onClick={() => void reopenRecentFile(record)}>{t("home.reopen")} <ArrowUpRight size={13} /></button>
+                <button className="btn btn--quiet btn--sm" onClick={() => void reopenRecentFile(record)}>{t("home.reopen")} <ArrowUpRight className="icon-flip" size={13} /></button>
               </div>
             ))}
           </div>
@@ -148,7 +148,7 @@ export function Home() {
         <SectionHead
           title={t("home.yourTools")}
           detail="Favorites stay in this browser. Nothing is synced."
-          action={<button className="link" onClick={() => navigate("/favorites")}>All {t("nav.favorites").toLowerCase()} <ArrowUpRight size={13} /></button>}
+          action={<button className="link" onClick={() => navigate("/favorites")}>All {t("nav.favorites").toLowerCase()} <ArrowUpRight className="icon-flip" size={13} /></button>}
         />
         {favoriteTools.length ? (
           <div className="your-tools card">
@@ -171,7 +171,7 @@ export function Home() {
         <SectionHead
           title={t("home.mostUsed")}
           detail="Sixteen tools people open again and again."
-          action={<button className="link" onClick={() => navigate("/recent")}>{t("nav.recent")} <ArrowUpRight size={13} /></button>}
+          action={<button className="link" onClick={() => navigate("/recent")}>{t("nav.recent")} <ArrowUpRight className="icon-flip" size={13} /></button>}
         />
         <div className="most-used">
           {mostUsed.slice(0, 16).map((tool, index) => (
@@ -179,7 +179,7 @@ export function Home() {
               <span className="micro tnum">{String(index + 1).padStart(2, "0")}</span>
               <strong>{tool.name}</strong>
               <span className="muted">{registry().CATEGORY_META.find((category) => category.id === tool.category)?.label ?? tool.category}</span>
-              <ArrowUpRight size={15} />
+              <ArrowUpRight className="icon-flip" size={15} />
             </button>
           ))}
         </div>
@@ -189,7 +189,7 @@ export function Home() {
         <SectionHead
           title={t("home.browse")}
           detail={`${categories.length} folders, each with its own set of local tools.`}
-          action={<span className="swipe-hint micro" aria-hidden="true">Swipe folders <ArrowRight size={12} /></span>}
+          action={<span className="swipe-hint micro" aria-hidden="true">Swipe folders <ArrowRight className="icon-flip" size={12} /></span>}
         />
         <div className="folder-grid">
           {categories.map((category) => (
@@ -199,7 +199,7 @@ export function Home() {
                 <span className="micro tnum">{String(category.index + 1).padStart(2, "0")} / {categories.length}</span>
                 <strong className="tile-title">{category.label}</strong>
                 <span className="muted">{category.description}</span>
-                <span className="folder-card__foot micro"><span className="tnum">{category.count}</span> {t("common.tools").toLowerCase()} <ArrowRight size={13} /></span>
+                <span className="folder-card__foot micro"><span className="tnum">{category.count}</span> {t("common.tools").toLowerCase()} <ArrowRight className="icon-flip" size={13} /></span>
               </div>
             </button>
           ))}
@@ -221,10 +221,10 @@ export function Home() {
                 </header>
                 <ul>
                   {tools.map((tool) => (
-                    <li key={tool.id}><button onClick={() => openTool(tool.id)}>{tool.name}<ArrowUpRight size={14} /></button></li>
+                    <li key={tool.id}><button onClick={() => openTool(tool.id)}>{tool.name}<ArrowUpRight className="icon-flip" size={14} /></button></li>
                   ))}
                 </ul>
-                <button className="link" onClick={() => navigate(`/${id}`)}>Open folder <ArrowRight size={13} /></button>
+                <button className="link" onClick={() => navigate(`/${id}`)}>Open folder <ArrowRight className="icon-flip" size={13} /></button>
               </article>
             );
           })}
@@ -236,7 +236,7 @@ export function Home() {
           <p className="micro"><LockKeyhole size={13} /> {t("home.privacyBand")}</p>
           <AccentHeading as="h2">{t("pages.privacyTitle")}</AccentHeading>
           <p className="lede">{t("home.privacyBody")}</p>
-          <button className="btn btn--quiet" onClick={() => navigate("/privacy")}>{t("home.privacyLink")} <ArrowUpRight size={15} /></button>
+          <button className="btn btn--quiet" onClick={() => navigate("/privacy")}>{t("home.privacyLink")} <ArrowUpRight className="icon-flip" size={15} /></button>
         </div>
         <div className="privacy-band__marks">
           {["No uploads", "No sign-up", "No tracking", "Optional local history"].map((label) => (
