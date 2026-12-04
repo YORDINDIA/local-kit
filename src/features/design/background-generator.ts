@@ -1,7 +1,7 @@
 import { checkCancelled } from "../images/helpers/canvas";
 import type { ToolImplementation, ToolResult } from "../../core/types";
 import { canvasToBlob, escapeHtml, makeCanvas, parseNumber } from "../images/helpers/canvas";
-import { backgroundCss, noiseSvg, patternCss, linearGradient } from "./helpers/css";
+import { backgroundCss, conicGradient, noiseSvg, patternCss, linearGradient, radialGradient } from "./helpers/css";
 import { renderBackground } from "./helpers/render";
 
 const CSS_MODES = new Set(["css-pattern-generator", "gradient-generator", "css-noise-generator"]);
@@ -20,9 +20,13 @@ const impl: ToolImplementation = async (input, ctx): Promise<ToolResult> => {
       css = patternCss(String(options.pattern ?? "dots"), Array.isArray(options.colors) ? options.colors.map(String) : ["#1d2430", "#f6f3ec"], parseNumber(options.size, 24, 2, 500));
     } else if (mode === "gradient-generator") {
       const colors = Array.isArray(options.colors) ? options.colors.map(String) : ["#ff8a5b", "#3b82f6"];
-      css = String(options.type ?? "linear") === "radial"
-        ? `background: radial-gradient(circle at center, ${colors.join(", ")});`
-        : `background: ${linearGradient(colors, parseNumber(options.angle, 135, 0, 360))};`;
+      const gradientType = String(options.type ?? "linear");
+      const angle = parseNumber(options.angle, 135, 0, 360);
+      css = gradientType === "radial"
+        ? `background: ${radialGradient(colors)};`
+        : gradientType === "conic"
+          ? `background: ${conicGradient(colors, angle)};`
+          : `background: ${linearGradient(colors, angle)};`;
     } else {
       const svg = noiseSvg(options);
       css = `background-image: url("data:image/svg+xml,${encodeURIComponent(svg)}");`;

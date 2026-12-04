@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { UploadCloud } from "lucide-react";
+import { Component, useCallback, useEffect, useMemo, useState, type ErrorInfo, type ReactNode } from "react";
+import { RotateCcw, UploadCloud } from "lucide-react";
 import { DEFAULT_PREFERENCES, type CategoryId, type Preferences, type RecentFileRecord } from "../core/types";
 import { parsePath, navigate as routeNavigate, type Locale, type ParsedLocation } from "../core/routes";
 import { isRTL } from "../core/i18n";
@@ -12,6 +12,44 @@ import { Home } from "./pages/Home";
 import { CategoryPage } from "./pages/Category";
 import { ToolWorkspace } from "./pages/ToolWorkspace";
 import { ContactPage, PrivacyPage, SavedPage, SettingsPage, ShortcutsDialog, ShortcutsPage } from "./pages/InfoPages";
+
+class RouteErrorBoundary extends Component<
+  { children: ReactNode; onGoHome: () => void },
+  { error: Error | null }
+> {
+  state: { error: Error | null } = { error: null };
+
+  static getDerivedStateFromError(error: Error) {
+    return { error };
+  }
+
+  componentDidCatch(error: Error, info: ErrorInfo) {
+    console.error("Route render error:", error, info.componentStack);
+  }
+
+  render() {
+    if (this.state.error) {
+      return (
+        <section className="simple-hero">
+          <div className="card error-boundary">
+            <p className="eyebrow micro">Workspace recovery</p>
+            <h1>This view could not render</h1>
+            <p className="lede">{this.state.error.message || "An unexpected error occurred inside this local surface."}</p>
+            <div className="simple-hero__actions">
+              <button className="btn btn--primary" onClick={() => this.setState({ error: null })}>
+                <RotateCcw size={15} /> Try again
+              </button>
+              <button className="btn btn--quiet" onClick={() => { this.setState({ error: null }); this.props.onGoHome(); }}>
+                Back to home
+              </button>
+            </div>
+          </div>
+        </section>
+      );
+    }
+    return this.props.children;
+  }
+}
 
 export default function App() {
   const [location, setLocation] = useState<ParsedLocation>(() => parsePath(window.location.pathname));
@@ -43,17 +81,18 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    if (!coreReady) return;
     let live = true;
     void Promise.all([storage.prefs(), storage.favorites(), storage.recentTools(), storage.recentFiles()]).then(([loadedPrefs, favs, recent, files]) => {
       if (!live) return;
       setPrefsState({ ...DEFAULT_PREFERENCES, ...loadedPrefs });
       setFavorites(favs);
-      setRecentTools(recent);
+      setRecentTools(recent.slice(0, 12));
       setRecentFiles(files);
       setPrefsReady(true);
     });
     return () => { live = false; };
-  }, [coreTick]);
+  }, [coreReady]);
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-color-scheme: dark)");
@@ -72,8 +111,9 @@ export default function App() {
   }, [effectiveTheme, locale]);
 
   const setPrefs = useCallback((patch: Partial<Preferences>) => {
-    setPrefsState((current) => ({ ...current, ...patch }));
-    void storage.setPrefs(patch).then((saved) => { if (saved) setPrefsState({ ...DEFAULT_PREFERENCES, ...saved }); });
+    void storage.setPrefs(patch).then((saved) => {
+      setPrefsState((current) => ({ ...DEFAULT_PREFERENCES, ...current, ...patch, ...(saved ?? {}) }));
+    });
   }, []);
 
   const toggleTheme = useCallback(() => {
@@ -85,12 +125,11 @@ export default function App() {
   }, []);
 
   const toggleFavorite = useCallback((id: string) => {
-    // Storage writes must stay outside state updaters: StrictMode invokes
-    // updaters twice, which previously added then removed the same favorite.
     const removing = favorites.includes(id);
-    const next = removing ? favorites.filter((entry) => entry !== id) : [id, ...favorites];
-    setFavorites(next);
-    void (removing ? storage.removeFavorite(id) : storage.addFavorite(id)).then((ids) => { if (ids) setFavorites(ids); });
+    void (removing ? storage.removeFavorite(id) : storage.addFavorite(id)).then((ids) => {
+      if (ids) setFavorites(ids);
+      else setFavorites((current) => (removing ? current.filter((entry) => entry !== id) : [id, ...current]));
+    });
   }, [favorites]);
 
   const navigate = useCallback((path: string) => {
@@ -100,7 +139,7 @@ export default function App() {
   }, [locale]);
 
   const openTool = useCallback((id: string) => {
-    setRecentTools((current) => [id, ...current.filter((entry) => entry !== id)].slice(0, 24));
+    setRecentTools((current) => [id, ...current.filter((entry) => entry !== id)].slice(0, 12));
     void storage.pushRecentTool(id);
     navigate(`/tools/${id}`);
   }, [navigate]);
@@ -109,7 +148,15 @@ export default function App() {
 
   useEffect(() => {
     const onToggle = () => toggleTheme();
-    const onPasteEvent = () => window.dispatchEvent(new Event("lk:paste-now"));
+    const onPasteEvent = () => {
+      const ev = new CustomEvent("lk:paste-now", { cancelable: true });
+      const unhandled = window.dispatchEvent(ev);
+      if (unhandled && navigator.clipboard?.readText) {
+        void navigator.clipboard.readText().then((pasted) => {
+          if (pasted) setHandoff({ text: pasted, source: "paste", at: Date.now() });
+        }).catch(() => undefined);
+      }
+    };
     window.addEventListener("lk:toggle-theme", onToggle);
     window.addEventListener("lk:paste", onPasteEvent);
     return () => {
@@ -122,7 +169,15 @@ export default function App() {
     onSearch: () => setPaletteOpen((open) => !open),
     onFocusSearch: () => setPaletteOpen(true),
     onOpen: () => window.dispatchEvent(new Event("lk:open-file")),
-    onPaste: () => window.dispatchEvent(new Event("lk:paste-now")),
+    onPaste: () => {
+      const ev = new CustomEvent("lk:paste-now", { cancelable: true });
+      const unhandled = window.dispatchEvent(ev);
+      if (unhandled && navigator.clipboard?.readText) {
+        void navigator.clipboard.readText().then((pasted) => {
+          if (pasted) setHandoff({ text: pasted, source: "paste", at: Date.now() });
+        }).catch(() => undefined);
+      }
+    },
     onShortcuts: () => setShortcutsOpen((open) => !open),
     onHome: () => navigate("/"),
     onEscape: () => { setPaletteOpen(false); setShortcutsOpen(false); setDrawerOpen(false); },
@@ -167,7 +222,7 @@ export default function App() {
     };
   }, [location.route.kind, navigate, refreshRecentFiles]);
 
-  const t = useCallback((key: string) => translate(key, locale), [locale]);
+  const t = useCallback((key: string, vars?: Record<string, string | number>) => translate(key, locale, vars), [locale]);
   const context = useMemo(() => ({
     location, locale, prefs, effectiveTheme, favorites, recentTools, recentFiles,
     paletteOpen, shortcutsOpen, handoff, navigate, openTool, openCategory, setPrefs,
@@ -177,9 +232,6 @@ export default function App() {
     paletteOpen, shortcutsOpen, handoff, navigate, openTool, openCategory, setPrefs,
     toggleFavorite, toggleTheme, refreshRecentFiles, t]);
 
-  // Do not accept input before the real IndexedDB-backed modules are loaded.
-  // Otherwise a favorite saved in the in-memory fallback is lost on the next
-  // reload when core state replaces the fallback state.
   if (!coreReady || !prefsReady) {
     return (
       <div className="app-boot" role="status">
@@ -190,6 +242,7 @@ export default function App() {
   }
 
   const content = renderRoute(location, { openTool, openCategory, navigate, locale, favorites, coreTick });
+  const routeKey = `${location.locale}:${location.route.kind}:${"id" in location.route ? location.route.id : "home"}`;
 
   return (
     <AppContext.Provider value={context}>
@@ -197,7 +250,11 @@ export default function App() {
         <Rail />
         <main className="main-content" id="main">
           <TopBar onOpenDrawer={() => setDrawerOpen(true)} />
-          <div className="content-wrap">{content}</div>
+          <div className="content-wrap">
+            <RouteErrorBoundary key={routeKey} onGoHome={() => navigate("/")}>
+              {content}
+            </RouteErrorBoundary>
+          </div>
         </main>
         <MobileBar onOpenDrawer={() => setDrawerOpen(true)} />
         <Drawer open={drawerOpen} onClose={() => setDrawerOpen(false)} />

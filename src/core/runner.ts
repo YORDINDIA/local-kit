@@ -3,8 +3,10 @@
 
 import type { ToolImplementation, ToolResult, ToolRunContext, ToolRunInput, ToolSpec } from "./types";
 import { IMPL_LOADERS, MAIN_THREAD_IMPLS } from "./impl-manifest.generated";
+import { runInWorker, supportsWorkerExecution } from "./worker/client";
 
 const cache = new Map<string, ToolImplementation>();
+const mainThreadSet = new Set<string>(MAIN_THREAD_IMPLS);
 
 export async function loadImplementation(id: string): Promise<ToolImplementation> {
   const loader = (IMPL_LOADERS as Record<string, () => Promise<{ default: ToolImplementation }>>)[id];
@@ -18,7 +20,11 @@ export async function loadImplementation(id: string): Promise<ToolImplementation
 }
 
 export function usesMainThread(id: string): boolean {
-  return (MAIN_THREAD_IMPLS as readonly string[]).includes(id);
+  return mainThreadSet.has(id);
+}
+
+export function isWorkerSafe(id: string): boolean {
+  return !mainThreadSet.has(id);
 }
 
 export function mergedOptions(spec: ToolSpec, input: ToolRunInput): Record<string, unknown> {
@@ -31,7 +37,11 @@ export async function runTool(
   context?: Partial<ToolRunContext>,
 ): Promise<ToolResult> {
   const signal = context?.signal ?? new AbortController().signal;
+  const options = mergedOptions(spec, input);
+  if (isWorkerSafe(spec.impl) && supportsWorkerExecution()) {
+    return runInWorker(spec.impl, { ...input, options }, spec, context?.onProgress, signal);
+  }
   const ctx: ToolRunContext = { signal, onProgress: context?.onProgress };
   const impl = await loadImplementation(spec.impl);
-  return impl({ ...input, options: mergedOptions(spec, input) }, ctx);
+  return impl({ ...input, options }, ctx);
 }

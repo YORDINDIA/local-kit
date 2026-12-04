@@ -112,7 +112,7 @@ Distinct impl ids: 117. Tools: 546.
 | `pixelate-image` | images-design | image-pixelate `{"scope":"selection"}`, pixel-art-maker `{"scope":"full"}` |
 | `placeholder-image` | images-design | **placeholder-image** |
 | `px-to-rem` | images-design | clamp-generator `{"mode":"clamp-generator"}`, **px-to-rem**, viewport-calculator `{"mode":"viewport-calculator"}`, grid-calculator `{"mode":"grid-calculator"}`, golden-ratio `{"mode":"golden-ratio"}`, number-base-converter `{"mode":"number-base-converter"}`, aspect-ratio `{"mode":"aspect-ratio"}`, dpi-calculator `{"mode":"dpi-calculator"}`, resolution-calculator `{"mode":"resolution-calculator"}` |
-| `qr-generator` | media-utils-business-social | **qr-generator**, wifi-qr `{"kind":"wifi"}`, vcard-qr `{"kind":"vcard"}`, qr-scanner `{"kind":"scan"}` |
+| `qr-generator` | media-utils-business-social | **qr-generator**, wifi-qr `{"kind":"wifi-qr"}`, vcard-qr `{"kind":"vcard-qr"}`, qr-scanner `{"kind":"qr-scanner"}` |
 | `random-number` | media-utils-business-social | **random-number**, random-color `{"mode":"random-color"}`, random-name `{"mode":"random-name"}`, random-picker `{"mode":"random-picker"}`, dice-roller `{"mode":"dice-roller"}` |
 | `regex-tester` | text-data-dev | **regex-tester**, regex-library `{"mode":"regex-library"}`, regex-escape `{"mode":"regex-escape"}`, regex-splitter `{"mode":"regex-splitter"}`, regex-match-extractor `{"mode":"regex-match-extractor"}` |
 | `remove-background` | images-design | **remove-background**, remove-white-background `{"mode":"white"}`, signature-extractor `{"mode":"signature"}`, green-screen-remover `{"mode":"green"}` |
@@ -136,7 +136,7 @@ Distinct impl ids: 117. Tools: 546.
 | `timezone-converter` | text-data-dev | **timezone-converter** |
 | `tone-generator` | media-utils-business-social | **tone-generator**, noise-generator `{"mode":"noise-generator"}`, metronome `{"mode":"metronome"}`, frequency-sweep `{"mode":"frequency-sweep"}`, binaural-beats `{"mode":"binaural-beats"}`, dtmf-generator `{"mode":"dtmf-generator"}` |
 | `totp-generator` | pdf-files-security | **totp-generator** |
-| `unit-converter` | media-utils-business-social | **unit-converter**, length-converter `{"kind":"length"}`, weight-converter `{"kind":"weight"}`, temperature-converter `{"kind":"temperature"}`, speed-converter `{"kind":"speed"}`, area-converter `{"kind":"area"}`, volume-converter `{"kind":"volume"}`, bytes-converter `{"kind":"bytes"}` |
+| `unit-converter` | media-utils-business-social | **unit-converter**, length-converter `{"kind":"length-converter"}`, weight-converter `{"kind":"weight-converter"}`, temperature-converter `{"kind":"temperature-converter"}`, speed-converter `{"kind":"speed-converter"}`, area-converter `{"kind":"area-converter"}`, volume-converter `{"kind":"volume-converter"}`, bytes-converter `{"kind":"bytes-converter"}` |
 | `url-parser` | text-data-dev | url-cleaner `{"mode":"url-cleaner"}`, url-encoder `{"mode":"url-encoder"}`, url-decoder `{"mode":"url-decoder"}`, **url-parser**, utm-cleaner `{"mode":"utm-cleaner"}`, query-string-builder `{"mode":"query-string-builder"}`, query-string-parser `{"mode":"query-string-parser"}`, utm-builder `{"mode":"utm-builder"}` |
 | `user-agent` | text-data-dev | **user-agent**, browser-info `{"mode":"browser-info"}`, keyboard-tester `{"mode":"keyboard-tester"}` |
 | `uuid-generator` | pdf-files-security | **uuid-generator**, nanoid-generator `{"kind":"nanoid"}` |
@@ -440,13 +440,13 @@ Distinct impl ids: 117. Tools: 546.
 - `folder-inspector` → `file-inspector` (pdf-files-security); preset {"mode":"folder-inspector"}
 - `zip-browser` → `zip-tool` (pdf-files-security); preset {"tab":"browse"}
 - `decrypt-file` → `encrypt-file` (pdf-files-security); preset {"mode":"decrypt"}
-- `length-converter` → `unit-converter` (media-utils-business-social); preset {"kind":"length"}
-- `weight-converter` → `unit-converter` (media-utils-business-social); preset {"kind":"weight"}
-- `temperature-converter` → `unit-converter` (media-utils-business-social); preset {"kind":"temperature"}
-- `speed-converter` → `unit-converter` (media-utils-business-social); preset {"kind":"speed"}
-- `area-converter` → `unit-converter` (media-utils-business-social); preset {"kind":"area"}
-- `volume-converter` → `unit-converter` (media-utils-business-social); preset {"kind":"volume"}
-- `bytes-converter` → `unit-converter` (media-utils-business-social); preset {"kind":"bytes"}
+- `length-converter` → `unit-converter` (media-utils-business-social); preset {"kind":"length-converter"}
+- `weight-converter` → `unit-converter` (media-utils-business-social); preset {"kind":"weight-converter"}
+- `temperature-converter` → `unit-converter` (media-utils-business-social); preset {"kind":"temperature-converter"}
+- `speed-converter` → `unit-converter` (media-utils-business-social); preset {"kind":"speed-converter"}
+- `area-converter` → `unit-converter` (media-utils-business-social); preset {"kind":"area-converter"}
+- `volume-converter` → `unit-converter` (media-utils-business-social); preset {"kind":"volume-converter"}
+- `bytes-converter` → `unit-converter` (media-utils-business-social); preset {"kind":"bytes-converter"}
 - `percentage-calculator` → `compound-interest` (media-utils-business-social); preset {"mode":"percentage-calculator"}
 - `percentage-change` → `compound-interest` (media-utils-business-social); preset {"mode":"percentage-change"}
 - `ratio-calculator` → `compound-interest` (media-utils-business-social); preset {"mode":"ratio-calculator"}
@@ -478,9 +478,9 @@ Distinct impl ids: 117. Tools: 546.
 - `proportion-calculator` → `compound-interest` (media-utils-business-social); preset {"mode":"proportion-calculator"}
 - `mortgage-calculator` → `compound-interest` (media-utils-business-social); preset {"mode":"mortgage-calculator"}
 - `world-clock` → `time-calculator` (media-utils-business-social); preset {"mode":"world-clock"}
-- `wifi-qr` → `qr-generator` (media-utils-business-social); preset {"kind":"wifi"}
-- `vcard-qr` → `qr-generator` (media-utils-business-social); preset {"kind":"vcard"}
-- `qr-scanner` → `qr-generator` (media-utils-business-social); preset {"kind":"scan"}
+- `wifi-qr` → `qr-generator` (media-utils-business-social); preset {"kind":"wifi-qr"}
+- `vcard-qr` → `qr-generator` (media-utils-business-social); preset {"kind":"vcard-qr"}
+- `qr-scanner` → `qr-generator` (media-utils-business-social); preset {"kind":"qr-scanner"}
 - `ean-barcode` → `barcode-generator` (media-utils-business-social); preset {"format":"ean13"}
 - `upc-barcode` → `barcode-generator` (media-utils-business-social); preset {"format":"upca"}
 - `week-number` → `time-calculator` (media-utils-business-social); preset {"mode":"week-number"}

@@ -1,50 +1,431 @@
-import { useEffect, useMemo, useState } from "react";
-import type { FeatureSurfaceProps } from "../../core/ui-contract";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Check, Copy, Download, FileImage, RotateCcw, Sparkles, Square, Upload, X } from "lucide-react";
+import type { FeatureSurface, FeatureSurfaceProps } from "../../core/ui-contract";
 
-/** Live quality preview: the slider feeds the real encoder on each run. */
-export default function ImageCompressSurface({ input, result, status, setInput, run }: FeatureSurfaceProps) {
-  const [quality, setQuality] = useState(0.82);
-  const [format, setFormat] = useState("jpeg");
-  const preview = useMemo(() => {
+interface ImageDims {
+  width: number;
+  height: number;
+}
+
+function formatBytes(value: number): string {
+  if (!Number.isFinite(value) || value <= 0) return "0 B";
+  const units = ["B", "KB", "MB", "GB"];
+  let size = value;
+  let idx = 0;
+  while (size >= 1024 && idx < units.length - 1) {
+    size /= 1024;
+    idx += 1;
+  }
+  return `${size >= 100 || idx === 0 ? Math.round(size) : size.toFixed(1)} ${units[idx]}`;
+}
+
+async function readImageDims(blob: Blob): Promise<ImageDims | null> {
+  try {
+    if (typeof createImageBitmap === "function") {
+      const bmp = await createImageBitmap(blob);
+      const dims = { width: bmp.width, height: bmp.height };
+      bmp.close();
+      return dims;
+    }
+  } catch {
+    /* fallback to Image */
+  }
+  return new Promise((resolve) => {
+    const url = URL.createObjectURL(blob);
+    const img = new Image();
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      resolve({ width: img.naturalWidth, height: img.naturalHeight });
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      resolve(null);
+    };
+    img.src = url;
+  });
+}
+
+async function createSampleImage(): Promise<File> {
+  const canvas = document.createElement("canvas");
+  canvas.width = 960;
+  canvas.height = 640;
+  const ctx = canvas.getContext("2d");
+  if (ctx) {
+    const grad = ctx.createLinearGradient(0, 0, 960, 640);
+    grad.addColorStop(0, "#ff7a45");
+    grad.addColorStop(0.55, "#2e8f96");
+    grad.addColorStop(1, "#1d1c1a");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 960, 640);
+    ctx.fillStyle = "rgba(255,255,255,0.16)";
+    ctx.beginPath();
+    ctx.arc(280, 260, 170, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#fcfbf8";
+    ctx.font = "700 44px system-ui, sans-serif";
+    ctx.fillText("local.kit sample", 64, 540);
+  }
+  const blob = await new Promise<Blob>((resolve, reject) => {
+    canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("Could not create sample image."))), "image/png");
+  });
+  return new File([blob], "sample-photo.png", { type: "image/png" });
+}
+
+function resolveInitialFormat(spec: FeatureSurfaceProps["spec"], options: Record<string, unknown> | undefined): string {
+  const raw = String(options?.format ?? spec.preset?.format ?? "jpeg").toLowerCase();
+  if (raw === "same" || !["jpeg", "webp", "png", "avif"].includes(raw)) {
+    return spec.id === "image-optimizer" ? "webp" : "jpeg";
+  }
+  return raw;
+}
+
+function resolveQualityPct(options: Record<string, unknown> | undefined): number {
+  const raw = Number(options?.quality);
+  if (!Number.isFinite(raw) || raw <= 0) return 80;
+  return raw <= 1 ? Math.round(raw * 100) : Math.min(100, Math.max(1, Math.round(raw)));
+}
+
+function ImageCompressSurface({ spec, input, result, status, progress, error, setInput, run, cancel, download, copy }: FeatureSurfaceProps) {
+  const fileRef = useRef<HTMLInputElement>(null);
+  const isBatch = spec.multiple || spec.id === "batch-compress" || Boolean(spec.preset?.batch);
+  const [qualityPct, setQualityPct] = useState<number>(() => resolveQualityPct(input.options));
+  const [format, setFormat] = useState<string>(() => resolveInitialFormat(spec, input.options));
+  const [sourceDims, setSourceDims] = useState<Record<string, ImageDims>>({});
+  const [outputDims, setOutputDims] = useState<ImageDims | null>(null);
+  const [copied, setCopied] = useState(false);
+
+  const files = input.files ?? [];
+
+  // Normalize quality scale (1..100 UI -> 0.01..1.00 encoder) and default format on mount / spec change.
+  useEffect(() => {
+    const pct = resolveQualityPct(input.options);
+    const fmt = resolveInitialFormat(spec, input.options);
+    setQualityPct(pct);
+    setFormat(fmt);
+    const currentQ = Number(input.options?.quality);
+    const currentFmt = String(input.options?.format ?? "");
+    if (currentQ !== Number((pct / 100).toFixed(2)) || currentFmt !== fmt) {
+      setInput({
+        options: {
+          ...(input.options ?? {}),
+          quality: Number((pct / 100).toFixed(2)),
+          format: fmt,
+          batch: isBatch || undefined,
+        },
+      });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [spec.id]);
+
+  useEffect(() => {
+    let active = true;
+    if (!files.length) {
+      setSourceDims({});
+      return;
+    }
+    void Promise.all(files.slice(0, 12).map(async (f) => [f.name + f.size, await readImageDims(f)] as const)).then((entries) => {
+      if (!active) return;
+      const next: Record<string, ImageDims> = {};
+      for (const [k, v] of entries) if (v) next[k] = v;
+      setSourceDims(next);
+    });
+    return () => { active = false; };
+  }, [files]);
+
+  const previewUrl = useMemo(() => {
+    const outBlob = result?.files?.[0]?.blob;
     const data = result?.preview?.data;
-    return data instanceof Blob ? URL.createObjectURL(data) : "";
+    const blob = data instanceof Blob ? data : outBlob && outBlob.type.startsWith("image/") ? outBlob : null;
+    return blob ? URL.createObjectURL(blob) : "";
   }, [result]);
 
-  useEffect(() => () => { if (preview) URL.revokeObjectURL(preview); }, [preview]);
+  useEffect(() => () => { if (previewUrl) URL.revokeObjectURL(previewUrl); }, [previewUrl]);
 
-  const update = (nextQuality: number, nextFormat: string) => {
-    setQuality(nextQuality);
+  useEffect(() => {
+    let active = true;
+    const outBlob = result?.files?.[0]?.blob;
+    if (!outBlob || !outBlob.type.startsWith("image/")) {
+      setOutputDims(null);
+      return;
+    }
+    void readImageDims(outBlob).then((dims) => {
+      if (active) setOutputDims(dims);
+    });
+    return () => { active = false; };
+  }, [result]);
+
+  const updateControls = useCallback((nextPct: number, nextFormat: string) => {
+    const clamped = Math.max(1, Math.min(100, Math.round(nextPct)));
+    setQualityPct(clamped);
     setFormat(nextFormat);
-    setInput({ options: { ...(input.options ?? {}), quality: nextQuality, format: nextFormat } });
+    setInput({
+      options: {
+        ...(input.options ?? {}),
+        quality: Number((clamped / 100).toFixed(2)),
+        format: nextFormat,
+        batch: isBatch || undefined,
+      },
+    });
+  }, [input.options, isBatch, setInput]);
+
+  const addFiles = (incoming: File[]) => {
+    const imageFiles = incoming.filter((f) => f.type.startsWith("image/") || /\.(png|jpe?g|webp|avif|gif|bmp|svg)$/i.test(f.name));
+    if (!imageFiles.length) return;
+    const nextFiles = isBatch ? [...files, ...imageFiles] : [imageFiles[0]];
+    setInput({ files: nextFiles });
+    // If format was still default and single image is PNG/WebP, keep user choice; don't surprise them.
   };
 
-  const original = input.files?.[0]?.size ?? 0;
-  const compressed = result?.files?.[0]?.blob.size ?? 0;
-  const saved = original && compressed ? Math.round((1 - compressed / original) * 100) : 0;
+  const loadSample = async () => {
+    const sample = await createSampleImage();
+    setInput({ files: [sample] });
+  };
+
+  const resetAll = () => {
+    setInput({ files: [] });
+    updateControls(spec.id === "image-optimizer" ? 82 : 80, spec.id === "image-optimizer" ? "webp" : "jpeg");
+  };
+
+  const totalOriginalBytes = files.reduce((sum, f) => sum + f.size, 0);
+  const outputFile = result?.files?.[0];
+  const outputBytes = outputFile?.blob.size ?? 0;
+  const savedPct = totalOriginalBytes > 0 && outputBytes > 0 ? Math.round((1 - outputBytes / totalOriginalBytes) * 100) : 0;
+  const firstDims = files[0] ? sourceDims[files[0].name + files[0].size] : undefined;
+
+  const summaryText = outputFile
+    ? `${outputFile.name}: ${formatBytes(totalOriginalBytes)} -> ${formatBytes(outputBytes)} (${savedPct >= 0 ? `${savedPct}% smaller` : `${Math.abs(savedPct)}% larger`})${outputDims ? ` · ${outputDims.width}×${outputDims.height}` : ""}`
+    : "";
+
+  const handleCopy = () => {
+    if (!summaryText) return;
+    copy(summaryText);
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 1600);
+  };
 
   return (
-    <section className="feature-surface image-compress" aria-label="Compression preview">
-      <div className="feature-surface__controls">
-        <label>Quality
-          <input type="range" min={0.05} max={1} step={0.01} value={quality}
-            onChange={(event) => update(Number(event.target.value), format)} />
-          <output>{Math.round(quality * 100)}%</output>
-        </label>
-        <label>Format
-          <select value={format} onChange={(event) => update(quality, event.target.value)}>
-            <option value="jpeg">JPEG</option>
-            <option value="webp">WebP</option>
-            <option value="png">PNG</option>
-            <option value="avif">AVIF</option>
-          </select>
-        </label>
-        <button type="button" className="btn" disabled={status === "running" || !input.files?.length} onClick={run}>Preview</button>
-      </div>
-      <div className="feature-surface__stage">
-        {preview ? <img src={preview} alt="Compressed preview" /> : <p>Drop an image to see a live quality preview.</p>}
-        {compressed > 0 && <p className="micro">{original} B → {compressed} B ({saved}% smaller)</p>}
-        {format === "avif" && <p className="micro">AVIF export depends on browser canvas support; an honest error appears if unsupported.</p>}
+    <section className="feature-surface image-compress" aria-label="Image compression studio">
+      <div className="generic-surface">
+        <div className="pane pane--input">
+          <input
+            ref={fileRef}
+            type="file"
+            accept="image/*"
+            multiple={isBatch}
+            className="sr-only"
+            aria-label="Choose image files"
+            onChange={(e) => {
+              addFiles(Array.from(e.target.files ?? []));
+              e.target.value = "";
+            }}
+          />
+
+          <div className="pane__head">
+            <div>
+              <span className="micro">Compression</span>
+              <strong>{isBatch ? "Batch image optimizer" : spec.name}</strong>
+            </div>
+            <span className="chip tnum">{qualityPct}% · {format.toUpperCase()}</span>
+          </div>
+
+          <div
+            className="dropzone card"
+            onDragOver={(e) => e.preventDefault()}
+            onDrop={(e) => {
+              e.preventDefault();
+              addFiles(Array.from(e.dataTransfer.files));
+            }}
+          >
+            <Upload size={22} />
+            <strong>
+              {files.length
+                ? `${files.length} image${files.length === 1 ? "" : "s"} ready (${formatBytes(totalOriginalBytes)})`
+                : isBatch ? "Drop images or a folder of photos" : "Drop an image to compress"}
+            </strong>
+            <span className="muted">PNG, JPEG, WebP, or AVIF. Processed locally in your browser.</span>
+            <div className="dropzone__actions">
+              <button type="button" className="btn btn--quiet btn--sm" onClick={() => fileRef.current?.click()}>
+                <FileImage size={14} /> Choose {isBatch ? "images" : "image"}
+              </button>
+              <button type="button" className="btn btn--quiet btn--sm" onClick={() => void loadSample()}>
+                <Sparkles size={14} /> Sample
+              </button>
+              {files.length > 0 && (
+                <button type="button" className="btn btn--quiet btn--sm" onClick={resetAll}>
+                  <X size={14} /> Clear
+                </button>
+              )}
+            </div>
+            {files.length > 0 && (
+              <ul className="file-list">
+                {files.slice(0, 6).map((f, i) => {
+                  const d = sourceDims[f.name + f.size];
+                  return (
+                    <li key={`${f.name}-${i}`}>
+                      <span className="file-list__ext micro">{f.type.split("/")[1]?.toUpperCase() || "IMG"}</span>
+                      <span>{f.name}</span>
+                      <span className="muted tnum">
+                        {d ? `${d.width}×${d.height} · ` : ""}{formatBytes(f.size)}
+                      </span>
+                    </li>
+                  );
+                })}
+                {files.length > 6 && <li className="muted">+{files.length - 6} more images</li>}
+              </ul>
+            )}
+          </div>
+
+          <div style={{ display: "grid", gap: 12, marginTop: 14 }}>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 140px", gap: 12, alignItems: "end" }}>
+              <label className="option-field">
+                <span className="option-label" style={{ display: "flex", justifyContent: "space-between" }}>
+                  <span>Quality</span>
+                  <span className="micro tnum">{qualityPct}%</span>
+                </span>
+                <input
+                  type="range"
+                  min={1}
+                  max={100}
+                  step={1}
+                  value={qualityPct}
+                  disabled={format === "png"}
+                  onChange={(e) => updateControls(Number(e.target.value), format)}
+                />
+              </label>
+
+              <label className="option-field">
+                <span className="option-label">Format</span>
+                <select className="field" value={format} onChange={(e) => updateControls(qualityPct, e.target.value)}>
+                  <option value="jpeg">JPEG</option>
+                  <option value="webp">WebP</option>
+                  <option value="png">PNG (lossless)</option>
+                  <option value="avif">AVIF</option>
+                </select>
+              </label>
+            </div>
+
+            {format === "png" && (
+              <p className="micro">PNG is lossless — switch to WebP or JPEG for quality-based size reduction.</p>
+            )}
+            {format === "avif" && (
+              <p className="micro">AVIF export uses native browser canvas support; falls back or errors honestly if unsupported.</p>
+            )}
+          </div>
+
+          <div className="pane__actions">
+            {status === "running" ? (
+              <button type="button" className="btn btn--quiet" onClick={cancel}>
+                <Square size={14} /> Cancel
+              </button>
+            ) : (
+              <button type="button" className="btn btn--primary" disabled={!files.length} onClick={run}>
+                Compress
+              </button>
+            )}
+            <button type="button" className="btn btn--quiet btn--sm" onClick={resetAll} title="Reset options and files">
+              <RotateCcw size={14} /> Reset
+            </button>
+          </div>
+
+          {status === "running" && (
+            <div className="workspace-progress">
+              <div className="progress-track">
+                <div className="progress-fill" style={{ width: `${Math.max(5, progress)}%` }} />
+              </div>
+              <span className="micro tnum">{Math.round(progress)}% compressing</span>
+            </div>
+          )}
+        </div>
+
+        <div className="pane pane--output" aria-live="polite">
+          <div className="pane__head">
+            <div>
+              <span className="micro">Output</span>
+              <strong>{outputFile ? (isBatch || files.length > 1 ? "Archive ready" : "Compressed image") : "Waiting to compress"}</strong>
+            </div>
+            {outputFile && (
+              <span className="chip tnum" style={{ color: savedPct > 0 ? "var(--success-ink)" : undefined }}>
+                {savedPct >= 0 ? `${savedPct}% smaller` : `${Math.abs(savedPct)}% larger`}
+              </span>
+            )}
+          </div>
+
+          {error ? (
+            <div className="output-error card">
+              <strong>Compression stopped</strong>
+              <p className="muted">{error}</p>
+              <button type="button" className="btn btn--quiet btn--sm" onClick={run}>Try again</button>
+            </div>
+          ) : result ? (
+            <>
+              <div className="output-actions">
+                <button type="button" className="btn btn--quiet btn--sm" onClick={handleCopy}>
+                  {copied ? <Check size={14} /> : <Copy size={14} />} {copied ? "Copied" : "Copy stats"}
+                </button>
+                {(result.files ?? []).map((f, idx) => (
+                  <button key={f.name} type="button" className="btn btn--primary btn--sm" onClick={() => download(idx)}>
+                    <Download size={14} /> Download {f.name}
+                  </button>
+                ))}
+              </div>
+
+              {result.notice && <p className="output-notice">{result.notice}</p>}
+
+              {previewUrl ? (
+                <div className="preview preview--image">
+                  <img src={previewUrl} alt="Compressed result" />
+                </div>
+              ) : (
+                <div className="preview preview--mixed">
+                  {(result.files ?? []).map((f, idx) => (
+                    <div key={f.name} className="preview-file">
+                      <span className="micro">ZIP</span>
+                      <span>{f.name}</span>
+                      <span className="muted tnum" style={{ marginLeft: "auto" }}>{formatBytes(f.blob.size)}</span>
+                      <button type="button" className="btn btn--quiet btn--sm" onClick={() => download(idx)}>
+                        <Download size={13} /> Save
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              <dl className="metadata-grid">
+                <div>
+                  <dt className="micro">Original size</dt>
+                  <dd className="tnum">{formatBytes(totalOriginalBytes)}</dd>
+                </div>
+                <div>
+                  <dt className="micro">Compressed size</dt>
+                  <dd className="tnum">{formatBytes(outputBytes)}</dd>
+                </div>
+                {(firstDims || outputDims) && (
+                  <div>
+                    <dt className="micro">Dimensions</dt>
+                    <dd className="tnum">
+                      {firstDims ? `${firstDims.width}×${firstDims.height}` : "—"}
+                      {outputDims ? ` → ${outputDims.width}×${outputDims.height}` : ""}
+                    </dd>
+                  </div>
+                )}
+                <div>
+                  <dt className="micro">Settings</dt>
+                  <dd className="tnum">{format.toUpperCase()} · {qualityPct}%</dd>
+                </div>
+              </dl>
+            </>
+          ) : (
+            <div className="pane__placeholder">
+              <span className="empty-glyph"><FileImage size={20} /></span>
+              <strong>Ready to compress</strong>
+              <p className="muted">Drop or pick an image, set quality (1–100%) and format, then click Compress.</p>
+            </div>
+          )}
+        </div>
       </div>
     </section>
   );
 }
+
+(ImageCompressSurface as FeatureSurface).managesOptions = true;
+export default ImageCompressSurface;

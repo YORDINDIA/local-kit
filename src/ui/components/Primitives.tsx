@@ -5,6 +5,7 @@ import { asset } from "../../core/routes";
 import { useApp } from "../lib/context";
 import { count } from "../lib/format";
 import { registry } from "../lib/bridge";
+import { categoryVisual } from "../lib/categoryMeta";
 
 /** One italic accent word per heading. The last word is the accent. */
 export function AccentHeading({ children, as: Tag = "h2", className = "" }: {
@@ -38,18 +39,25 @@ export function StatusPulse({ once = false, label }: { once?: boolean; label?: s
   return <span className={`pulse-dot${once ? " pulse-dot--once" : ""}`} role="img" aria-label={label ?? "Local status"} />;
 }
 
-export function CoverArt({ category, label, className = "" }: { category: CategoryId; label: string; className?: string }) {
+export function CoverArt({ category, label, className = "", pinned = false }: {
+  category: CategoryId;
+  label: string;
+  className?: string;
+  pinned?: boolean;
+}) {
   return (
-    <div className={`folder ${className}`} aria-hidden="true">
+    <div className={`folder${pinned ? " is-pinned" : ""} ${className}`.trim()} aria-hidden="true">
       <span className="folder__tab" />
       <div className="folder__face">
-        <img
-          src={asset(`/art/cover-${category}.webp`)}
-          alt=""
-          loading="lazy"
-          decoding="async"
-          onError={(event) => { event.currentTarget.style.visibility = "hidden"; }}
-        />
+        <div className="folder__plate">
+          <img
+            src={asset(`/art/cover-${category}.webp`)}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            onError={(event) => { event.currentTarget.style.visibility = "hidden"; }}
+          />
+        </div>
         <span className="folder__grain" />
         <span className="folder__caption cover-label">{label}</span>
       </div>
@@ -60,9 +68,12 @@ export function CoverArt({ category, label, className = "" }: { category: Catego
 export function CategoryBadge({ id, label }: { id: CategoryId; label?: string }) {
   const categories = useCategories();
   const meta = categories.find((category) => category.id === id);
+  const visual = categoryVisual(id);
+  const tint = meta?.tint ?? visual.tint;
+  const accent = visual.accent;
   return (
-    <span className="category-badge" style={{ background: meta?.tint, color: meta?.accent }}>
-      <span className="category-badge__dot" style={{ background: meta?.accent }} />
+    <span className="category-badge" style={{ background: tint, color: accent }}>
+      <span className="category-badge__dot" style={{ background: accent }} />
       {label ?? meta?.label ?? id}
     </span>
   );
@@ -83,25 +94,31 @@ export function kindLabel(kind: ToolSpec["input"]): string {
   }
 }
 
-export function ToolRow({ tool, index, showStar = true, showCategory = false }: {
+export function ToolRow({ tool, index, showStar = true, showCategory = false, pinned = false }: {
   tool: ToolSpec;
   index?: number;
   showStar?: boolean;
   showCategory?: boolean;
+  pinned?: boolean;
 }) {
   const { favorites, toggleFavorite, openTool } = useApp();
   const favorite = favorites.includes(tool.id);
   const categories = useCategories();
   const category = categories.find((item) => item.id === tool.category);
+  const visual = categoryVisual(tool.category);
   return (
-    <div className="tool-row card--lift">
+    <div className={`tool-row st-li${pinned ? " is-pinned" : ""}`}>
       {index !== undefined && <span className="tool-row__index tnum">{String(index + 1).padStart(2, "0")}</span>}
       <button className="tool-row__main" onClick={() => openTool(tool.id)}>
-        <span className="tool-row__title">{tool.name}{tool.featured && <span className="tag tag--accent">Featured</span>}{tool.popular && <span className="tag">Popular</span>}</span>
+        <span className="tool-row__title">
+          {tool.name}
+          {tool.featured && <span className="tag tag--accent">Featured</span>}
+          {tool.popular && <span className="tag">Popular</span>}
+        </span>
         <span className="tool-row__description">{tool.description}</span>
       </button>
       {showCategory && (
-        <span className="category-badge" style={{ background: category?.tint, color: category?.accent }}>
+        <span className="category-badge" style={{ background: category?.tint ?? visual.tint, color: visual.accent }}>
           {category?.label ?? tool.category}
         </span>
       )}
@@ -116,7 +133,9 @@ export function ToolRow({ tool, index, showStar = true, showCategory = false }: 
           {favorite ? <Check size={15} /> : <Star size={15} />}
         </button>
       )}
-      <button className="row-open" onClick={() => openTool(tool.id)} aria-label={`Open ${tool.name}`}><ArrowUpRight size={17} /></button>
+      <button className="row-open" onClick={() => openTool(tool.id)} aria-label={`Open ${tool.name}`}>
+        <ArrowUpRight size={17} />
+      </button>
     </div>
   );
 }

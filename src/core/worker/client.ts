@@ -33,6 +33,9 @@ function mergedOptions(input: ToolRunInput, options: RunOptions): Record<string,
 }
 
 function abortError(): Error {
+  if (typeof DOMException !== "undefined") {
+    return new DOMException("Worker run cancelled", "AbortError") as unknown as Error;
+  }
   const error = new Error("Worker run cancelled");
   error.name = "AbortError";
   return error;

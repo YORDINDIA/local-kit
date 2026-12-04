@@ -1,22 +1,16 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import {
-  BookOpen, Briefcase, Building2, Calculator, ChevronDown, Code2, FileText,
-  FolderOpen, Globe2, Heart, Home, Image, Keyboard, Languages, Mail,
-  Megaphone, Menu, Moon, Palette, Play, Search, Settings, ShieldCheck, Sun,
-  Table2, Type, X,
+  BookOpen, ChevronDown, Heart, Home, Keyboard, Languages, Mail,
+  Menu, Moon, PanelLeftClose, PanelLeftOpen, Search, Settings, ShieldCheck,
+  Sun, X, Globe2,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import { CATEGORY_IDS, type CategoryId } from "../../core/types";
+import { CATEGORY_IDS } from "../../core/types";
 import { href as localeHref, LOCALES, navigate as routeNavigate, type Locale } from "../../core/routes";
 import { i18n, registry, t as translate } from "../lib/bridge";
+import { categoryIcon } from "../lib/categoryMeta";
 import { useApp } from "../lib/context";
-
-const CATEGORY_ICONS: Record<CategoryId, LucideIcon> = {
-  images: Image, pdf: FileText, data: Table2, developer: Code2, text: Type,
-  design: Palette, career: Briefcase, files: FolderOpen, utilities: Calculator,
-  business: Building2, social: Megaphone, security: ShieldCheck, media: Play,
-};
 
 function usePopover() {
   const [open, setOpen] = useState(false);
@@ -42,15 +36,50 @@ function usePopover() {
 /* ---------------------------------- rail ---------------------------------- */
 
 export function Rail() {
-  const { location, favorites, recentTools, t, navigate } = useApp();
+  const { location, favorites, recentTools, t, navigate, prefs, setPrefs } = useApp();
   const categories = registry().CATEGORY_META;
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const [fade, setFade] = useState<{ top: boolean; bottom: boolean }>({ top: false, bottom: false });
+
+  const updateFade = useCallback(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const top = el.scrollTop > 4;
+    const bottom = el.scrollTop + el.clientHeight < el.scrollHeight - 4;
+    setFade((prev) => (prev.top === top && prev.bottom === bottom ? prev : { top, bottom }));
+  }, []);
+
+  useEffect(() => {
+    updateFade();
+    const el = scrollRef.current;
+    if (!el) return;
+    const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(updateFade) : null;
+    observer?.observe(el);
+    window.addEventListener("resize", updateFade);
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener("resize", updateFade);
+    };
+  }, [updateFade, prefs.sidebarCollapsed]);
+
   const currentCategory = location.route.kind === "category" ? location.route.id : null;
+  const activeToolCategory = location.route.kind === "tool"
+    ? registry().findTool(location.route.id)?.category ?? null
+    : null;
+
   const isActive = (path: string) => {
     if (path === "/") return location.route.kind === "home";
     if (path === "/favorites") return location.route.kind === "page" && location.route.id === "favorites";
     if (path === "/recent") return location.route.kind === "page" && location.route.id === "recent";
+    if (path === "/privacy") return location.route.kind === "page" && location.route.id === "privacy";
+    if (path === "/settings") return location.route.kind === "page" && location.route.id === "settings";
+    if (path === "/contact") return location.route.kind === "page" && location.route.id === "contact";
     return location.route.kind === "category" && location.route.id === path.slice(1);
   };
+
+  const activeCatIds = CATEGORY_IDS.filter((id) => (categories.find((c) => c.id === id)?.count ?? 0) > 0);
+  const secondaryCatIds = CATEGORY_IDS.filter((id) => (categories.find((c) => c.id === id)?.count ?? 0) === 0);
+
   const item = (path: string, label: string, Icon: LucideIcon, badge?: number) => (
     <button
       key={path}
@@ -64,10 +93,35 @@ export function Rail() {
       {badge ? <em className="rail-item__badge">{badge}</em> : null}
     </button>
   );
+
+  const renderCategory = (id: (typeof CATEGORY_IDS)[number]) => {
+    const meta = categories.find((category) => category.id === id);
+    const Icon = categoryIcon(id);
+    const active = currentCategory === id || activeToolCategory === id;
+    return (
+      <button
+        key={id}
+        className={`rail-item${active ? " is-active" : ""}`}
+        onClick={() => navigate(`/${id}`)}
+        aria-current={currentCategory === id ? "page" : undefined}
+        title={`${meta?.label ?? id} (${meta?.count ?? 0})`}
+      >
+        <Icon />
+        <span>{meta?.label ?? id}</span>
+      </button>
+    );
+  };
+
+  const scrollClass = [
+    "rail__scroll",
+    fade.top ? "is-fade-top" : "",
+    fade.bottom ? "is-fade-bottom" : "",
+  ].filter(Boolean).join(" ");
+
   return (
     <aside className="rail" aria-label="Main navigation">
       <button className="rail__brand" onClick={() => navigate("/")} aria-label="local.kit home"><span>l</span></button>
-      <div className="rail__scroll">
+      <div className={scrollClass} ref={scrollRef} onScroll={updateFade}>
         <div className="rail__group">
           <p className="rail__label micro">Go</p>
           {item("/", t("nav.home"), Home)}
@@ -75,29 +129,28 @@ export function Rail() {
           {item("/recent", t("nav.recent"), BookOpen, recentTools.length)}
         </div>
         <div className="rail__group">
-          <p className="rail__label micro">Tools</p>
-          {CATEGORY_IDS.map((id) => {
-            const meta = categories.find((category) => category.id === id);
-            const Icon = CATEGORY_ICONS[id];
-            return (
-              <button
-                key={id}
-                className={`rail-item${currentCategory === id ? " is-active" : ""}`}
-                onClick={() => navigate(`/${id}`)}
-                aria-current={currentCategory === id ? "page" : undefined}
-                title={`${meta?.label ?? id} tools`}
-              >
-                <Icon />
-                <span>{meta?.label ?? id}</span>
-              </button>
-            );
-          })}
+          <p className="rail__label micro">{t("common.tools")}</p>
+          {activeCatIds.map(renderCategory)}
+          {secondaryCatIds.length > 0 && (
+            <div className="rail__subgroup">
+              {secondaryCatIds.map(renderCategory)}
+            </div>
+          )}
         </div>
       </div>
       <div className="rail__footer">
         {item("/privacy", t("nav.privacy"), ShieldCheck)}
         {item("/settings", t("nav.settings"), Settings)}
-        {item("/contact", t("nav.contact"), Keyboard)}
+        <button
+          className="rail-item rail-item--collapse"
+          onClick={() => setPrefs({ sidebarCollapsed: !prefs.sidebarCollapsed })}
+          aria-label={prefs.sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+          aria-pressed={prefs.sidebarCollapsed}
+          title={prefs.sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+        >
+          {prefs.sidebarCollapsed ? <PanelLeftOpen /> : <PanelLeftClose />}
+          <span>{prefs.sidebarCollapsed ? "Expand" : "Collapse"}</span>
+        </button>
       </div>
     </aside>
   );
@@ -140,7 +193,7 @@ export function TopBar({ onOpenDrawer }: { onOpenDrawer: () => void }) {
           </button>
           {lang.open && (
             <div className="menu-popover" role="menu">
-              <p className="menu-popover__title micro">Language</p>
+              <p className="menu-popover__title micro">{t("nav.language")}</p>
               <div className="menu-popover__list">
                 {LOCALES.map((code) => (
                   <button
@@ -164,11 +217,11 @@ export function TopBar({ onOpenDrawer }: { onOpenDrawer: () => void }) {
           </button>
           {local.open && (
             <div className="menu-popover menu-popover--wide" role="dialog" aria-label="Local processing">
-              <p className="menu-popover__title">{t("status.local")} <span className="micro">/ no server</span></p>
+              <p className="menu-popover__title">{t("status.local")} <span className="micro">· no server</span></p>
               <div className="local-card__row"><ShieldCheck size={18} /><span><strong>{t("status.ready")}</strong><small>Every tool reads your input inside this browser tab. There is no upload endpoint.</small></span></div>
-              <div className="local-card__row"><Globe2 size={18} /><span><strong>Offline after first load</strong><small>The shell and cached assets open without a network connection.</small></span></div>
+              <div className="local-card__row"><Globe2 size={18} /><span><strong>{t("home.offlineReady")}</strong><small>The shell and cached assets open without a network connection.</small></span></div>
               <div className="local-card__row"><BookOpen size={18} /><span><strong>Optional local metadata</strong><small>Favorites, settings and recent names stay in this browser.</small></span></div>
-              <button className="link btn btn--sm" onClick={() => { local.setOpen(false); navigate("/privacy"); }}>Read the privacy note <ChevronDown size={14} /></button>
+              <button className="link btn btn--sm" onClick={() => { local.setOpen(false); navigate("/privacy"); }}>{t("home.privacyLink")} <ChevronDown size={14} /></button>
             </div>
           )}
         </div>
@@ -198,8 +251,8 @@ function changeLocale(locale: Locale) {
 
 function breadcrumbs(location: ReturnType<typeof useApp>["location"]): Array<{ label: string; path?: string }> {
   const categories = registry().CATEGORY_META;
-  const home = { label: "Home", path: "/" };
-  if (location.route.kind === "home") return [{ label: "Home" }];
+  const home = { label: translate("nav.home", location.locale), path: "/" };
+  if (location.route.kind === "home") return [{ label: home.label }];
   if (location.route.kind === "category") {
     const id = location.route.id;
     return [home, { label: categories.find((item) => item.id === id)?.label ?? id }];
@@ -222,7 +275,7 @@ export function MobileBar({ onOpenDrawer }: { onOpenDrawer: () => void }) {
     { path: "/favorites", label: t("nav.favorites"), icon: Heart },
     { path: "/recent", label: t("nav.recent"), icon: BookOpen },
     { path: "search", label: t("action.search"), icon: Search, action: () => setPaletteOpen(true) },
-    { path: "more", label: "More", icon: Menu, action: onOpenDrawer },
+    { path: "more", label: t("common.more"), icon: Menu, action: onOpenDrawer },
   ];
   return (
     <nav className="bottom-tabs" aria-label="Mobile navigation">

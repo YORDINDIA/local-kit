@@ -46,6 +46,7 @@
   --font-display: "Fraunces Variable", "Fraunces", Georgia, serif;
   --font-sans: "DM Sans Variable", "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
+  --font-dot: "Doto Variable", "Doto", monospace;
 
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-enter: cubic-bezier(0.23, 1, 0.32, 1);
