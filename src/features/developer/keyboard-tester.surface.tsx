@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Check, Copy, Download, Keyboard, Play, RotateCcw, Trash2 } from "lucide-react";
 import { registerSurface, type FeatureSurface, type FeatureSurfaceProps } from "../../core/ui-contract";
+import { t as coreT } from "../../core/i18n";
 
 interface KeyCapture {
   id: number;
@@ -18,23 +19,26 @@ interface KeyCapture {
 }
 
 const LOCATION_LABELS: Record<number, string> = {
-  0: "Standard (0)",
-  1: "Left (1)",
-  2: "Right (2)",
-  3: "Numpad (3)",
+  0: "tool.keyboard.locStandard",
+  1: "tool.keyboard.locLeft",
+  2: "tool.keyboard.locRight",
+  3: "tool.keyboard.locNumpad",
 };
 
 const APP_SHORTCUTS: Array<[string, string]> = [
-  ["⌘ / Ctrl + Enter", "Run the current tool"],
-  ["⌘ / Ctrl + K", "Open command palette"],
-  ["⌘ / Ctrl + S", "Save / download result"],
-  ["⌘ / Ctrl + O", "Open file (file tools)"],
-  ["Shift + ?", "Open keyboard shortcuts"],
-  ["/", "Focus search"],
-  ["Esc", "Cancel or close dialog"],
+  ["⌘ / Ctrl + Enter", "tool.keyboard.sc.runTool"],
+  ["⌘ / Ctrl + K", "tool.keyboard.sc.palette"],
+  ["⌘ / Ctrl + S", "tool.keyboard.sc.save"],
+  ["⌘ / Ctrl + O", "tool.keyboard.sc.open"],
+  ["Shift + ?", "tool.keyboard.sc.shortcuts"],
+  ["/", "tool.keyboard.sc.focusSearch"],
+  ["Esc", "tool.keyboard.sc.cancel"],
 ];
 
 export function KeyboardTesterSurface(props: FeatureSurfaceProps) {
+  const { t: translate } = props;
+  const t = translate ?? ((key: string, vars?: Record<string, string | number>) => coreT(key, "en", vars));
+  const locationLabel = (loc: number): string | number => (LOCATION_LABELS[loc] ? t(LOCATION_LABELS[loc]) : loc);
   const [listening, setListening] = useState(true);
   const [padFocused, setPadFocused] = useState(false);
   const [current, setCurrent] = useState<KeyCapture | null>(null);
@@ -92,11 +96,11 @@ export function KeyboardTesterSurface(props: FeatureSurfaceProps) {
         key: current.key,
         code: current.code,
         keyCode: current.keyCode,
-        location: LOCATION_LABELS[current.location] ?? current.location,
+        location: locationLabel(current.location),
         modifiers: { meta: current.metaKey, ctrl: current.ctrlKey, alt: current.altKey, shift: current.shiftKey },
         historyCount: history.length,
       }, null, 2)
-    : APP_SHORTCUTS.map(([k, desc]) => `${k}: ${desc}`).join("\n");
+    : APP_SHORTCUTS.map(([k, desc]) => `${k}: ${t(desc)}`).join("\n");
 
   const runSnapshot = () => {
     if (current) {
@@ -145,7 +149,7 @@ export function KeyboardTesterSurface(props: FeatureSurfaceProps) {
     <section className="feature-surface dsh-feature-surface dsh-feature-keyboard" aria-label="Keyboard Inspector">
       <div className="dsh-feature-toolbar">
         <button type="button" className="btn btn--primary btn--sm" onClick={runSnapshot} disabled={props.status === "running"}>
-          <Play size={14} /> Run
+          <Play size={14} /> {t("action.run")}
         </button>
         <button
           type="button"
@@ -153,7 +157,7 @@ export function KeyboardTesterSurface(props: FeatureSurfaceProps) {
           aria-pressed={listening}
           onClick={() => setListening((v) => !v)}
         >
-          {listening ? "Listening live" : "Capture paused"}
+          {listening ? t("tool.keyboard.listening") : t("tool.keyboard.paused")}
         </button>
         <button
           type="button"
@@ -161,7 +165,7 @@ export function KeyboardTesterSurface(props: FeatureSurfaceProps) {
           onClick={() => { setCurrent(null); setHistory([]); }}
           disabled={!current && history.length === 0}
         >
-          <RotateCcw size={14} /> Reset
+          <RotateCcw size={14} /> {t("action.reset")}
         </button>
         <div style={{ marginLeft: "auto", display: "flex", gap: 6 }}>
           <button
@@ -170,13 +174,13 @@ export function KeyboardTesterSurface(props: FeatureSurfaceProps) {
             onClick={() => { props.copy(snapshotText); setCopied(true); window.setTimeout(() => setCopied(false), 1500); }}
           >
             {copied ? <Check size={14} /> : <Copy size={14} />}
-            {copied ? "Copied" : "Copy"}
+            {copied ? t("tool.copied") : t("action.copy")}
           </button>
           <button type="button" className="btn btn--quiet btn--sm" onClick={downloadReport}>
-            <Download size={14} /> Download JSON
+            <Download size={14} /> {t("tool.keyboard.downloadJson")}
           </button>
           <button type="button" className="btn btn--quiet btn--sm" disabled={!history.length} onClick={downloadLog}>
-            <Download size={14} /> Download log (.txt)
+            <Download size={14} /> {t("tool.keyboard.downloadLog")}
           </button>
         </div>
       </div>
@@ -185,8 +189,8 @@ export function KeyboardTesterSurface(props: FeatureSurfaceProps) {
       <div className="generic-surface">
         <div className="pane" style={{ minHeight: 340, gap: 14 }}>
           <div className="pane__head" style={{ marginBottom: 0 }}>
-            <div><span className="micro">Live Capture</span><strong>Press any key</strong></div>
-            <div style={{ display: "flex", gap: 6 }} aria-label="Active modifiers">
+            <div><span className="micro">{t("tool.keyboard.liveCapture")}</span><strong>{t("tool.keyboard.pressAnyKey")}</strong></div>
+            <div style={{ display: "flex", gap: 6 }} aria-label={t("tool.keyboard.activeModifiers")}>
               {(
                 [
                   ["Meta", heldMods.metaKey],
@@ -209,7 +213,7 @@ export function KeyboardTesterSurface(props: FeatureSurfaceProps) {
           <div
             tabIndex={0}
             role="region"
-            aria-label="Keystroke capture pad"
+            aria-label={t("tool.keyboard.capturePad")}
             onFocus={() => setPadFocused(true)}
             onBlur={() => setPadFocused(false)}
             className="card"
@@ -247,9 +251,9 @@ export function KeyboardTesterSurface(props: FeatureSurfaceProps) {
             ) : (
               <>
                 <Keyboard size={28} style={{ color: "var(--local)" }} />
-                <strong>Click here and press any key</strong>
+                <strong>{t("tool.keyboard.clickAndPress")}</strong>
                 <span className="muted" style={{ fontSize: 13 }}>
-                  Inspects <code>e.key</code>, <code>e.code</code>, <code>e.keyCode</code>, <code>e.location</code>, and modifier flags locally.
+                  {t("tool.keyboard.inspectsNote").split(/(e\.\w+)/).map((part, i) => (i % 2 === 1 ? <code key={i}>{part}</code> : part))}
                 </span>
               </>
             )}
@@ -271,7 +275,7 @@ export function KeyboardTesterSurface(props: FeatureSurfaceProps) {
             </div>
             <div>
               <dt className="micro">e.location</dt>
-              <dd className="tnum">{current ? (LOCATION_LABELS[current.location] ?? String(current.location)) : "—"}</dd>
+              <dd className="tnum">{current ? String(locationLabel(current.location)) : "—"}</dd>
             </div>
           </dl>
         </div>
@@ -279,27 +283,27 @@ export function KeyboardTesterSurface(props: FeatureSurfaceProps) {
         {/* Right pane: Keystroke History & App Shortcut Quick Reference */}
         <div className="pane pane--output" style={{ minHeight: 340, gap: 14 }}>
           <div className="pane__head" style={{ marginBottom: 0 }}>
-            <div><span className="micro">History</span><strong>Recent keystrokes ({history.length})</strong></div>
+            <div><span className="micro">{t("tool.keyboard.history")}</span><strong>{t("tool.keyboard.recentKeystrokes", { count: history.length })}</strong></div>
             {history.length > 0 && (
               <button type="button" className="btn btn--quiet btn--sm" onClick={() => setHistory([])}>
-                <Trash2 size={13} /> Clear log
+                <Trash2 size={13} /> {t("tool.keyboard.clearLog")}
               </button>
             )}
           </div>
 
           <div className="card" style={{ maxHeight: 190, overflow: "auto", background: "var(--card)" }}>
             {history.length === 0 ? (
-              <p className="muted" style={{ padding: 14, fontSize: 13 }}>No keystrokes captured yet.</p>
+              <p className="muted" style={{ padding: 14, fontSize: 13 }}>{t("tool.keyboard.empty")}</p>
             ) : (
               <div className="preview preview--table" style={{ border: 0, marginTop: 0 }}>
                 <table>
                   <thead>
                     <tr>
-                      <th>Key</th>
-                      <th>Code</th>
+                      <th>{t("tool.keyboard.colKey")}</th>
+                      <th>{t("tool.keyboard.colCode")}</th>
                       <th>keyCode</th>
-                      <th>Modifiers</th>
-                      <th>Time</th>
+                      <th>{t("tool.keyboard.colModifiers")}</th>
+                      <th>{t("tool.keyboard.colTime")}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -327,12 +331,12 @@ export function KeyboardTesterSurface(props: FeatureSurfaceProps) {
           </div>
 
           <div className="card" style={{ padding: 14, background: "var(--card)", display: "grid", gap: 8 }}>
-            <strong style={{ fontSize: 13 }}>local.kit Keyboard Shortcuts</strong>
+            <strong style={{ fontSize: 13 }}>{t("tool.keyboard.shortcutsTitle")}</strong>
             <div style={{ display: "grid", gap: 6 }}>
               {APP_SHORTCUTS.map(([keys, desc]) => (
                 <div key={keys} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, fontSize: 12 }}>
                   <kbd style={{ height: 22, padding: "0 7px" }}>{keys}</kbd>
-                  <span className="muted">{desc}</span>
+                  <span className="muted">{t(desc)}</span>
                 </div>
               ))}
             </div>

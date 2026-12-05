@@ -2,14 +2,15 @@ import { useEffect, useMemo, useState } from "react";
 import { Check, Copy, Download, Plus, Shuffle, Sparkles, Square, Trash2 } from "lucide-react";
 import type { FeatureSurface, FeatureSurfaceProps } from "../../core/ui-contract";
 import { backgroundCss, conicGradient, linearGradient, meshGradientCss, noiseSvg, patternCss, radialGradient } from "./helpers/css";
+import { t as coreT } from "../../core/i18n";
 
-const PRESETS: Array<{ name: string; colors: string[]; angle: number }> = [
-  { name: "Dusk", colors: ["#ff5a1f", "#7c3aed", "#1d1c1a"], angle: 135 },
-  { name: "Ocean", colors: ["#0ea5e9", "#2e8f96", "#0f172a"], angle: 145 },
-  { name: "Ember", colors: ["#f97316", "#ef4444", "#450a0a"], angle: 120 },
-  { name: "Mint", colors: ["#10b981", "#2dd4bf", "#ecfdf5"], angle: 135 },
-  { name: "Slate", colors: ["#64748b", "#334155", "#0f172a"], angle: 160 },
-  { name: "Aurora", colors: ["#a855f7", "#06b6d4", "#22c55e"], angle: 115 },
+const PRESETS: Array<{ labelKey: string; colors: string[]; angle: number }> = [
+  { labelKey: "tool.gradient.presetDusk", colors: ["#ff5a1f", "#7c3aed", "#1d1c1a"], angle: 135 },
+  { labelKey: "tool.gradient.presetOcean", colors: ["#0ea5e9", "#2e8f96", "#0f172a"], angle: 145 },
+  { labelKey: "tool.gradient.presetEmber", colors: ["#f97316", "#ef4444", "#450a0a"], angle: 120 },
+  { labelKey: "tool.gradient.presetMint", colors: ["#10b981", "#2dd4bf", "#ecfdf5"], angle: 135 },
+  { labelKey: "tool.gradient.presetSlate", colors: ["#64748b", "#334155", "#0f172a"], angle: 160 },
+  { labelKey: "tool.gradient.presetAurora", colors: ["#a855f7", "#06b6d4", "#22c55e"], angle: 115 },
 ];
 
 const CSS_MODES = new Set(["gradient-generator", "css-pattern-generator", "css-noise-generator"]);
@@ -31,7 +32,8 @@ function parseColors(raw: unknown, fallback: string[]): string[] {
   return fallback;
 }
 
-function BackgroundGeneratorSurface({ spec, input, result, status, error, setInput, run, cancel, download, copy }: FeatureSurfaceProps) {
+function BackgroundGeneratorSurface({ spec, input, result, status, error, setInput, run, cancel, download, copy, t: translate }: FeatureSurfaceProps) {
+  const t = translate ?? ((key: string, vars?: Record<string, string | number>) => coreT(key, "en", vars));
   const opts = (input.options ?? {}) as Record<string, unknown>;
   const mode = String(opts.mode ?? spec.preset?.mode ?? "background-generator");
   const isCssOnly = CSS_MODES.has(mode);
@@ -153,33 +155,33 @@ function BackgroundGeneratorSurface({ spec, input, result, status, error, setInp
   const isMeshMode = mode === "mesh-gradient-generator" || (mode === "background-generator" && style === "mesh");
 
   return (
-    <section className="feature-surface background-generator" aria-label="Background and gradient studio">
+    <section className="feature-surface background-generator" aria-label={t("tool.gradient.studioAria")}>
       <div className="generic-surface">
         {/* Left: Controls */}
         <div className="pane pane--input" style={{ gap: 14 }}>
           <div className="pane__head" style={{ marginBottom: 0 }}>
             <div>
-              <span className="micro">Design generator</span>
+              <span className="micro">{t("tool.gradient.generatorTag")}</span>
               <strong>{spec.name}</strong>
             </div>
             <button type="button" className="btn btn--quiet btn--sm" onClick={randomize}>
-              <Shuffle size={14} /> Randomize
+              <Shuffle size={14} /> {t("tool.gradient.randomize")}
             </button>
           </div>
 
           {/* Curated Presets */}
           <div className="option-field">
-            <span className="option-label">Presets</span>
+            <span className="option-label">{t("tool.gradient.presets")}</span>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
               {PRESETS.map((p) => (
                 <button
-                  key={p.name}
+                  key={p.labelKey}
                   type="button"
                   className="chip"
                   onClick={() => { setColors(p.colors); setAngle(p.angle); }}
                 >
                   <span style={{ width: 12, height: 12, borderRadius: "50%", background: `linear-gradient(135deg, ${p.colors[0]}, ${p.colors[1]})` }} />
-                  {p.name}
+                  {t(p.labelKey)}
                 </button>
               ))}
             </div>
@@ -187,22 +189,22 @@ function BackgroundGeneratorSurface({ spec, input, result, status, error, setInp
 
           {mode === "background-generator" && (
             <label className="option-field">
-              <span className="option-label">Style</span>
+              <span className="option-label">{t("tool.gradient.style")}</span>
               <select className="field" value={style} onChange={(e) => setStyle(e.target.value)}>
-                <option value="wallpaper">Wallpaper (Linear + Grain)</option>
-                <option value="linear">Linear gradient</option>
-                <option value="mesh">Mesh gradient</option>
-                <option value="pattern">Pattern</option>
-                <option value="noise">Noise texture</option>
+                <option value="wallpaper">{t("tool.gradient.styleWallpaper")}</option>
+                <option value="linear">{t("tool.gradient.styleLinear")}</option>
+                <option value="mesh">{t("tool.gradient.styleMesh")}</option>
+                <option value="pattern">{t("tool.gradient.pattern")}</option>
+                <option value="noise">{t("tool.gradient.styleNoise")}</option>
               </select>
             </label>
           )}
 
           {mode === "gradient-generator" && (
             <div className="pane__tabs" style={{ marginBottom: 0 }}>
-              {(["linear", "radial", "conic"] as const).map((t) => (
-                <button key={t} type="button" className={gradType === t ? "is-active" : ""} onClick={() => setGradType(t)}>
-                  {t[0].toUpperCase() + t.slice(1)}
+              {(["linear", "radial", "conic"] as const).map((kind) => (
+                <button key={kind} type="button" className={gradType === kind ? "is-active" : ""} onClick={() => setGradType(kind)}>
+                  {kind === "linear" ? t("tool.gradient.typeLinear") : kind === "radial" ? t("tool.gradient.typeRadial") : t("tool.gradient.typeConic")}
                 </button>
               ))}
             </div>
@@ -212,14 +214,14 @@ function BackgroundGeneratorSurface({ spec, input, result, status, error, setInp
           {mode !== "css-noise-generator" && (
             <div className="option-field">
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                <span className="option-label">Color stops ({colors.length})</span>
+                <span className="option-label">{t("tool.gradient.colorStops", { count: colors.length })}</span>
                 <button
                   type="button"
                   className="btn btn--quiet btn--sm"
                   disabled={colors.length >= 6}
                   onClick={() => setColors([...colors, randomHex()])}
                 >
-                  <Plus size={13} /> Add stop
+                  <Plus size={13} /> {t("tool.gradient.addStop")}
                 </button>
               </div>
               <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
@@ -227,14 +229,14 @@ function BackgroundGeneratorSurface({ spec, input, result, status, error, setInp
                   <div key={idx} className="card" style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "4px 8px", borderRadius: 10 }}>
                     <input
                       type="color"
-                      aria-label={`Color stop ${idx + 1}`}
+                      aria-label={t("tool.gradient.colorStopAria", { n: idx + 1 })}
                       value={/^#[0-9a-f]{6}$/i.test(c) ? c : "#ff5a1f"}
                       onChange={(e) => setColors(colors.map((cur, i) => (i === idx ? e.target.value : cur)))}
                       style={{ width: 28, height: 28, border: 0, padding: 0, background: "none" }}
                     />
                     <span className="micro">{c}</span>
                     {colors.length > 2 && (
-                      <button type="button" aria-label="Remove color stop" onClick={() => setColors(colors.filter((_, i) => i !== idx))}>
+                      <button type="button" aria-label={t("tool.gradient.removeStopAria")} onClick={() => setColors(colors.filter((_, i) => i !== idx))}>
                         <Trash2 size={12} />
                       </button>
                     )}
@@ -247,7 +249,7 @@ function BackgroundGeneratorSurface({ spec, input, result, status, error, setInp
           {(mode === "gradient-generator" && gradType !== "radial") || (mode === "background-generator" && (style === "wallpaper" || style === "linear")) ? (
             <label className="option-field">
               <span className="option-label" style={{ display: "flex", justifyContent: "space-between" }}>
-                <span>Angle</span>
+                <span>{t("tool.gradient.angle")}</span>
                 <span className="micro tnum">{angle}°</span>
               </span>
               <input type="range" min={0} max={360} value={angle} onChange={(e) => setAngle(Number(e.target.value))} />
@@ -257,17 +259,17 @@ function BackgroundGeneratorSurface({ spec, input, result, status, error, setInp
           {isPatternMode && (
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
               <label className="option-field">
-                <span className="option-label">Pattern</span>
+                <span className="option-label">{t("tool.gradient.pattern")}</span>
                 <select className="field" value={pattern} onChange={(e) => setPattern(e.target.value)}>
-                  <option value="dots">Dots</option>
-                  <option value="grid">Grid</option>
-                  <option value="stripes">Stripes</option>
-                  <option value="checks">Checks</option>
-                  {mode === "css-pattern-generator" && <option value="waves">Waves</option>}
+                  <option value="dots">{t("tool.gradient.patternDots")}</option>
+                  <option value="grid">{t("tool.gradient.patternGrid")}</option>
+                  <option value="stripes">{t("tool.gradient.patternStripes")}</option>
+                  <option value="checks">{t("tool.gradient.patternChecks")}</option>
+                  {mode === "css-pattern-generator" && <option value="waves">{t("tool.gradient.patternWaves")}</option>}
                 </select>
               </label>
               <label className="option-field">
-                <span className="option-label">Tile size (px)</span>
+                <span className="option-label">{t("tool.gradient.tileSizePx")}</span>
                 <input type="number" className="field tnum" min={4} max={500} value={tileSize} onChange={(e) => setTileSize(Number(e.target.value) || 24)} />
               </label>
             </div>
@@ -276,11 +278,11 @@ function BackgroundGeneratorSurface({ spec, input, result, status, error, setInp
           {isMeshMode && (
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
               <label className="option-field">
-                <span className="option-label">Mesh layers</span>
+                <span className="option-label">{t("tool.gradient.meshLayers")}</span>
                 <input type="number" className="field tnum" min={2} max={16} value={layers} onChange={(e) => setLayers(Number(e.target.value) || 4)} />
               </label>
               <label className="option-field">
-                <span className="option-label">Seed</span>
+                <span className="option-label">{t("tool.css.seed")}</span>
                 <input type="number" className="field tnum" min={0} max={9999} value={seed} onChange={(e) => setSeed(Number(e.target.value) || 1)} />
               </label>
             </div>
@@ -290,38 +292,38 @@ function BackgroundGeneratorSurface({ spec, input, result, status, error, setInp
             mode === "css-noise-generator" ? (
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
                 <label className="option-field">
-                  <span className="option-label">Noise type</span>
+                  <span className="option-label">{t("tool.gradient.noiseType")}</span>
                   <select className="field" value={noiseType} onChange={(e) => setNoiseType(e.target.value)}>
-                    <option value="fractalNoise">Fractal noise</option>
-                    <option value="turbulence">Turbulence</option>
+                    <option value="fractalNoise">{t("tool.gradient.noiseFractal")}</option>
+                    <option value="turbulence">{t("tool.gradient.noiseTurbulence")}</option>
                   </select>
                 </label>
                 <label className="option-field">
-                  <span className="option-label">Frequency</span>
+                  <span className="option-label">{t("tool.gradient.frequency")}</span>
                   <input type="number" className="field tnum" min={0.05} max={4} step={0.05} value={frequency} onChange={(e) => setFrequency(Number(e.target.value) || 0.75)} />
                 </label>
                 <label className="option-field">
-                  <span className="option-label">Octaves</span>
+                  <span className="option-label">{t("tool.gradient.octaves")}</span>
                   <input type="number" className="field tnum" min={1} max={8} value={octaves} onChange={(e) => setOctaves(Number(e.target.value) || 3)} />
                 </label>
                 <label className="option-field">
-                  <span className="option-label">Opacity</span>
+                  <span className="option-label">{t("tool.gradient.opacity")}</span>
                   <input type="number" className="field tnum" min={0} max={1} step={0.05} value={opacity} onChange={(e) => setOpacity(Number(e.target.value) || 0.35)} />
                 </label>
               </div>
             ) : (
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
                 <label className="option-field">
-                  <span className="option-label">Intensity ({intensity})</span>
+                  <span className="option-label">{t("tool.gradient.intensityValue", { value: intensity })}</span>
                   <input type="range" min={5} max={255} value={intensity} onChange={(e) => setIntensity(Number(e.target.value))} />
                 </label>
                 <label className="option-field">
-                  <span className="option-label">Grain scale (px)</span>
+                  <span className="option-label">{t("tool.gradient.grainScalePx")}</span>
                   <input type="number" className="field tnum" min={1} max={20} value={grainScale} onChange={(e) => setGrainScale(Number(e.target.value) || 1)} />
                 </label>
                 <label className="check">
                   <input type="checkbox" checked={monochrome} onChange={(e) => setMonochrome(e.target.checked)} />
-                  <span>Monochrome grain</span>
+                  <span>{t("tool.gradient.monochromeGrain")}</span>
                 </label>
               </div>
             )
@@ -330,18 +332,18 @@ function BackgroundGeneratorSurface({ spec, input, result, status, error, setInp
           {mode === "background-generator" && style === "wallpaper" && (
             <label className="check">
               <input type="checkbox" checked={wallpaperNoise} onChange={(e) => setWallpaperNoise(e.target.checked)} />
-              <span>Add subtle film grain</span>
+              <span>{t("tool.gradient.addGrain")}</span>
             </label>
           )}
 
           {!isCssOnly && (
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
               <label className="option-field">
-                <span className="option-label">Width (px)</span>
+                <span className="option-label">{t("tool.gradient.widthPx")}</span>
                 <input type="number" className="field tnum" min={64} max={16384} value={width} onChange={(e) => setWidth(Number(e.target.value) || 1920)} />
               </label>
               <label className="option-field">
-                <span className="option-label">Height (px)</span>
+                <span className="option-label">{t("tool.gradient.heightPx")}</span>
                 <input type="number" className="field tnum" min={64} max={16384} value={height} onChange={(e) => setHeight(Number(e.target.value) || 1080)} />
               </label>
             </div>
@@ -350,19 +352,19 @@ function BackgroundGeneratorSurface({ spec, input, result, status, error, setInp
           <div className="pane__actions">
             {status === "running" ? (
               <button type="button" className="btn btn--quiet" onClick={cancel}>
-                <Square size={14} /> Cancel
+                <Square size={14} /> {t("action.cancel")}
               </button>
             ) : (
               <button type="button" className="btn btn--primary" onClick={run}>
-                <Sparkles size={15} /> {isCssOnly ? "Generate CSS" : "Generate PNG"}
+                <Sparkles size={15} /> {isCssOnly ? t("tool.gradient.generateCss") : t("tool.gradient.generatePng")}
               </button>
             )}
             <button type="button" className="btn btn--quiet btn--sm" onClick={handleCopy}>
-              {copied ? <Check size={14} /> : <Copy size={14} />} {copied ? "Copied CSS" : "Copy CSS"}
+              {copied ? <Check size={14} /> : <Copy size={14} />} {copied ? t("tool.css.copiedCss") : t("tool.css.copyCss")}
             </button>
             {(mode === "css-pattern-generator" || mode === "css-noise-generator" || mode === "gradient-generator") && (
               <button type="button" className="btn btn--quiet btn--sm" onClick={downloadCss}>
-                <Download size={14} /> Download CSS
+                <Download size={14} /> {t("tool.css.downloadCss")}
               </button>
             )}
           </div>
@@ -372,19 +374,19 @@ function BackgroundGeneratorSurface({ spec, input, result, status, error, setInp
         <div className="pane pane--output" aria-live="polite">
           <div className="pane__head">
             <div>
-              <span className="micro">Live canvas</span>
-              <strong>{isCssOnly ? "Pure CSS preview" : `${width} × ${height} px`}</strong>
+              <span className="micro">{t("tool.gradient.liveCanvas")}</span>
+              <strong>{isCssOnly ? t("tool.gradient.pureCssPreview") : `${width} × ${height} px`}</strong>
             </div>
             {result?.files?.[0] && (
               <button type="button" className="btn btn--primary btn--sm" onClick={() => download(0)}>
-                <Download size={14} /> Download PNG
+                <Download size={14} /> {t("tool.gradient.downloadPng")}
               </button>
             )}
           </div>
 
           {error && (
             <div className="output-error card">
-              <strong>Render failed</strong>
+              <strong>{t("tool.gradient.renderFailed")}</strong>
               <p className="muted">{error}</p>
             </div>
           )}
@@ -401,7 +403,7 @@ function BackgroundGeneratorSurface({ spec, input, result, status, error, setInp
 
           {resultUrl && (
             <div className="preview preview--image" style={{ marginTop: 12 }}>
-              <img src={resultUrl} alt="Rendered wallpaper PNG" style={{ maxHeight: 200 }} />
+              <img src={resultUrl} alt={t("tool.gradient.renderedAlt")} style={{ maxHeight: 200 }} />
             </div>
           )}
 

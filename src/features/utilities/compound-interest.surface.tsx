@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Calculator, Check, Copy, Download, RotateCcw } from "lucide-react";
 import type { FeatureSurface, FeatureSurfaceProps } from "../../core/ui-contract";
+import { t as coreT } from "../../core/i18n";
 
 function buildDefaults(spec: FeatureSurfaceProps["spec"]): Record<string, unknown> {
   const out: Record<string, unknown> = { ...(spec.preset ?? {}) };
@@ -10,7 +11,8 @@ function buildDefaults(spec: FeatureSurfaceProps["spec"]): Record<string, unknow
   return out;
 }
 
-function CompoundInterestSurface({ spec, input, result, status, error, setInput, run, copy, download }: FeatureSurfaceProps) {
+function CompoundInterestSurface({ spec, input, result, status, error, setInput, run, copy, download, t: translate }: FeatureSurfaceProps) {
+  const t = translate ?? ((key: string, vars?: Record<string, string | number>) => coreT(key, "en", vars));
   const mode = String(spec.preset?.mode ?? input.options?.mode ?? "compound-interest");
   const [fields, setFields] = useState<Record<string, unknown>>(() => buildDefaults(spec));
   const [copied, setCopied] = useState(false);
@@ -96,16 +98,16 @@ function CompoundInterestSurface({ spec, input, result, status, error, setInput,
   };
 
   return (
-    <section className="feature-surface finance-calculator" aria-label="Financial & business calculator">
+    <section className="feature-surface finance-calculator" aria-label={t("tool.compound.sectionAria")}>
       <div className="generic-surface">
         <div className="pane pane--input" style={{ gap: 14 }}>
           <div className="pane__head" style={{ marginBottom: 0 }}>
             <div>
-              <span className="micro">Calculator</span>
+              <span className="micro">{t("tool.compound.calculator")}</span>
               <strong>{spec.name}</strong>
             </div>
             <button type="button" className="btn btn--quiet btn--sm" onClick={resetFields}>
-              <RotateCcw size={13} /> Reset
+              <RotateCcw size={13} /> {t("action.reset")}
             </button>
           </div>
 
@@ -141,7 +143,7 @@ function CompoundInterestSurface({ spec, input, result, status, error, setInput,
 
           <div className="pane__actions" style={{ marginTop: "auto" }}>
             <button type="button" className="btn btn--primary" disabled={status === "running"} onClick={run}>
-              <Calculator size={15} /> Calculate
+              <Calculator size={15} /> {t("tool.calc.calculate")}
             </button>
           </div>
         </div>
@@ -149,24 +151,24 @@ function CompoundInterestSurface({ spec, input, result, status, error, setInput,
         <div className="pane pane--output" aria-live="polite">
           <div className="pane__head">
             <div>
-              <span className="micro">Breakdown</span>
-              <strong>{result ? "Calculation ready" : "Live projection"}</strong>
+              <span className="micro">{t("tool.compound.breakdown")}</span>
+              <strong>{result ? t("tool.compound.ready") : t("tool.compound.liveProjection")}</strong>
             </div>
             {result?.text && (
               <button type="button" className="btn btn--quiet btn--sm" onClick={handleCopy}>
-                {copied ? <Check size={14} /> : <Copy size={14} />} {copied ? "Copied" : "Copy"}
+                {copied ? <Check size={14} /> : <Copy size={14} />} {copied ? t("tool.copied") : t("action.copy")}
               </button>
             )}
             {result?.text && (
               <button type="button" className="btn btn--quiet btn--sm" onClick={() => download()}>
-                <Download size={14} /> Download
+                <Download size={14} /> {t("action.download")}
               </button>
             )}
           </div>
 
           {error ? (
             <div className="output-error card">
-              <strong>Input error</strong>
+              <strong>{t("tool.compound.inputError")}</strong>
               <p className="muted">{error}</p>
             </div>
           ) : (
@@ -178,7 +180,7 @@ function CompoundInterestSurface({ spec, input, result, status, error, setInput,
                       <dt className="micro">{k.replace(/([A-Z])/g, " $1")}</dt>
                       <dd className="tnum" style={{ wordBreak: "break-word" }}>
                         {Array.isArray(v)
-                          ? `${v.length} items`
+                          ? t("tool.compound.itemCount", { count: v.length })
                           : typeof v === "object" && v !== null
                             ? JSON.stringify(v)
                             : String(v ?? "—")}
@@ -193,16 +195,16 @@ function CompoundInterestSurface({ spec, input, result, status, error, setInput,
                   <table>
                     <thead>
                       <tr>
-                        <th>Year</th>
-                        <th style={{ textAlign: "right" }}>Invested</th>
-                        <th style={{ textAlign: "right" }}>Interest</th>
-                        <th style={{ textAlign: "right" }}>Balance</th>
+                        <th>{t("tool.compound.year")}</th>
+                        <th style={{ textAlign: "right" }}>{t("tool.compound.invested")}</th>
+                        <th style={{ textAlign: "right" }}>{t("tool.compound.interest")}</th>
+                        <th style={{ textAlign: "right" }}>{t("tool.compound.balance")}</th>
                       </tr>
                     </thead>
                     <tbody>
                       {scheduleRows.map((row) => (
                         <tr key={row.year}>
-                          <td className="tnum">Yr {row.year}</td>
+                          <td className="tnum">{t("tool.compound.yearRow", { year: row.year })}</td>
                           <td className="tnum" style={{ textAlign: "right" }}>{row.invested.toLocaleString()}</td>
                           <td className="tnum" style={{ textAlign: "right" }}>{row.interest.toLocaleString()}</td>
                           <td className="tnum" style={{ textAlign: "right", fontWeight: 700 }}>{row.balance.toLocaleString()}</td>
@@ -222,8 +224,8 @@ function CompoundInterestSurface({ spec, input, result, status, error, setInput,
               {!result && scheduleRows.length === 0 && (
                 <div className="pane__placeholder">
                   <span className="empty-glyph"><Calculator size={20} /></span>
-                  <strong>Click Calculate</strong>
-                  <p className="muted">Enter your numbers on the left and click Calculate to view the full breakdown.</p>
+                  <strong>{t("tool.compound.clickCalculate")}</strong>
+                  <p className="muted">{t("tool.compound.placeholderBody")}</p>
                 </div>
               )}
             </>

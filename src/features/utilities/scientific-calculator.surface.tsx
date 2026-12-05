@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Calculator, Check, Copy, Download, RotateCcw } from "lucide-react";
 import type { FeatureSurface, FeatureSurfaceProps } from "../../core/ui-contract";
+import { t as coreT } from "../../core/i18n";
 
 const SCI_OPS = [
   "sin", "cos", "tan", "asin", "acos", "atan",
@@ -17,7 +18,8 @@ function buildInitialOptions(spec: FeatureSurfaceProps["spec"]): Record<string, 
   return out;
 }
 
-function ScientificCalculatorSurface({ spec, input, result, status, error, setInput, run, copy, download }: FeatureSurfaceProps) {
+function ScientificCalculatorSurface({ spec, input, result, status, error, setInput, run, copy, download, t: translate }: FeatureSurfaceProps) {
+  const t = translate ?? ((key: string, vars?: Record<string, string | number>) => coreT(key, "en", vars));
   const mode = String(spec.preset?.mode ?? input.options?.mode ?? "scientific-calculator");
   const isSci = mode === "scientific-calculator";
   const [fields, setFields] = useState<Record<string, unknown>>(() => buildInitialOptions(spec));
@@ -70,16 +72,16 @@ function ScientificCalculatorSurface({ spec, input, result, status, error, setIn
     : [];
 
   return (
-    <section className="feature-surface scientific-calculator" data-qa="feature-calc" aria-label="Math & scientific calculator">
+    <section className="feature-surface scientific-calculator" data-qa="feature-calc" aria-label={t("tool.calc.sectionAria")}>
       <div className="generic-surface">
         <div className="pane pane--input" style={{ gap: 14 }}>
           <div className="pane__head" style={{ marginBottom: 0 }}>
             <div>
-              <span className="micro">{isSci ? "Scientific" : "Math tool"}</span>
+              <span className="micro">{isSci ? t("tool.calc.scientific") : t("tool.calc.mathTool")}</span>
               <strong>{spec.name}</strong>
             </div>
             <button type="button" className="btn btn--quiet btn--sm" onClick={resetFields}>
-              <RotateCcw size={13} /> Reset
+              <RotateCcw size={13} /> {t("action.reset")}
             </button>
           </div>
 
@@ -87,13 +89,13 @@ function ScientificCalculatorSurface({ spec, input, result, status, error, setIn
             <>
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
                 <label className="option-field">
-                  <span className="option-label">X value</span>
+                  <span className="option-label">{t("tool.calc.xValue")}</span>
                   <input type="number" className="field tnum" step="any" value={Number(fields.x ?? 45)}
                     onChange={(e) => updateField("x", Number(e.target.value))} />
                 </label>
                 {String(fields.operation ?? "sin") === "power" ? (
                   <label className="option-field">
-                    <span className="option-label">Exponent Y</span>
+                    <span className="option-label">{t("tool.calc.exponentY")}</span>
                     <input type="number" className="field tnum" step="any" value={Number(fields.y ?? 2)}
                       onChange={(e) => updateField("y", Number(e.target.value))} />
                   </label>
@@ -102,14 +104,14 @@ function ScientificCalculatorSurface({ spec, input, result, status, error, setIn
                     <label className="check" style={{ minHeight: 42 }}>
                       <input type="checkbox" checked={Boolean(fields.degrees ?? true)}
                         onChange={(e) => updateField("degrees", e.target.checked)} />
-                      <span>Use degrees (vs radians)</span>
+                      <span>{t("tool.calc.useDegrees")}</span>
                     </label>
                   </div>
                 )}
               </div>
 
               <div className="option-field">
-                <span className="option-label">Scientific keypad</span>
+                <span className="option-label">{t("tool.calc.keypad")}</span>
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(84px, 1fr))", gap: 6 }}>
                   {SCI_OPS.map((op) => (
                     <button
@@ -156,7 +158,7 @@ function ScientificCalculatorSurface({ spec, input, result, status, error, setIn
 
           <div className="pane__actions" style={{ marginTop: "auto" }}>
             <button type="button" className="btn btn--primary" disabled={status === "running"} onClick={run}>
-              <Calculator size={15} /> Calculate
+              <Calculator size={15} /> {t("tool.calc.calculate")}
             </button>
           </div>
         </div>
@@ -164,24 +166,24 @@ function ScientificCalculatorSurface({ spec, input, result, status, error, setIn
         <div className="pane pane--output" aria-live="polite">
           <div className="pane__head">
             <div>
-              <span className="micro">Result</span>
-              <strong>{result ? "Computed locally" : "Ready to calculate"}</strong>
+              <span className="micro">{t("tool.calc.result")}</span>
+              <strong>{result ? t("tool.calc.computedLocally") : t("tool.calc.readyToCalculate")}</strong>
             </div>
             {result?.text && (
               <button type="button" className="btn btn--quiet btn--sm" onClick={handleCopy}>
-                {copied ? <Check size={14} /> : <Copy size={14} />} {copied ? "Copied" : "Copy"}
+                {copied ? <Check size={14} /> : <Copy size={14} />} {copied ? t("tool.copied") : t("action.copy")}
               </button>
             )}
             {result?.text && (
               <button type="button" className="btn btn--quiet btn--sm" onClick={() => download()}>
-                <Download size={14} /> Download
+                <Download size={14} /> {t("action.download")}
               </button>
             )}
           </div>
 
           {error ? (
             <div className="output-error card">
-              <strong>Calculation error</strong>
+              <strong>{t("tool.calc.calculationError")}</strong>
               <p className="muted">{error}</p>
             </div>
           ) : result ? (
@@ -205,7 +207,7 @@ function ScientificCalculatorSurface({ spec, input, result, status, error, setIn
               )}
               {isSci && history.length > 0 && (
                 <div style={{ marginTop: 12 }}>
-                  <span className="micro">Recent calculations</span>
+                  <span className="micro">{t("tool.calc.recent")}</span>
                   <ul className="file-list" style={{ marginTop: 6 }}>
                     {history.map((h, i) => (
                       <li key={i}>
@@ -220,8 +222,8 @@ function ScientificCalculatorSurface({ spec, input, result, status, error, setIn
           ) : (
             <div className="pane__placeholder">
               <span className="empty-glyph"><Calculator size={20} /></span>
-              <strong>Set values &amp; click Calculate</strong>
-              <p className="muted">All math runs instantaneously in your browser with full precision.</p>
+              <strong>{t("tool.calc.setValues")}</strong>
+              <p className="muted">{t("tool.calc.localNote")}</p>
             </div>
           )}
         </div>

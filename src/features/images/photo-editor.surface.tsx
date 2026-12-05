@@ -4,6 +4,7 @@ import {
   Sparkles, Square, Undo2, Upload, ZoomIn, ZoomOut,
 } from "lucide-react";
 import type { FeatureSurface, FeatureSurfaceProps } from "../../core/ui-contract";
+import { t as coreT } from "../../core/i18n";
 import { EFFECT_NAMES } from "./helpers/effects";
 import { canEncode } from "./helpers/canvas";
 
@@ -44,7 +45,7 @@ const DEFAULT_DRAFT: EditorDraft = {
 };
 
 const ASPECTS = [
-  { value: "free", label: "Free" },
+  { value: "free", label: "image.editor.aspectFree" },
   { value: "1:1", label: "1:1" },
   { value: "4:5", label: "4:5" },
   { value: "16:9", label: "16:9" },
@@ -123,7 +124,8 @@ function toToolOptions(d: EditorDraft, natural: { width: number; height: number 
   };
 }
 
-function PhotoEditorSurface({ input, result, status, progress, error, setInput, run, cancel, download, copy }: FeatureSurfaceProps) {
+function PhotoEditorSurface({ input, result, status, progress, error, setInput, run, cancel, download, copy, t: translate }: FeatureSurfaceProps) {
+  const t = translate ?? ((key: string, vars?: Record<string, string | number>) => coreT(key, "en", vars));
   const fileRef = useRef<HTMLInputElement>(null);
   const [history, setHistory] = useState<EditorDraft[]>([DEFAULT_DRAFT]);
   const [histIdx, setHistIdx] = useState(0);
@@ -266,13 +268,13 @@ function PhotoEditorSurface({ input, result, status, progress, error, setInput, 
   };
 
   return (
-    <section className="feature-surface photo-editor" aria-label="Photo editor studio">
+    <section className="feature-surface photo-editor" aria-label={t("image.editor.label")}>
       <input
         ref={fileRef}
         type="file"
         accept="image/*"
         className="sr-only"
-        aria-label="Choose photo"
+        aria-label={t("image.editor.choosePhoto")}
         onChange={(e) => {
           pickFile(e.target.files?.[0]);
           e.target.value = "";
@@ -283,29 +285,29 @@ function PhotoEditorSurface({ input, result, status, progress, error, setInput, 
       <div className="pane" style={{ minHeight: "auto", padding: "12px 16px" }}>
         <div className="pane__actions" style={{ marginTop: 0 }}>
           <button type="button" className="btn btn--quiet btn--sm" onClick={() => fileRef.current?.click()}>
-            <Upload size={14} /> {sourceFile ? "Replace photo" : "Choose photo"}
+            <Upload size={14} /> {sourceFile ? t("image.editor.replacePhoto") : t("image.editor.choosePhoto")}
           </button>
           <button type="button" className="btn btn--quiet btn--sm" onClick={() => void loadSample()}>
-            <Sparkles size={14} /> Sample
+            <Sparkles size={14} /> {t("image.compress.sample")}
           </button>
-          <button type="button" className="btn btn--quiet btn--sm" disabled={histIdx <= 0} onClick={undo} title="Undo (⌘Z)">
-            <Undo2 className="icon-flip" size={14} /> Undo
+          <button type="button" className="btn btn--quiet btn--sm" disabled={histIdx <= 0} onClick={undo} title={t("image.editor.undoTitle")}>
+            <Undo2 className="icon-flip" size={14} /> {t("action.undo")}
           </button>
-          <button type="button" className="btn btn--quiet btn--sm" disabled={histIdx >= history.length - 1} onClick={redo} title="Redo (⌘⇧Z)">
-            <Redo2 className="icon-flip" size={14} /> Redo
+          <button type="button" className="btn btn--quiet btn--sm" disabled={histIdx >= history.length - 1} onClick={redo} title={t("image.editor.redoTitle")}>
+            <Redo2 className="icon-flip" size={14} /> {t("action.redo")}
           </button>
           <button type="button" className="btn btn--quiet btn--sm" disabled={!sourceFile} onClick={resetEdits}>
-            <RotateCcw size={14} /> Reset
+            <RotateCcw size={14} /> {t("action.reset")}
           </button>
 
           <span style={{ marginLeft: "auto", display: "inline-flex", alignItems: "center", gap: 6 }}>
-            <button type="button" className={`chip${zoom === "fit" ? " is-active" : ""}`} onClick={() => setZoom("fit")}>Fit</button>
+            <button type="button" className={`chip${zoom === "fit" ? " is-active" : ""}`} onClick={() => setZoom("fit")}>{t("image.editor.fit")}</button>
             <button type="button" className={`chip${zoom === 1 ? " is-active" : ""}`} onClick={() => setZoom(1)}>100%</button>
-            <button type="button" className="icon-btn" style={{ width: 32, height: 32 }} aria-label="Zoom out"
+            <button type="button" className="icon-btn" style={{ width: 32, height: 32 }} aria-label={t("action.zoomOut")}
               onClick={() => setZoom((z) => Math.max(0.25, Number(((z === "fit" ? 1 : z) - 0.25).toFixed(2))))}>
               <ZoomOut size={14} />
             </button>
-            <button type="button" className="icon-btn" style={{ width: 32, height: 32 }} aria-label="Zoom in"
+            <button type="button" className="icon-btn" style={{ width: 32, height: 32 }} aria-label={t("action.zoomIn")}
               onClick={() => setZoom((z) => Math.min(3, Number(((z === "fit" ? 1 : z) + 0.25).toFixed(2))))}>
               <ZoomIn size={14} />
             </button>
@@ -313,11 +315,11 @@ function PhotoEditorSurface({ input, result, status, progress, error, setInput, 
 
           {status === "running" ? (
             <button type="button" className="btn btn--quiet btn--sm" onClick={cancel}>
-              <Square size={14} /> Cancel
+              <Square size={14} /> {t("action.cancel")}
             </button>
           ) : (
             <button type="button" className="btn btn--primary btn--sm" disabled={!sourceFile} onClick={run}>
-              Apply
+              {t("image.editor.apply")}
             </button>
           )}
         </div>
@@ -328,13 +330,13 @@ function PhotoEditorSurface({ input, result, status, progress, error, setInput, 
         <div className="pane" style={{ minHeight: 460 }}>
           <div className="pane__head">
             <div>
-              <span className="micro">Canvas</span>
-              <strong>{sourceFile ? sourceFile.name : "No photo loaded"}</strong>
+              <span className="micro">{t("image.editor.canvas")}</span>
+              <strong>{sourceFile ? sourceFile.name : t("image.editor.noPhoto")}</strong>
             </div>
             {resultUrl && (
               <div className="pane__tabs" style={{ marginBottom: 0, width: 180 }}>
-                <button type="button" className={viewMode === "edited" ? "is-active" : ""} onClick={() => setViewMode("edited")}>Edited</button>
-                <button type="button" className={viewMode === "original" ? "is-active" : ""} onClick={() => setViewMode("original")}>Original</button>
+                <button type="button" className={viewMode === "edited" ? "is-active" : ""} onClick={() => setViewMode("edited")}>{t("image.editor.edited")}</button>
+                <button type="button" className={viewMode === "original" ? "is-active" : ""} onClick={() => setViewMode("original")}>{t("image.editor.original")}</button>
               </div>
             )}
           </div>
@@ -349,11 +351,11 @@ function PhotoEditorSurface({ input, result, status, progress, error, setInput, 
               }}
             >
               <Upload size={24} />
-              <strong>Drop a photo to edit</strong>
-              <span className="muted">Crop, rotate, resize, apply 26 pixel filters, add captions &amp; frames locally.</span>
+              <strong>{t("image.editor.dropTitle")}</strong>
+              <span className="muted">{t("image.editor.dropHint")}</span>
               <div className="dropzone__actions">
-                <button type="button" className="btn btn--primary btn--sm" onClick={() => fileRef.current?.click()}>Choose image</button>
-                <button type="button" className="btn btn--quiet btn--sm" onClick={() => void loadSample()}>Load sample</button>
+                <button type="button" className="btn btn--primary btn--sm" onClick={() => fileRef.current?.click()}>{t("image.compress.chooseOne")}</button>
+                <button type="button" className="btn btn--quiet btn--sm" onClick={() => void loadSample()}>{t("image.editor.loadSample")}</button>
               </div>
             </div>
           ) : (
@@ -378,7 +380,7 @@ function PhotoEditorSurface({ input, result, status, progress, error, setInput, 
               >
                 <img
                   src={activeUrl}
-                  alt={viewMode === "original" ? "Original photo" : "Edited photo"}
+                  alt={viewMode === "original" ? t("image.editor.originalPhoto") : t("image.editor.editedPhoto")}
                   style={{
                     maxWidth: zoom === "fit" ? "100%" : "none",
                     maxHeight: zoom === "fit" ? "54vh" : "none",
@@ -418,13 +420,13 @@ function PhotoEditorSurface({ input, result, status, progress, error, setInput, 
           {status === "running" && (
             <div className="workspace-progress">
               <div className="progress-track"><div className="progress-fill" style={{ width: `${Math.max(8, progress)}%` }} /></div>
-              <span className="micro tnum">{Math.round(progress)}% applying edits</span>
+              <span className="micro tnum">{t("image.editor.applying", { percent: Math.round(progress) })}</span>
             </div>
           )}
 
           {error && (
             <div className="output-error card" style={{ marginTop: 12 }}>
-              <strong>Edit failed</strong>
+              <strong>{t("image.editor.editFailed")}</strong>
               <p className="muted">{error}</p>
             </div>
           )}
@@ -432,10 +434,10 @@ function PhotoEditorSurface({ input, result, status, progress, error, setInput, 
           {result && (
             <div className="output-actions" style={{ marginTop: 14, marginBottom: 0 }}>
               <button type="button" className="btn btn--quiet btn--sm" onClick={handleCopyInfo}>
-                {copied ? <Check size={14} /> : <Copy size={14} />} {copied ? "Copied" : "Copy info"}
+                {copied ? <Check size={14} /> : <Copy size={14} />} {copied ? t("tool.copied") : t("image.editor.copyInfo")}
               </button>
               <button type="button" className="btn btn--primary btn--sm" onClick={() => download(0)}>
-                <Download size={14} /> Download {result.files?.[0]?.name ?? "edited.png"}
+                <Download size={14} /> {t("action.download")} {result.files?.[0]?.name ?? "edited.png"}
               </button>
               {result.metadata && (
                 <span className="micro tnum" style={{ marginLeft: "auto", alignSelf: "center" }}>
@@ -450,13 +452,13 @@ function PhotoEditorSurface({ input, result, status, progress, error, setInput, 
         <div className="pane" style={{ minHeight: 460, gap: 14 }}>
           <div className="pane__head" style={{ marginBottom: 4 }}>
             <div>
-              <span className="micro">Adjustments</span>
-              <strong>Transform, Filter &amp; Frame</strong>
+              <span className="micro">{t("image.editor.adjustments")}</span>
+              <strong>{t("image.editor.adjustmentsTitle")}</strong>
             </div>
           </div>
 
           <div className="option-field">
-            <span className="option-label">Transform</span>
+            <span className="option-label">{t("image.editor.transform")}</span>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
               <button type="button" className="btn btn--quiet btn--sm" onClick={() => commit({ degrees: (draft.degrees - 90 + 360) % 360 })}>
                 <RotateCcw size={13} /> -90°
@@ -465,21 +467,21 @@ function PhotoEditorSurface({ input, result, status, progress, error, setInput, 
                 <RotateCw size={13} /> +90°
               </button>
               <button type="button" className={`chip${draft.flipH ? " is-active" : ""}`} aria-pressed={draft.flipH} onClick={() => commit({ flipH: !draft.flipH })}>
-                <FlipHorizontal size={13} /> Flip H
+                <FlipHorizontal size={13} /> {t("image.editor.flipH")}
               </button>
               <button type="button" className={`chip${draft.flipV ? " is-active" : ""}`} aria-pressed={draft.flipV} onClick={() => commit({ flipV: !draft.flipV })}>
-                <FlipVertical size={13} /> Flip V
+                <FlipVertical size={13} /> {t("image.editor.flipV")}
               </button>
             </div>
           </div>
 
           <div className="option-field">
-            <span className="option-label">Crop aspect ratio</span>
+            <span className="option-label">{t("image.editor.cropAspect")}</span>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
               {ASPECTS.map((a) => (
                 <button key={a.value} type="button" className={`chip${draft.aspect === a.value ? " is-active" : ""}`}
                   aria-pressed={draft.aspect === a.value} onClick={() => commit({ aspect: a.value })}>
-                  {a.label}
+                  {a.value === "free" ? t(a.label) : a.label}
                 </button>
               ))}
             </div>
@@ -487,7 +489,7 @@ function PhotoEditorSurface({ input, result, status, progress, error, setInput, 
 
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
             <label className="option-field">
-              <span className="option-label">Width (px)</span>
+              <span className="option-label">{t("image.editor.width")}</span>
               <input type="number" className="field tnum" min={1} max={16384} value={Math.max(1, draft.width)}
                 onChange={(e) => {
                   const w = Math.max(1, Number(e.target.value) || 1);
@@ -496,7 +498,7 @@ function PhotoEditorSurface({ input, result, status, progress, error, setInput, 
                 }} />
             </label>
             <label className="option-field">
-              <span className="option-label">Height (px)</span>
+              <span className="option-label">{t("image.editor.height")}</span>
               <input type="number" className="field tnum" min={1} max={16384} value={Math.max(1, draft.height)}
                 onChange={(e) => commit({ height: Math.max(1, Number(e.target.value) || 1) })} />
             </label>
@@ -504,15 +506,15 @@ function PhotoEditorSurface({ input, result, status, progress, error, setInput, 
 
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
             <label className="option-field">
-              <span className="option-label">Filter ({EFFECT_NAMES.length})</span>
+              <span className="option-label">{t("image.editor.filterCount", { count: EFFECT_NAMES.length })}</span>
               <select className="field" value={draft.effect} onChange={(e) => commit({ effect: e.target.value })}>
-                <option value="">None</option>
+                <option value="">{t("common.none")}</option>
                 {EFFECT_NAMES.map((effect) => <option key={effect} value={effect}>{effect}</option>)}
               </select>
             </label>
             <label className="option-field">
               <span className="option-label" style={{ display: "flex", justifyContent: "space-between" }}>
-                <span>Intensity</span>
+                <span>{t("image.editor.intensity")}</span>
                 <span className="micro tnum">{Math.round(draft.amount * 100)}%</span>
               </span>
               <input type="range" min={0} max={1} step={0.05} value={draft.amount}
@@ -522,16 +524,16 @@ function PhotoEditorSurface({ input, result, status, progress, error, setInput, 
 
           <div style={{ display: "grid", gridTemplateColumns: "1fr 110px", gap: 10 }}>
             <label className="option-field">
-              <span className="option-label">Text caption</span>
-              <input type="text" className="field" value={draft.text} placeholder="Optional caption overlay"
+              <span className="option-label">{t("image.editor.caption")}</span>
+              <input type="text" className="field" value={draft.text} placeholder={t("image.editor.captionPlaceholder")}
                 onChange={(e) => commit({ text: e.target.value })} />
             </label>
             <label className="option-field">
-              <span className="option-label">Position</span>
+              <span className="option-label">{t("image.editor.position")}</span>
               <select className="field" value={draft.position} onChange={(e) => commit({ position: e.target.value as EditorDraft["position"] })}>
-                <option value="bottom">Bottom</option>
-                <option value="top">Top</option>
-                <option value="center">Center</option>
+                <option value="bottom">{t("image.editor.positionBottom")}</option>
+                <option value="top">{t("image.editor.positionTop")}</option>
+                <option value="center">{t("image.editor.positionCenter")}</option>
               </select>
             </label>
           </div>
@@ -539,10 +541,10 @@ function PhotoEditorSurface({ input, result, status, progress, error, setInput, 
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, alignItems: "center" }}>
             <label className="check" style={{ cursor: "pointer" }}>
               <input type="checkbox" checked={draft.frame} onChange={(e) => commit({ frame: e.target.checked })} />
-              <span>Add gallery frame</span>
+              <span>{t("image.editor.galleryFrame")}</span>
             </label>
             <label className="option-field">
-              <span className="option-label">Export format</span>
+              <span className="option-label">{t("image.editor.exportFormat")}</span>
               <select className="field" value={draft.format} onChange={(e) => { setFormatNotice(""); commit({ format: e.target.value as EditorDraft["format"] }); }}>
                 <option value="png">PNG</option>
                 <option value="jpeg">JPEG</option>

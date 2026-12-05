@@ -2,19 +2,21 @@
 import { useState } from "react";
 import { Check, Copy, Download, KeyRound, ShieldCheck } from "lucide-react";
 import { registerSurface, type FeatureSurface, type FeatureSurfaceProps } from "../../core/ui-contract";
+import { t as coreT } from "../../core/i18n";
 import type { KeyPairResult } from "./helpers/crypto";
 
 type KeyTab = "sshPublic" | "publicPem" | "privatePem" | "publicJwk" | "privateJwk";
 
 const KEY_TABS: Array<{ id: KeyTab; label: string }> = [
-  { id: "sshPublic", label: "SSH Public" },
-  { id: "publicPem", label: "Public PEM" },
-  { id: "privatePem", label: "Private PEM" },
-  { id: "publicJwk", label: "Public JWK" },
-  { id: "privateJwk", label: "Private JWK" },
+  { id: "sshPublic", label: "tool.keypair.tabSshPublic" },
+  { id: "publicPem", label: "tool.keypair.tabPublicPem" },
+  { id: "privatePem", label: "tool.keypair.tabPrivatePem" },
+  { id: "publicJwk", label: "tool.keypair.tabPublicJwk" },
+  { id: "privateJwk", label: "tool.keypair.tabPrivateJwk" },
 ];
 
-function KeyPairSurface(props: FeatureSurfaceProps) {
+function KeyPairSurface({ t: translate, ...props }: FeatureSurfaceProps) {
+  const t = translate ?? ((key: string, vars?: Record<string, string | number>) => coreT(key, "en", vars));
   const opts = (props.input.options ?? {}) as Record<string, unknown>;
   const kind = String(opts.kind ?? props.spec.preset?.kind ?? "");
   const algorithm = String(opts.algorithm ?? (kind === "rsa" ? "rsa" : "ed25519"));
@@ -56,15 +58,15 @@ function KeyPairSurface(props: FeatureSurfaceProps) {
   };
 
   return (
-    <section className="feature-surface key-pair-surface" aria-label="Key pair generator">
+    <section className="feature-surface key-pair-surface" aria-label={t("tool.keypair.studioLabel")}>
       <div className="pane__head" style={{ marginBottom: 4 }}>
         <div>
-          <span className="micro">WebCrypto Key Generation</span>
-          <strong>Asymmetric Key Pair Studio</strong>
+          <span className="micro">{t("tool.keypair.microLabel")}</span>
+          <strong>{t("tool.keypair.studioTitle")}</strong>
         </div>
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
           <button type="button" className="btn btn--primary btn--sm" onClick={props.run} disabled={props.status === "running"}>
-            <KeyRound size={14} /> Generate
+            <KeyRound size={14} /> {t("action.generate")}
           </button>
           <button
             type="button"
@@ -73,11 +75,11 @@ function KeyPairSurface(props: FeatureSurfaceProps) {
             onClick={() => { props.copy(activeText); setCopied(true); window.setTimeout(() => setCopied(false), 1500); }}
           >
             {copied ? <Check size={14} /> : <Copy size={14} />}
-            {copied ? "Copied" : "Copy"}
+            {copied ? t("tool.copied") : t("action.copy")}
           </button>
           {(props.result?.files?.length ?? 0) > 0 && (
             <button type="button" className="btn btn--quiet btn--sm" onClick={downloadText}>
-              <Download size={14} /> Download
+              <Download size={14} /> {t("action.download")}
             </button>
           )}
         </div>
@@ -86,7 +88,7 @@ function KeyPairSurface(props: FeatureSurfaceProps) {
       {/* Controls */}
       <div className="card" style={{ padding: 14, display: "flex", flexWrap: "wrap", gap: 14, alignItems: "flex-end" }}>
         <div className="option-field" style={{ flex: "1 1 220px" }}>
-          <label className="option-label" htmlFor="kp-alg">Algorithm</label>
+          <label className="option-label" htmlFor="kp-alg">{t("tool.option.algorithm")}</label>
           <select
             id="kp-alg"
             className="field"
@@ -102,28 +104,28 @@ function KeyPairSurface(props: FeatureSurfaceProps) {
 
         {(algorithm === "rsa" || kind === "rsa") && (
           <div className="option-field" style={{ width: 160 }}>
-            <label className="option-label" htmlFor="kp-bits">Key size (bits)</label>
+            <label className="option-label" htmlFor="kp-bits">{t("tool.keypair.keySize")}</label>
             <select
               id="kp-bits"
               className="field tnum"
               value={bits}
               onChange={(e) => setOpt("bits", Number(e.target.value))}
             >
-              <option value={2048}>2048-bit</option>
-              <option value={3072}>3072-bit</option>
-              <option value={4096}>4096-bit</option>
+              <option value={2048}>{t("tool.keypair.bitOption", { bits: 2048 })}</option>
+              <option value={3072}>{t("tool.keypair.bitOption", { bits: 3072 })}</option>
+              <option value={4096}>{t("tool.keypair.bitOption", { bits: 4096 })}</option>
             </select>
           </div>
         )}
 
         <span className="chip" style={{ minHeight: 34, color: "var(--local-ink)", background: "var(--local-soft)", marginLeft: "auto" }}>
-          <ShieldCheck size={14} /> Keys stay in this tab
+          <ShieldCheck size={14} /> {t("tool.keypair.keysLocal")}
         </span>
       </div>
 
       {props.error && (
         <div className="output-error card" role="alert">
-          <strong>Key generation failed</strong>
+          <strong>{t("tool.keypair.failed")}</strong>
           <p className="muted">{props.error}</p>
         </div>
       )}
@@ -137,13 +139,13 @@ function KeyPairSurface(props: FeatureSurfaceProps) {
               </span>
               {keyResult?.fingerprintSha256 && (
                 <span className="chip tnum" style={{ minHeight: 28, fontSize: 11, fontFamily: "var(--font-mono)" }}>
-                  SHA256: {keyResult.fingerprintSha256.slice(0, 35)}…
+                  {t("tool.keypair.fingerprint", { fingerprint: keyResult.fingerprintSha256.slice(0, 35) })}
                 </span>
               )}
             </div>
           </div>
 
-          <div className="pane__tabs" role="tablist" aria-label="Key export format" style={{ marginBottom: 0, flexWrap: "wrap" }}>
+          <div className="pane__tabs" role="tablist" aria-label={t("tool.keypair.formatAria")} style={{ marginBottom: 0, flexWrap: "wrap" }}>
             {KEY_TABS.map((item) => (
               <button
                 key={item.id}
@@ -153,7 +155,7 @@ function KeyPairSurface(props: FeatureSurfaceProps) {
                 className={tab === item.id ? "is-active" : ""}
                 onClick={() => setTab(item.id)}
               >
-                {item.label}
+                {t(item.label)}
               </button>
             ))}
           </div>
@@ -177,10 +179,10 @@ function KeyPairSurface(props: FeatureSurfaceProps) {
       ) : (
         <div className="pane__placeholder card">
           <KeyRound size={24} style={{ color: "var(--local)" }} />
-          <strong>Generate an asymmetric key pair</strong>
-          <p className="muted">Creates OpenSSH public, SPKI/PKCS#8 PEM, and JWK keys directly via browser WebCrypto.</p>
+          <strong>{t("tool.keypair.emptyTitle")}</strong>
+          <p className="muted">{t("tool.keypair.emptyBody")}</p>
           <button type="button" className="btn btn--primary btn--sm" onClick={props.run}>
-            <KeyRound size={14} /> Generate
+            <KeyRound size={14} /> {t("action.generate")}
           </button>
         </div>
       )}

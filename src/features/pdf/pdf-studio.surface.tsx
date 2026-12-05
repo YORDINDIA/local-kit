@@ -6,13 +6,14 @@ import {
 } from "lucide-react";
 import type { FeatureSurface, FeatureSurfaceProps } from "../../core/ui-contract";
 import { inspectPdf, renderPages, type PdfPageInfo } from "./helpers/pdfjs";
+import { t as coreT } from "../../core/i18n";
 
 const MODES = [
-  ["studio", "Workspace"],
-  ["editor", "Editor"],
-  ["viewer", "Viewer"],
-  ["organizer", "Organizer"],
-  ["flatten", "Flatten form"],
+  ["studio", "shell.workspace"],
+  ["editor", "tool.pdfStudio.modeEditor"],
+  ["viewer", "tool.pdfStudio.modeViewer"],
+  ["organizer", "tool.pdfStudio.modeOrganizer"],
+  ["flatten", "tool.pdfStudio.modeFlatten"],
 ] as const;
 
 interface PageThumb {
@@ -60,11 +61,13 @@ async function createSamplePdf(): Promise<File> {
   return new File([bytes as BlobPart], "sample-document.pdf", { type: "application/pdf" });
 }
 
-function PdfStudioSurface({ spec, input, result, status, progress, error, setInput, run, cancel, download, copy }: FeatureSurfaceProps) {
+function PdfStudioSurface({ spec, input, result, status, progress, error, setInput, run, cancel, download, copy, t: translate }: FeatureSurfaceProps) {
+  const t = translate ?? ((key: string, vars?: Record<string, string | number>) => coreT(key, "en", vars));
   const fileRef = useRef<HTMLInputElement>(null);
   const opts = (input.options ?? {}) as Record<string, unknown>;
   const mode = String(opts.mode ?? spec.preset?.mode ?? "studio");
   const files = input.files ?? [];
+  const modeKey = MODES.find((m) => m[0] === mode)?.[1];
 
   const [thumbs, setThumbs] = useState<PageThumb[]>([]);
   const [pageInfos, setPageInfos] = useState<PdfPageInfo[]>([]);
@@ -212,14 +215,14 @@ function PdfStudioSurface({ spec, input, result, status, progress, error, setInp
   };
 
   return (
-    <section className="feature-surface pdf-studio-surface" aria-label="PDF studio workspace">
+    <section className="feature-surface pdf-studio-surface" aria-label={t("tool.pdfStudio.studioAria")}>
       <input
         ref={fileRef}
         type="file"
         accept="application/pdf,.pdf"
         multiple={mode === "studio"}
         className="sr-only"
-        aria-label="Choose PDF files"
+        aria-label={t("tool.pdfStudio.chooseFileAria")}
         onChange={(e) => {
           const incoming = Array.from(e.target.files ?? []);
           if (incoming.length) setInput({ files: mode === "studio" ? [...files, ...incoming] : [incoming[0]] });
@@ -238,25 +241,25 @@ function PdfStudioSurface({ spec, input, result, status, progress, error, setInp
                 className={mode === value ? "is-active" : ""}
                 onClick={() => setInput({ options: { ...opts, mode: value } })}
               >
-                {label}
+                {t(label)}
               </button>
             ))}
           </div>
 
           <button type="button" className="btn btn--quiet btn--sm" onClick={() => fileRef.current?.click()}>
-            <Upload size={14} /> {files.length ? "Add / Replace PDF" : "Choose PDF"}
+            <Upload size={14} /> {files.length ? t("tool.pdfStudio.addReplacePdf") : t("tool.pdfStudio.choosePdf")}
           </button>
           <button type="button" className="btn btn--quiet btn--sm" onClick={() => void createSamplePdf().then((f) => setInput({ files: [f] }))}>
-            <Sparkles size={14} /> Sample PDF
+            <Sparkles size={14} /> {t("tool.pdfStudio.samplePdf")}
           </button>
 
           {status === "running" ? (
             <button type="button" className="btn btn--quiet btn--sm" onClick={cancel}>
-              <Square size={14} /> Cancel
+              <Square size={14} /> {t("action.cancel")}
             </button>
           ) : (
             <button type="button" className="btn btn--primary btn--sm" disabled={!files.length} onClick={run}>
-              {mode === "flatten" ? "Flatten PDF" : mode === "editor" ? "Apply edits" : mode === "organizer" ? "Apply page op" : files.length > 1 ? "Merge & Run" : "Run"}
+              {mode === "flatten" ? t("tool.pdfStudio.flattenPdf") : mode === "editor" ? t("tool.pdfStudio.applyEdits") : mode === "organizer" ? t("tool.pdfStudio.applyPageOp") : files.length > 1 ? t("tool.pdfStudio.mergeRun") : t("action.run")}
             </button>
           )}
         </div>
@@ -273,11 +276,11 @@ function PdfStudioSurface({ spec, input, result, status, progress, error, setInp
           }}
         >
           <FileText size={24} />
-          <strong>Drop a PDF to open in {MODES.find((m) => m[0] === mode)?.[1] ?? "PDF Studio"}</strong>
-          <span className="muted">Visual page thumbnails, reordering, rotation, extraction, watermarking, and form flattening — all in this tab.</span>
+          <strong>{t("tool.pdfStudio.dropOpen", { mode: modeKey ? t(modeKey) : "PDF Studio" })}</strong>
+          <span className="muted">{t("tool.pdfStudio.dropBody")}</span>
           <div className="dropzone__actions">
-            <button type="button" className="btn btn--primary btn--sm" onClick={() => fileRef.current?.click()}>Choose PDF</button>
-            <button type="button" className="btn btn--quiet btn--sm" onClick={() => void createSamplePdf().then((f) => setInput({ files: [f] }))}>Load sample PDF</button>
+            <button type="button" className="btn btn--primary btn--sm" onClick={() => fileRef.current?.click()}>{t("tool.pdfStudio.choosePdf")}</button>
+            <button type="button" className="btn btn--quiet btn--sm" onClick={() => void createSamplePdf().then((f) => setInput({ files: [f] }))}>{t("tool.pdfStudio.loadSamplePdf")}</button>
           </div>
         </div>
       ) : (
@@ -287,32 +290,32 @@ function PdfStudioSurface({ spec, input, result, status, progress, error, setInp
             <div className="pane__head">
               <div>
                 <span className="micro">{primaryFile.name} · {formatBytes(primaryFile.size)}</span>
-                <strong>{pageInfos.length ? `${pageInfos.length} pages` : "Loading pages…"}</strong>
+                <strong>{pageInfos.length ? t("tool.pdfStudio.pageCount", { count: pageInfos.length }) : t("tool.pdfStudio.loadingPages")}</strong>
               </div>
               <div style={{ display: "flex", gap: 6, alignItems: "center" }}>
                 {selectedPages.length > 0 && (
                   <button type="button" className="btn btn--quiet btn--sm" onClick={() => syncSelected([])}>
-                    Clear ({selectedPages.length})
+                    {t("tool.pdfStudio.clearCount", { count: selectedPages.length })}
                   </button>
                 )}
                 <button type="button" className="btn btn--quiet btn--sm" onClick={() => setInput({ files: [] })}>
-                  <X size={13} /> Clear file
+                  <X size={13} /> {t("tool.pdfStudio.clearFile")}
                 </button>
               </div>
             </div>
 
-            {thumbLoading && <p className="micro">Rendering page thumbnails locally…</p>}
+            {thumbLoading && <p className="micro">{t("tool.pdfStudio.renderingThumbs")}</p>}
             {thumbError && <p className="output-notice">{thumbError}</p>}
 
             {mode === "viewer" && activeThumb ? (
               <div style={{ display: "grid", gap: 12 }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
                   <button type="button" className="btn btn--quiet btn--sm" disabled={activePage <= 1} onClick={() => setActivePage((p) => Math.max(1, p - 1))}>
-                    <ArrowLeft className="icon-flip" size={13} /> Prev
+                    <ArrowLeft className="icon-flip" size={13} /> {t("tool.pdfStudio.prev")}
                   </button>
-                  <span className="micro tnum">Page {activePage} of {pageInfos.length || thumbs.length}</span>
+                  <span className="micro tnum">{t("tool.pdfStudio.pageOf", { page: activePage, total: pageInfos.length || thumbs.length })}</span>
                   <button type="button" className="btn btn--quiet btn--sm" disabled={activePage >= (pageInfos.length || thumbs.length)} onClick={() => setActivePage((p) => p + 1)}>
-                    Next <ArrowRight className="icon-flip" size={13} />
+                    {t("tool.pdfStudio.next")} <ArrowRight className="icon-flip" size={13} />
                   </button>
                   <span style={{ marginLeft: "auto", display: "inline-flex", gap: 4 }}>
                     {[0.75, 1, 1.4].map((z) => (
@@ -325,7 +328,7 @@ function PdfStudioSurface({ spec, input, result, status, progress, error, setInp
                 <div className="feature-surface__stage" style={{ padding: 16, overflow: "auto", maxHeight: 480 }}>
                   <img
                     src={activeThumb.url}
-                    alt={`Page ${activePage}`}
+                    alt={t("tool.pdfStudio.pageLabel", { page: activePage })}
                     style={{ width: `${Math.round(activeThumb.width * viewerZoom)}px`, maxWidth: "none", borderRadius: 6, boxShadow: "var(--shadow-2)" }}
                   />
                 </div>
@@ -361,26 +364,26 @@ function PdfStudioSurface({ spec, input, result, status, progress, error, setInp
                         style={{ display: "grid", gap: 6, textAlign: "left" }}
                       >
                         {thumb ? (
-                          <img src={thumb.url} alt={`Page ${pageNum}`} style={{ width: "100%", borderRadius: 6, border: "1px solid var(--rule)" }} />
+                          <img src={thumb.url} alt={t("tool.pdfStudio.pageLabel", { page: pageNum })} style={{ width: "100%", borderRadius: 6, border: "1px solid var(--rule)" }} />
                         ) : (
                           <div style={{ height: 140, display: "grid", placeItems: "center", background: "var(--inset)", borderRadius: 6 }}>
-                            <span className="micro">Page {pageNum}</span>
+                            <span className="micro">{t("tool.pdfStudio.pageLabel", { page: pageNum })}</span>
                           </div>
                         )}
                         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                           <span className="micro tnum">P.{pageNum}</span>
-                          {isSelected && <span className="micro" style={{ color: "var(--accent-ink)" }}>Selected</span>}
+                          {isSelected && <span className="micro" style={{ color: "var(--accent-ink)" }}>{t("tool.pdfStudio.selected")}</span>}
                         </div>
                       </button>
 
                       {mode === "organizer" && String(opts.op ?? "reorder") === "reorder" && (
                         <div style={{ display: "flex", justifyContent: "space-between", gap: 4 }}>
                           <button type="button" className="btn btn--quiet btn--sm" style={{ minHeight: 26, padding: "0 8px" }} disabled={idx === 0}
-                            onClick={() => moveOrder(idx, -1)} aria-label={`Move page ${pageNum} earlier`}>
+                            onClick={() => moveOrder(idx, -1)} aria-label={t("tool.pdfStudio.movePageEarlier", { page: pageNum })}>
                             <ArrowLeft className="icon-flip" size={12} />
                           </button>
                           <button type="button" className="btn btn--quiet btn--sm" style={{ minHeight: 26, padding: "0 8px" }} disabled={idx === pageOrder.length - 1}
-                            onClick={() => moveOrder(idx, 1)} aria-label={`Move page ${pageNum} later`}>
+                            onClick={() => moveOrder(idx, 1)} aria-label={t("tool.pdfStudio.movePageLater", { page: pageNum })}>
                             <ArrowRight className="icon-flip" size={12} />
                           </button>
                         </div>
@@ -412,21 +415,21 @@ function PdfStudioSurface({ spec, input, result, status, progress, error, setInp
           <div className="pane pane--output" style={{ minHeight: 460, gap: 14 }}>
             <div className="pane__head" style={{ marginBottom: 0 }}>
               <div>
-                <span className="micro">Inspector</span>
-                <strong>{MODES.find((m) => m[0] === mode)?.[1] ?? "Workspace"} controls</strong>
+                <span className="micro">{t("tool.pdfStudio.inspector")}</span>
+                <strong>{t("tool.pdfStudio.controls", { mode: t(modeKey ?? "shell.workspace") })}</strong>
               </div>
             </div>
 
             {mode === "organizer" && (
               <div style={{ display: "grid", gap: 10 }}>
                 <label className="option-field">
-                  <span className="option-label">Page operation</span>
+                  <span className="option-label">{t("tool.pdfStudio.pageOperation")}</span>
                   <select className="field" value={String(opts.op ?? "reorder")} onChange={(e) => setOpt("op", e.target.value)}>
-                    <option value="reorder">Reorder pages (use arrows on grid)</option>
-                    <option value="rotate">Rotate selected pages</option>
-                    <option value="delete">Delete selected pages</option>
-                    <option value="extract">Extract selected pages</option>
-                    <option value="crop">Crop margins (pt)</option>
+                    <option value="reorder">{t("tool.pdfStudio.opReorder")}</option>
+                    <option value="rotate">{t("tool.pdfStudio.opRotate")}</option>
+                    <option value="delete">{t("tool.pdfStudio.opDelete")}</option>
+                    <option value="extract">{t("tool.pdfStudio.opExtract")}</option>
+                    <option value="crop">{t("tool.pdfStudio.opCrop")}</option>
                   </select>
                 </label>
 
@@ -443,14 +446,14 @@ function PdfStudioSurface({ spec, input, result, status, progress, error, setInp
 
                 {String(opts.op ?? "reorder") === "reorder" ? (
                   <label className="option-field">
-                    <span className="option-label">Page order</span>
+                    <span className="option-label">{t("tool.pdfStudio.pageOrder")}</span>
                     <input type="text" className="field tnum" value={String(opts.order ?? pageOrder.join(","))}
                       onChange={(e) => setOpt("order", e.target.value)} />
                   </label>
                 ) : String(opts.op) !== "crop" && (
                   <label className="option-field">
-                    <span className="option-label">Target pages (click thumbnails or type e.g. 1,3-5)</span>
-                    <input type="text" className="field tnum" value={String(opts.pages ?? "")} placeholder="All pages if empty"
+                    <span className="option-label">{t("tool.pdfStudio.targetPages")}</span>
+                    <input type="text" className="field tnum" value={String(opts.pages ?? "")} placeholder={t("tool.pdfStudio.allPagesIfEmpty")}
                       onChange={(e) => setOpt("pages", e.target.value)} />
                   </label>
                 )}
@@ -460,27 +463,27 @@ function PdfStudioSurface({ spec, input, result, status, progress, error, setInp
             {mode === "editor" && (
               <div style={{ display: "grid", gap: 12 }}>
                 <label className="option-field">
-                  <span className="option-label">Watermark across all pages</span>
+                  <span className="option-label">{t("tool.pdfStudio.watermarkLabel")}</span>
                   <input type="text" className="field" value={String(opts.watermark ?? "")} placeholder="CONFIDENTIAL / DRAFT"
                     onChange={(e) => setOpt("watermark", e.target.value)} />
                 </label>
 
                 <div className="card" style={{ padding: 12, display: "grid", gap: 10 }}>
-                  <span className="micro">Click page {activePage} stamp builder ({activeInfo ? `${activeInfo.width}×${activeInfo.height} pt` : "A4"})</span>
+                  <span className="micro">{t("tool.pdfStudio.stampBuilder", { page: activePage, size: activeInfo ? `${activeInfo.width}×${activeInfo.height} pt` : "A4" })}</span>
                   <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
                     <select className="field" value={markType} onChange={(e) => setMarkType(e.target.value as MarkDraft["type"])}>
-                      <option value="highlight">Highlight</option>
-                      <option value="note">Text note</option>
-                      <option value="rectangle">Rectangle</option>
-                      <option value="underline">Underline</option>
-                      <option value="strikeout">Strikeout</option>
+                      <option value="highlight">{t("tool.pdfStudio.highlight")}</option>
+                      <option value="note">{t("tool.pdfStudio.textNote")}</option>
+                      <option value="rectangle">{t("tool.pdfStudio.rectangle")}</option>
+                      <option value="underline">{t("tool.pdfStudio.underline")}</option>
+                      <option value="strikeout">{t("tool.pdfStudio.strikeout")}</option>
                     </select>
                     <button type="button" className="btn btn--quiet btn--sm" onClick={() => addMarkOnPage(activePage)}>
-                      + Stamp on P.{activePage}
+                      {t("tool.pdfStudio.stampOnPage", { page: activePage })}
                     </button>
                   </div>
                   {markType === "note" && (
-                    <input type="text" className="field" value={markText} placeholder="Note text" onChange={(e) => setMarkText(e.target.value)} />
+                    <input type="text" className="field" value={markText} placeholder={t("tool.pdfStudio.notePlaceholder")} onChange={(e) => setMarkText(e.target.value)} />
                   )}
                   {marks.length > 0 && (
                     <ul className="file-list" style={{ marginTop: 4 }}>
@@ -501,7 +504,7 @@ function PdfStudioSurface({ spec, input, result, status, progress, error, setInp
                     </ul>
                   )}
                   <button type="button" className="link micro" onClick={() => setShowRawJson((s) => !s)}>
-                    {showRawJson ? "Hide raw JSON" : "Edit marks JSON"}
+                    {showRawJson ? t("tool.pdfStudio.hideRawJson") : t("tool.pdfStudio.editMarksJson")}
                   </button>
                   {showRawJson && (
                     <textarea
@@ -518,27 +521,27 @@ function PdfStudioSurface({ spec, input, result, status, progress, error, setInp
             {mode === "studio" && (
               <p className="muted" style={{ fontSize: 13 }}>
                 {files.length > 1
-                  ? `Ready to merge ${files.length} PDFs in order.`
-                  : "Add more PDFs to merge them, or click Run to normalize and re-save this document."}
+                  ? t("tool.pdfStudio.mergeReady", { count: files.length })
+                  : t("tool.pdfStudio.normalizeHint")}
               </p>
             )}
 
             {mode === "flatten" && (
               <p className="muted" style={{ fontSize: 13 }}>
-                Converts interactive AcroForm fields into permanent page content so values cannot be edited later.
+                {t("tool.pdfStudio.flattenHint")}
               </p>
             )}
 
             {status === "running" && (
               <div className="workspace-progress">
                 <div className="progress-track"><div className="progress-fill" style={{ width: `${Math.max(8, progress)}%` }} /></div>
-                <span className="micro tnum">{Math.round(progress)}% processing PDF</span>
+                <span className="micro tnum">{t("tool.pdfStudio.processing", { percent: Math.round(progress) })}</span>
               </div>
             )}
 
             {error && (
               <div className="output-error card">
-                <strong>PDF action failed</strong>
+                <strong>{t("tool.pdfStudio.actionFailed")}</strong>
                 <p className="muted">{error}</p>
               </div>
             )}
@@ -548,23 +551,23 @@ function PdfStudioSurface({ spec, input, result, status, progress, error, setInp
                 <div className="output-actions" style={{ marginBottom: 0 }}>
                   {mode === "viewer" && input.files?.[0] && (
                     <button type="button" className="btn btn--primary btn--sm" onClick={saveOriginal}>
-                      <Download size={14} /> Download {input.files[0].name}
+                      <Download size={14} /> {t("action.download")} {input.files[0].name}
                     </button>
                   )}
                   {(result.files ?? []).map((f, i) => (
                     <button key={f.name} type="button" className="btn btn--primary btn--sm" onClick={() => download(i)}>
-                      <Download size={14} /> Download {f.name}
+                      <Download size={14} /> {t("action.download")} {f.name}
                     </button>
                   ))}
                   {(result.text || result.metadata) && (
                     <button type="button" className="btn btn--quiet btn--sm" onClick={handleCopy}>
-                      {copied ? <Check size={14} /> : <Copy size={14} />} {copied ? "Copied" : "Copy info"}
+                      {copied ? <Check size={14} /> : <Copy size={14} />} {copied ? t("tool.copied") : t("tool.pdfStudio.copyInfo")}
                     </button>
                   )}
                 </div>
                 {result.notice && <p className="output-notice">{result.notice}</p>}
                 {resultPdfUrl && (
-                  <iframe className="preview preview--frame" title="Processed PDF preview" src={resultPdfUrl} style={{ height: 260 }} />
+                  <iframe className="preview preview--frame" title={t("tool.pdfStudio.processedPreview")} src={resultPdfUrl} style={{ height: 260 }} />
                 )}
               </div>
             )}

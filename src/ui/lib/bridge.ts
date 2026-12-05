@@ -339,16 +339,16 @@ function fallbackSearch(query: string, ctx: SearchContext): SearchResult {
       }
     });
     ctx.categories.forEach((category) => {
-      if (match(category.label)) push("categories", "category", category.label, `${category.count} tools`, `/${category.id}/`, undefined, 80, category.id);
+      if (match(category.label)) push("categories", "category", category.label, t("palette.toolCount", ctx.locale, { count: category.count }), `/${category.id}/`, undefined, 80, category.id);
     });
-    ([["favorites", "Favorites"], ["recent", "Recent"], ["settings", "Settings"], ["privacy", "Privacy"], ["contact", "Contact"], ["shortcuts", "Shortcuts"]] as const).forEach(([id, label]) => {
-      if (match(label)) push("navigation", "page", label, "Workspace", `/${id}/`, undefined, 70, id);
+    ([["favorites", "Favorites", "nav.favorites"], ["recent", "Recent", "nav.recent"], ["settings", "Settings", "nav.settings"], ["privacy", "Privacy", "nav.privacy"], ["contact", "Contact", "nav.contact"], ["shortcuts", "Shortcuts", "palette.shortcutsPage"]] as const).forEach(([id, label, key]) => {
+      if (match(label) || match(t(key, ctx.locale))) push("navigation", "page", t(key, ctx.locale), t("shell.workspace", ctx.locale), `/${id}/`, undefined, 70, id);
     });
   }
   const ordered = items.sort((a, b) => b.score - a.score).slice(0, ctx.limit ?? 40);
   const labels: Record<string, string> = {
-    favorites: "Favorites", recent: "Recent", navigation: "Navigation",
-    categories: "Categories", recentFiles: "Recent files", tools: "Tools",
+    favorites: t("nav.favorites", ctx.locale), recent: t("nav.recent", ctx.locale), navigation: t("group.navigation", ctx.locale),
+    categories: t("nav.categories", ctx.locale), recentFiles: t("group.recentFiles", ctx.locale), tools: t("group.tools", ctx.locale),
   };
   const groups: SearchGroup[] = [];
   for (const id of ["favorites", "recent", "navigation", "categories", "recentFiles", "tools"]) {

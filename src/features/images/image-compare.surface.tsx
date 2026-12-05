@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeftRight, Download, FileImage, Sparkles, Square, Upload, X } from "lucide-react";
 import type { FeatureSurface, FeatureSurfaceProps } from "../../core/ui-contract";
+import { t as coreT } from "../../core/i18n";
 
 async function makeSamplePair(): Promise<[File, File]> {
   const render = (variant: "a" | "b") => new Promise<File>((resolve, reject) => {
@@ -32,7 +33,8 @@ async function makeSamplePair(): Promise<[File, File]> {
   return [await render("a"), await render("b")];
 }
 
-function ImageCompareSurface({ input, result, status, error, setInput, run, cancel, download }: FeatureSurfaceProps) {
+function ImageCompareSurface({ input, result, status, error, setInput, run, cancel, download, t: translate }: FeatureSurfaceProps) {
+  const t = translate ?? ((key: string, vars?: Record<string, string | number>) => coreT(key, "en", vars));
   const fileARef = useRef<HTMLInputElement>(null);
   const fileBRef = useRef<HTMLInputElement>(null);
   const [mode, setMode] = useState<string>(() => String(input.options?.mode ?? "slider"));
@@ -85,10 +87,10 @@ function ImageCompareSurface({ input, result, status, error, setInput, run, canc
   };
 
   return (
-    <section className="feature-surface image-compare" aria-label="Image comparison studio">
-      <input ref={fileARef} type="file" accept="image/*" className="sr-only" aria-label="Choose image A"
+    <section className="feature-surface image-compare" aria-label={t("image.compare.label")}>
+      <input ref={fileARef} type="file" accept="image/*" className="sr-only" aria-label={t("image.compare.chooseA")}
         onChange={(e) => { setSlot(0, Array.from(e.target.files ?? [])); e.target.value = ""; }} />
-      <input ref={fileBRef} type="file" accept="image/*" className="sr-only" aria-label="Choose image B"
+      <input ref={fileBRef} type="file" accept="image/*" className="sr-only" aria-label={t("image.compare.chooseB")}
         onChange={(e) => { setSlot(1, Array.from(e.target.files ?? [])); e.target.value = ""; }} />
 
       {/* Dual Dropzones */}
@@ -100,10 +102,10 @@ function ImageCompareSurface({ input, result, status, error, setInput, run, canc
           onDrop={(e) => { e.preventDefault(); setSlot(0, Array.from(e.dataTransfer.files)); }}
         >
           <FileImage size={18} />
-          <strong>Image A {fileA ? `· ${fileA.name}` : "(Before)"}</strong>
+          <strong>{t("image.compare.imageA")} {fileA ? `· ${fileA.name}` : t("image.compare.before")}</strong>
           <div className="dropzone__actions" style={{ marginTop: 6 }}>
             <button type="button" className="btn btn--quiet btn--sm" onClick={() => fileARef.current?.click()}>
-              <Upload size={13} /> {fileA ? "Change A" : "Pick Image A"}
+              <Upload size={13} /> {fileA ? t("image.compare.changeA") : t("image.compare.pickA")}
             </button>
           </div>
         </div>
@@ -115,10 +117,10 @@ function ImageCompareSurface({ input, result, status, error, setInput, run, canc
           onDrop={(e) => { e.preventDefault(); setSlot(1, Array.from(e.dataTransfer.files)); }}
         >
           <FileImage size={18} />
-          <strong>Image B {fileB ? `· ${fileB.name}` : "(After)"}</strong>
+          <strong>{t("image.compare.imageB")} {fileB ? `· ${fileB.name}` : t("image.compare.after")}</strong>
           <div className="dropzone__actions" style={{ marginTop: 6 }}>
             <button type="button" className="btn btn--quiet btn--sm" onClick={() => fileBRef.current?.click()}>
-              <Upload size={13} /> {fileB ? "Change B" : "Pick Image B"}
+              <Upload size={13} /> {fileB ? t("image.compare.changeB") : t("image.compare.pickB")}
             </button>
           </div>
         </div>
@@ -129,22 +131,22 @@ function ImageCompareSurface({ input, result, status, error, setInput, run, canc
         <div className="pane__actions" style={{ marginTop: 0 }}>
           <div className="pane__tabs" style={{ marginBottom: 0, minWidth: 220 }}>
             <button type="button" className={mode === "slider" ? "is-active" : ""} onClick={() => selectMode("slider")}>
-              Slider wipe
+              {t("image.compare.slider")}
             </button>
             <button type="button" className={mode === "difference" ? "is-active" : ""} onClick={() => selectMode("difference")}>
-              Pixel difference
+              {t("image.compare.difference")}
             </button>
           </div>
 
           {mode === "slider" ? (
             <label style={{ display: "inline-flex", alignItems: "center", gap: 8, minWidth: 200 }}>
-              <span className="micro">Split</span>
+              <span className="micro">{t("image.compare.split")}</span>
               <input type="range" min={0} max={100} value={position} onChange={(e) => setPosition(Number(e.target.value))} />
               <span className="micro tnum">{position}%</span>
             </label>
           ) : (
             <label style={{ display: "inline-flex", alignItems: "center", gap: 8, minWidth: 180 }}>
-              <span className="micro">Gain</span>
+              <span className="micro">{t("image.compare.gain")}</span>
               <input
                 type="range"
                 min={1}
@@ -161,30 +163,30 @@ function ImageCompareSurface({ input, result, status, error, setInput, run, canc
           )}
 
           <button type="button" className="btn btn--quiet btn--sm" onClick={() => void loadSample()}>
-            <Sparkles size={13} /> Sample pair
+            <Sparkles size={13} /> {t("image.compare.samplePair")}
           </button>
           <button type="button" className="btn btn--quiet btn--sm" disabled={!fileA || !fileB} onClick={swap}>
-            <ArrowLeftRight size={13} /> Swap
+            <ArrowLeftRight size={13} /> {t("image.compare.swap")}
           </button>
           {files.length > 0 && (
             <button type="button" className="btn btn--quiet btn--sm" onClick={() => setInput({ files: [] })}>
-              <X size={13} /> Clear
+              <X size={13} /> {t("action.clear")}
             </button>
           )}
 
           <span style={{ marginLeft: "auto", display: "inline-flex", gap: 8 }}>
             {status === "running" ? (
               <button type="button" className="btn btn--quiet btn--sm" onClick={cancel}>
-                <Square size={14} /> Cancel
+                <Square size={14} /> {t("action.cancel")}
               </button>
             ) : (
               <button type="button" className="btn btn--primary btn--sm" disabled={!fileA || !fileB} onClick={run}>
-                Compare
+                {t("image.compare.compare")}
               </button>
             )}
             {result?.files?.[0] && (
               <button type="button" className="btn btn--quiet btn--sm" onClick={() => download(0)}>
-                <Download size={14} /> Download
+                <Download size={14} /> {t("action.download")}
               </button>
             )}
           </span>
@@ -193,7 +195,7 @@ function ImageCompareSurface({ input, result, status, error, setInput, run, canc
 
       {error && (
         <div className="output-error card">
-          <strong>Comparison error</strong>
+          <strong>{t("image.compare.error")}</strong>
           <p className="muted">{error}</p>
         </div>
       )}
@@ -204,12 +206,12 @@ function ImageCompareSurface({ input, result, status, error, setInput, run, canc
           <div style={{ position: "relative", width: "100%", maxWidth: 760, aspectRatio: "3 / 2", userSelect: "none" }}>
             <img
               src={urlA}
-              alt="Image A"
+              alt={t("image.compare.imageA")}
               style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "contain", borderRadius: 8 }}
             />
             <img
               src={urlB}
-              alt="Image B"
+              alt={t("image.compare.imageB")}
               style={{
                 position: "absolute",
                 inset: 0,
@@ -235,12 +237,12 @@ function ImageCompareSurface({ input, result, status, error, setInput, run, canc
             />
           </div>
         ) : previewUrl ? (
-          <img src={previewUrl} alt="Pixel difference comparison" style={{ borderRadius: 8 }} />
+          <img src={previewUrl} alt={t("image.compare.diffAlt")} style={{ borderRadius: 8 }} />
         ) : (
           <div className="pane__placeholder">
             <span className="empty-glyph"><FileImage size={20} /></span>
-            <strong>{fileA && fileB ? "Click Compare to compute difference" : "Pick or drop two images"}</strong>
-            <p className="muted">Use Slider wipe for interactive before/after overlay, or Pixel difference to highlight every changed pixel.</p>
+            <strong>{fileA && fileB ? t("image.compare.clickCompare") : t("image.compare.pickTwo")}</strong>
+            <p className="muted">{t("image.compare.emptyHint")}</p>
           </div>
         )}
       </div>

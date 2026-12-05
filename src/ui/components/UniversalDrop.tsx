@@ -135,8 +135,8 @@ export function UniversalDrop() {
           onDragLeave={(event) => { event.preventDefault(); if (!event.currentTarget.contains(event.relatedTarget as Node)) setHot(false); }}
           onDrop={(event) => { event.preventDefault(); setHot(false); void acceptFiles(Array.from(event.dataTransfer.files), "drop"); }}
         >
-          <input ref={fileRef} type="file" multiple className="sr-only" aria-label="Choose files" onChange={(event) => void acceptFiles(Array.from(event.target.files ?? []), "picker")} />
-          <input ref={folderRef} type="file" multiple className="sr-only" aria-label="Choose folder" {...{ webkitdirectory: "" }} onChange={(event) => void acceptFiles(Array.from(event.target.files ?? []), "picker")} />
+          <input ref={fileRef} type="file" multiple className="sr-only" aria-label={t("action.upload")} onChange={(event) => void acceptFiles(Array.from(event.target.files ?? []), "picker")} />
+          <input ref={folderRef} type="file" multiple className="sr-only" aria-label={t("drop.chooseFolder")} {...{ webkitdirectory: "" }} onChange={(event) => void acceptFiles(Array.from(event.target.files ?? []), "picker")} />
           <div className="drop-target__head">
             <span className="drop-target__icon"><Upload size={22} /></span>
             {!hasInput && (
@@ -151,7 +151,7 @@ export function UniversalDrop() {
           <span className="muted">
             {files.length
               ? `${bytes(files.reduce((total, file) => total + file.size, 0))} · ${t("drop.nothingUploaded")}`
-              : text ? `${text.length} characters from your clipboard` : t("drop.pasteHint")}
+              : text ? t("drop.charsFromClipboard", { count: text.length }) : t("drop.pasteHint")}
           </span>
           <div className="drop-target__actions">
             <button className="btn btn--primary btn--sm" onClick={() => fileRef.current?.click()}><FileUp size={15} /> {t("action.upload")}</button>
@@ -172,7 +172,7 @@ export function UniversalDrop() {
                   <em className="tnum">{kind.count}</em>
                 </li>
               ))}
-              {text && <li><span className="detected-list__dot" /><strong>Text</strong><span className="muted">Clipboard</span><em className="tnum">1</em></li>}
+              {text && <li><span className="detected-list__dot" /><strong>{t("kind.text")}</strong><span className="muted">{t("drop.clipboardSource")}</span><em className="tnum">1</em></li>}
             </ul>
           ) : (
             <p className="muted universal-drop__hint">{t("drop.hint")}</p>

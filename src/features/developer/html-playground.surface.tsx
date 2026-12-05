@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import DOMPurify from "dompurify";
 import { Check, Code2, Copy, Download, Play, RotateCcw, Sparkles, Square, Terminal, Trash2 } from "lucide-react";
 import { registerSurface, type FeatureSurface, type FeatureSurfaceProps } from "../../core/ui-contract";
+import { t as coreT } from "../../core/i18n";
 
 type PlaygroundLang = "html" | "css" | "javascript";
 
@@ -128,6 +129,8 @@ function buildJsSandboxDoc(code: string, runId: number): string {
 }
 
 export function PlaygroundStudioSurface(props: FeatureSurfaceProps) {
+  const { t: translate } = props;
+  const t = translate ?? ((key: string, vars?: Record<string, string | number>) => coreT(key, "en", vars));
   const opts = (props.input.options ?? {}) as Record<string, unknown>;
   const lang = (String(opts.language ?? props.spec.preset?.language ?? "html") as PlaygroundLang) || "html";
   const markup = typeof opts.markup === "string" ? opts.markup : DEFAULT_CSS_MARKUP;
@@ -246,18 +249,18 @@ export function PlaygroundStudioSurface(props: FeatureSurfaceProps) {
   };
 
   return (
-    <section className="feature-surface dsh-feature-surface dsh-feature-playground" aria-label={`${lang.toUpperCase()} Playground`}>
+    <section className="feature-surface dsh-feature-surface dsh-feature-playground" aria-label={t("tool.playground.sectionLabel", { lang: lang.toUpperCase() })}>
       <div className="dsh-feature-toolbar">
         <button type="button" className="btn btn--primary btn--sm" onClick={triggerRun} disabled={props.status === "running"}>
-          <Play size={14} /> Run
+          <Play size={14} /> {t("action.run")}
         </button>
         {props.status === "running" && (
           <button type="button" className="btn btn--quiet btn--sm" onClick={props.cancel}>
-            <Square size={13} /> Cancel
+            <Square size={13} /> {t("action.cancel")}
           </button>
         )}
         <button type="button" className="btn btn--quiet btn--sm" onClick={loadSample}>
-          <Sparkles size={14} /> Sample
+          <Sparkles size={14} /> {t("image.compress.sample")}
         </button>
         {lang === "javascript" && (
           <button
@@ -266,12 +269,12 @@ export function PlaygroundStudioSurface(props: FeatureSurfaceProps) {
             aria-pressed={autoRun}
             onClick={() => setAutoRun((a) => !a)}
           >
-            Auto-run
+            {t("tool.playground.autoRun")}
           </button>
         )}
         {code && (
           <button type="button" className="btn btn--quiet btn--sm" onClick={() => { props.setInput({ text: "" }); setLogs([]); }}>
-            <RotateCcw size={14} /> Clear
+            <RotateCcw size={14} /> {t("action.clear")}
           </button>
         )}
         <div style={{ marginLeft: "auto", display: "flex", gap: 6 }}>
@@ -282,14 +285,14 @@ export function PlaygroundStudioSurface(props: FeatureSurfaceProps) {
             onClick={() => { props.copy(code); setCopied(true); window.setTimeout(() => setCopied(false), 1500); }}
           >
             {copied ? <Check size={14} /> : <Copy size={14} />}
-            {copied ? "Copied" : "Copy"}
+            {copied ? t("tool.copied") : t("action.copy")}
           </button>
           <button type="button" className="btn btn--quiet btn--sm" disabled={!code} onClick={downloadFile}>
-            <Download size={14} /> Download
+            <Download size={14} /> {t("action.download")}
           </button>
           {lang === "css" && (
             <button type="button" className="btn btn--quiet btn--sm" disabled={!code} onClick={downloadHtml}>
-              <Download size={14} /> Download HTML
+              <Download size={14} /> {t("tool.playground.downloadHtml")}
             </button>
           )}
         </div>
@@ -297,7 +300,7 @@ export function PlaygroundStudioSurface(props: FeatureSurfaceProps) {
 
       {props.error && (
         <div className="output-error card" role="alert">
-          <strong>Playground error</strong>
+          <strong>{t("tool.playground.error")}</strong>
           <p className="muted">{props.error}</p>
         </div>
       )}
@@ -305,25 +308,25 @@ export function PlaygroundStudioSurface(props: FeatureSurfaceProps) {
       <div className="generic-surface">
         <div className="pane" style={{ minHeight: 420, gap: 12 }}>
           <div className="pane__head" style={{ marginBottom: 0 }}>
-            <div><span className="micro">Editor</span><strong>{lang === "css" ? "CSS Stylesheet" : lang === "javascript" ? "JavaScript" : "HTML + CSS"}</strong></div>
-            <span className="micro tnum">{code.split(/\r?\n/).length} lines</span>
+            <div><span className="micro">{t("tool.playground.editor")}</span><strong>{lang === "css" ? t("tool.playground.cssStylesheet") : lang === "javascript" ? "JavaScript" : "HTML + CSS"}</strong></div>
+            <span className="micro tnum">{t("tool.diff.lines", { count: code.split(/\r?\n/).length })}</span>
           </div>
           <textarea
             className="field tool-textarea"
-            aria-label="Code"
+            aria-label={t("tool.playground.code")}
             value={code}
             onChange={(e) => props.setInput({ text: e.target.value })}
-            placeholder={`Write ${lang.toUpperCase()} code here…`}
+            placeholder={t("tool.playground.writeCode", { lang: lang.toUpperCase() })}
             spellCheck={false}
             rows={lang === "css" ? 10 : 16}
           />
           {lang === "css" && (
             <div style={{ display: "grid", gap: 6 }}>
-              <label className="micro" htmlFor="css-target-markup">Target HTML Markup</label>
+              <label className="micro" htmlFor="css-target-markup">{t("tool.playground.targetMarkup")}</label>
               <textarea
                 id="css-target-markup"
                 className="field tool-textarea"
-                aria-label="Target HTML markup"
+                aria-label={t("tool.playground.targetMarkupAria")}
                 value={markup}
                 onChange={(e) => setOpt({ markup: e.target.value })}
                 spellCheck={false}
@@ -337,11 +340,11 @@ export function PlaygroundStudioSurface(props: FeatureSurfaceProps) {
         <div className="pane pane--output" style={{ minHeight: 420, gap: 12 }}>
           <div className="pane__head" style={{ marginBottom: 0 }}>
             <div>
-              <span className="micro">Locked-down Sandbox</span>
-              <strong>{lang === "javascript" ? "Console & Execution" : "Live Preview"}</strong>
+              <span className="micro">{t("tool.playground.lockedSandbox")}</span>
+              <strong>{lang === "javascript" ? t("tool.playground.consoleExecution") : t("tool.playground.livePreview")}</strong>
             </div>
             <span className="chip" style={{ minHeight: 24, fontSize: 10, color: "var(--local-ink)", background: "var(--local-soft)" }}>
-              Zero network · Isolated
+              {t("tool.playground.zeroNetwork")}
             </span>
           </div>
 
@@ -350,21 +353,21 @@ export function PlaygroundStudioSurface(props: FeatureSurfaceProps) {
               <div className="card" style={{ flex: 1, minHeight: 260, maxHeight: 360, overflow: "auto", background: "var(--card)" }}>
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "8px 12px", borderBottom: "1px solid var(--rule)", background: "var(--card-2)" }}>
                   <span className="micro" style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-                    <Terminal size={12} /> Console ({logs.length})
+                    <Terminal size={12} /> {t("tool.playground.consoleCount", { count: logs.length })}
                     {execMs !== null && ` · ${execMs} ms`}
                   </span>
                   {logs.length > 0 && (
                     <button type="button" className="btn btn--quiet btn--sm" style={{ minHeight: 26, fontSize: 11 }} onClick={() => downloadConsoleText(logs)}>
-                      Download txt
+                      {t("tool.playground.downloadTxt")}
                     </button>
                   )}
                   <button type="button" className="btn btn--quiet btn--sm" style={{ minHeight: 26, fontSize: 11 }} onClick={() => setLogs([])}>
-                    <Trash2 size={12} /> Clear console
+                    <Trash2 size={12} /> {t("tool.playground.clearConsole")}
                   </button>
                 </div>
                 {logs.length === 0 ? (
                   <p className="muted" style={{ padding: 14, fontSize: 13 }}>
-                    Use <code>console.log(...)</code> to inspect values. No network calls are permitted.
+                    {t("tool.playground.consoleHintBefore")}<code>console.log(...)</code>{t("tool.playground.consoleHintAfter")}
                   </p>
                 ) : (
                   <ul style={{ fontFamily: "var(--font-mono)", fontSize: 12 }}>
@@ -390,7 +393,7 @@ export function PlaygroundStudioSurface(props: FeatureSurfaceProps) {
               <iframe
                 key={runVersion}
                 className="sr-only"
-                title="JavaScript sandbox"
+                title={t("tool.playground.jsSandboxTitle")}
                 sandbox="allow-scripts"
                 srcDoc={jsDoc}
               />
@@ -398,7 +401,7 @@ export function PlaygroundStudioSurface(props: FeatureSurfaceProps) {
           ) : (
             <iframe
               className="preview preview--frame"
-              title={`${lang.toUpperCase()} sandbox preview`}
+              title={t("tool.playground.sandboxTitle", { lang: lang.toUpperCase() })}
               sandbox=""
               srcDoc={sanitizedHtmlDoc}
               style={{ flex: 1, minHeight: 340, height: "100%" }}
@@ -408,8 +411,8 @@ export function PlaygroundStudioSurface(props: FeatureSurfaceProps) {
           <p className="output-notice" style={{ marginBottom: 0 }}>
             <Code2 size={14} style={{ display: "inline", marginRight: 6, verticalAlign: "text-bottom" }} />
             {lang === "javascript"
-              ? "Runs in an isolated null-origin sandbox with Content-Security-Policy default-src 'none' (no network, no parent DOM)."
-              : "Rendered inside <iframe sandbox=\"\"> with DOMPurify sanitization — scripts and network requests are blocked."}
+              ? t("tool.playground.jsNotice")
+              : t("tool.playground.htmlNotice")}
           </p>
         </div>
       </div>

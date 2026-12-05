@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Download, FilePlus2, Plus, Printer, Trash2 } from "lucide-react";
 import type { FeatureSurface, FeatureSurfaceProps } from "../../core/ui-contract";
+import { t as coreT } from "../../core/i18n";
 import type { LineItem } from "./helpers/pdf";
 
 const CURRENCIES = [
@@ -9,16 +10,16 @@ const CURRENCIES = [
 ];
 
 const DOC_TITLES: Record<string, { title: string; prefix: string; showPrices: boolean }> = {
-  "invoice-generator": { title: "Invoice", prefix: "INV", showPrices: true },
-  "receipt-generator": { title: "Receipt", prefix: "RCPT", showPrices: true },
-  "quote-generator": { title: "Quote / Estimate", prefix: "QUO", showPrices: true },
-  "bill-generator": { title: "Bill", prefix: "BILL", showPrices: true },
-  "expense-report": { title: "Expense Report", prefix: "EXP", showPrices: true },
-  "packing-slip": { title: "Packing Slip", prefix: "PACK", showPrices: false },
-  "invoice-hours": { title: "Timesheet Invoice", prefix: "TIME", showPrices: true },
-  "purchase-order": { title: "Purchase Order", prefix: "PO", showPrices: true },
-  "proforma-invoice": { title: "Proforma Invoice", prefix: "PRO", showPrices: true },
-  "credit-note": { title: "Credit Note", prefix: "CR", showPrices: true },
+  "invoice-generator": { title: "tool.invoice.docType.invoice", prefix: "INV", showPrices: true },
+  "receipt-generator": { title: "tool.invoice.docType.receipt", prefix: "RCPT", showPrices: true },
+  "quote-generator": { title: "tool.invoice.docType.quote", prefix: "QUO", showPrices: true },
+  "bill-generator": { title: "tool.invoice.docType.bill", prefix: "BILL", showPrices: true },
+  "expense-report": { title: "tool.invoice.docType.expenseReport", prefix: "EXP", showPrices: true },
+  "packing-slip": { title: "tool.invoice.docType.packingSlip", prefix: "PACK", showPrices: false },
+  "invoice-hours": { title: "tool.invoice.docType.timesheetInvoice", prefix: "TIME", showPrices: true },
+  "purchase-order": { title: "tool.invoice.docType.purchaseOrder", prefix: "PO", showPrices: true },
+  "proforma-invoice": { title: "tool.invoice.docType.proformaInvoice", prefix: "PRO", showPrices: true },
+  "credit-note": { title: "tool.invoice.docType.creditNote", prefix: "CR", showPrices: true },
 };
 
 interface InvoiceDraft {
@@ -72,7 +73,8 @@ function loadSavedDraft(specId: string): InvoiceDraft {
   return makeDefaultDraft(specId);
 }
 
-function InvoiceGeneratorSurface({ spec, input, result, status, error, setInput, run, download }: FeatureSurfaceProps) {
+function InvoiceGeneratorSurface({ spec, input, result, status, error, setInput, run, download, t: translate }: FeatureSurfaceProps) {
+  const t = translate ?? ((key: string, vars?: Record<string, string | number>) => coreT(key, "en", vars));
   const docMeta = DOC_TITLES[spec.id] ?? DOC_TITLES["invoice-generator"];
   const [draft, setDraft] = useState<InvoiceDraft>(() => loadSavedDraft(spec.id));
 
@@ -148,24 +150,24 @@ function InvoiceGeneratorSurface({ spec, input, result, status, error, setInput,
   const fmtMoney = (n: number) => `${draft.currency} ${n.toFixed(2)}`;
 
   return (
-    <section className="feature-surface invoice-generator" aria-label="Document generator studio">
+    <section className="feature-surface invoice-generator" aria-label={t("tool.invoice.studioLabel")}>
       {/* Top Action Bar */}
       <div className="pane" style={{ minHeight: "auto", padding: "12px 16px" }}>
         <div className="pane__actions" style={{ marginTop: 0 }}>
-          <span className="micro">{docMeta.title} · Draft auto-saved locally</span>
+          <span className="micro">{t(docMeta.title)} · {t("tool.invoice.draftAutoSaved")}</span>
           <span style={{ marginLeft: "auto", display: "inline-flex", flexWrap: "wrap", gap: 8 }}>
             <button type="button" className="btn btn--quiet btn--sm" onClick={resetDraft}>
-              <FilePlus2 size={14} /> New
+              <FilePlus2 size={14} /> {t("tool.invoice.new")}
             </button>
             <button type="button" className="btn btn--quiet btn--sm" onClick={() => window.print()}>
-              <Printer size={14} /> Print
+              <Printer size={14} /> {t("tool.invoice.print")}
             </button>
             <button type="button" className="btn btn--primary btn--sm" disabled={status === "running"} onClick={run}>
-              Generate PDF
+              {t("tool.invoice.generatePdf")}
             </button>
             {result?.files?.[0] && (
               <button type="button" className="btn btn--quiet btn--sm" onClick={() => download(0)}>
-                <Download size={14} /> Download PDF
+                <Download size={14} /> {t("tool.invoice.downloadPdf")}
               </button>
             )}
           </span>
@@ -174,7 +176,7 @@ function InvoiceGeneratorSurface({ spec, input, result, status, error, setInput,
 
       {error && (
         <div className="output-error card">
-          <strong>PDF generation failed</strong>
+          <strong>{t("tool.invoice.pdfFailed")}</strong>
           <p className="muted">{error}</p>
         </div>
       )}
@@ -184,19 +186,19 @@ function InvoiceGeneratorSurface({ spec, input, result, status, error, setInput,
         <div className="pane" style={{ gap: 14 }}>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(130px, 1fr))", gap: 10 }}>
             <label className="option-field">
-              <span className="option-label">Document no.</span>
+              <span className="option-label">{t("tool.invoice.docNo")}</span>
               <input type="text" className="field tnum" value={draft.number} onChange={(e) => setDraft({ ...draft, number: e.target.value })} />
             </label>
             <label className="option-field">
-              <span className="option-label">Date</span>
+              <span className="option-label">{t("tool.invoice.date")}</span>
               <input type="date" className="field tnum" value={draft.date} onChange={(e) => setDraft({ ...draft, date: e.target.value })} />
             </label>
             <label className="option-field">
-              <span className="option-label">Due date</span>
+              <span className="option-label">{t("tool.invoice.dueDate")}</span>
               <input type="date" className="field tnum" value={draft.dueDate} onChange={(e) => setDraft({ ...draft, dueDate: e.target.value })} />
             </label>
             <label className="option-field">
-              <span className="option-label">Currency</span>
+              <span className="option-label">{t("tool.invoice.currency")}</span>
               <select className="field" value={draft.currency} onChange={(e) => setDraft({ ...draft, currency: e.target.value })}>
                 {CURRENCIES.map((c) => <option key={c} value={c}>{c}</option>)}
               </select>
@@ -205,11 +207,11 @@ function InvoiceGeneratorSurface({ spec, input, result, status, error, setInput,
 
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
             <label className="option-field">
-              <span className="option-label">From</span>
+              <span className="option-label">{t("tool.invoice.from")}</span>
               <textarea className="field" rows={3} style={{ minHeight: 82 }} value={draft.from} onChange={(e) => setDraft({ ...draft, from: e.target.value })} />
             </label>
             <label className="option-field">
-              <span className="option-label">{docMeta.showPrices ? "Bill to" : "Ship to"}</span>
+              <span className="option-label">{docMeta.showPrices ? t("tool.invoice.billTo") : t("tool.invoice.shipTo")}</span>
               <textarea className="field" rows={3} style={{ minHeight: 82 }} value={draft.to} onChange={(e) => setDraft({ ...draft, to: e.target.value })} />
             </label>
           </div>
@@ -217,9 +219,9 @@ function InvoiceGeneratorSurface({ spec, input, result, status, error, setInput,
           {/* Line Items */}
           <div style={{ display: "grid", gap: 8 }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <span className="option-label">Line items</span>
+              <span className="option-label">{t("tool.invoice.lineItems")}</span>
               <button type="button" className="btn btn--quiet btn--sm" onClick={addItem}>
-                <Plus size={14} /> Add item
+                <Plus size={14} /> {t("tool.invoice.addItem")}
               </button>
             </div>
 
@@ -240,15 +242,15 @@ function InvoiceGeneratorSurface({ spec, input, result, status, error, setInput,
                   <input
                     type="text"
                     className="field"
-                    aria-label="Description"
-                    placeholder="Description"
+                    aria-label={t("tool.invoice.description")}
+                    placeholder={t("tool.invoice.description")}
                     value={item.description}
                     onChange={(e) => updateItem(idx, { description: e.target.value })}
                   />
                   <input
                     type="number"
                     className="field tnum"
-                    aria-label="Quantity"
+                    aria-label={t("tool.invoice.quantity")}
                     min={0}
                     step={0.5}
                     value={item.quantity}
@@ -259,7 +261,7 @@ function InvoiceGeneratorSurface({ spec, input, result, status, error, setInput,
                       <input
                         type="number"
                         className="field tnum"
-                        aria-label="Rate"
+                        aria-label={t("tool.invoice.rate")}
                         min={0}
                         step={0.01}
                         value={item.rate}
@@ -268,7 +270,7 @@ function InvoiceGeneratorSurface({ spec, input, result, status, error, setInput,
                       <input
                         type="number"
                         className="field tnum"
-                        aria-label="Tax percent"
+                        aria-label={t("tool.invoice.taxPercentField")}
                         min={0}
                         max={100}
                         step={0.5}
@@ -281,7 +283,7 @@ function InvoiceGeneratorSurface({ spec, input, result, status, error, setInput,
                     type="button"
                     className="icon-btn"
                     style={{ width: 34, height: 34 }}
-                    aria-label="Remove line item"
+                    aria-label={t("tool.invoice.removeLineItem")}
                     onClick={() => removeItem(idx)}
                   >
                     <Trash2 size={14} />
@@ -294,12 +296,12 @@ function InvoiceGeneratorSurface({ spec, input, result, status, error, setInput,
           {docMeta.showPrices && (
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
               <label className="option-field">
-                <span className="option-label">Document tax (%)</span>
+                <span className="option-label">{t("tool.invoice.documentTax")}</span>
                 <input type="number" className="field tnum" min={0} max={100} step={0.5} value={draft.taxRate}
                   onChange={(e) => setDraft({ ...draft, taxRate: Number(e.target.value) || 0 })} />
               </label>
               <label className="option-field">
-                <span className="option-label">Discount (%)</span>
+                <span className="option-label">{t("tool.invoice.discount")}</span>
                 <input type="number" className="field tnum" min={0} max={100} step={0.5} value={draft.discount}
                   onChange={(e) => setDraft({ ...draft, discount: Number(e.target.value) || 0 })} />
               </label>
@@ -307,7 +309,7 @@ function InvoiceGeneratorSurface({ spec, input, result, status, error, setInput,
           )}
 
           <label className="option-field">
-            <span className="option-label">Notes</span>
+            <span className="option-label">{t("tool.invoice.notes")}</span>
             <textarea className="field" rows={2} style={{ minHeight: 68 }} value={draft.notes}
               onChange={(e) => setDraft({ ...draft, notes: e.target.value })} />
           </label>
@@ -317,8 +319,8 @@ function InvoiceGeneratorSurface({ spec, input, result, status, error, setInput,
         <div className="pane pane--output" aria-live="polite">
           <div className="pane__head">
             <div>
-              <span className="micro">Live preview</span>
-              <strong>{docMeta.title} {draft.number}</strong>
+              <span className="micro">{t("tool.invoice.livePreview")}</span>
+              <strong>{t(docMeta.title)} {draft.number}</strong>
             </div>
             {docMeta.showPrices && <span className="chip tnum">{fmtMoney(summary.total)}</span>}
           </div>
@@ -338,24 +340,24 @@ function InvoiceGeneratorSurface({ spec, input, result, status, error, setInput,
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 12 }}>
               <div>
                 <h3 style={{ fontSize: 20, fontWeight: 700, color: "#1f5a6b", letterSpacing: "-0.02em" }}>
-                  {docMeta.title.toUpperCase()}
+                  {t(docMeta.title).toUpperCase()}
                 </h3>
                 <p className="tnum" style={{ color: "#5e5b55", fontSize: 12 }}>#{draft.number}</p>
               </div>
               <div style={{ textAlign: "right", fontSize: 12, color: "#5e5b55" }} className="tnum">
-                <div>Issued: {draft.date || "—"}</div>
-                {draft.dueDate && <div>Due: {draft.dueDate}</div>}
+                <div>{t("tool.invoice.issued")} {draft.date || "—"}</div>
+                {draft.dueDate && <div>{t("tool.invoice.due")} {draft.dueDate}</div>}
               </div>
             </div>
 
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, fontSize: 12 }}>
               <div>
-                <div style={{ fontWeight: 700, fontSize: 10, letterSpacing: "0.08em", color: "#1f5a6b" }}>FROM</div>
+                <div style={{ fontWeight: 700, fontSize: 10, letterSpacing: "0.08em", color: "#1f5a6b" }}>{t("tool.invoice.from").toUpperCase()}</div>
                 <div style={{ whiteSpace: "pre-line", marginTop: 4 }}>{draft.from}</div>
               </div>
               <div>
                 <div style={{ fontWeight: 700, fontSize: 10, letterSpacing: "0.08em", color: "#1f5a6b" }}>
-                  {docMeta.showPrices ? "BILL TO" : "SHIP TO"}
+                  {docMeta.showPrices ? t("tool.invoice.billTo").toUpperCase() : t("tool.invoice.shipTo").toUpperCase()}
                 </div>
                 <div style={{ whiteSpace: "pre-line", marginTop: 4 }}>{draft.to}</div>
               </div>
@@ -364,12 +366,12 @@ function InvoiceGeneratorSurface({ spec, input, result, status, error, setInput,
             <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12 }}>
               <thead>
                 <tr style={{ background: "#f3f1ec", textAlign: "left" }}>
-                  <th style={{ padding: "7px 8px" }}>Description</th>
-                  <th style={{ padding: "7px 8px", textAlign: "right" }}>Qty</th>
+                  <th style={{ padding: "7px 8px" }}>{t("tool.invoice.description")}</th>
+                  <th style={{ padding: "7px 8px", textAlign: "right" }}>{t("tool.invoice.qty")}</th>
                   {docMeta.showPrices && (
                     <>
-                      <th style={{ padding: "7px 8px", textAlign: "right" }}>Rate</th>
-                      <th style={{ padding: "7px 8px", textAlign: "right" }}>Amount</th>
+                      <th style={{ padding: "7px 8px", textAlign: "right" }}>{t("tool.invoice.rate")}</th>
+                      <th style={{ padding: "7px 8px", textAlign: "right" }}>{t("tool.invoice.amount")}</th>
                     </>
                   )}
                 </tr>
@@ -377,7 +379,7 @@ function InvoiceGeneratorSurface({ spec, input, result, status, error, setInput,
               <tbody>
                 {draft.items.map((item, i) => (
                   <tr key={i} style={{ borderBottom: "1px solid #e7e4dc" }}>
-                    <td style={{ padding: "7px 8px" }}>{item.description || "Item"}</td>
+                    <td style={{ padding: "7px 8px" }}>{item.description || t("tool.invoice.item")}</td>
                     <td style={{ padding: "7px 8px", textAlign: "right" }} className="tnum">{item.quantity}</td>
                     {docMeta.showPrices && (
                       <>
@@ -393,21 +395,21 @@ function InvoiceGeneratorSurface({ spec, input, result, status, error, setInput,
             {docMeta.showPrices && (
               <div style={{ display: "grid", justifyContent: "end", gap: 4, fontSize: 12 }} className="tnum">
                 <div style={{ display: "flex", justifyContent: "space-between", gap: 24 }}>
-                  <span style={{ color: "#5e5b55" }}>Subtotal</span>
+                  <span style={{ color: "#5e5b55" }}>{t("tool.invoice.subtotal")}</span>
                   <span>{fmtMoney(summary.subtotal)}</span>
                 </div>
                 {draft.discount > 0 && (
                   <div style={{ display: "flex", justifyContent: "space-between", gap: 24 }}>
-                    <span style={{ color: "#5e5b55" }}>Discount ({draft.discount}%)</span>
+                    <span style={{ color: "#5e5b55" }}>{t("tool.invoice.discountPercent", { percent: draft.discount })}</span>
                     <span>-{fmtMoney(summary.discountAmt)}</span>
                   </div>
                 )}
                 <div style={{ display: "flex", justifyContent: "space-between", gap: 24 }}>
-                  <span style={{ color: "#5e5b55" }}>Tax</span>
+                  <span style={{ color: "#5e5b55" }}>{t("tool.invoice.tax")}</span>
                   <span>{fmtMoney(summary.taxAmt)}</span>
                 </div>
                 <div style={{ display: "flex", justifyContent: "space-between", gap: 24, fontWeight: 700, fontSize: 15, color: "#1f5a6b", borderTop: "1px solid #d7d2c7", paddingTop: 6 }}>
-                  <span>Total</span>
+                  <span>{t("common.total")}</span>
                   <span>{fmtMoney(summary.total)}</span>
                 </div>
               </div>
@@ -415,7 +417,7 @@ function InvoiceGeneratorSurface({ spec, input, result, status, error, setInput,
 
             {draft.notes && (
               <div style={{ borderTop: "1px solid #e7e4dc", paddingTop: 10, fontSize: 12, color: "#5e5b55" }}>
-                <strong style={{ display: "block", fontSize: 10, letterSpacing: "0.08em", color: "#1f5a6b", marginBottom: 2 }}>NOTES</strong>
+                <strong style={{ display: "block", fontSize: 10, letterSpacing: "0.08em", color: "#1f5a6b", marginBottom: 2 }}>{t("tool.invoice.notes").toUpperCase()}</strong>
                 {draft.notes}
               </div>
             )}

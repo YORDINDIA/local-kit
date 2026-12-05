@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Download, Music, Play, Radio, Square, Volume2 } from "lucide-react";
 import type { FeatureSurface, FeatureSurfaceProps } from "../../core/ui-contract";
+import { t as coreT } from "../../core/i18n";
 
 type AudioMode = "tone-generator" | "noise-generator" | "metronome" | "frequency-sweep" | "binaural-beats" | "dtmf-generator";
 
@@ -13,13 +14,20 @@ const DTMF_KEYS: Array<{ key: string; row: number; col: number }> = [
   { key: "*", row: 3, col: 0 }, { key: "0", row: 3, col: 1 }, { key: "#", row: 3, col: 2 }, { key: "D", row: 3, col: 3 },
 ];
 
+const NOISE_LABEL_KEYS: Record<"white" | "pink" | "brown", string> = {
+  white: "tool.tone.whiteNoise",
+  pink: "tool.tone.pinkNoise",
+  brown: "tool.tone.brownNoise",
+};
+
 function resolveAudioMode(specId: string, presetMode?: unknown): AudioMode {
   const m = String(presetMode ?? specId);
   const valid: AudioMode[] = ["tone-generator", "noise-generator", "metronome", "frequency-sweep", "binaural-beats", "dtmf-generator"];
   return valid.includes(m as AudioMode) ? (m as AudioMode) : "tone-generator";
 }
 
-function ToneGeneratorSurface({ spec, input, result, status, error, setInput, run, download }: FeatureSurfaceProps) {
+function ToneGeneratorSurface({ spec, input, result, status, error, setInput, run, download, t: translate }: FeatureSurfaceProps) {
+  const t = translate ?? ((key: string, vars?: Record<string, string | number>) => coreT(key, "en", vars));
   const mode = resolveAudioMode(spec.id, spec.preset?.mode);
 
   // Tone
@@ -286,16 +294,16 @@ function ToneGeneratorSurface({ spec, input, result, status, error, setInput, ru
   };
 
   return (
-    <section className="feature-surface tone-generator" aria-label="Audio synthesis studio">
+    <section className="feature-surface tone-generator" aria-label={t("tool.tone.studioLabel")}>
       <div className="generic-surface">
         <div className="pane pane--input" style={{ gap: 14 }}>
           <div className="pane__head" style={{ marginBottom: 0 }}>
             <div>
-              <span className="micro">Web Audio synthesizer</span>
+              <span className="micro">{t("tool.tone.webAudioSynth")}</span>
               <strong>{spec.name}</strong>
             </div>
             <button type="button" className={`btn ${playing ? "btn--danger" : "btn--primary"} btn--sm`} onClick={togglePlay}>
-              {playing ? <><Square size={14} /> Stop</> : <><Play size={14} /> Play live</>}
+              {playing ? <><Square size={14} /> {t("tool.tone.stop")}</> : <><Play size={14} /> {t("tool.tone.playLive")}</>}
             </button>
           </div>
 
@@ -303,7 +311,7 @@ function ToneGeneratorSurface({ spec, input, result, status, error, setInput, ru
             <div style={{ display: "grid", gap: 12 }}>
               <label className="option-field">
                 <span className="option-label" style={{ display: "flex", justifyContent: "space-between" }}>
-                  <span>Frequency</span>
+                  <span>{t("tool.tone.frequency")}</span>
                   <span className="micro tnum">{frequency} Hz</span>
                 </span>
                 <input type="range" min={20} max={4000} step={1} value={frequency} onChange={(e) => setFrequency(Number(e.target.value))} />
@@ -320,22 +328,22 @@ function ToneGeneratorSurface({ spec, input, result, status, error, setInput, ru
 
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
                 <label className="option-field">
-                  <span className="option-label">Waveform</span>
+                  <span className="option-label">{t("tool.tone.waveform")}</span>
                   <select className="field" value={waveform} onChange={(e) => setWaveform(e.target.value as typeof waveform)}>
-                    <option value="sine">Sine</option>
-                    <option value="square">Square</option>
-                    <option value="saw">Sawtooth</option>
-                    <option value="triangle">Triangle</option>
+                    <option value="sine">{t("tool.tone.sine")}</option>
+                    <option value="square">{t("tool.tone.square")}</option>
+                    <option value="saw">{t("tool.tone.sawtooth")}</option>
+                    <option value="triangle">{t("tool.tone.triangle")}</option>
                   </select>
                 </label>
                 <label className="option-field">
-                  <span className="option-label">WAV duration (s)</span>
+                  <span className="option-label">{t("tool.tone.wavDurationS")}</span>
                   <input type="number" className="field tnum" min={0.1} max={60} step={0.5} value={duration} onChange={(e) => setDuration(Number(e.target.value) || 2)} />
                 </label>
               </div>
 
               <label className="option-field">
-                <span className="option-label">Amplitude ({Math.round(amplitude * 100)}%)</span>
+                <span className="option-label">{t("tool.tone.amplitudePercent", { percent: Math.round(amplitude * 100) })}</span>
                 <input type="range" min={0.05} max={1} step={0.05} value={amplitude} onChange={(e) => setAmplitude(Number(e.target.value))} />
               </label>
             </div>
@@ -346,12 +354,12 @@ function ToneGeneratorSurface({ spec, input, result, status, error, setInput, ru
               <div className="pane__tabs" style={{ marginBottom: 0 }}>
                 {(["white", "pink", "brown"] as const).map((k) => (
                   <button key={k} type="button" className={noiseKind === k ? "is-active" : ""} onClick={() => setNoiseKind(k)}>
-                    {k[0].toUpperCase() + k.slice(1)} noise
+                    {t(NOISE_LABEL_KEYS[k])}
                   </button>
                 ))}
               </div>
               <label className="option-field">
-                <span className="option-label">WAV duration (seconds)</span>
+                <span className="option-label">{t("tool.tone.wavDurationLong")}</span>
                 <input type="number" className="field tnum" min={0.5} max={120} step={0.5} value={duration} onChange={(e) => setDuration(Number(e.target.value) || 5)} />
               </label>
             </div>
@@ -361,18 +369,18 @@ function ToneGeneratorSurface({ spec, input, result, status, error, setInput, ru
             <div style={{ display: "grid", gap: 14 }}>
               <label className="option-field">
                 <span className="option-label" style={{ display: "flex", justifyContent: "space-between" }}>
-                  <span>Tempo</span>
+                  <span>{t("tool.tone.tempo")}</span>
                   <span className="micro tnum">{bpm} BPM</span>
                 </span>
                 <input type="range" min={30} max={260} value={bpm} onChange={(e) => setBpm(Number(e.target.value))} />
               </label>
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
                 <label className="option-field">
-                  <span className="option-label">Accent every</span>
+                  <span className="option-label">{t("tool.tone.accentEvery")}</span>
                   <input type="number" className="field tnum" min={1} max={16} value={accentEvery} onChange={(e) => setAccentEvery(Math.max(1, Number(e.target.value) || 4))} />
                 </label>
                 <label className="option-field">
-                  <span className="option-label">WAV beats</span>
+                  <span className="option-label">{t("tool.tone.wavBeats")}</span>
                   <input type="number" className="field tnum" min={1} max={256} value={beats} onChange={(e) => setBeats(Math.max(1, Number(e.target.value) || 16))} />
                 </label>
               </div>
@@ -397,29 +405,29 @@ function ToneGeneratorSurface({ spec, input, result, status, error, setInput, ru
           {mode === "frequency-sweep" && (
             <div style={{ display: "grid", gap: 10 }}>
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
-                <label className="option-field"><span className="option-label">Start (Hz)</span><input type="number" className="field tnum" min={20} max={19999} value={sweepStart} onChange={(e) => setSweepStart(Number(e.target.value) || 100)} /></label>
-                <label className="option-field"><span className="option-label">End (Hz)</span><input type="number" className="field tnum" min={21} max={20000} value={sweepEnd} onChange={(e) => setSweepEnd(Number(e.target.value) || 4000)} /></label>
+                <label className="option-field"><span className="option-label">{t("tool.tone.startHz")}</span><input type="number" className="field tnum" min={20} max={19999} value={sweepStart} onChange={(e) => setSweepStart(Number(e.target.value) || 100)} /></label>
+                <label className="option-field"><span className="option-label">{t("tool.tone.endHz")}</span><input type="number" className="field tnum" min={21} max={20000} value={sweepEnd} onChange={(e) => setSweepEnd(Number(e.target.value) || 4000)} /></label>
               </div>
-              <label className="option-field"><span className="option-label">Duration (seconds)</span><input type="number" className="field tnum" min={0.5} max={60} step={0.5} value={duration} onChange={(e) => setDuration(Number(e.target.value) || 5)} /></label>
+              <label className="option-field"><span className="option-label">{t("tool.tone.durationSeconds")}</span><input type="number" className="field tnum" min={0.5} max={60} step={0.5} value={duration} onChange={(e) => setDuration(Number(e.target.value) || 5)} /></label>
               <label className="check">
                 <input type="checkbox" checked={sweepLog} onChange={(e) => setSweepLog(e.target.checked)} />
-                <span>Logarithmic sweep (natural pitch glide)</span>
+                <span>{t("tool.tone.logSweep")}</span>
               </label>
             </div>
           )}
 
           {mode === "binaural-beats" && (
             <div style={{ display: "grid", gap: 10 }}>
-              <label className="option-field"><span className="option-label">Base / Left ear (Hz)</span><input type="number" className="field tnum" min={20} max={2000} value={leftFreq} onChange={(e) => setLeftFreq(Number(e.target.value) || 200)} /></label>
-              <label className="option-field"><span className="option-label">Beat difference (Hz) — Right ear: {leftFreq + beatFreq} Hz</span><input type="range" min={0.5} max={40} step={0.5} value={beatFreq} onChange={(e) => setBeatFreq(Number(e.target.value))} /></label>
-              <label className="option-field"><span className="option-label">WAV duration (s)</span><input type="number" className="field tnum" min={1} max={120} value={duration} onChange={(e) => setDuration(Number(e.target.value) || 15)} /></label>
+              <label className="option-field"><span className="option-label">{t("tool.tone.baseLeftEar")}</span><input type="number" className="field tnum" min={20} max={2000} value={leftFreq} onChange={(e) => setLeftFreq(Number(e.target.value) || 200)} /></label>
+              <label className="option-field"><span className="option-label">{t("tool.tone.beatDifferenceRight", { frequency: leftFreq + beatFreq })}</span><input type="range" min={0.5} max={40} step={0.5} value={beatFreq} onChange={(e) => setBeatFreq(Number(e.target.value))} /></label>
+              <label className="option-field"><span className="option-label">{t("tool.tone.wavDurationS")}</span><input type="number" className="field tnum" min={1} max={120} value={duration} onChange={(e) => setDuration(Number(e.target.value) || 15)} /></label>
             </div>
           )}
 
           {mode === "dtmf-generator" && (
             <div style={{ display: "grid", gap: 12 }}>
               <label className="option-field">
-                <span className="option-label">Digits</span>
+                <span className="option-label">{t("tool.tone.digits")}</span>
                 <input type="text" className="field tnum" value={digits} onChange={(e) => setDigits(e.target.value)} />
               </label>
               <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 8 }}>
@@ -438,15 +446,15 @@ function ToneGeneratorSurface({ spec, input, result, status, error, setInput, ru
                 ))}
               </div>
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
-                <label className="option-field"><span className="option-label">Tone (s)</span><input type="number" className="field tnum" min={0.02} max={2} step={0.02} value={toneSec} onChange={(e) => setToneSec(Number(e.target.value) || 0.2)} /></label>
-                <label className="option-field"><span className="option-label">Gap (s)</span><input type="number" className="field tnum" min={0} max={2} step={0.02} value={gapSec} onChange={(e) => setGapSec(Number(e.target.value) || 0.1)} /></label>
+                <label className="option-field"><span className="option-label">{t("tool.tone.toneS")}</span><input type="number" className="field tnum" min={0.02} max={2} step={0.02} value={toneSec} onChange={(e) => setToneSec(Number(e.target.value) || 0.2)} /></label>
+                <label className="option-field"><span className="option-label">{t("tool.tone.gapS")}</span><input type="number" className="field tnum" min={0} max={2} step={0.02} value={gapSec} onChange={(e) => setGapSec(Number(e.target.value) || 0.1)} /></label>
               </div>
             </div>
           )}
 
           <div className="pane__actions" style={{ marginTop: "auto" }}>
             <button type="button" className="btn btn--primary" disabled={status === "running"} onClick={run}>
-              <Music size={15} /> Render WAV
+              <Music size={15} /> {t("tool.tone.renderWav")}
             </button>
           </div>
         </div>
@@ -454,19 +462,19 @@ function ToneGeneratorSurface({ spec, input, result, status, error, setInput, ru
         <div className="pane pane--output" aria-live="polite">
           <div className="pane__head">
             <div>
-              <span className="micro">Export</span>
-              <strong>{audioUrl ? "WAV ready" : "Live audio & WAV"}</strong>
+              <span className="micro">{t("action.export")}</span>
+              <strong>{audioUrl ? t("tool.tone.wavReady") : t("tool.tone.liveAudioWav")}</strong>
             </div>
             {result?.files?.[0] && (
               <button type="button" className="btn btn--primary btn--sm" onClick={() => download(0)}>
-                <Download size={14} /> Download WAV
+                <Download size={14} /> {t("tool.tone.downloadWav")}
               </button>
             )}
           </div>
 
           {error && (
             <div className="output-error card">
-              <strong>Audio error</strong>
+              <strong>{t("tool.tone.audioError")}</strong>
               <p className="muted">{error}</p>
             </div>
           )}
@@ -486,8 +494,8 @@ function ToneGeneratorSurface({ spec, input, result, status, error, setInput, ru
           ) : (
             <div className="pane__placeholder">
               <span className="empty-glyph">{playing ? <Radio size={20} /> : <Volume2 size={20} />}</span>
-              <strong>{playing ? "Playing live via Web Audio" : "Press Play live or Render WAV"}</strong>
-              <p className="muted">Hear changes instantaneously with Play live, or click Render WAV to synthesize a downloadable uncompressed audio file.</p>
+              <strong>{playing ? t("tool.tone.playingLive") : t("tool.tone.pressPlayOrRender")}</strong>
+              <p className="muted">{t("tool.tone.hearChanges")}</p>
             </div>
           )}
         </div>

@@ -272,7 +272,7 @@ export function ToolWorkspace({ spec }: { spec: ToolSpec }) {
     if (patch.text !== undefined) setText(patch.text);
     if (patch.files !== undefined) setFiles(patch.files);
     if (patch.options !== undefined) setOptions((current) => ({ ...current, ...patch.options }));
-  }, run, cancel, download, copy, t };
+  }, run, cancel, download, copy, t, locale };
 
   // Generic tools whose declared input is "text" need text before Run. Tools with no input stay runnable.
   const requiresText = spec.input === "text";
@@ -309,7 +309,7 @@ export function ToolWorkspace({ spec }: { spec: ToolSpec }) {
         <button className="back-link" onClick={() => navigate(`/${spec.category}`)}><ArrowLeft className="icon-flip" size={15} /> {category?.label ?? t("common.tools")}</button>
         <div className="tool-hero__row">
           <div>
-            <p className="micro" style={{ color: eyebrowColor }}>{category?.label ?? spec.category} / local tool</p>
+            <p className="micro" style={{ color: eyebrowColor }}>{category?.label ?? spec.category} / {t("tool.localTool")}</p>
             <AccentHeading as="h1">{spec.name}</AccentHeading>
             <p className="lede">{spec.description}</p>
             <div className="tool-hero__meta">
@@ -354,7 +354,7 @@ export function ToolWorkspace({ spec }: { spec: ToolSpec }) {
                     </div>
                     <div className="related-popover__foot">
                       <button className="link" onClick={() => { setRelatedOpen(false); navigate(`/${spec.category}`); }}>
-                        All {category?.label ?? spec.category} tools <ArrowUpRight className="icon-flip" size={13} />
+                        {t("tool.allCategoryTools", { category: category?.label ?? spec.category })} <ArrowUpRight className="icon-flip" size={13} />
                       </button>
                     </div>
                   </div>
@@ -406,7 +406,7 @@ export function ToolWorkspace({ spec }: { spec: ToolSpec }) {
         <section className="section section--tight">
           <div className="section-head">
             <AccentHeading as="h2">{t("tool.related")}</AccentHeading>
-            <button className="link" onClick={() => navigate(`/${spec.category}`)}>All {category?.label ?? spec.category} tools <ArrowUpRight className="icon-flip" size={13} /></button>
+            <button className="link" onClick={() => navigate(`/${spec.category}`)}>{t("tool.allCategoryTools", { category: category?.label ?? spec.category })} <ArrowUpRight className="icon-flip" size={13} /></button>
           </div>
           <div className="related-grid">
             {related.map((tool) => (
@@ -431,7 +431,7 @@ export function ToolWorkspace({ spec }: { spec: ToolSpec }) {
             ))}
           </ol>
           {spec.keywords.length > 0 && (
-            <div className="keyword-chips" aria-label="Keywords">
+            <div className="keyword-chips" aria-label={t("tool.keywords")}>
               {spec.keywords.slice(0, 8).map((kw) => (
                 <span className="tag" key={kw}>{kw}</span>
               ))}
@@ -513,8 +513,8 @@ function GenericToolSurface(props: GenericProps) {
   return (
     <div className="generic-surface">
       <div className="pane pane--input">
-        <input ref={fileRef} type="file" multiple={multiple} className="sr-only" accept={accept} onChange={addFiles} aria-label="Choose files" data-qa="tool-file-input" />
-        <input ref={folderRef} type="file" multiple className="sr-only" {...{ webkitdirectory: "" }} onChange={addFiles} aria-label="Choose folder" />
+        <input ref={fileRef} type="file" multiple={multiple} className="sr-only" accept={accept} onChange={addFiles} aria-label={t("action.upload")} data-qa="tool-file-input" />
+        <input ref={folderRef} type="file" multiple className="sr-only" {...{ webkitdirectory: "" }} onChange={addFiles} aria-label={t("drop.chooseFolder")} />
         <div className="pane__head">
           <div><span className="micro">{t("tool.input")}</span><strong>{spec.input === "none" ? t("tool.readyToRun") : t("tool.input")}</strong></div>
           <span className="pulse-dot" />
@@ -523,7 +523,7 @@ function GenericToolSurface(props: GenericProps) {
           <div className="pane__placeholder"><Sparkles size={22} /><strong>{t("tool.noInputNeeded")}</strong><p className="muted">{t("tool.noInputDetail")}</p></div>
         ) : (
           <>
-            <div className="pane__tabs" role="tablist" aria-label="Input type">
+            <div className="pane__tabs" role="tablist" aria-label={t("category.inputKind")}>
               {canText && <button role="tab" data-qa="tool-tab-text" aria-selected={activeTab === "text"} className={activeTab === "text" ? "is-active" : ""} onClick={() => setActiveTab("text")}>{t("tool.textTab")}</button>}
               {canFiles && <button role="tab" data-qa="tool-tab-files" aria-selected={activeTab === "files"} className={activeTab === "files" ? "is-active" : ""} onClick={() => setActiveTab("files")}>{t("tool.files")}{files.length ? ` (${files.length})` : ""}</button>}
             </div>
@@ -532,9 +532,9 @@ function GenericToolSurface(props: GenericProps) {
                 className="field tool-textarea" data-qa="tool-input"
                 value={text}
                 onChange={(event) => setText(event.target.value)}
-                placeholder={spec.hint ?? "Type, paste, or press ⌘V anywhere on this page…"}
+                placeholder={spec.hint ?? t("tool.placeholderDefault")}
                 spellCheck={false}
-                aria-label="Text input"
+                aria-label={t("tool.textInputLabel")}
               />
             ) : (
               <div className="dropzone card"
@@ -620,7 +620,7 @@ function GenericToolSurface(props: GenericProps) {
 
 /* ------------------------------- options ---------------------------------- */
 
-function OptionsPanel({ spec, options, setOptions, t }: { spec: ToolSpec; options: Record<string, unknown>; setOptions: Dispatch<SetStateAction<Record<string, unknown>>>; t: (key: string) => string }) {
+function OptionsPanel({ spec, options, setOptions, t }: { spec: ToolSpec; options: Record<string, unknown>; setOptions: Dispatch<SetStateAction<Record<string, unknown>>>; t: (key: string, vars?: Record<string, string | number>) => string }) {
   const set = (key: string, value: unknown) => setOptions((current) => ({ ...current, [key]: value }));
   const accept = acceptValue(spec.accepts);
   const fields = (spec.options ?? []).filter((option) => !option.showWhen || String(options[option.showWhen.key]) === String(option.showWhen.equals));
@@ -645,7 +645,7 @@ function passwordAutoComplete(toolId: string, key: string): "current-password" |
   return "new-password";
 }
 
-function OptionField({ option, value, set, accept, toolId, t }: { option: OptionSpec; value: unknown; set: (value: unknown) => void; accept?: string; toolId: string; t: (key: string) => string }) {
+function OptionField({ option, value, set, accept, toolId, t }: { option: OptionSpec; value: unknown; set: (value: unknown) => void; accept?: string; toolId: string; t: (key: string, vars?: Record<string, string | number>) => string }) {
   const id = `option-${option.key}`;
   const label = <label htmlFor={id} className="option-label">{option.label}</label>;
   // Password values stay in component state only. The note tells the reader that.
@@ -703,13 +703,13 @@ function OptionField({ option, value, set, accept, toolId, t }: { option: Option
       break;
     }
     case "keyvalue":
-      control = <KeyValueField option={option} value={value} set={set} />;
+      control = <KeyValueField option={option} value={value} set={set} t={t} />;
       break;
     case "file":
       control = <input id={id} className="field" type="file" accept={accept} onChange={(event) => set(event.target.files?.[0] ?? null)} />;
       break;
   }
-  return <div className="option-field" data-qa="tool-option">{label}{control}{help}{option.resettable && <button className="link micro" onClick={() => set(option.default ?? "")}>Reset</button>}</div>;
+  return <div className="option-field" data-qa="tool-option">{label}{control}{help}{option.resettable && <button className="link micro" onClick={() => set(option.default ?? "")}>{t("action.reset")}</button>}</div>;
 }
 
 interface KeyValueRow {
@@ -731,7 +731,7 @@ function recordFromRows(rows: KeyValueRow[]): Record<string, string> {
 }
 
 // Each row keeps its own id. Editing a key never merges rows or reorders them.
-function KeyValueField({ option, value, set }: { option: OptionSpec; value: unknown; set: (value: unknown) => void }) {
+function KeyValueField({ option, value, set, t }: { option: OptionSpec; value: unknown; set: (value: unknown) => void; t: (key: string, vars?: Record<string, string | number>) => string }) {
   const [rows, setRows] = useState<KeyValueRow[]>(() => rowsFromValue(value));
   const rowsRef = useRef(rows);
 
@@ -756,19 +756,19 @@ function KeyValueField({ option, value, set }: { option: OptionSpec; value: unkn
           <input
             className="field"
             value={row.key}
-            aria-label={`${option.label} key ${index + 1}`}
+            aria-label={t("tool.kv.keyLabel", { label: option.label, index: index + 1 })}
             onChange={(event) => commit(rowsRef.current.map((entry) => (entry.id === row.id ? { ...entry, key: event.target.value } : entry)))}
           />
           <input
             className="field"
             value={row.val}
-            aria-label={`${option.label} value ${index + 1}`}
+            aria-label={t("tool.kv.valueLabel", { label: option.label, index: index + 1 })}
             onChange={(event) => commit(rowsRef.current.map((entry) => (entry.id === row.id ? { ...entry, val: event.target.value } : entry)))}
           />
-          <button className="icon-btn" aria-label="Remove row" onClick={() => commit(rowsRef.current.filter((entry) => entry.id !== row.id))}><X size={14} /></button>
+          <button className="icon-btn" aria-label={t("tool.kv.removeRow")} onClick={() => commit(rowsRef.current.filter((entry) => entry.id !== row.id))}><X size={14} /></button>
         </div>
       ))}
-      <button className="btn btn--quiet btn--sm" onClick={() => commit([...rowsRef.current, { id: ++keyValueSeq, key: "", val: "" }])}>Add row</button>
+      <button className="btn btn--quiet btn--sm" onClick={() => commit([...rowsRef.current, { id: ++keyValueSeq, key: "", val: "" }])}>{t("tool.kv.addRow")}</button>
     </div>
   );
 }

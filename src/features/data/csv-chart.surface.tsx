@@ -4,6 +4,10 @@ import {
   BarChart3, ClipboardPaste, Copy, Download, FileUp, Play, RotateCcw, Sparkles, Square,
 } from "lucide-react";
 import { registerSurface, type FeatureSurface, type FeatureSurfaceProps } from "../../core/ui-contract";
+import { t as coreT } from "../../core/i18n";
+
+type TFn = NonNullable<FeatureSurfaceProps["t"]>;
+const defaultT: TFn = (key, vars) => coreT(key, "en", vars);
 
 export type ChartKind = "bar" | "line" | "histogram" | "scatter" | "pie";
 
@@ -66,8 +70,10 @@ export function InteractiveChartPanel({
   onYChange,
   onTitleChange,
   fileBase,
+  t: translate,
 }: {
   fileBase: string;
+  t?: TFn;
   headers: string[];
   rows: Record<string, string>[];
   chartType: ChartKind;
@@ -81,6 +87,7 @@ export function InteractiveChartPanel({
 }) {
   const [hoverIdx, setHoverIdx] = useState<number | null>(null);
   const svgRef = useRef<SVGSVGElement>(null);
+  const t = translate ?? defaultT;
 
   const numericCols = useMemo(() => headers.filter((h) => rows.some((r) => r[h]?.trim() !== "" && Number.isFinite(Number(r[h])))), [headers, rows]);
   const activeX = headers.includes(xCol) ? xCol : (headers[0] ?? "");
@@ -170,7 +177,7 @@ export function InteractiveChartPanel({
   return (
     <div style={{ display: "grid", gap: 12 }}>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center" }}>
-        <div className="pane__tabs" role="tablist" aria-label="Chart type" style={{ marginBottom: 0, flex: "1 1 320px" }}>
+        <div className="pane__tabs" role="tablist" aria-label={t("tool.csv.chart.typeAria")} style={{ marginBottom: 0, flex: "1 1 320px" }}>
           {(["bar", "line", "histogram", "scatter", "pie"] as ChartKind[]).map((kind) => (
             <button
               key={kind}
@@ -180,30 +187,30 @@ export function InteractiveChartPanel({
               className={chartType === kind ? "is-active" : ""}
               onClick={() => onChartTypeChange(kind)}
             >
-              {kind.charAt(0).toUpperCase() + kind.slice(1)}
+              {t(`tool.csv.chart.${kind}`)}
             </button>
           ))}
         </div>
 
         <label style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
           <span className="micro">X</span>
-          <select className="field" aria-label="X column" value={activeX} onChange={(e) => onXChange(e.target.value)} style={{ width: "auto", minHeight: 34, padding: "4px 28px 4px 10px", fontSize: 12 }}>
+          <select className="field" aria-label={t("tool.csv.chart.xAria")} value={activeX} onChange={(e) => onXChange(e.target.value)} style={{ width: "auto", minHeight: 34, padding: "4px 28px 4px 10px", fontSize: 12 }}>
             {headers.map((h) => <option key={h} value={h}>{h}</option>)}
           </select>
         </label>
 
         <label style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
           <span className="micro">Y</span>
-          <select className="field" aria-label="Y column" value={activeY} onChange={(e) => onYChange(e.target.value)} style={{ width: "auto", minHeight: 34, padding: "4px 28px 4px 10px", fontSize: 12 }}>
+          <select className="field" aria-label={t("tool.csv.chart.yAria")} value={activeY} onChange={(e) => onYChange(e.target.value)} style={{ width: "auto", minHeight: 34, padding: "4px 28px 4px 10px", fontSize: 12 }}>
             {headers.map((h) => <option key={h} value={h}>{h}</option>)}
           </select>
         </label>
 
         <input
           className="field"
-          aria-label="Chart title"
+          aria-label={t("tool.csv.chart.titleAria")}
           value={title}
-          placeholder={`${activeY || "Value"} by ${activeX || "Row"}`}
+          placeholder={t("tool.csv.chart.defaultTitle", { y: activeY || t("tool.csv.chart.valueWord"), x: activeX || t("tool.csv.chart.rowWord") })}
           onChange={(e) => onTitleChange(e.target.value)}
           style={{ width: 190, minHeight: 34, padding: "4px 10px", fontSize: 12 }}
         />
@@ -212,11 +219,11 @@ export function InteractiveChartPanel({
       {summary && (
         <div style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center" }}>
           {[
-            ["Points", summary.count],
-            ["Min", summary.min],
-            ["Max", summary.max],
-            ["Avg", summary.avg],
-            ["Sum", summary.sum],
+            [t("tool.csv.chart.points"), summary.count],
+            [t("tool.csv.stat.min"), summary.min],
+            [t("tool.csv.stat.max"), summary.max],
+            [t("tool.csv.chart.avg"), summary.avg],
+            [t("tool.csv.chart.sum"), summary.sum],
           ].map(([k, v]) => (
             <span key={String(k)} className="chip tnum" style={{ minHeight: 28, fontSize: 11 }}>
               <span className="faint">{k}</span> <strong>{v}</strong>
@@ -236,18 +243,18 @@ export function InteractiveChartPanel({
       {points.length === 0 ? (
         <div className="pane__placeholder card">
           <BarChart3 size={22} />
-          <strong>Add tabular data to plot</strong>
-          <p className="muted">Paste CSV or JSON with at least one numeric column, or click Sample.</p>
+          <strong>{t("tool.csv.chart.emptyTitle")}</strong>
+          <p className="muted">{t("tool.csv.chart.emptyBody")}</p>
         </div>
       ) : (
         <div className="card" style={{ padding: 14, background: "var(--card)" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 6 }}>
-            <strong style={{ fontSize: 14 }}>{title || `${activeY} by ${activeX}`}</strong>
+            <strong style={{ fontSize: 14 }}>{title || t("tool.csv.chart.defaultTitle", { y: activeY, x: activeX })}</strong>
             <span className="micro tnum" style={{ minHeight: 16 }}>
-              {hoverIdx !== null && points[hoverIdx] ? `${points[hoverIdx].label}: ${points[hoverIdx].value}` : "Hover a data point"}
+              {hoverIdx !== null && points[hoverIdx] ? `${points[hoverIdx].label}: ${points[hoverIdx].value}` : t("tool.csv.chart.hover")}
             </span>
           </div>
-          <svg ref={svgRef} viewBox={`0 0 ${width} ${height}`} role="img" aria-label={title || `${activeY} by ${activeX}`} style={{ width: "100%", height: "auto" }}>
+          <svg ref={svgRef} viewBox={`0 0 ${width} ${height}`} role="img" aria-label={title || t("tool.csv.chart.defaultTitle", { y: activeY, x: activeX })} style={{ width: "100%", height: "auto" }}>
             {chartType !== "pie" && (
               <>
                 {[0, 0.25, 0.5, 0.75, 1].map((t) => {
@@ -403,6 +410,8 @@ export function InteractiveChartPanel({
 }
 
 function CsvChartSurface(props: FeatureSurfaceProps) {
+  const { t: translate } = props;
+  const t = translate ?? ((key: string, vars?: Record<string, string | number>) => coreT(key, "en", vars));
   const opts = (props.input.options ?? {}) as Record<string, unknown>;
   const text = props.input.text ?? "";
   const chartType = (String(opts.chart ?? "bar") as ChartKind) || "bar";
@@ -439,52 +448,52 @@ function CsvChartSurface(props: FeatureSurfaceProps) {
   };
 
   return (
-    <section className="feature-surface dsh-feature-surface dsh-feature-chart" data-qa="feature-chart" aria-label="CSV Chart Studio">
+    <section className="feature-surface dsh-feature-surface dsh-feature-chart" data-qa="feature-chart" aria-label={t("tool.csvchart.studioTitle")}>
       <input
         ref={fileRef}
         type="file"
         accept=".csv,.tsv,.json,.txt"
         className="sr-only"
         onChange={(e: ChangeEvent<HTMLInputElement>) => { void handleFile(e.target.files?.[0]); e.target.value = ""; }}
-        aria-label="Open CSV or JSON file"
+        aria-label={t("tool.csv.chart.openAria")}
       />
 
       <div className="dsh-feature-toolbar">
         <button type="button" className="btn btn--primary btn--sm" onClick={props.run} disabled={props.status === "running"}>
-          <Play size={14} /> Run
+          <Play size={14} /> {t("action.run")}
         </button>
         {props.status === "running" && (
           <button type="button" className="btn btn--quiet btn--sm" onClick={props.cancel}>
-            <Square size={13} /> Cancel
+            <Square size={13} /> {t("action.cancel")}
           </button>
         )}
         <button type="button" className="btn btn--quiet btn--sm" onClick={() => props.setInput({ text: SAMPLE_CHART_CSV })}>
-          <Sparkles size={14} /> Sample
+          <Sparkles size={14} /> {t("image.compress.sample")}
         </button>
         <button type="button" className="btn btn--quiet btn--sm" onClick={() => fileRef.current?.click()}>
-          <FileUp size={14} /> Open file
+          <FileUp size={14} /> {t("tool.csv.openFile")}
         </button>
         <button type="button" className="btn btn--quiet btn--sm" onClick={() => void handlePaste()}>
-          <ClipboardPaste size={14} /> Paste
+          <ClipboardPaste size={14} /> {t("action.paste")}
         </button>
         {text && (
           <button type="button" className="btn btn--quiet btn--sm" onClick={() => props.setInput({ text: "" })}>
-            <RotateCcw size={14} /> Clear
+            <RotateCcw size={14} /> {t("action.clear")}
           </button>
         )}
         <div style={{ marginLeft: "auto", display: "flex", gap: 6 }}>
           <button type="button" className="btn btn--quiet btn--sm" onClick={() => props.copy()} disabled={!props.result}>
-            <Copy size={14} /> Copy SVG
+            <Copy size={14} /> {t("action.copy")} SVG
           </button>
           <button type="button" className="btn btn--quiet btn--sm" onClick={() => props.download()} disabled={!props.result}>
-            <Download size={14} /> Download
+            <Download size={14} /> {t("action.download")}
           </button>
         </div>
       </div>
 
       {props.error && (
         <div className="output-error card" role="alert">
-          <strong>Chart error</strong>
+          <strong>{t("tool.csv.chart.errorTitle")}</strong>
           <p className="muted">{props.error}</p>
         </div>
       )}
@@ -498,15 +507,15 @@ function CsvChartSurface(props: FeatureSurfaceProps) {
           onDrop={onDrop}
         >
           <div className="pane__head" style={{ marginBottom: 10 }}>
-            <div><span className="micro">Data</span><strong>CSV / TSV / JSON</strong></div>
-            <span className="micro tnum">{parsed.rows.length} rows · {parsed.headers.length} cols</span>
+            <div><span className="micro">{t("tool.csv.chart.data")}</span><strong>CSV / TSV / JSON</strong></div>
+            <span className="micro tnum">{t("tool.csv.chart.rowsCols", { rows: parsed.rows.length, cols: parsed.headers.length })}</span>
           </div>
           <textarea
             className="field tool-textarea"
-            aria-label="Chart data input"
+            aria-label={t("tool.csv.chart.inputAria")}
             value={text}
             onChange={(e) => props.setInput({ text: e.target.value })}
-            placeholder="Paste CSV or JSON rows, drop a file, or click Sample…"
+            placeholder={t("tool.csv.chart.inputPlaceholder")}
             spellCheck={false}
             rows={12}
           />
@@ -515,6 +524,7 @@ function CsvChartSurface(props: FeatureSurfaceProps) {
         <div className="pane pane--output" style={{ minHeight: 360 }}>
           <InteractiveChartPanel
             fileBase="csv-chart"
+            t={t}
             headers={parsed.headers}
             rows={parsed.rows}
             chartType={chartType}

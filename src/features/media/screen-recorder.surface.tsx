@@ -4,6 +4,7 @@ import { Camera, Download, Mic, Monitor, Square, Video } from "lucide-react";
 import type { FeatureSurface, FeatureSurfaceProps } from "../../core/ui-contract";
 import { detectCodecs } from "./helpers/video";
 import { channelsOf, decodeAudio, encodeWav } from "./helpers/audio";
+import { t as coreT } from "../../core/i18n";
 
 type RecorderMode = "screen-recorder" | "webcam-recorder" | "voice-recorder";
 
@@ -42,7 +43,8 @@ function formatBytes(value: number): string {
   return `${size >= 100 || i === 0 ? Math.round(size) : size.toFixed(1)} ${units[i]}`;
 }
 
-function ScreenRecorderSurface({ spec, input, result, status, error, setInput, run, cancel, download }: FeatureSurfaceProps) {
+function ScreenRecorderSurface({ spec, input, result, status, error, setInput, run, cancel, download, t: translate }: FeatureSurfaceProps) {
+  const t = translate ?? ((key: string, vars?: Record<string, string | number>) => coreT(key, "en", vars));
   const mode = resolveMode(spec.id, spec.preset?.mode);
   const liveVideoRef = useRef<HTMLVideoElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
@@ -170,7 +172,7 @@ function ScreenRecorderSurface({ spec, input, result, status, error, setInput, r
     } catch (cause) {
       cleanupStream();
       setRecording(false);
-      setLocalError(cause instanceof Error ? cause.message : "Could not start recording.");
+      setLocalError(cause instanceof Error ? cause.message : t("recorder.startFailed"));
     }
   };
 
@@ -194,7 +196,7 @@ function ScreenRecorderSurface({ spec, input, result, status, error, setInput, r
         const wav = await toWav(source.blob);
         saveBlob(wav, `${spec.id}.wav`);
       } catch {
-        setLocalError("This browser could not convert the recording to WAV. Try a different browser.");
+        setLocalError(t("recorder.wavFailed"));
       }
       return;
     }
@@ -214,16 +216,16 @@ function ScreenRecorderSurface({ spec, input, result, status, error, setInput, r
   const modeIcon = mode === "voice-recorder" ? <Mic size={20} /> : mode === "webcam-recorder" ? <Camera size={20} /> : <Monitor size={20} />;
 
   return (
-    <section className="feature-surface screen-recorder" aria-label="Local capture studio">
+    <section className="feature-surface screen-recorder" aria-label={t("recorder.studioLabel")}>
       <div className="generic-surface">
         <div className="pane pane--input" style={{ gap: 14 }}>
           <div className="pane__head" style={{ marginBottom: 0 }}>
             <div>
-              <span className="micro">Permission-gated capture</span>
+              <span className="micro">{t("recorder.permissionGated")}</span>
               <strong>{spec.name}</strong>
             </div>
             <span className="chip tnum" style={{ color: recording ? "var(--danger-ink)" : undefined }}>
-              {recording ? `REC ${formatTimer(elapsedSec)}` : "Standby"}
+              {recording ? t("recorder.recTimer", { time: formatTimer(elapsedSec) }) : t("recorder.standby")}
             </span>
           </div>
 
@@ -237,8 +239,8 @@ function ScreenRecorderSurface({ spec, input, result, status, error, setInput, r
             {(!recording || mode === "voice-recorder") && (
               <div className="pane__placeholder">
                 <span className="empty-glyph">{modeIcon}</span>
-                <strong>{recording ? `Recording microphone… ${formatTimer(elapsedSec)}` : "Ready to capture locally"}</strong>
-                <p className="muted">Browser permission is only requested when you click Start recording. Nothing is uploaded.</p>
+                <strong>{recording ? t("recorder.recordingMic", { time: formatTimer(elapsedSec) }) : t("recorder.readyLocal")}</strong>
+                <p className="muted">{t("recorder.permissionNote")}</p>
               </div>
             )}
           </div>
@@ -247,11 +249,11 @@ function ScreenRecorderSurface({ spec, input, result, status, error, setInput, r
             {mode !== "voice-recorder" && (
               <label className="check">
                 <input type="checkbox" checked={includeAudio} disabled={recording} onChange={(e) => setIncludeAudio(e.target.checked)} />
-                <span>Include audio</span>
+                <span>{t("recorder.includeAudio")}</span>
               </label>
             )}
             <label className="option-field">
-              <span className="option-label">Timed run limit (s)</span>
+              <span className="option-label">{t("recorder.timedLimit")}</span>
               <input type="number" className="field tnum" min={1} max={300} value={maxSeconds} disabled={recording}
                 onChange={(e) => setMaxSeconds(Math.max(1, Number(e.target.value) || 15))} />
             </label>
@@ -260,26 +262,26 @@ function ScreenRecorderSurface({ spec, input, result, status, error, setInput, r
           <div className="pane__actions">
             {recording ? (
               <button type="button" className="btn btn--danger" onClick={stopRecording}>
-                <Square size={14} /> Stop &amp; Save
+                <Square size={14} /> {t("recorder.stopSave")}
               </button>
             ) : (
               <button type="button" className="btn btn--primary" disabled={status === "running"} onClick={() => void startRecording()}>
-                <Video size={15} /> Start recording
+                <Video size={15} /> {t("recorder.startRecording")}
               </button>
             )}
 
             {status === "running" ? (
-              <button type="button" className="btn btn--quiet btn--sm" onClick={cancel}>Cancel timed</button>
+              <button type="button" className="btn btn--quiet btn--sm" onClick={cancel}>{t("recorder.cancelTimed")}</button>
             ) : (
               <button type="button" className="btn btn--quiet btn--sm" disabled={recording} onClick={run}>
-                Timed ({maxSeconds}s)
+                {t("recorder.timedRun", { seconds: maxSeconds })}
               </button>
             )}
           </div>
 
           {(localError || error) && (
             <div className="output-error card">
-              <strong>Capture notice</strong>
+              <strong>{t("recorder.captureNotice")}</strong>
               <p className="muted">{localError || error}</p>
             </div>
           )}
@@ -288,12 +290,12 @@ function ScreenRecorderSurface({ spec, input, result, status, error, setInput, r
         <div className="pane pane--output" aria-live="polite">
           <div className="pane__head">
             <div>
-              <span className="micro">Recorded clip</span>
-              <strong>{activeClip ? activeClip.name : "No recording yet"}</strong>
+              <span className="micro">{t("recorder.recordedClip")}</span>
+              <strong>{activeClip ? activeClip.name : t("recorder.noRecording")}</strong>
             </div>
             {activeClip && (
               <button type="button" className="btn btn--primary btn--sm" onClick={downloadClip}>
-                <Download size={14} /> Download ({formatBytes(activeClip.blob.size)})
+                <Download size={14} /> {t("action.download")} ({formatBytes(activeClip.blob.size)})
               </button>
             )}
           </div>
@@ -309,8 +311,8 @@ function ScreenRecorderSurface({ spec, input, result, status, error, setInput, r
           ) : (
             <div className="pane__placeholder">
               <span className="empty-glyph">{modeIcon}</span>
-              <strong>Playback appears here</strong>
-              <p className="muted">Click Start recording, capture what you need, then click Stop &amp; Save to review and download.</p>
+              <strong>{t("recorder.playbackAppears")}</strong>
+              <p className="muted">{t("recorder.playbackHint")}</p>
             </div>
           )}
         </div>

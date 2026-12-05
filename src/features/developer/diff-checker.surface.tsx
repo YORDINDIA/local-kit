@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { ArrowLeftRight, Check, Copy, Download, Play, RotateCcw, Sparkles, Square } from "lucide-react";
 import { registerSurface, type FeatureSurface, type FeatureSurfaceProps } from "../../core/ui-contract";
 import { diffLines, diffToText, type DiffRow } from "../text/helpers/shared";
+import { t as coreT } from "../../core/i18n";
 
 const SAMPLE_LEFT = `function greet(name) {
   const label = "Hello, " + name;
@@ -86,6 +87,8 @@ function computeDiff(
 }
 
 export function DiffStudioSurface(props: FeatureSurfaceProps) {
+  const { t: translate } = props;
+  const t = translate ?? ((key: string, vars?: Record<string, string | number>) => coreT(key, "en", vars));
   const opts = (props.input.options ?? {}) as Record<string, unknown>;
   const left = props.input.text ?? "";
   const right = typeof opts.second === "string" ? opts.second : "";
@@ -148,22 +151,22 @@ export function DiffStudioSurface(props: FeatureSurfaceProps) {
     <section className="feature-surface dsh-feature-surface dsh-feature-diff" aria-label="Diff Checker">
       <div className="dsh-feature-toolbar">
         <button type="button" className="btn btn--primary btn--sm" onClick={props.run} disabled={props.status === "running"}>
-          <Play size={14} /> Run
+          <Play size={14} /> {t("action.run")}
         </button>
         {props.status === "running" && (
           <button type="button" className="btn btn--quiet btn--sm" onClick={props.cancel}>
-            <Square size={13} /> Cancel
+            <Square size={13} /> {t("action.cancel")}
           </button>
         )}
         <button type="button" className="btn btn--quiet btn--sm" onClick={loadSample}>
-          <Sparkles size={14} /> Sample
+          <Sparkles size={14} /> {t("image.compress.sample")}
         </button>
         <button type="button" className="btn btn--quiet btn--sm" onClick={swapSides}>
-          <ArrowLeftRight size={14} /> Swap
+          <ArrowLeftRight size={14} /> {t("tool.diff.swap")}
         </button>
         {(left || right) && (
           <button type="button" className="btn btn--quiet btn--sm" onClick={clearAll}>
-            <RotateCcw size={14} /> Clear
+            <RotateCcw size={14} /> {t("action.clear")}
           </button>
         )}
         <div style={{ marginLeft: "auto", display: "flex", gap: 6 }}>
@@ -174,10 +177,10 @@ export function DiffStudioSurface(props: FeatureSurfaceProps) {
             onClick={() => { props.copy(plainDiffText); setCopied(true); window.setTimeout(() => setCopied(false), 1500); }}
           >
             {copied ? <Check size={14} /> : <Copy size={14} />}
-            {copied ? "Copied" : "Copy"}
+            {copied ? t("tool.copied") : t("action.copy")}
           </button>
           <button type="button" className="btn btn--quiet btn--sm" disabled={!plainDiffText && !props.result} onClick={downloadDiff}>
-            <Download size={14} /> Download
+            <Download size={14} /> {t("action.download")}
           </button>
         </div>
       </div>
@@ -190,7 +193,7 @@ export function DiffStudioSurface(props: FeatureSurfaceProps) {
           aria-pressed={ignoreWhitespace}
           onClick={() => setOpt({ ignoreWhitespace: !ignoreWhitespace })}
         >
-          Ignore whitespace
+          {t("tool.diff.ignoreWhitespace")}
         </button>
         <button
           type="button"
@@ -198,24 +201,24 @@ export function DiffStudioSurface(props: FeatureSurfaceProps) {
           aria-pressed={ignoreCase}
           onClick={() => setOpt({ ignoreCase: !ignoreCase })}
         >
-          Ignore case
+          {t("tool.diff.ignoreCase")}
         </button>
 
-        <div className="pane__tabs" role="tablist" aria-label="Diff layout" style={{ marginBottom: 0, width: 210 }}>
-          <button type="button" role="tab" aria-selected={layout === "unified"} className={layout === "unified" ? "is-active" : ""} onClick={() => setLayout("unified")}>Unified</button>
-          <button type="button" role="tab" aria-selected={layout === "split"} className={layout === "split" ? "is-active" : ""} onClick={() => setLayout("split")}>Side-by-side</button>
+        <div className="pane__tabs" role="tablist" aria-label={t("tool.diff.layout")} style={{ marginBottom: 0, width: 210 }}>
+          <button type="button" role="tab" aria-selected={layout === "unified"} className={layout === "unified" ? "is-active" : ""} onClick={() => setLayout("unified")}>{t("tool.diff.unified")}</button>
+          <button type="button" role="tab" aria-selected={layout === "split"} className={layout === "split" ? "is-active" : ""} onClick={() => setLayout("split")}>{t("tool.diff.sideBySide")}</button>
         </div>
 
         {diff && !diff.tooLarge && (
           <div style={{ marginLeft: "auto", display: "flex", gap: 6, flexWrap: "wrap" }}>
             <span className="chip tnum" style={{ minHeight: 28, fontSize: 12, color: "var(--success-ink)", background: "var(--success-soft)" }}>
-              +{diff.added} added
+              {t("tool.diff.added", { count: diff.added })}
             </span>
             <span className="chip tnum" style={{ minHeight: 28, fontSize: 12, color: "var(--danger-ink)", background: "var(--danger-soft)" }}>
-              -{diff.removed} removed
+              {t("tool.diff.removed", { count: diff.removed })}
             </span>
             <span className="chip tnum" style={{ minHeight: 28, fontSize: 12 }}>
-              {diff.equal} unchanged
+              {t("tool.diff.unchanged", { count: diff.equal })}
             </span>
           </div>
         )}
@@ -225,15 +228,15 @@ export function DiffStudioSurface(props: FeatureSurfaceProps) {
       <div className="generic-surface">
         <div className="pane" style={{ minHeight: 240 }}>
           <div className="pane__head" style={{ marginBottom: 10 }}>
-            <div><span className="micro">Left</span><strong>Original</strong></div>
-            <span className="micro tnum">{left ? left.split(/\r?\n/).length : 0} lines</span>
+            <div><span className="micro">{t("tool.diff.left")}</span><strong>{t("tool.diff.original")}</strong></div>
+            <span className="micro tnum">{t("tool.diff.lines", { count: left ? left.split(/\r?\n/).length : 0 })}</span>
           </div>
           <textarea
             className="field tool-textarea"
-            aria-label="Original text"
+            aria-label={t("tool.diff.originalText")}
             value={left}
             onChange={(e) => props.setInput({ text: e.target.value })}
-            placeholder="Paste original text, code, or Markdown…"
+            placeholder={t("tool.diff.originalPlaceholder")}
             spellCheck={false}
             rows={10}
             style={{ minHeight: 180 }}
@@ -242,15 +245,15 @@ export function DiffStudioSurface(props: FeatureSurfaceProps) {
 
         <div className="pane" style={{ minHeight: 240 }}>
           <div className="pane__head" style={{ marginBottom: 10 }}>
-            <div><span className="micro">Right</span><strong>Modified</strong></div>
-            <span className="micro tnum">{right ? right.split(/\r?\n/).length : 0} lines</span>
+            <div><span className="micro">{t("tool.diff.right")}</span><strong>{t("tool.diff.modified")}</strong></div>
+            <span className="micro tnum">{t("tool.diff.lines", { count: right ? right.split(/\r?\n/).length : 0 })}</span>
           </div>
           <textarea
             className="field tool-textarea"
-            aria-label="Modified text"
+            aria-label={t("tool.diff.modifiedText")}
             value={right}
             onChange={(e) => setOpt({ second: e.target.value })}
-            placeholder="Paste modified text to compare…"
+            placeholder={t("tool.diff.modifiedPlaceholder")}
             spellCheck={false}
             rows={10}
             style={{ minHeight: 180 }}
@@ -260,7 +263,7 @@ export function DiffStudioSurface(props: FeatureSurfaceProps) {
 
       {props.error && (
         <div className="output-error card" role="alert">
-          <strong>Could not compare</strong>
+          <strong>{t("tool.diff.couldNotCompare")}</strong>
           <p className="muted">{props.error}</p>
         </div>
       )}
@@ -268,15 +271,15 @@ export function DiffStudioSurface(props: FeatureSurfaceProps) {
       {/* Color-coded diff output */}
       <div className="card" style={{ overflow: "hidden" }}>
         <div className="pane__head" style={{ padding: "12px 16px", marginBottom: 0, borderBottom: "1px solid var(--rule)", background: "var(--card-2)" }}>
-          <div><span className="micro">Diff Result</span><strong>{diff ? (diff.added === 0 && diff.removed === 0 ? "No differences" : `${diff.added + diff.removed} changed lines`) : "Waiting for input"}</strong></div>
+          <div><span className="micro">{t("tool.diff.resultHeading")}</span><strong>{diff ? (diff.added === 0 && diff.removed === 0 ? t("tool.diff.noDifferences") : t("tool.diff.changedLines", { count: diff.added + diff.removed })) : t("tool.diff.waitingForInput")}</strong></div>
         </div>
         {!diff ? (
           <div className="pane__placeholder" style={{ minHeight: 140 }}>
-            <p className="muted">Enter text in both panes or click Sample to see line-by-line differences.</p>
+            <p className="muted">{t("tool.diff.enterBoth")}</p>
           </div>
         ) : diff.tooLarge ? (
           <div className="pane__placeholder" style={{ minHeight: 140 }}>
-            <p className="muted">Input is too large for live preview. Click Run to compute in the background worker.</p>
+            <p className="muted">{t("tool.diff.tooLarge")}</p>
           </div>
         ) : layout === "unified" ? (
           <div className="preview preview--diff" style={{ border: 0, marginTop: 0, maxHeight: 460, padding: 0 }}>

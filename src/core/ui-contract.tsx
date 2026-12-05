@@ -19,6 +19,8 @@ export interface FeatureSurfaceProps {
   copy: (text?: string) => void;
   /** Translate a UI key for the active locale. Surfaces fall back to English when absent. */
   t?: (key: string, vars?: Record<string, string | number>) => string;
+  /** Active locale code, such as "en" or "ar". Absent means English. */
+  locale?: string;
 }
 
 export interface FeatureSurfaceMeta {

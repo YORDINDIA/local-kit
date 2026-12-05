@@ -3,6 +3,7 @@ import {
   AlertCircle, BookOpen, Check, ChevronDown, Copy, Download, Play, RotateCcw, Sparkles, Square,
 } from "lucide-react";
 import { registerSurface, type FeatureSurface, type FeatureSurfaceProps } from "../../core/ui-contract";
+import { t as coreT } from "../../core/i18n";
 
 interface PatternPreset {
   id: string;
@@ -16,116 +17,116 @@ interface PatternPreset {
 const PATTERN_LIBRARY: PatternPreset[] = [
   {
     id: "email",
-    name: "Email",
+    name: "tool.regex.preset.email",
     pattern: "([\\p{L}\\p{N}._%+-]+)@([\\p{L}\\p{N}.-]+\\.\\p{L}{2,})",
     flags: "gu",
     sample: "Contact ada@local.kit or support+urgent@example.co.uk for details.",
-    description: "Matches email addresses with local & domain capture groups.",
+    description: "tool.regex.desc.email",
   },
   {
     id: "url",
-    name: "URL",
+    name: "tool.regex.preset.url",
     pattern: "https?:\\/\\/([^\\s<>\"'\\/]+)(\\/[^\\s<>\"']*)?",
     flags: "gi",
     sample: "Visit https://toolkit.love/tools/regex-tester or http://example.com:8080/docs?q=1",
-    description: "Matches HTTP/HTTPS URLs and captures host + path.",
+    description: "tool.regex.desc.url",
   },
   {
     id: "phone",
-    name: "Phone",
+    name: "tool.regex.preset.phone",
     pattern: "(?:\\+?(\\d{1,3})[\\s.-]?)?(?:\\((\\d{2,4})\\)|(\\d{2,4}))[\\s.-]?(\\d{3,4})[\\s.-]?(\\d{3,4})",
     flags: "g",
     sample: "Call +1 (415) 555-0192 or +44 20 7946 0958 or 555-014-8820.",
-    description: "Matches North American and international phone numbers.",
+    description: "tool.regex.desc.phone",
   },
   {
     id: "iso-date",
-    name: "ISO Date",
+    name: "tool.regex.preset.isoDate",
     pattern: "\\b(\\d{4})-(\\d{2})-(\\d{2})(?:T(\\d{2}:\\d{2}:\\d{2})(?:\\.\\d+)?Z?)?\\b",
     flags: "g",
     sample: "Created on 2026-04-12 and shipped 2026-12-03T18:30:00Z.",
-    description: "Matches YYYY-MM-DD dates and optional ISO timestamps.",
+    description: "tool.regex.desc.isoDate",
   },
   {
     id: "ipv4",
-    name: "IPv4",
+    name: "tool.regex.preset.ipv4",
     pattern: "\\b((?:25[0-5]|2[0-4]\\d|1?\\d?\\d)\\.){3}(?:25[0-5]|2[0-4]\\d|1?\\d?\\d)\\b",
     flags: "g",
     sample: "Gateway 192.168.1.1 -> DNS 8.8.8.8 (invalid: 999.10.0.1)",
-    description: "Validates dotted-quad IPv4 addresses (0–255 per octet).",
+    description: "tool.regex.desc.ipv4",
   },
   {
     id: "hex-color",
-    name: "Hex Color",
+    name: "tool.regex.preset.hexColor",
     pattern: "#([0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})\\b",
     flags: "g",
     sample: "Tokens: --accent: #ff5a1f; --local: #2e8f96; --ink: #1d1c1a; --short: #fff;",
-    description: "Matches 3, 4, 6, and 8-digit CSS hex colors.",
+    description: "tool.regex.desc.hexColor",
   },
   {
     id: "uuid",
-    name: "UUID",
+    name: "tool.regex.preset.uuid",
     pattern: "\\b([0-9a-fA-F]{8})-([0-9a-fA-F]{4})-([1-8][0-9a-fA-F]{3})-([89abAB][0-9a-fA-F]{3})-([0-9a-fA-F]{12})\\b",
     flags: "g",
     sample: "id=550e8400-e29b-41d4-a716-446655440000, trace=123e4567-e89b-12d3-a456-426614174000",
-    description: "Matches RFC 4122 / 9562 UUIDs with segment groups.",
+    description: "tool.regex.desc.uuid",
   },
   {
     id: "slug",
-    name: "Slug",
+    name: "tool.regex.preset.slug",
     pattern: "\\b[a-z0-9]+(?:-[a-z0-9]+)+\\b",
     flags: "g",
     sample: "Routes: /tools/json-studio/, /tools/regex-tester/, /tools/csv-to-json/",
-    description: "Matches lowercase hyphen-separated URL slugs.",
+    description: "tool.regex.desc.slug",
   },
   {
     id: "semver",
-    name: "SemVer",
+    name: "tool.regex.preset.semver",
     pattern: "\\bv?(\\d+)\\.(\\d+)\\.(\\d+)(?:-([\\w.-]+))?(?:\\+([\\w.-]+))?\\b",
     flags: "g",
     sample: "Upgrading v1.4.2 -> 2.0.0-rc.1+build.42 (ignore 1.2)",
-    description: "Matches semantic versions with major/minor/patch/pre-release groups.",
+    description: "tool.regex.desc.semver",
   },
   {
     id: "duplicate-words",
-    name: "Duplicate Words",
+    name: "tool.regex.preset.duplicateWords",
     pattern: "\\b(\\w+)\\s+\\1\\b",
     flags: "gi",
     sample: "This sentence has the the repeated word and a a typo.",
-    description: "Finds accidental immediate duplicate words using backreference \\1.",
+    description: "tool.regex.desc.duplicateWords",
   },
   {
     id: "html-tag",
-    name: "HTML Tag",
+    name: "tool.regex.preset.htmlTag",
     pattern: "<([a-zA-Z][a-zA-Z0-9-]*)([^>]*)>([\\s\\S]*?)<\\/\\1>",
     flags: "g",
     sample: '<button class="btn">Run</button> and <span data-id="1">OK</span>',
-    description: "Matches paired HTML tags and captures tag name, attributes, and inner text.",
+    description: "tool.regex.desc.htmlTag",
   },
 ];
 
 const CHEATSHEET: Array<[string, string]> = [
-  ["\\d / \\D", "Digit / non-digit"],
-  ["\\w / \\W", "Word char / non-word"],
-  ["\\s / \\S", "Whitespace / non-whitespace"],
-  [".", "Any char (except newline unless /s)"],
-  ["^ / $", "Start / end of string or line (/m)"],
-  ["\\b", "Word boundary"],
-  ["* + ?", "0+, 1+, 0 or 1 (add ? for lazy)"],
-  ["{n,m}", "Between n and m repetitions"],
-  ["(...)", "Capture group ($1, $2…)"],
-  ["(?:...)", "Non-capturing group"],
-  ["(?=...) / (?!...)", "Positive / negative lookahead"],
-  ["\\1", "Backreference to group 1"],
+  ["\\d / \\D", "tool.regex.cs.digit"],
+  ["\\w / \\W", "tool.regex.cs.word"],
+  ["\\s / \\S", "tool.regex.cs.space"],
+  [".", "tool.regex.cs.any"],
+  ["^ / $", "tool.regex.cs.anchor"],
+  ["\\b", "tool.regex.cs.boundary"],
+  ["* + ?", "tool.regex.cs.quant"],
+  ["{n,m}", "tool.regex.cs.range"],
+  ["(...)", "tool.regex.cs.group"],
+  ["(?:...)", "tool.regex.cs.nonCapture"],
+  ["(?=...) / (?!...)", "tool.regex.cs.lookaround"],
+  ["\\1", "tool.regex.cs.backref"],
 ];
 
 const ALL_FLAGS: Array<{ flag: string; label: string }> = [
-  { flag: "g", label: "Global" },
-  { flag: "i", label: "Case-insensitive" },
-  { flag: "m", label: "Multiline (^/$)" },
-  { flag: "s", label: "DotAll (. matches \\n)" },
-  { flag: "u", label: "Unicode" },
-  { flag: "y", label: "Sticky" },
+  { flag: "g", label: "pages.shortcutsGlobal" },
+  { flag: "i", label: "tool.regex.flag.case" },
+  { flag: "m", label: "tool.regex.flag.multiline" },
+  { flag: "s", label: "tool.regex.flag.dotall" },
+  { flag: "u", label: "tool.regex.flag.unicode" },
+  { flag: "y", label: "tool.regex.flag.sticky" },
 ];
 
 const DEFAULT_SAMPLE = {
@@ -153,6 +154,8 @@ interface MatchRecord {
 }
 
 function RegexTesterSurface(props: FeatureSurfaceProps) {
+  const { t: translate } = props;
+  const t = translate ?? ((key: string, vars?: Record<string, string | number>) => coreT(key, "en", vars));
   const opts = (props.input.options ?? {}) as Record<string, unknown>;
   const mode = String(opts.mode ?? props.spec.preset?.mode ?? props.spec.id ?? "regex-tester");
   const isLibrary = mode === "regex-library" || props.spec.id === "regex-library";
@@ -280,7 +283,7 @@ function RegexTesterSurface(props: FeatureSurfaceProps) {
         nodes.push(
           <mark
             key={`${m.index}-${i}`}
-            title={`Match #${i + 1} @ index ${m.index}`}
+            title={t("tool.regex.matchTitle", { number: i + 1, index: m.index })}
             style={{
               background: bg,
               color: "var(--ink)",
@@ -297,7 +300,7 @@ function RegexTesterSurface(props: FeatureSurfaceProps) {
     });
     if (cursor < text.length) nodes.push(text.slice(cursor));
     return nodes;
-  }, [text, analysis.matches]);
+  }, [text, analysis.matches, t]);
 
   const copyPayload = isEscape
     ? analysis.escaped
@@ -310,31 +313,31 @@ function RegexTesterSurface(props: FeatureSurfaceProps) {
   const filteredLibrary = useMemo(() => {
     const q = libFilter.trim().toLowerCase();
     if (!q) return PATTERN_LIBRARY;
-    return PATTERN_LIBRARY.filter((p) => p.name.toLowerCase().includes(q) || p.description.toLowerCase().includes(q));
-  }, [libFilter]);
+    return PATTERN_LIBRARY.filter((p) => t(p.name).toLowerCase().includes(q) || t(p.description).toLowerCase().includes(q));
+  }, [libFilter, t]);
 
   return (
     <section className="feature-surface dsh-feature-surface dsh-feature-regex" aria-label="Regex Tester">
       <div className="dsh-feature-toolbar">
         <button type="button" className="btn btn--primary btn--sm" onClick={props.run} disabled={props.status === "running"}>
-          <Play size={14} /> Run
+          <Play size={14} /> {t("action.run")}
         </button>
         {props.status === "running" && (
           <button type="button" className="btn btn--quiet btn--sm" onClick={props.cancel}>
-            <Square size={13} /> Cancel
+            <Square size={13} /> {t("action.cancel")}
           </button>
         )}
         <button type="button" className="btn btn--quiet btn--sm" onClick={loadSample}>
-          <Sparkles size={14} /> Sample
+          <Sparkles size={14} /> {t("image.compress.sample")}
         </button>
         <button type="button" className="btn btn--quiet btn--sm" onClick={clearAll}>
-          <RotateCcw size={14} /> Clear
+          <RotateCcw size={14} /> {t("action.clear")}
         </button>
         <button type="button" className={`chip${libraryOpen ? " is-active" : ""}`} aria-expanded={libraryOpen} onClick={() => setLibraryOpen((o) => !o)}>
-          <BookOpen size={13} /> Pattern Library
+          <BookOpen size={13} /> {t("tool.regex.library")}
         </button>
         <button type="button" className={`chip${cheatsheetOpen ? " is-active" : ""}`} aria-expanded={cheatsheetOpen} onClick={() => setCheatsheetOpen((o) => !o)}>
-          Cheatsheet
+          {t("tool.regex.cheatsheet")}
         </button>
         <div style={{ marginLeft: "auto", display: "flex", gap: 6 }}>
           <button
@@ -344,7 +347,7 @@ function RegexTesterSurface(props: FeatureSurfaceProps) {
             onClick={() => { props.copy(copyPayload); setCopied(true); window.setTimeout(() => setCopied(false), 1500); }}
           >
             {copied ? <Check size={14} /> : <Copy size={14} />}
-            {copied ? "Copied" : "Copy"}
+            {copied ? t("tool.copied") : t("action.copy")}
           </button>
           <button type="button" className="btn btn--quiet btn--sm" disabled={!props.result && !copyPayload} onClick={() => {
             if (!copyPayload) { props.download(); return; }
@@ -356,7 +359,7 @@ function RegexTesterSurface(props: FeatureSurfaceProps) {
             a.click();
             window.setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1000);
           }}>
-            <Download size={14} /> Download
+            <Download size={14} /> {t("action.download")}
           </button>
         </div>
       </div>
@@ -365,11 +368,11 @@ function RegexTesterSurface(props: FeatureSurfaceProps) {
       {libraryOpen && (
         <div className="card" style={{ padding: 14, background: "var(--card-2)", display: "grid", gap: 10 }}>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center", justifyContent: "space-between" }}>
-            <strong style={{ fontSize: 13 }}>Pattern Library (click to load)</strong>
+            <strong style={{ fontSize: 13 }}>{t("tool.regex.libraryHeading")}</strong>
             <input
               className="field"
-              aria-label="Filter pattern library"
-              placeholder="Filter patterns…"
+              aria-label={t("tool.regex.filterAria")}
+              placeholder={t("tool.regex.filterPlaceholder")}
               value={libFilter}
               onChange={(e) => setLibFilter(e.target.value)}
               style={{ width: 200, minHeight: 32, padding: "4px 10px", fontSize: 12 }}
@@ -381,10 +384,10 @@ function RegexTesterSurface(props: FeatureSurfaceProps) {
                 key={preset.id}
                 type="button"
                 className="chip"
-                title={`${preset.description} (/${preset.pattern}/${preset.flags})`}
+                title={`${t(preset.description)} (/${preset.pattern}/${preset.flags})`}
                 onClick={() => applyPreset(preset)}
               >
-                {preset.name}
+                {t(preset.name)}
               </button>
             ))}
           </div>
@@ -397,7 +400,7 @@ function RegexTesterSurface(props: FeatureSurfaceProps) {
           {CHEATSHEET.map(([token, desc]) => (
             <div key={token} style={{ display: "flex", gap: 8, alignItems: "baseline", fontSize: 12 }}>
               <code style={{ padding: "2px 6px", borderRadius: "var(--r-key)", background: "var(--card)", border: "1px solid var(--rule)", fontFamily: "var(--font-mono)", fontWeight: 700 }}>{token}</code>
-              <span className="muted">{desc}</span>
+              <span className="muted">{t(desc)}</span>
             </div>
           ))}
         </div>
@@ -410,17 +413,17 @@ function RegexTesterSurface(props: FeatureSurfaceProps) {
             <div style={{ flex: "1 1 320px", display: "flex", alignItems: "center", gap: 6, padding: "0 12px", border: "1px solid var(--rule-2)", borderRadius: "var(--r-box)", background: "var(--card)", minHeight: 42 }}>
               <span className="faint" style={{ fontFamily: "var(--font-mono)", fontWeight: 700 }}>/</span>
               <input
-                aria-label="Regex pattern"
+                aria-label={t("tool.regex.patternAria")}
                 value={pattern}
                 onChange={(e) => setOpt({ pattern: e.target.value })}
-                placeholder="Enter regular expression…"
+                placeholder={t("tool.regex.patternPlaceholder")}
                 spellCheck={false}
                 style={{ flex: 1, border: 0, background: "transparent", outline: "none", fontFamily: "var(--font-mono)", fontSize: 14 }}
               />
               <span className="faint" style={{ fontFamily: "var(--font-mono)", fontWeight: 700 }}>/{flags}</span>
             </div>
 
-            <div style={{ display: "flex", gap: 4, flexWrap: "wrap" }} role="group" aria-label="Regex flags">
+            <div style={{ display: "flex", gap: 4, flexWrap: "wrap" }} role="group" aria-label={t("tool.regex.flagsAria")}>
               {ALL_FLAGS.map(({ flag, label }) => {
                 const active = flags.includes(flag);
                 return (
@@ -429,7 +432,7 @@ function RegexTesterSurface(props: FeatureSurfaceProps) {
                     type="button"
                     className={`chip${active ? " is-active" : ""}`}
                     aria-pressed={active}
-                    title={`${label} (${flag})`}
+                    title={`${t(label)} (${flag})`}
                     onClick={() => toggleFlag(flag)}
                     style={{ minHeight: 36, minWidth: 36, padding: "0 10px", fontFamily: "var(--font-mono)" }}
                   >
@@ -446,20 +449,20 @@ function RegexTesterSurface(props: FeatureSurfaceProps) {
                 aria-pressed={showReplace}
                 onClick={() => setShowReplace((s) => !s)}
               >
-                Replace
+                {t("tool.regex.replace")}
               </button>
             )}
           </div>
 
           {showReplace && !isSplitter && !isExtractor && (
             <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
-              <label className="micro" htmlFor="regex-replace-input">Replace with</label>
+              <label className="micro" htmlFor="regex-replace-input">{t("tool.regex.replaceWith")}</label>
               <input
                 id="regex-replace-input"
                 className="field"
                 value={replacement}
                 onChange={(e) => setOpt({ replacement: e.target.value })}
-                placeholder="Replacement text (supports $1, $2, $&)…"
+                placeholder={t("tool.regex.replacePlaceholder")}
                 spellCheck={false}
                 style={{ flex: 1, minHeight: 36, fontFamily: "var(--font-mono)", fontSize: 13 }}
               />
@@ -469,7 +472,7 @@ function RegexTesterSurface(props: FeatureSurfaceProps) {
           {(analysis.error || props.error) && (
             <div className="output-error card" role="alert" style={{ padding: 10 }}>
               <strong style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-                <AlertCircle size={14} /> Invalid pattern
+                <AlertCircle size={14} /> {t("tool.regex.invalidPattern")}
               </strong>
               <p className="muted">{analysis.error || props.error}</p>
             </div>
@@ -481,15 +484,15 @@ function RegexTesterSurface(props: FeatureSurfaceProps) {
       <div className="generic-surface">
         <div className="pane" style={{ minHeight: 340 }}>
           <div className="pane__head" style={{ marginBottom: 10 }}>
-            <div><span className="micro">Input</span><strong>{isEscape ? "Literal text to escape" : "Test string"}</strong></div>
-            <span className="micro tnum">{text.length} chars</span>
+            <div><span className="micro">{t("tool.input")}</span><strong>{isEscape ? t("tool.regex.literalText") : t("tool.regex.testString")}</strong></div>
+            <span className="micro tnum">{t("tool.regex.chars", { count: text.length })}</span>
           </div>
           <textarea
             className="field tool-textarea"
-            aria-label="Test text"
+            aria-label={t("tool.regex.testTextAria")}
             value={text}
             onChange={(e) => props.setInput({ text: e.target.value })}
-            placeholder="Type or paste text to test against your pattern…"
+            placeholder={t("tool.regex.testPlaceholder")}
             spellCheck={false}
             rows={11}
           />
@@ -498,19 +501,19 @@ function RegexTesterSurface(props: FeatureSurfaceProps) {
         <div className="pane pane--output" style={{ minHeight: 340 }}>
           <div className="pane__head" style={{ marginBottom: 10 }}>
             <div>
-              <span className="micro">Live Match Result</span>
+              <span className="micro">{t("tool.regex.liveResult")}</span>
               <strong className="tnum">
                 {isEscape
-                  ? "Escaped pattern"
+                  ? t("tool.regex.escapedPattern")
                   : isSplitter
-                    ? `${analysis.splitParts.length} parts · ${analysis.durationMs} ms`
-                    : `${analysis.matches.length} ${analysis.matches.length === 1 ? "match" : "matches"} · ${analysis.durationMs} ms`}
+                    ? t("tool.regex.partsCount", { count: analysis.splitParts.length, ms: analysis.durationMs })
+                    : analysis.matches.length === 1 ? t("tool.regex.matchOne", { count: analysis.matches.length, ms: analysis.durationMs }) : t("tool.regex.matchMany", { count: analysis.matches.length, ms: analysis.durationMs })}
               </strong>
             </div>
           </div>
 
           {isEscape ? (
-            <pre className="dsh-feature-text" style={{ flex: 1 }}>{analysis.escaped || "Enter text to escape regex metacharacters."}</pre>
+            <pre className="dsh-feature-text" style={{ flex: 1 }}>{analysis.escaped || t("tool.regex.escapeEmpty")}</pre>
           ) : isSplitter ? (
             <pre className="dsh-feature-text" style={{ flex: 1 }}>{JSON.stringify(analysis.splitParts, null, 2)}</pre>
           ) : (
@@ -518,7 +521,7 @@ function RegexTesterSurface(props: FeatureSurfaceProps) {
               {/* Color-coded inline highlights */}
               <div
                 className="card"
-                aria-label="Highlighted matches"
+                aria-label={t("tool.regex.highlightedAria")}
                 style={{
                   padding: 14,
                   minHeight: 120,
@@ -532,21 +535,21 @@ function RegexTesterSurface(props: FeatureSurfaceProps) {
                   wordBreak: "break-word",
                 }}
               >
-                {highlightedNodes || <span className="muted">Enter test text to see highlighted matches.</span>}
+                {highlightedNodes || <span className="muted">{t("tool.regex.highlightEmpty")}</span>}
               </div>
 
               {showReplace && (
                 <div style={{ display: "grid", gap: 6 }}>
-                  <span className="micro">Replaced output</span>
+                  <span className="micro">{t("tool.regex.replacedOutput")}</span>
                   <pre className="dsh-feature-text" style={{ minHeight: 90, maxHeight: 180 }}>{analysis.replaced}</pre>
                 </div>
               )}
 
               {/* Capture group breakdown */}
               <div style={{ display: "grid", gap: 6 }}>
-                <span className="micro">Matches &amp; capture groups ({analysis.matches.length})</span>
+                <span className="micro">{t("tool.regex.groupsHeading", { count: analysis.matches.length })}</span>
                 {analysis.matches.length === 0 ? (
-                  <p className="muted" style={{ fontSize: 13 }}>No matches found.</p>
+                  <p className="muted" style={{ fontSize: 13 }}>{t("tool.regex.noMatches")}</p>
                 ) : (
                   <ol style={{ display: "grid", gap: 6, maxHeight: 220, overflow: "auto" }}>
                     {analysis.matches.slice(0, 100).map((m, i) => (
@@ -560,7 +563,7 @@ function RegexTesterSurface(props: FeatureSurfaceProps) {
                             <strong style={{ color: "var(--accent-ink)" }}>#{i + 1}</strong>{" "}
                             <span style={{ fontWeight: 600 }}>{JSON.stringify(m.match)}</span>
                           </span>
-                          <span className="micro tnum">index {m.index}–{m.end}</span>
+                          <span className="micro tnum">{t("tool.regex.indexRange", { start: m.index, end: m.end })}</span>
                         </div>
                         {m.groups.length > 0 && (
                           <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>

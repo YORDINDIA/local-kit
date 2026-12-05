@@ -5,6 +5,7 @@ import {
   Check, ClipboardPaste, Code2, Copy, Download, Eye, FileUp, Play, RotateCcw, Sparkles, Square,
 } from "lucide-react";
 import { registerSurface, type FeatureSurface, type FeatureSurfaceProps } from "../../core/ui-contract";
+import { t as coreT } from "../../core/i18n";
 
 const SAMPLE_MD = `# local.kit Studio Notes
 
@@ -35,6 +36,8 @@ const SAMPLE_HTML = `<h1>Hello from HTML</h1>\n<p>Convert <strong>sanitized HTML
 type ViewPane = "split" | "editor" | "preview" | "source";
 
 function MarkdownEditorSurface(props: FeatureSurfaceProps) {
+  const translate = props.t;
+  const t = translate ?? ((key: string, vars?: Record<string, string | number>) => coreT(key, "en", vars));
   const opts = (props.input.options ?? {}) as Record<string, unknown>;
   const mode = String(opts.mode ?? props.spec.preset?.mode ?? props.spec.id ?? "markdown-editor");
   const isHtmlToMd = mode === "html-to-markdown";
@@ -154,37 +157,37 @@ function MarkdownEditorSurface(props: FeatureSurfaceProps) {
       : renderedHtml;
 
   return (
-    <section className="feature-surface dsh-feature-surface dsh-feature-markdown" aria-label="Markdown Studio">
+    <section className="feature-surface dsh-feature-surface dsh-feature-markdown" aria-label={t("tool.markdown.studioLabel")}>
       <input
         ref={fileRef}
         type="file"
         accept=".md,.markdown,.txt,.html"
         className="sr-only"
         onChange={(e: ChangeEvent<HTMLInputElement>) => { void handleFile(e.target.files?.[0]); e.target.value = ""; }}
-        aria-label="Open Markdown or HTML file"
+        aria-label={t("tool.markdown.openFileAria")}
       />
 
       <div className="dsh-feature-toolbar">
         <button type="button" className="btn btn--primary btn--sm" onClick={props.run} disabled={props.status === "running"}>
-          <Play size={14} /> Run
+          <Play size={14} /> {t("action.run")}
         </button>
         {props.status === "running" && (
           <button type="button" className="btn btn--quiet btn--sm" onClick={props.cancel}>
-            <Square size={13} /> Cancel
+            <Square size={13} /> {t("action.cancel")}
           </button>
         )}
         <button type="button" className="btn btn--quiet btn--sm" onClick={() => props.setInput({ text: isHtmlToMd ? SAMPLE_HTML : SAMPLE_MD })}>
-          <Sparkles size={14} /> Sample
+          <Sparkles size={14} /> {t("image.compress.sample")}
         </button>
         <button type="button" className="btn btn--quiet btn--sm" onClick={() => fileRef.current?.click()}>
-          <FileUp size={14} /> Open file
+          <FileUp size={14} /> {t("tool.markdown.openFile")}
         </button>
         <button type="button" className="btn btn--quiet btn--sm" onClick={() => void handlePaste()}>
-          <ClipboardPaste size={14} /> Paste
+          <ClipboardPaste size={14} /> {t("action.paste")}
         </button>
         {text && (
           <button type="button" className="btn btn--quiet btn--sm" onClick={() => props.setInput({ text: "" })}>
-            <RotateCcw size={14} /> Clear
+            <RotateCcw size={14} /> {t("action.clear")}
           </button>
         )}
         <div style={{ marginLeft: "auto", display: "flex", gap: 6, flexWrap: "wrap" }}>
@@ -195,7 +198,7 @@ function MarkdownEditorSurface(props: FeatureSurfaceProps) {
             onClick={() => { props.copy(primaryOutput); markCopied("html"); }}
           >
             {copiedKey === "html" ? <Check size={14} /> : <Copy size={14} />}
-            {copiedKey === "html" ? "Copied" : isHtmlToMd || isToc || isFormatter ? "Copy output" : "Copy HTML"}
+            {copiedKey === "html" ? t("tool.copied") : isHtmlToMd || isToc || isFormatter ? t("tool.markdown.copyOutput") : t("tool.markdown.copyHtml")}
           </button>
           <button
             type="button"
@@ -203,11 +206,11 @@ function MarkdownEditorSurface(props: FeatureSurfaceProps) {
             disabled={!text && !props.result}
             onClick={() => downloadFile(isHtmlToMd || isToc || isFormatter ? "md" : "html")}
           >
-            <Download size={14} /> {isHtmlToMd || isToc || isFormatter ? "Download" : "Download HTML"}
+            <Download size={14} /> {isHtmlToMd || isToc || isFormatter ? t("action.download") : t("tool.markdown.downloadHtml")}
           </button>
           {props.spec.id === "markdown-editor" && (
             <button type="button" className="btn btn--quiet btn--sm" disabled={!text} onClick={() => downloadFile("md")}>
-              <Download size={14} /> Download MD
+              <Download size={14} /> {t("tool.markdown.downloadMd")}
             </button>
           )}
         </div>
@@ -216,10 +219,10 @@ function MarkdownEditorSurface(props: FeatureSurfaceProps) {
       {/* View tabs & formatting shortcuts */}
       <div style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center", justifyContent: "space-between" }}>
         {!isHtmlToMd && !isToc && !isFormatter && (
-          <div className="pane__tabs" role="tablist" aria-label="Markdown view" style={{ marginBottom: 0, maxWidth: 380 }}>
-            <button type="button" role="tab" aria-selected={pane === "split"} className={pane === "split" ? "is-active" : ""} onClick={() => setPane("split")}>Split</button>
-            <button type="button" role="tab" aria-selected={pane === "editor"} className={pane === "editor" ? "is-active" : ""} onClick={() => setPane("editor")}>Editor</button>
-            <button type="button" role="tab" aria-selected={pane === "preview"} className={pane === "preview" ? "is-active" : ""} onClick={() => setPane("preview")}><Eye size={12} style={{ display: "inline", marginRight: 4 }} />Preview</button>
+          <div className="pane__tabs" role="tablist" aria-label={t("tool.markdown.viewAria")} style={{ marginBottom: 0, maxWidth: 380 }}>
+            <button type="button" role="tab" aria-selected={pane === "split"} className={pane === "split" ? "is-active" : ""} onClick={() => setPane("split")}>{t("tool.markdown.split")}</button>
+            <button type="button" role="tab" aria-selected={pane === "editor"} className={pane === "editor" ? "is-active" : ""} onClick={() => setPane("editor")}>{t("tool.markdown.editor")}</button>
+            <button type="button" role="tab" aria-selected={pane === "preview"} className={pane === "preview" ? "is-active" : ""} onClick={() => setPane("preview")}><Eye size={12} style={{ display: "inline", marginRight: 4 }} />{t("tool.preview")}</button>
             <button type="button" role="tab" aria-selected={pane === "source"} className={pane === "source" ? "is-active" : ""} onClick={() => setPane("source")}><Code2 size={12} style={{ display: "inline", marginRight: 4 }} />HTML</button>
           </div>
         )}
@@ -227,15 +230,15 @@ function MarkdownEditorSurface(props: FeatureSurfaceProps) {
         {!isHtmlToMd && (
           <div style={{ display: "flex", flexWrap: "wrap", gap: 4 }}>
             {[
-              ["H1", "# ", "", "Heading"],
-              ["H2", "## ", "", "Section"],
-              ["Bold", "**", "**", "bold"],
-              ["Italic", "*", "*", "italic"],
-              ["Code", "`", "`", "code"],
-              ["Link", "[", "](https://example.com)", "label"],
-              ["List", "- ", "", "item"],
-              ["Quote", "> ", "", "quote"],
-              ["Table", "\n| Col A | Col B |\n| :--- | :--- |\n| 1 | 2 |\n", "", ""],
+              ["tool.markdown.h1", "# ", "", "Heading"],
+              ["tool.markdown.h2", "## ", "", "Section"],
+              ["tool.markdown.bold", "**", "**", "bold"],
+              ["tool.markdown.italic", "*", "*", "italic"],
+              ["tool.markdown.code", "`", "`", "code"],
+              ["tool.markdown.link", "[", "](https://example.com)", "label"],
+              ["tool.markdown.list", "- ", "", "item"],
+              ["tool.markdown.quote", "> ", "", "quote"],
+              ["tool.markdown.table", "\n| Col A | Col B |\n| :--- | :--- |\n| 1 | 2 |\n", "", ""],
             ].map(([label, before, after, placeholder]) => (
               <button
                 key={label}
@@ -244,20 +247,20 @@ function MarkdownEditorSurface(props: FeatureSurfaceProps) {
                 style={{ minHeight: 28, padding: "0 9px", fontSize: 11 }}
                 onClick={() => insertSnippet(before, after, placeholder)}
               >
-                {label}
+                {t(label)}
               </button>
             ))}
           </div>
         )}
 
         <span className="micro tnum" style={{ marginLeft: "auto" }}>
-          {stats.words} words · {stats.chars} chars · {stats.lines} lines · {stats.readMin} min read
+          {t("tool.markdown.stats", { words: stats.words, chars: stats.chars, lines: stats.lines, readMin: stats.readMin })}
         </span>
       </div>
 
       {props.error && (
         <div className="output-error card" role="alert">
-          <strong>Runner error</strong>
+          <strong>{t("tool.markdown.runnerError")}</strong>
           <p className="muted">{props.error}</p>
         </div>
       )}
@@ -276,7 +279,7 @@ function MarkdownEditorSurface(props: FeatureSurfaceProps) {
             onDrop={onDrop}
           >
             <div className="pane__head" style={{ marginBottom: 10 }}>
-              <div><span className="micro">Source</span><strong>{isHtmlToMd ? "HTML input" : "Markdown"}</strong></div>
+              <div><span className="micro">{t("tool.markdown.source")}</span><strong>{isHtmlToMd ? t("tool.markdown.htmlInput") : "Markdown"}</strong></div>
               <button
                 type="button"
                 className="btn btn--quiet btn--sm"
@@ -284,7 +287,7 @@ function MarkdownEditorSurface(props: FeatureSurfaceProps) {
                 onClick={() => { props.copy(text); markCopied("md"); }}
               >
                 {copiedKey === "md" ? <Check size={13} /> : <Copy size={13} />}
-                {copiedKey === "md" ? "Copied" : "Copy source"}
+                {copiedKey === "md" ? t("tool.copied") : t("tool.markdown.copySource")}
               </button>
             </div>
             <textarea
@@ -293,7 +296,7 @@ function MarkdownEditorSurface(props: FeatureSurfaceProps) {
               aria-label="Markdown"
               value={text}
               onChange={(e) => props.setInput({ text: e.target.value })}
-              placeholder={isHtmlToMd ? "Paste HTML to convert into Markdown…" : "Write Markdown, drop a .md file, or click Sample…"}
+              placeholder={isHtmlToMd ? t("tool.markdown.placeholderHtml") : t("tool.markdown.placeholderMd")}
               spellCheck={false}
               rows={16}
             />
@@ -304,22 +307,22 @@ function MarkdownEditorSurface(props: FeatureSurfaceProps) {
           <div className="pane pane--output" style={{ minHeight: 420 }}>
             <div className="pane__head" style={{ marginBottom: 10 }}>
               <div>
-                <span className="micro">Output</span>
+                <span className="micro">{t("tool.output")}</span>
                 <strong>
-                  {isToc ? "Table of Contents" : isHtmlToMd ? "Markdown output" : isFormatter ? "Formatted Markdown" : pane === "source" ? "Sanitized HTML" : "Sanitized Preview"}
+                  {isToc ? t("tool.markdown.tocTitle") : isHtmlToMd ? t("tool.markdown.markdownOutput") : isFormatter ? t("tool.markdown.formattedMarkdown") : pane === "source" ? t("tool.markdown.sanitizedHtml") : t("tool.markdown.sanitizedPreview")}
                 </strong>
               </div>
               <span className="chip" style={{ minHeight: 24, fontSize: 10, color: "var(--local-ink)", background: "var(--local-soft)" }}>
-                DOMPurify sanitized
+                {t("tool.markdown.sanitizedBadge")}
               </span>
             </div>
 
             {!text.trim() && !props.result ? (
               <div className="pane__placeholder">
-                <strong className="muted">Live sanitized preview</strong>
-                <p className="muted">Start typing on the left or load the sample document.</p>
+                <strong className="muted">{t("tool.markdown.livePreview")}</strong>
+                <p className="muted">{t("tool.markdown.startTyping")}</p>
                 <button type="button" className="btn btn--quiet btn--sm" onClick={() => props.setInput({ text: isHtmlToMd ? SAMPLE_HTML : SAMPLE_MD })}>
-                  <Sparkles size={14} /> Load sample
+                  <Sparkles size={14} /> {t("tool.markdown.loadSample")}
                 </button>
               </div>
             ) : (pane === "source" || isHtmlToMd || isToc || isFormatter) ? (

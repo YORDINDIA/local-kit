@@ -3,18 +3,20 @@
 import { useState } from "react";
 import { Check, Copy, Download, RefreshCw, ShieldCheck } from "lucide-react";
 import { registerSurface, type FeatureSurface, type FeatureSurfaceProps } from "../../core/ui-contract";
+import { t as coreT } from "../../core/i18n";
 
 const MODES = [
-  ["password", "Password"],
-  ["passphrase", "Passphrase"],
-  ["string", "Random string"],
-  ["secret", "Secret key"],
-  ["hex", "Random hex"],
-  ["base64", "Base64 key"],
-  ["pin", "PIN"],
+  ["password", "tool.option.password"],
+  ["passphrase", "tool.secret.modePassphrase"],
+  ["string", "tool.secret.modeString"],
+  ["secret", "tool.secret.modeSecret"],
+  ["hex", "tool.secret.modeHex"],
+  ["base64", "tool.secret.modeBase64"],
+  ["pin", "tool.secret.modePin"],
 ] as const;
 
-function PasswordGeneratorSurface(props: FeatureSurfaceProps) {
+function PasswordGeneratorSurface({ t: translate, ...props }: FeatureSurfaceProps) {
+  const t = translate ?? ((key: string, vars?: Record<string, string | number>) => coreT(key, "en", vars));
   const opts = (props.input.options ?? {}) as Record<string, unknown>;
   const mode = String(opts.mode ?? props.spec.preset?.mode ?? "password");
   const setOpt = (key: string, value: unknown) => props.setInput({ options: { ...opts, mode, [key]: value } });
@@ -53,15 +55,15 @@ function PasswordGeneratorSurface(props: FeatureSurfaceProps) {
   };
 
   return (
-    <section className="feature-surface generator-surface" data-qa="feature-secret" aria-label="Secrets generator">
+    <section className="feature-surface generator-surface" data-qa="feature-secret" aria-label={t("tool.secret.studioLabel")}>
       <div className="pane__head" style={{ marginBottom: 4 }}>
         <div>
           <span className="micro">WebCrypto CSPRNG</span>
-          <strong>Secret &amp; Password Generator</strong>
+          <strong>{t("tool.secret.studioTitle")}</strong>
         </div>
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
           <button type="button" className="btn btn--primary btn--sm" onClick={props.run} disabled={props.status === "running"}>
-            <RefreshCw size={14} /> Generate
+            <RefreshCw size={14} /> {t("action.generate")}
           </button>
           <button
             type="button"
@@ -70,16 +72,16 @@ function PasswordGeneratorSurface(props: FeatureSurfaceProps) {
             onClick={() => { props.copy(props.result?.text); markCopied("all"); }}
           >
             {copiedKey === "all" ? <Check size={14} /> : <Copy size={14} />}
-            {copiedKey === "all" ? "Copied" : "Copy"}
+            {copiedKey === "all" ? t("tool.copied") : t("action.copy")}
           </button>
           <button type="button" className="btn btn--quiet btn--sm" disabled={!props.result?.text} onClick={downloadOutput}>
-            <Download size={14} /> Download
+            <Download size={14} /> {t("action.download")}
           </button>
         </div>
       </div>
 
       {/* Mode tabs */}
-      <div className="pane__tabs" role="tablist" aria-label="Generator mode" style={{ marginBottom: 0, flexWrap: "wrap" }}>
+      <div className="pane__tabs" role="tablist" aria-label={t("tool.secret.modeAria")} style={{ marginBottom: 0, flexWrap: "wrap" }}>
         {MODES.map(([value, label]) => (
           <button
             key={value}
@@ -89,7 +91,7 @@ function PasswordGeneratorSurface(props: FeatureSurfaceProps) {
             className={mode === value ? "is-active" : ""}
             onClick={() => setOpt("mode", value)}
           >
-            {label}
+            {t(label)}
           </button>
         ))}
       </div>
@@ -98,15 +100,15 @@ function PasswordGeneratorSurface(props: FeatureSurfaceProps) {
         {/* Options card */}
         <div className="pane" style={{ minHeight: 280, gap: 14 }}>
           <div className="pane__head" style={{ marginBottom: 0 }}>
-            <div><span className="micro">Settings</span><strong>{MODES.find(([v]) => v === mode)?.[1] ?? mode}</strong></div>
+            <div><span className="micro">{t("nav.settings")}</span><strong>{t(MODES.find(([v]) => v === mode)?.[1] ?? mode)}</strong></div>
           </div>
 
           {mode === "password" && (
             <div style={{ display: "grid", gap: 12 }}>
               <div className="option-field">
                 <div style={{ display: "flex", justifyContent: "space-between" }}>
-                  <label className="option-label" htmlFor="pw-length">Length</label>
-                  <span className="micro tnum">{Number(opts.length ?? 20)} chars</span>
+                  <label className="option-label" htmlFor="pw-length">{t("tool.secret.length")}</label>
+                  <span className="micro tnum">{t("tool.charCount", { count: Number(opts.length ?? 20) })}</span>
                 </div>
                 <div className="option-range">
                   <input
@@ -119,7 +121,7 @@ function PasswordGeneratorSurface(props: FeatureSurfaceProps) {
                   />
                   <input
                     className="field tnum"
-                    aria-label="Password length number"
+                    aria-label={t("tool.secret.lengthNumberAria")}
                     type="number"
                     min={4}
                     max={256}
@@ -135,7 +137,7 @@ function PasswordGeneratorSurface(props: FeatureSurfaceProps) {
                   ["upper", "A–Z", opts.upper !== false],
                   ["digits", "0–9", opts.digits !== false],
                   ["symbols", "!@#$", opts.symbols === true],
-                  ["avoidAmbiguous", "No look-alikes (0O1lI)", opts.avoidAmbiguous === true],
+                  ["avoidAmbiguous", t("tool.secret.noLookAlikes"), opts.avoidAmbiguous === true],
                 ].map(([key, label, active]) => (
                   <button
                     key={String(key)}
@@ -154,7 +156,7 @@ function PasswordGeneratorSurface(props: FeatureSurfaceProps) {
           {mode === "passphrase" && (
             <div style={{ display: "grid", gap: 12 }}>
               <div className="option-field">
-                <label className="option-label" htmlFor="pp-words">Words</label>
+                <label className="option-label" htmlFor="pp-words">{t("tool.secret.words")}</label>
                 <input
                   id="pp-words"
                   className="field tnum"
@@ -166,7 +168,7 @@ function PasswordGeneratorSurface(props: FeatureSurfaceProps) {
                 />
               </div>
               <div className="option-field">
-                <label className="option-label" htmlFor="pp-sep">Separator</label>
+                <label className="option-label" htmlFor="pp-sep">{t("tool.secret.separator")}</label>
                 <input
                   id="pp-sep"
                   className="field"
@@ -182,7 +184,7 @@ function PasswordGeneratorSurface(props: FeatureSurfaceProps) {
                   aria-pressed={opts.capitalize === true}
                   onClick={() => setOpt("capitalize", !(opts.capitalize === true))}
                 >
-                  Capitalize words
+                  {t("tool.secret.capitalize")}
                 </button>
                 <button
                   type="button"
@@ -190,7 +192,7 @@ function PasswordGeneratorSurface(props: FeatureSurfaceProps) {
                   aria-pressed={opts.addDigit === true}
                   onClick={() => setOpt("addDigit", !(opts.addDigit === true))}
                 >
-                  Append digit
+                  {t("tool.secret.appendDigit")}
                 </button>
               </div>
             </div>
@@ -199,7 +201,7 @@ function PasswordGeneratorSurface(props: FeatureSurfaceProps) {
           {(mode === "secret" || mode === "hex" || mode === "base64") && (
             <div style={{ display: "grid", gap: 12 }}>
               <div className="option-field">
-                <label className="option-label" htmlFor="sec-bytes">Random bytes</label>
+                <label className="option-label" htmlFor="sec-bytes">{t("tool.secret.randomBytes")}</label>
                 <input
                   id="sec-bytes"
                   className="field tnum"
@@ -212,7 +214,7 @@ function PasswordGeneratorSurface(props: FeatureSurfaceProps) {
               </div>
               {mode === "secret" && (
                 <div className="option-field">
-                  <label className="option-label" htmlFor="sec-encoding">Encoding</label>
+                  <label className="option-label" htmlFor="sec-encoding">{t("tool.secret.encoding")}</label>
                   <select
                     id="sec-encoding"
                     className="field"
@@ -230,7 +232,7 @@ function PasswordGeneratorSurface(props: FeatureSurfaceProps) {
           {(mode === "pin" || mode === "string") && (
             <div style={{ display: "grid", gap: 12 }}>
               <div className="option-field">
-                <label className="option-label" htmlFor="str-length">Length</label>
+                <label className="option-label" htmlFor="str-length">{t("tool.secret.length")}</label>
                 <input
                   id="str-length"
                   className="field tnum"
@@ -243,7 +245,7 @@ function PasswordGeneratorSurface(props: FeatureSurfaceProps) {
               </div>
               {mode === "string" && (
                 <div className="option-field">
-                  <label className="option-label" htmlFor="str-charset">Character set</label>
+                  <label className="option-label" htmlFor="str-charset">{t("tool.secret.charset")}</label>
                   <input
                     id="str-charset"
                     className="field"
@@ -258,7 +260,7 @@ function PasswordGeneratorSurface(props: FeatureSurfaceProps) {
           )}
 
           <div className="option-field">
-            <label className="option-label" htmlFor="pw-count">How many</label>
+            <label className="option-label" htmlFor="pw-count">{t("tool.secret.howMany")}</label>
             <input
               id="pw-count"
               className="field tnum"
@@ -274,15 +276,15 @@ function PasswordGeneratorSurface(props: FeatureSurfaceProps) {
         {/* Result pane */}
         <div className="pane pane--output" style={{ minHeight: 280 }}>
           <div className="pane__head" style={{ marginBottom: 10 }}>
-            <div><span className="micro">Generated Output</span><strong>{props.result ? strength || "Ready" : "Click Generate"}</strong></div>
+            <div><span className="micro">{t("tool.secret.generatedOutput")}</span><strong>{props.result ? strength || t("status.ready") : t("tool.secret.clickGenerate")}</strong></div>
             <span className="chip" style={{ minHeight: 24, fontSize: 10, color: "var(--local-ink)", background: "var(--local-soft)" }}>
-              <ShieldCheck size={12} /> Local CSPRNG
+              <ShieldCheck size={12} /> {t("tool.secret.localCsprng")}
             </span>
           </div>
 
           {props.error && (
             <div className="output-error card" role="alert" style={{ marginBottom: 10 }}>
-              <strong>Generation failed</strong>
+              <strong>{t("tool.secret.generationFailed")}</strong>
               <p className="muted">{props.error}</p>
             </div>
           )}
@@ -291,7 +293,7 @@ function PasswordGeneratorSurface(props: FeatureSurfaceProps) {
             <div className="surface-result" style={{ display: "grid", gap: 12 }}>
               <div style={{ display: "grid", gap: 6 }}>
                 <p className="micro tnum" style={{ color: "var(--ink-2)" }}>
-                  {strength} · {entropyBits} bits of entropy
+                  {t("tool.secret.entropy", { strength, entropyBits })}
                 </p>
                 <div className="progress-track">
                   <div className="progress-fill" style={{ width: `${strengthPct}%`, background: strengthColor }} />
@@ -321,7 +323,7 @@ function PasswordGeneratorSurface(props: FeatureSurfaceProps) {
                         style={{ minHeight: 24, padding: "0 8px", fontSize: 11 }}
                         onClick={() => { props.copy(line); markCopied(`line-${i}`); }}
                       >
-                        {copiedKey === `line-${i}` ? "Copied" : "Copy"}
+                        {copiedKey === `line-${i}` ? t("tool.copied") : t("action.copy")}
                       </button>
                     </div>
                   ))}
@@ -332,10 +334,10 @@ function PasswordGeneratorSurface(props: FeatureSurfaceProps) {
             </div>
           ) : (
             <div className="pane__placeholder">
-              <strong className="muted">Zero-knowledge randomness</strong>
-              <p className="muted">Uses <code>crypto.getRandomValues</code> with rejection sampling inside this browser tab.</p>
+              <strong className="muted">{t("tool.secret.zeroKnowledge")}</strong>
+              <p className="muted">{t("tool.secret.usesPrefix")} <code>crypto.getRandomValues</code> {t("tool.secret.usesSuffix")}</p>
               <button type="button" className="btn btn--primary btn--sm" onClick={props.run}>
-                <RefreshCw size={14} /> Generate
+                <RefreshCw size={14} /> {t("action.generate")}
               </button>
             </div>
           )}

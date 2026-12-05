@@ -6,30 +6,31 @@ import {
 import { registerSurface, type FeatureSurface, type FeatureSurfaceProps } from "../../core/ui-contract";
 import { csvText, flatten, inserts, createTable } from "./helpers/shared";
 import { InteractiveChartPanel, type ChartKind } from "./csv-chart.surface";
+import { t as coreT } from "../../core/i18n";
 
 type CsvView =
   | "table" | "columns" | "chart" | "json" | "from-json" | "clean"
   | "sort" | "duplicates" | "missing" | "split" | "merge" | "validate"
   | "format" | "sql" | "tsv" | "from-tsv" | "delimiter";
 
-const VIEW_TABS: Array<{ id: CsvView; label: string }> = [
-  { id: "table", label: "Table" },
-  { id: "columns", label: "Profile" },
-  { id: "chart", label: "Chart" },
-  { id: "json", label: "CSV → JSON" },
-  { id: "from-json", label: "JSON → CSV" },
-  { id: "clean", label: "Clean" },
-  { id: "sort", label: "Sort & Filter" },
-  { id: "duplicates", label: "Duplicates" },
-  { id: "missing", label: "Missing" },
-  { id: "split", label: "Split Col" },
-  { id: "merge", label: "Merge Cols" },
-  { id: "validate", label: "Validate" },
-  { id: "format", label: "Format" },
-  { id: "sql", label: "SQL INSERT" },
-  { id: "tsv", label: "CSV → TSV" },
-  { id: "from-tsv", label: "TSV → CSV" },
-  { id: "delimiter", label: "Delimiter" },
+const VIEW_TABS: Array<{ id: CsvView; labelKey: string }> = [
+  { id: "table", labelKey: "tool.csv.view.table" },
+  { id: "columns", labelKey: "tool.csv.view.profile" },
+  { id: "chart", labelKey: "tool.csv.view.chart" },
+  { id: "json", labelKey: "tool.csv.view.csvToJson" },
+  { id: "from-json", labelKey: "tool.csv.view.jsonToCsv" },
+  { id: "clean", labelKey: "tool.csv.view.clean" },
+  { id: "sort", labelKey: "tool.csv.view.sort" },
+  { id: "duplicates", labelKey: "tool.csv.view.duplicates" },
+  { id: "missing", labelKey: "tool.csv.view.missing" },
+  { id: "split", labelKey: "tool.csv.view.split" },
+  { id: "merge", labelKey: "tool.csv.view.merge" },
+  { id: "validate", labelKey: "tool.csv.view.validate" },
+  { id: "format", labelKey: "tool.csv.view.format" },
+  { id: "sql", labelKey: "tool.csv.view.sqlInsert" },
+  { id: "tsv", labelKey: "tool.csv.view.csvToTsv" },
+  { id: "from-tsv", labelKey: "tool.csv.view.tsvToCsv" },
+  { id: "delimiter", labelKey: "tool.csv.view.delimiter" },
 ];
 
 const SAMPLE_CSV = `id,name,department,role,salary,city
@@ -113,6 +114,8 @@ function parseInputTable(
 }
 
 function CsvStudioSurface(props: FeatureSurfaceProps) {
+  const { t: translate } = props;
+  const t = translate ?? ((key: string, vars?: Record<string, string | number>) => coreT(key, "en", vars));
   const opts = (props.input.options ?? {}) as Record<string, unknown>;
   const presetView = String(props.spec.preset?.view ?? "table");
   const view = (String(opts.view ?? presetView) || "table") as CsvView;
@@ -395,31 +398,31 @@ function CsvStudioSurface(props: FeatureSurfaceProps) {
         accept=".csv,.tsv,.json,.txt,text/csv"
         className="sr-only"
         onChange={onFileChange}
-        aria-label="Open CSV, TSV, or JSON file"
+        aria-label={t("tool.csv.openAria")}
       />
 
       {/* Primary toolbar: Run MUST remain first button */}
       <div className="dsh-feature-toolbar">
         <button type="button" className="btn btn--primary btn--sm" onClick={props.run} disabled={props.status === "running"}>
-          <Play size={14} /> Run
+          <Play size={14} /> {t("action.run")}
         </button>
         {props.status === "running" && (
           <button type="button" className="btn btn--quiet btn--sm" onClick={props.cancel}>
-            <Square size={13} /> Cancel
+            <Square size={13} /> {t("action.cancel")}
           </button>
         )}
         <button type="button" className="btn btn--quiet btn--sm" onClick={loadSample}>
-          <Sparkles size={14} /> Sample
+          <Sparkles size={14} /> {t("image.compress.sample")}
         </button>
         <button type="button" className="btn btn--quiet btn--sm" onClick={() => fileRef.current?.click()}>
-          <FileUp size={14} /> Open file
+          <FileUp size={14} /> {t("tool.csv.openFile")}
         </button>
         <button type="button" className="btn btn--quiet btn--sm" onClick={() => void handlePaste()}>
-          <ClipboardPaste size={14} /> Paste
+          <ClipboardPaste size={14} /> {t("action.paste")}
         </button>
         {text && (
           <button type="button" className="btn btn--quiet btn--sm" onClick={() => props.setInput({ text: "" })}>
-            <RotateCcw size={14} /> Clear
+            <RotateCcw size={14} /> {t("action.clear")}
           </button>
         )}
         <div style={{ marginLeft: "auto", display: "flex", gap: 6 }}>
@@ -430,7 +433,7 @@ function CsvStudioSurface(props: FeatureSurfaceProps) {
             onClick={() => { props.copy(textOutput || undefined); setCopied(true); window.setTimeout(() => setCopied(false), 1500); }}
           >
             {copied ? <Check size={14} /> : <Copy size={14} />}
-            {copied ? "Copied" : "Copy"}
+            {copied ? t("tool.copied") : t("action.copy")}
           </button>
           {!noDuplicateRows && (
           <button
@@ -439,17 +442,17 @@ function CsvStudioSurface(props: FeatureSurfaceProps) {
             disabled={!textOutput && !props.result}
             onClick={downloadOutput}
           >
-            <Download size={14} /> Download
+            <Download size={14} /> {t("action.download")}
           </button>
           )}
           {["csv-analyzer", "csv-cleaner", "csv-delimiter-converter", "csv-duplicates"].includes(props.spec.id) && jsonRows.length > 0 && (
             <button type="button" className="btn btn--quiet btn--sm" onClick={downloadJson}>
-              <Download size={14} /> Download JSON
+              <Download size={14} /> {t("tool.csv.downloadJson")}
             </button>
           )}
           {props.spec.id === "tsv-to-csv" && (
             <button type="button" className="btn btn--quiet btn--sm" disabled={!filteredRows.length} onClick={downloadTsvJson}>
-              <Download size={14} /> Download JSON
+              <Download size={14} /> {t("tool.csv.downloadJson")}
             </button>
           )}
         </div>
@@ -457,9 +460,10 @@ function CsvStudioSurface(props: FeatureSurfaceProps) {
 
       {/* View switcher & delimiter / header controls */}
       <div style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center" }}>
-        <div className="pane__tabs" role="tablist" aria-label="CSV view mode" style={{ marginBottom: 0, flex: "1 1 360px", flexWrap: "wrap" }}>
+        <div className="pane__tabs" role="tablist" aria-label={t("tool.csv.viewModeAria")} style={{ marginBottom: 0, flex: "1 1 360px", flexWrap: "wrap" }}>
           {(["table", "columns", "chart", "json", "from-json", "clean", "sort", "sql", "validate"] as CsvView[]).map((id) => {
-            const label = VIEW_TABS.find((t) => t.id === id)?.label ?? id;
+            const tab = VIEW_TABS.find((x) => x.id === id);
+            const label = tab ? t(tab.labelKey) : id;
             return (
               <button
                 key={id}
@@ -476,33 +480,33 @@ function CsvStudioSurface(props: FeatureSurfaceProps) {
         </div>
 
         <label style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-          <span className="micro">Tool</span>
+          <span className="micro">{t("tool.csv.tool")}</span>
           <select
             className="field"
-            aria-label="All CSV operations"
+            aria-label={t("tool.csv.allOpsAria")}
             value={view}
             onChange={(e) => setOpt({ view: e.target.value })}
             style={{ width: "auto", minHeight: 34, padding: "4px 28px 4px 10px", fontSize: 12 }}
           >
-            {VIEW_TABS.map((t) => <option key={t.id} value={t.id}>{t.label}</option>)}
+            {VIEW_TABS.map((tab) => <option key={tab.id} value={tab.id}>{t(tab.labelKey)}</option>)}
           </select>
         </label>
 
         {hasOpt("delimiter") && (
         <label style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-          <span className="micro">Delimiter</span>
+          <span className="micro">{t("tool.csv.view.delimiter")}</span>
           <select
             className="field"
-            aria-label="Delimiter"
+            aria-label={t("tool.csv.view.delimiter")}
             value={delimiter}
             onChange={(e) => setOpt({ delimiter: e.target.value })}
             style={{ width: "auto", minHeight: 34, padding: "4px 28px 4px 10px", fontSize: 12 }}
           >
-            <option value="auto">Auto</option>
-            <option value=",">Comma (,)</option>
-            <option value=";">Semicolon (;)</option>
-            <option value="\t">Tab (\t)</option>
-            <option value="|">Pipe (|)</option>
+            <option value="auto">{t("tool.csv.delim.auto")}</option>
+            <option value=",">{t("tool.csv.delim.comma")}</option>
+            <option value=";">{t("tool.csv.delim.semicolon")}</option>
+            <option value="\t">{t("tool.csv.delim.tab")}</option>
+            <option value="|">{t("tool.csv.delim.pipe")}</option>
           </select>
         </label>
         )}
@@ -514,7 +518,7 @@ function CsvStudioSurface(props: FeatureSurfaceProps) {
           aria-pressed={hasHeader}
           onClick={() => setOpt({ hasHeader: !hasHeader })}
         >
-          Has header
+          {t("tool.csv.hasHeader")}
         </button>
         )}
       </div>
@@ -523,7 +527,7 @@ function CsvStudioSurface(props: FeatureSurfaceProps) {
       {view === "sql" && (
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
           <label style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-            <span className="micro">Dialect</span>
+            <span className="micro">{t("tool.csv.dialect")}</span>
             <select className="field" value={dialect} onChange={(e) => setOpt({ dialect: e.target.value })} style={{ width: "auto", minHeight: 34, padding: "4px 28px 4px 10px", fontSize: 12 }}>
               <option value="postgres">PostgreSQL</option>
               <option value="mysql">MySQL</option>
@@ -531,7 +535,7 @@ function CsvStudioSurface(props: FeatureSurfaceProps) {
             </select>
           </label>
           <label style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-            <span className="micro">Table</span>
+            <span className="micro">{t("tool.csv.view.table")}</span>
             <input className="field" value={tableName} onChange={(e) => setOpt({ table: e.target.value })} style={{ width: 150, minHeight: 34, fontSize: 12 }} />
           </label>
         </div>
@@ -539,12 +543,12 @@ function CsvStudioSurface(props: FeatureSurfaceProps) {
 
       {view === "delimiter" && (
         <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
-          <span className="micro">Convert to</span>
+          <span className="micro">{t("tool.csv.convertTo")}</span>
           <select className="field" value={toDelim} onChange={(e) => setOpt({ to: e.target.value })} style={{ width: "auto", minHeight: 34, padding: "4px 28px 4px 10px", fontSize: 12 }}>
-            <option value=",">Comma (,)</option>
-            <option value=";">Semicolon (;)</option>
-            <option value="tab">Tab (\t)</option>
-            <option value="|">Pipe (|)</option>
+            <option value=",">{t("tool.csv.delim.comma")}</option>
+            <option value=";">{t("tool.csv.delim.semicolon")}</option>
+            <option value="tab">{t("tool.csv.delim.tab")}</option>
+            <option value="|">{t("tool.csv.delim.pipe")}</option>
           </select>
         </div>
       )}
@@ -557,7 +561,7 @@ function CsvStudioSurface(props: FeatureSurfaceProps) {
             aria-pressed={removeDupes}
             onClick={() => setOpt({ remove: !removeDupes })}
           >
-            Remove duplicate rows (output cleaned CSV)
+            {t("tool.csv.removeDuplicates")}
           </button>
         </div>
       )}
@@ -565,13 +569,13 @@ function CsvStudioSurface(props: FeatureSurfaceProps) {
       {view === "split" && activeHeaders.length > 0 && (
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
           <label style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-            <span className="micro">Column</span>
+            <span className="micro">{t("tool.csv.column")}</span>
             <select className="field" value={splitCol || activeHeaders[0]} onChange={(e) => setOpt({ column: e.target.value })} style={{ width: "auto", minHeight: 34, padding: "4px 28px 4px 10px", fontSize: 12 }}>
               {activeHeaders.map((h) => <option key={h} value={h}>{h}</option>)}
             </select>
           </label>
           <label style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-            <span className="micro">Split by</span>
+            <span className="micro">{t("tool.csv.splitBy")}</span>
             <input className="field" value={splitBy} onChange={(e) => setOpt({ splitBy: e.target.value })} style={{ width: 90, minHeight: 34, fontSize: 12 }} />
           </label>
         </div>
@@ -580,15 +584,15 @@ function CsvStudioSurface(props: FeatureSurfaceProps) {
       {view === "merge" && activeHeaders.length > 0 && (
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
           <label style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-            <span className="micro">Columns (comma-sep)</span>
+            <span className="micro">{t("tool.csv.columnsCommaSep")}</span>
             <input className="field" placeholder={activeHeaders.slice(0, 2).join(", ")} value={mergeCols} onChange={(e) => setOpt({ columns: e.target.value })} style={{ width: 200, minHeight: 34, fontSize: 12 }} />
           </label>
           <label style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-            <span className="micro">Target</span>
+            <span className="micro">{t("tool.csv.target")}</span>
             <input className="field" value={mergeTarget} onChange={(e) => setOpt({ target: e.target.value })} style={{ width: 130, minHeight: 34, fontSize: 12 }} />
           </label>
           <label style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-            <span className="micro">Separator</span>
+            <span className="micro">{t("tool.csv.separator")}</span>
             <input className="field" value={mergeSep} onChange={(e) => setOpt({ separator: e.target.value })} style={{ width: 70, minHeight: 34, fontSize: 12 }} />
           </label>
         </div>
@@ -611,22 +615,22 @@ function CsvStudioSurface(props: FeatureSurfaceProps) {
         <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
           <div style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
             <Upload size={15} style={{ color: "var(--local)" }} />
-            <strong style={{ fontSize: 13 }}>CSV / TSV / JSON input</strong>
-            <span className="micro muted">Drop .csv, .tsv, or .json here</span>
+            <strong style={{ fontSize: 13 }}>{t("tool.csv.inputTitle")}</strong>
+            <span className="micro muted">{t("tool.csv.dropHint")}</span>
           </div>
           <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
             <span className="micro tnum">
-              {activeRows.length} rows · {activeHeaders.length} columns
-              {text.trim() ? ` · delim ${parsed.detectedDelimiter === "\t" ? "TAB" : JSON.stringify(parsed.detectedDelimiter)}` : ""}
+              {t("tool.csv.rowsCols", { rows: activeRows.length, cols: activeHeaders.length })}
+              {text.trim() ? t("tool.csv.delimInfo", { delim: parsed.detectedDelimiter === "\t" ? "TAB" : JSON.stringify(parsed.detectedDelimiter) }) : ""}
             </span>
           </div>
         </div>
         <textarea
           className="field tool-textarea"
-          aria-label="CSV input"
+          aria-label={t("tool.csv.inputAria")}
           value={text}
           onChange={(e) => props.setInput({ text: e.target.value })}
-          placeholder="Paste CSV/TSV/JSON data, drop a spreadsheet file, or click Sample…"
+          placeholder={t("tool.csv.inputPlaceholder")}
           spellCheck={false}
           rows={6}
           style={{ minHeight: 130 }}
@@ -639,8 +643,8 @@ function CsvStudioSurface(props: FeatureSurfaceProps) {
           <Search size={14} style={{ position: "absolute", left: 12, top: "50%", transform: "translateY(-50%)", color: "var(--ink-3)", pointerEvents: "none" }} />
           <input
             className="field"
-            aria-label="Filter rows"
-            placeholder="Filter rows across all columns…"
+            aria-label={t("tool.csv.filterAria")}
+            placeholder={t("tool.csv.filterPlaceholder")}
             value={query}
             onChange={(e) => setOpt({ query: e.target.value })}
             style={{ paddingLeft: 34, minHeight: 36, fontSize: 13 }}
@@ -650,12 +654,12 @@ function CsvStudioSurface(props: FeatureSurfaceProps) {
           <>
             <select
               className="field"
-              aria-label="Sort by column"
+              aria-label={t("tool.csv.sortAria")}
               value={sortBy}
               onChange={(e) => setOpt({ sortBy: e.target.value })}
               style={{ width: "auto", minHeight: 36, padding: "4px 28px 4px 10px", fontSize: 12 }}
             >
-              <option value="">Sort by…</option>
+              <option value="">{t("tool.csv.sortBy")}</option>
               {activeHeaders.map((h) => <option key={h} value={h}>{h}</option>)}
             </select>
             {sortBy && (
@@ -665,19 +669,19 @@ function CsvStudioSurface(props: FeatureSurfaceProps) {
                 aria-pressed={descending}
                 onClick={() => setOpt({ descending: !descending })}
               >
-                {descending ? "Desc ↓" : "Asc ↑"}
+                {descending ? t("tool.csv.desc") : t("tool.csv.asc")}
               </button>
             )}
           </>
         )}
         <span className="micro tnum">
-          Showing {filteredRows.length} of {activeRows.length} rows
+          {t("tool.csv.showing", { shown: filteredRows.length, total: activeRows.length })}
         </span>
       </div>
 
       {props.error && (
         <div className="output-error card" role="alert">
-          <strong>Runner stopped</strong>
+          <strong>{t("tool.csv.runnerStopped")}</strong>
           <p className="muted">{props.error}</p>
         </div>
       )}
@@ -696,27 +700,28 @@ function CsvStudioSurface(props: FeatureSurfaceProps) {
           onYChange={(c) => setOpt({ y: c })}
           onTitleChange={(t) => setOpt({ title: t })}
           fileBase={props.spec.id}
+          t={t}
         />
       ) : view === "columns" || view === "missing" ? (
         <div className="dsh-feature-html" style={{ padding: 0 }}>
           {columnProfiles.length === 0 ? (
             <div className="pane__placeholder">
-              <strong className="muted">No columns to profile yet</strong>
-              <p className="muted">Paste CSV data or click Sample to inspect column types, missing counts, and ranges.</p>
+              <strong className="muted">{t("tool.csv.noProfile")}</strong>
+              <p className="muted">{t("tool.csv.noProfileHint")}</p>
             </div>
           ) : (
             <div className="preview preview--table" style={{ border: 0, marginTop: 0 }}>
               <table>
                 <thead>
                   <tr>
-                    <th>Column</th>
-                    <th>Type</th>
-                    <th>Missing</th>
-                    <th>Missing %</th>
-                    <th>Distinct</th>
-                    <th>Min</th>
-                    <th>Max</th>
-                    <th>Mean</th>
+                    <th>{t("tool.csv.column")}</th>
+                    <th>{t("tool.option.commitType")}</th>
+                    <th>{t("tool.csv.view.missing")}</th>
+                    <th>{t("tool.csv.stat.missingPct")}</th>
+                    <th>{t("tool.csv.stat.distinct")}</th>
+                    <th>{t("tool.csv.stat.min")}</th>
+                    <th>{t("tool.csv.stat.max")}</th>
+                    <th>{t("tool.csv.stat.mean")}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -739,14 +744,14 @@ function CsvStudioSurface(props: FeatureSurfaceProps) {
         </div>
       ) : isTextOutputView ? (
         <pre className="dsh-feature-text">
-          {textOutput || "Paste CSV or JSON input, then click Run (or Sample)."}
+          {textOutput || t("tool.csv.outputPlaceholder")}
         </pre>
       ) : (
         <div className="dsh-feature-html" style={{ padding: 0 }}>
           {activeHeaders.length === 0 ? (
             <div className="pane__placeholder">
-              <strong className="muted">No tabular data loaded</strong>
-              <p className="muted">Paste CSV, drop a .csv/.tsv/.json file, or click Sample to explore rows.</p>
+              <strong className="muted">{t("tool.csv.noData")}</strong>
+              <p className="muted">{t("tool.csv.noDataHint")}</p>
             </div>
           ) : (
             <div className="preview preview--table" style={{ border: 0, marginTop: 0 }}>
@@ -778,7 +783,7 @@ function CsvStudioSurface(props: FeatureSurfaceProps) {
                 </tbody>
               </table>
               {filteredRows.length > 250 && (
-                <p className="micro">Showing 250 of {filteredRows.length} matching rows</p>
+                <p className="micro">{t("tool.csv.showingLimit", { count: filteredRows.length })}</p>
               )}
             </div>
           )}

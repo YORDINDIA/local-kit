@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { Check, Copy, Download, Laptop, Play, RotateCcw, Sparkles } from "lucide-react";
 import { registerSurface, type FeatureSurface, type FeatureSurfaceProps } from "../../core/ui-contract";
 import { KeyboardTesterSurface } from "./keyboard-tester.surface";
+import { t as coreT } from "../../core/i18n";
 
 const SAMPLE_UAS: Array<[string, string]> = [
   ["Chrome macOS", "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"],
@@ -20,6 +21,8 @@ function parseUa(ua: string) {
 }
 
 function UserAgentSurface(props: FeatureSurfaceProps) {
+  const { t: translate } = props;
+  const t = translate ?? ((key: string, vars?: Record<string, string | number>) => coreT(key, "en", vars));
   const mode = String(props.input.options?.mode ?? props.spec.preset?.mode ?? props.spec.id ?? "user-agent");
   const [copied, setCopied] = useState(false);
 
@@ -43,10 +46,10 @@ function UserAgentSurface(props: FeatureSurfaceProps) {
       touchPoints: nav?.maxTouchPoints ?? 0,
       screen: scr ? `${scr.width} × ${scr.height} (${scr.colorDepth}-bit)` : "—",
       viewport: win ? `${win.innerWidth} × ${win.innerHeight} @ ${win.devicePixelRatio}x` : "—",
-      darkMode: win?.matchMedia?.("(prefers-color-scheme: dark)")?.matches ? "Dark" : "Light",
-      reducedMotion: win?.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches ? "Yes" : "No",
+      darkMode: win?.matchMedia?.("(prefers-color-scheme: dark)")?.matches ? t("common.dark") : t("common.light"),
+      reducedMotion: win?.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches ? t("common.yes") : t("common.no"),
     };
-  }, [isBrowserInfo]);
+  }, [isBrowserInfo, t]);
 
   const parsedUa = useMemo(() => (uaText.trim() ? parseUa(uaText) : null), [uaText]);
 
@@ -61,7 +64,7 @@ function UserAgentSurface(props: FeatureSurfaceProps) {
       <section className="feature-surface dsh-feature-surface" aria-label="Browser Info">
         <div className="dsh-feature-toolbar">
           <button type="button" className="btn btn--primary btn--sm" onClick={props.run} disabled={props.status === "running"}>
-            <Play size={14} /> Run
+            <Play size={14} /> {t("action.run")}
           </button>
           <div style={{ marginLeft: "auto", display: "flex", gap: 6 }}>
             <button
@@ -70,41 +73,43 @@ function UserAgentSurface(props: FeatureSurfaceProps) {
               onClick={() => { props.copy(copyPayload); setCopied(true); window.setTimeout(() => setCopied(false), 1500); }}
             >
               {copied ? <Check size={14} /> : <Copy size={14} />}
-              {copied ? "Copied" : "Copy JSON"}
+              {copied ? t("tool.copied") : t("tool.userAgent.copyJson")}
             </button>
             <button type="button" className="btn btn--quiet btn--sm" disabled={!props.result} onClick={() => props.download()}>
-              <Download size={14} /> Download
+              <Download size={14} /> {t("action.download")}
             </button>
           </div>
         </div>
 
         <dl className="metadata-grid" style={{ marginTop: 0 }}>
-          <div><dt className="micro">Viewport</dt><dd className="tnum">{liveBrowserInfo.viewport}</dd></div>
-          <div><dt className="micro">Screen</dt><dd className="tnum">{liveBrowserInfo.screen}</dd></div>
-          <div><dt className="micro">Language</dt><dd>{liveBrowserInfo.language}</dd></div>
-          <div><dt className="micro">Platform</dt><dd>{liveBrowserInfo.platform}</dd></div>
-          <div><dt className="micro">CPU Cores</dt><dd className="tnum">{String(liveBrowserInfo.cores)}</dd></div>
-          <div><dt className="micro">Touch Points</dt><dd className="tnum">{String(liveBrowserInfo.touchPoints)}</dd></div>
-          <div><dt className="micro">Color Scheme</dt><dd>{liveBrowserInfo.darkMode}</dd></div>
-          <div><dt className="micro">Reduced Motion</dt><dd>{liveBrowserInfo.reducedMotion}</dd></div>
+          <div><dt className="micro">{t("tool.userAgent.viewport")}</dt><dd className="tnum">{liveBrowserInfo.viewport}</dd></div>
+          <div><dt className="micro">{t("kind.screen")}</dt><dd className="tnum">{liveBrowserInfo.screen}</dd></div>
+          <div><dt className="micro">{t("nav.language")}</dt><dd>{liveBrowserInfo.language}</dd></div>
+          <div><dt className="micro">{t("tool.userAgent.platform")}</dt><dd>{liveBrowserInfo.platform}</dd></div>
+          <div><dt className="micro">{t("tool.userAgent.cpuCores")}</dt><dd className="tnum">{String(liveBrowserInfo.cores)}</dd></div>
+          <div><dt className="micro">{t("tool.userAgent.touchPoints")}</dt><dd className="tnum">{String(liveBrowserInfo.touchPoints)}</dd></div>
+          <div><dt className="micro">{t("tool.userAgent.colorScheme")}</dt><dd>{liveBrowserInfo.darkMode}</dd></div>
+          <div><dt className="micro">{t("tool.userAgent.reducedMotion")}</dt><dd>{liveBrowserInfo.reducedMotion}</dd></div>
         </dl>
 
         <div className="card" style={{ padding: 14, background: "var(--card-2)" }}>
-          <div className="micro" style={{ marginBottom: 6 }}>User-Agent String</div>
+          <div className="micro" style={{ marginBottom: 6 }}>{t("tool.userAgent.uaString")}</div>
           <code style={{ fontFamily: "var(--font-mono)", fontSize: 12, wordBreak: "break-word" }}>{liveBrowserInfo.userAgent}</code>
         </div>
       </section>
     );
   }
 
+  const [hintBefore, hintAfter = ""] = t("tool.userAgent.emptyHint").split("{button}");
+
   return (
     <section className="feature-surface dsh-feature-surface" aria-label="User-Agent Inspector">
       <div className="dsh-feature-toolbar">
         <button type="button" className="btn btn--primary btn--sm" onClick={props.run} disabled={props.status === "running"}>
-          <Play size={14} /> Run
+          <Play size={14} /> {t("action.run")}
         </button>
         <button type="button" className="btn btn--quiet btn--sm" onClick={() => props.setInput({ text: navigator.userAgent })}>
-          <Laptop size={14} /> Use my UA
+          <Laptop size={14} /> {t("tool.userAgent.useMyUa")}
         </button>
         {SAMPLE_UAS.map(([label, ua]) => (
           <button key={label} type="button" className="btn btn--quiet btn--sm" onClick={() => props.setInput({ text: ua })}>
@@ -113,7 +118,7 @@ function UserAgentSurface(props: FeatureSurfaceProps) {
         ))}
         {uaText && (
           <button type="button" className="btn btn--quiet btn--sm" onClick={() => props.setInput({ text: "" })}>
-            <RotateCcw size={14} /> Clear
+            <RotateCcw size={14} /> {t("action.clear")}
           </button>
         )}
         <div style={{ marginLeft: "auto", display: "flex", gap: 6 }}>
@@ -124,7 +129,7 @@ function UserAgentSurface(props: FeatureSurfaceProps) {
             onClick={() => { props.copy(copyPayload); setCopied(true); window.setTimeout(() => setCopied(false), 1500); }}
           >
             {copied ? <Check size={14} /> : <Copy size={14} />}
-            {copied ? "Copied" : "Copy"}
+            {copied ? t("tool.copied") : t("action.copy")}
           </button>
           <button type="button" className="btn btn--quiet btn--sm" disabled={!copyPayload} onClick={() => {
             const url = URL.createObjectURL(new Blob([copyPayload], { type: "text/plain;charset=utf-8" }));
@@ -135,14 +140,14 @@ function UserAgentSurface(props: FeatureSurfaceProps) {
             a.click();
             window.setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1000);
           }}>
-            <Download size={14} /> Download
+            <Download size={14} /> {t("action.download")}
           </button>
         </div>
       </div>
 
       {props.error && (
         <div className="output-error card" role="alert">
-          <strong>Parser error</strong>
+          <strong>{t("tool.userAgent.parserError")}</strong>
           <p className="muted">{props.error}</p>
         </div>
       )}
@@ -150,14 +155,14 @@ function UserAgentSurface(props: FeatureSurfaceProps) {
       <div className="generic-surface">
         <div className="pane" style={{ minHeight: 240 }}>
           <div className="pane__head" style={{ marginBottom: 10 }}>
-            <div><span className="micro">Input</span><strong>User-Agent String</strong></div>
+            <div><span className="micro">{t("tool.input")}</span><strong>{t("tool.userAgent.uaString")}</strong></div>
           </div>
           <textarea
             className="field tool-textarea"
-            aria-label="User-Agent string"
+            aria-label={t("tool.userAgent.uaInputLabel")}
             value={uaText}
             onChange={(e) => props.setInput({ text: e.target.value })}
-            placeholder="Paste any User-Agent string or click Use my UA…"
+            placeholder={t("tool.userAgent.pasteHint")}
             spellCheck={false}
             rows={6}
             style={{ minHeight: 150 }}
@@ -166,19 +171,19 @@ function UserAgentSurface(props: FeatureSurfaceProps) {
 
         <div className="pane pane--output" style={{ minHeight: 240 }}>
           <div className="pane__head" style={{ marginBottom: 10 }}>
-            <div><span className="micro">Parsed</span><strong>Browser &amp; OS</strong></div>
+            <div><span className="micro">{t("tool.userAgent.parsed")}</span><strong>{t("tool.userAgent.browserAndOs")}</strong></div>
           </div>
           {parsedUa ? (
             <dl className="metadata-grid" style={{ marginTop: 0 }}>
-              <div><dt className="micro">Browser</dt><dd>{parsedUa.browser}</dd></div>
-              <div><dt className="micro">Version</dt><dd className="tnum">{parsedUa.version}</dd></div>
-              <div><dt className="micro">OS</dt><dd>{parsedUa.os}</dd></div>
-              <div><dt className="micro">Engine</dt><dd>{parsedUa.engine}</dd></div>
-              <div><dt className="micro">Device</dt><dd>{parsedUa.device}</dd></div>
+              <div><dt className="micro">{t("kind.none")}</dt><dd>{parsedUa.browser}</dd></div>
+              <div><dt className="micro">{t("tool.userAgent.version")}</dt><dd className="tnum">{parsedUa.version}</dd></div>
+              <div><dt className="micro">{t("tool.userAgent.os")}</dt><dd>{parsedUa.os}</dd></div>
+              <div><dt className="micro">{t("tool.userAgent.engine")}</dt><dd>{parsedUa.engine}</dd></div>
+              <div><dt className="micro">{t("tool.userAgent.device")}</dt><dd>{parsedUa.device}</dd></div>
             </dl>
           ) : (
             <div className="pane__placeholder" style={{ minHeight: 140 }}>
-              <p className="muted">Paste a User-Agent or click <strong>Use my UA</strong> to inspect it locally.</p>
+              <p className="muted">{hintBefore}<strong>{t("tool.userAgent.useMyUa")}</strong>{hintAfter}</p>
             </div>
           )}
         </div>

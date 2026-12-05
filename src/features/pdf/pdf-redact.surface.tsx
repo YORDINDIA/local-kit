@@ -4,6 +4,7 @@ import { Download, EyeOff, FileText, Plus, Sparkles, Square, Trash2, Upload, X }
 import type { FeatureSurface, FeatureSurfaceProps } from "../../core/ui-contract";
 import { inspectPdf, renderPages, type PdfPageInfo } from "./helpers/pdfjs";
 import type { RedactRegion } from "./helpers/redact";
+import { t as coreT } from "../../core/i18n";
 
 interface RenderedPreview {
   page: number;
@@ -26,7 +27,8 @@ async function createSampleRedactPdf(): Promise<File> {
   return new File([bytes as BlobPart], "sample-confidential.pdf", { type: "application/pdf" });
 }
 
-function PdfRedactSurface({ input, result, status, progress, error, setInput, run, cancel, download }: FeatureSurfaceProps) {
+function PdfRedactSurface({ input, result, status, progress, error, setInput, run, cancel, download, t: translate }: FeatureSurfaceProps) {
+  const t = translate ?? ((key: string, vars?: Record<string, string | number>) => coreT(key, "en", vars));
   const fileRef = useRef<HTMLInputElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const opts = (input.options ?? {}) as Record<string, unknown>;
@@ -124,13 +126,13 @@ function PdfRedactSurface({ input, result, status, progress, error, setInput, ru
     .filter(({ r }) => r.page === activePage);
 
   return (
-    <section className="feature-surface pdf-redact-surface" aria-label="PDF redaction studio">
+    <section className="feature-surface pdf-redact-surface" aria-label={t("tool.pdfRedact.studioAria")}>
       <input
         ref={fileRef}
         type="file"
         accept="application/pdf,.pdf"
         className="sr-only"
-        aria-label="Choose PDF to redact"
+        aria-label={t("tool.pdfRedact.chooseAria")}
         onChange={(e) => {
           const f = e.target.files?.[0];
           if (f) setInput({ files: [f] });
@@ -141,16 +143,16 @@ function PdfRedactSurface({ input, result, status, progress, error, setInput, ru
       <div className="pane" style={{ minHeight: "auto", padding: "12px 16px" }}>
         <div className="pane__actions" style={{ marginTop: 0 }}>
           <button type="button" className="btn btn--quiet btn--sm" onClick={() => fileRef.current?.click()}>
-            <Upload size={14} /> {primaryFile ? "Replace PDF" : "Choose PDF"}
+            <Upload size={14} /> {primaryFile ? t("tool.pdfStudio.replacePdf") : t("tool.pdfStudio.choosePdf")}
           </button>
           <button type="button" className="btn btn--quiet btn--sm" onClick={() => void createSampleRedactPdf().then((f) => setInput({ files: [f] }))}>
-            <Sparkles size={14} /> Sample PDF
+            <Sparkles size={14} /> {t("tool.pdfStudio.samplePdf")}
           </button>
-          <span className="chip tnum">{regions.length} drawn box{regions.length === 1 ? "" : "es"}</span>
+          <span className="chip tnum">{t(regions.length === 1 ? "tool.pdfRedact.drawnBox" : "tool.pdfRedact.drawnBoxes", { count: regions.length })}</span>
           <span style={{ marginLeft: "auto", display: "inline-flex", gap: 8 }}>
             {status === "running" ? (
               <button type="button" className="btn btn--quiet btn--sm" onClick={cancel}>
-                <Square size={14} /> Cancel
+                <Square size={14} /> {t("action.cancel")}
               </button>
             ) : (
               <button
@@ -159,7 +161,7 @@ function PdfRedactSurface({ input, result, status, progress, error, setInput, ru
                 disabled={!primaryFile || (!regions.length && !String(opts.find ?? "").trim())}
                 onClick={run}
               >
-                <EyeOff size={14} /> Redact PDF
+                <EyeOff size={14} /> {t("tool.pdfRedact.redactPdf")}
               </button>
             )}
           </span>
@@ -177,11 +179,11 @@ function PdfRedactSurface({ input, result, status, progress, error, setInput, ru
           }}
         >
           <FileText size={24} />
-          <strong>Drop a PDF to redact</strong>
-          <span className="muted">Draw blackout boxes directly on rendered pages or search terms. Pages are rasterized so removed text cannot be recovered.</span>
+          <strong>{t("tool.pdfRedact.dropRedact")}</strong>
+          <span className="muted">{t("tool.pdfRedact.redactBody")}</span>
           <div className="dropzone__actions">
-            <button type="button" className="btn btn--primary btn--sm" onClick={() => fileRef.current?.click()}>Choose PDF</button>
-            <button type="button" className="btn btn--quiet btn--sm" onClick={() => void createSampleRedactPdf().then((f) => setInput({ files: [f] }))}>Load sample PDF</button>
+            <button type="button" className="btn btn--primary btn--sm" onClick={() => fileRef.current?.click()}>{t("tool.pdfStudio.choosePdf")}</button>
+            <button type="button" className="btn btn--quiet btn--sm" onClick={() => void createSampleRedactPdf().then((f) => setInput({ files: [f] }))}>{t("tool.pdfStudio.loadSamplePdf")}</button>
           </div>
         </div>
       ) : (
@@ -190,7 +192,7 @@ function PdfRedactSurface({ input, result, status, progress, error, setInput, ru
           <div className="pane" style={{ minHeight: 480 }}>
             <div className="pane__head">
               <div>
-                <span className="micro">Draw boxes on page {activePage}</span>
+                <span className="micro">{t("tool.pdfRedact.pageDraw", { page: activePage })}</span>
                 <strong>{primaryFile.name}</strong>
               </div>
               {pageInfos.length > 1 && (
@@ -205,7 +207,7 @@ function PdfRedactSurface({ input, result, status, progress, error, setInput, ru
               )}
             </div>
 
-            {loading && <p className="micro">Rendering PDF pages…</p>}
+            {loading && <p className="micro">{t("tool.pdfRedact.renderingPages")}</p>}
 
             {currentPageImg && (
               <div className="feature-surface__stage" style={{ padding: 14 }}>
@@ -226,7 +228,7 @@ function PdfRedactSurface({ input, result, status, progress, error, setInput, ru
                 >
                   <img
                     src={currentPageImg.url}
-                    alt={`Page ${activePage}`}
+                    alt={t("tool.pdfStudio.pageLabel", { page: activePage })}
                     draggable={false}
                     style={{ maxHeight: "56vh", width: "auto", borderRadius: 4, pointerEvents: "none" }}
                   />
@@ -238,7 +240,7 @@ function PdfRedactSurface({ input, result, status, progress, error, setInput, ru
                     return (
                       <div
                         key={index}
-                        title={`Region #${index + 1}`}
+                        title={t("tool.pdfRedact.regionTitle", { index: index + 1 })}
                         style={{
                           position: "absolute",
                           left: `${left}%`,
@@ -275,18 +277,18 @@ function PdfRedactSurface({ input, result, status, progress, error, setInput, ru
           <div className="pane pane--output" style={{ minHeight: 480, gap: 14 }}>
             <div className="pane__head" style={{ marginBottom: 0 }}>
               <div>
-                <span className="micro">Redaction rules</span>
-                <strong>Search terms &amp; boxes</strong>
+                <span className="micro">{t("tool.pdfRedact.redactionRules")}</span>
+                <strong>{t("tool.pdfRedact.searchTermsBoxes")}</strong>
               </div>
               {regions.length > 0 && (
                 <button type="button" className="btn btn--quiet btn--sm" onClick={() => setOpt("regions", [])}>
-                  <X size={13} /> Clear boxes
+                  <X size={13} /> {t("tool.pdfRedact.clearBoxes")}
                 </button>
               )}
             </div>
 
             <label className="option-field">
-              <span className="option-label">Find &amp; redact text (comma-separated)</span>
+              <span className="option-label">{t("tool.pdfRedact.findLabel")}</span>
               <input
                 type="text"
                 className="field"
@@ -297,24 +299,24 @@ function PdfRedactSurface({ input, result, status, progress, error, setInput, ru
             </label>
 
             <label className="option-field">
-              <span className="option-label">Rasterization DPI</span>
+              <span className="option-label">{t("tool.pdfRedact.dpi")}</span>
               <select className="field" value={Number(opts.dpi ?? 150)} onChange={(e) => setOpt("dpi", Number(e.target.value))}>
-                <option value={96}>96 DPI (Fast, compact)</option>
-                <option value={150}>150 DPI (Balanced)</option>
-                <option value={220}>220 DPI (Crisp text)</option>
-                <option value={300}>300 DPI (Print quality)</option>
+                <option value={96}>{t("tool.pdfRedact.dpi96")}</option>
+                <option value={150}>{t("tool.pdfRedact.dpi150")}</option>
+                <option value={220}>{t("tool.pdfRedact.dpi220")}</option>
+                <option value={300}>{t("tool.pdfRedact.dpi300")}</option>
               </select>
             </label>
 
             <div style={{ display: "grid", gap: 8 }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                <span className="micro">Drawn regions ({regions.length})</span>
+                <span className="micro">{t("tool.pdfRedact.drawnRegions", { count: regions.length })}</span>
                 <button
                   type="button"
                   className="btn btn--quiet btn--sm"
                   onClick={() => setOpt("regions", [...regions, { page: activePage, x: 48, y: 690, width: 180, height: 18 }])}
                 >
-                  <Plus size={13} /> Add box
+                  <Plus size={13} /> {t("tool.pdfRedact.addBox")}
                 </button>
               </div>
               {regions.length > 0 && (
@@ -336,13 +338,13 @@ function PdfRedactSurface({ input, result, status, progress, error, setInput, ru
             {status === "running" && (
               <div className="workspace-progress">
                 <div className="progress-track"><div className="progress-fill" style={{ width: `${Math.max(8, progress)}%` }} /></div>
-                <span className="micro tnum">{Math.round(progress)}% rasterizing &amp; blacking out</span>
+                <span className="micro tnum">{t("tool.pdfRedact.rasterBlackout", { percent: Math.round(progress) })}</span>
               </div>
             )}
 
             {error && (
               <div className="output-error card">
-                <strong>Redaction failed</strong>
+                <strong>{t("tool.pdfRedact.redactionFailed")}</strong>
                 <p className="muted">{error}</p>
               </div>
             )}
@@ -353,12 +355,12 @@ function PdfRedactSurface({ input, result, status, progress, error, setInput, ru
                 <div className="output-actions" style={{ marginBottom: 0 }}>
                   {(result.files ?? []).map((f, i) => (
                     <button key={f.name} type="button" className="btn btn--primary btn--sm" onClick={() => download(i)}>
-                      <Download size={14} /> Download {f.name}
+                      <Download size={14} /> {t("action.download")} {f.name}
                     </button>
                   ))}
                 </div>
                 {resultPdfUrl && (
-                  <iframe className="preview preview--frame" title="Redacted PDF preview" src={resultPdfUrl} style={{ height: 220 }} />
+                  <iframe className="preview preview--frame" title={t("tool.pdfRedact.redactedPreview")} src={resultPdfUrl} style={{ height: 220 }} />
                 )}
               </div>
             )}

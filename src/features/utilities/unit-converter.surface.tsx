@@ -4,17 +4,18 @@ import type { FeatureSurface, FeatureSurfaceProps } from "../../core/ui-contract
 import {
   area, bytes as bytesTable, convert, convertTemperature, length, speed, volume, weight, type FactorTable,
 } from "./helpers/units";
+import { t as coreT } from "../../core/i18n";
 
 type Dimension = "length" | "weight" | "temperature" | "speed" | "area" | "volume" | "bytes";
 
 const DIMENSIONS: Array<{ id: Dimension; label: string; kind: string; defaultFrom: string; defaultTo: string }> = [
-  { id: "length", label: "Length", kind: "length-converter", defaultFrom: "m", defaultTo: "ft" },
-  { id: "weight", label: "Weight", kind: "weight-converter", defaultFrom: "kg", defaultTo: "lb" },
-  { id: "temperature", label: "Temperature", kind: "temperature-converter", defaultFrom: "c", defaultTo: "f" },
-  { id: "speed", label: "Speed", kind: "speed-converter", defaultFrom: "km/h", defaultTo: "mph" },
-  { id: "area", label: "Area", kind: "area-converter", defaultFrom: "m²", defaultTo: "ft²" },
-  { id: "volume", label: "Volume", kind: "volume-converter", defaultFrom: "l", defaultTo: "gallon" },
-  { id: "bytes", label: "Data", kind: "bytes-converter", defaultFrom: "MB", defaultTo: "MiB" },
+  { id: "length", label: "tool.units.length", kind: "length-converter", defaultFrom: "m", defaultTo: "ft" },
+  { id: "weight", label: "tool.units.weight", kind: "weight-converter", defaultFrom: "kg", defaultTo: "lb" },
+  { id: "temperature", label: "tool.units.temperature", kind: "temperature-converter", defaultFrom: "c", defaultTo: "f" },
+  { id: "speed", label: "tool.units.speed", kind: "speed-converter", defaultFrom: "km/h", defaultTo: "mph" },
+  { id: "area", label: "tool.units.area", kind: "area-converter", defaultFrom: "m²", defaultTo: "ft²" },
+  { id: "volume", label: "tool.units.volume", kind: "volume-converter", defaultFrom: "l", defaultTo: "gallon" },
+  { id: "bytes", label: "tool.units.data", kind: "bytes-converter", defaultFrom: "MB", defaultTo: "MiB" },
 ];
 
 const TABLES: Record<Exclude<Dimension, "temperature">, FactorTable> = {
@@ -27,10 +28,10 @@ const TABLES: Record<Exclude<Dimension, "temperature">, FactorTable> = {
 };
 
 const TEMP_UNITS = [
-  { value: "c", label: "Celsius (°C)" },
-  { value: "f", label: "Fahrenheit (°F)" },
-  { value: "k", label: "Kelvin (K)" },
-  { value: "r", label: "Rankine (°R)" },
+  { value: "c", label: "tool.units.celsius" },
+  { value: "f", label: "tool.units.fahrenheit" },
+  { value: "k", label: "tool.units.kelvin" },
+  { value: "r", label: "tool.units.rankine" },
 ];
 
 function dimensionForSpec(specId: string, kind?: unknown): Dimension {
@@ -52,7 +53,8 @@ function formatNumber(n: number): string {
   return String(Math.round(n * 1e8) / 1e8);
 }
 
-function UnitConverterSurface({ spec, input, error, setInput, run, copy }: FeatureSurfaceProps) {
+function UnitConverterSurface({ spec, input, error, setInput, run, copy, t: translate, locale }: FeatureSurfaceProps) {
+  const t = translate ?? ((key: string, vars?: Record<string, string | number>) => coreT(key, "en", vars));
   const [dimension, setDimension] = useState<Dimension>(() => dimensionForSpec(spec.id, spec.preset?.kind));
   const meta = DIMENSIONS.find((d) => d.id === dimension) ?? DIMENSIONS[0];
   const [value, setValue] = useState<number>(() => Number(input.options?.value ?? (dimension === "temperature" ? 20 : 1)));
@@ -117,6 +119,10 @@ function UnitConverterSurface({ spec, input, error, setInput, run, copy }: Featu
     });
   }, [dimension, value, from, unitList]);
 
+  const unitLabel = (u: { label: string }) => (dimension === "temperature" ? t(u.label) : u.label);
+  // Only English needs the dimension name in lowercase inside the sentence.
+  const lowerDimension = !locale || locale === "en";
+
   const swap = () => {
     setFrom(to);
     setTo(from);
@@ -146,16 +152,16 @@ function UnitConverterSurface({ spec, input, error, setInput, run, copy }: Featu
   };
 
   return (
-    <section className="feature-surface unit-converter" data-qa="feature-unit" aria-label="Unit converter studio">
+    <section className="feature-surface unit-converter" data-qa="feature-unit" aria-label={t("tool.units.sectionAria")}>
       <div className="generic-surface">
         <div className="pane pane--input" style={{ gap: 14 }}>
           <div className="pane__head" style={{ marginBottom: 0 }}>
             <div>
-              <span className="micro">Converter</span>
-              <strong>{meta.label} units</strong>
+              <span className="micro">{t("tool.units.converter")}</span>
+              <strong>{t("tool.units.dimensionUnits", { dimension: t(meta.label) })}</strong>
             </div>
             <button type="button" className="btn btn--quiet btn--sm" onClick={() => setValue(1)}>
-              <RotateCcw size={13} /> Reset
+              <RotateCcw size={13} /> {t("action.reset")}
             </button>
           </div>
 
@@ -167,13 +173,13 @@ function UnitConverterSurface({ spec, input, error, setInput, run, copy }: Featu
                 className={`chip${dimension === d.id ? " is-active" : ""}`}
                 onClick={() => switchDimension(d.id)}
               >
-                {d.label}
+                {t(d.label)}
               </button>
             ))}
           </div>
 
           <label className="option-field">
-            <span className="option-label">Value</span>
+            <span className="option-label">{t("tool.exif.value")}</span>
             <input
               type="number"
               className="field tnum"
@@ -185,20 +191,20 @@ function UnitConverterSurface({ spec, input, error, setInput, run, copy }: Featu
 
           <div style={{ display: "grid", gridTemplateColumns: "1fr auto 1fr", gap: 8, alignItems: "end" }}>
             <label className="option-field">
-              <span className="option-label">From</span>
+              <span className="option-label">{t("tool.units.from")}</span>
               <select className="field" value={from} onChange={(e) => setFrom(e.target.value)}>
-                {unitList.map((u) => <option key={u.value} value={u.value}>{u.label}</option>)}
+                {unitList.map((u) => <option key={u.value} value={u.value}>{unitLabel(u)}</option>)}
               </select>
             </label>
 
-            <button type="button" className="icon-btn" aria-label="Swap units" title="Swap units" onClick={swap}>
+            <button type="button" className="icon-btn" aria-label={t("tool.units.swap")} title={t("tool.units.swap")} onClick={swap}>
               <ArrowLeftRight size={15} />
             </button>
 
             <label className="option-field">
-              <span className="option-label">To</span>
+              <span className="option-label">{t("tool.units.to")}</span>
               <select className="field" value={to} onChange={(e) => setTo(e.target.value)}>
-                {unitList.map((u) => <option key={u.value} value={u.value}>{u.label}</option>)}
+                {unitList.map((u) => <option key={u.value} value={u.value}>{unitLabel(u)}</option>)}
               </select>
             </label>
           </div>
@@ -211,20 +217,20 @@ function UnitConverterSurface({ spec, input, error, setInput, run, copy }: Featu
               </div>
             </div>
             <button type="button" className="btn btn--quiet btn--sm" onClick={downloadText}>
-              <Download size={14} /> Download
+              <Download size={14} /> {t("action.download")}
             </button>
             <button type="button" className="btn btn--quiet btn--sm" onClick={() => copyText("main", formatNumber(converted))}>
-              {copiedKey === "main" ? <Check size={14} /> : <Copy size={14} />} {copiedKey === "main" ? "Copied" : "Copy"}
+              {copiedKey === "main" ? <Check size={14} /> : <Copy size={14} />} {copiedKey === "main" ? t("tool.copied") : t("action.copy")}
             </button>
           </div>
 
           <div className="pane__actions" style={{ marginTop: "auto" }}>
-            <button type="button" className="btn btn--primary" onClick={run}>Calculate</button>
+            <button type="button" className="btn btn--primary" onClick={run}>{t("tool.calc.calculate")}</button>
           </div>
 
           {error && (
             <div className="output-error card">
-              <strong>Conversion error</strong>
+              <strong>{t("tool.units.conversionError")}</strong>
               <p className="muted">{error}</p>
             </div>
           )}
@@ -233,25 +239,25 @@ function UnitConverterSurface({ spec, input, error, setInput, run, copy }: Featu
         <div className="pane pane--output" aria-live="polite">
           <div className="pane__head">
             <div>
-              <span className="micro">All {meta.label.toLowerCase()} equivalents</span>
+              <span className="micro">{t("tool.units.allEquivalents", { dimension: lowerDimension ? t(meta.label).toLowerCase() : t(meta.label) })}</span>
               <strong>{formatNumber(value)} {from}</strong>
             </div>
-            <span className="chip tnum">{allEquivalents.length} units</span>
+            <span className="chip tnum">{t("tool.units.unitCount", { count: allEquivalents.length })}</span>
           </div>
 
           <div className="preview preview--table card" style={{ maxHeight: 400 }}>
             <table>
               <thead>
                 <tr>
-                  <th>Unit</th>
-                  <th style={{ textAlign: "right" }}>Value</th>
+                  <th>{t("tool.units.unit")}</th>
+                  <th style={{ textAlign: "right" }}>{t("tool.exif.value")}</th>
                   <th style={{ width: 64 }} />
                 </tr>
               </thead>
               <tbody>
                 {allEquivalents.map((row) => (
                   <tr key={row.unit} style={{ background: row.unit === to ? "var(--accent-soft)" : undefined }}>
-                    <td><strong>{row.label}</strong></td>
+                    <td><strong>{unitLabel(row)}</strong></td>
                     <td className="tnum" style={{ textAlign: "right" }}>{row.formatted}</td>
                     <td style={{ textAlign: "right" }}>
                       <button

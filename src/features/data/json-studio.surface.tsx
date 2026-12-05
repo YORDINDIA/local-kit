@@ -9,28 +9,32 @@ import {
   flatten, inferSchema, jsonDiff, jsonPath, jsonToTypeScript, parseJson, sortKeys, unflatten,
   type JsonDiffRow,
 } from "./helpers/shared";
+import { t as coreT } from "../../core/i18n";
+
+type TFn = NonNullable<FeatureSurfaceProps["t"]>;
+const defaultT: TFn = (key, vars) => coreT(key, "en", vars);
 
 type JsonView =
   | "raw" | "tree" | "table" | "validate" | "minify" | "sort"
   | "schema" | "yaml" | "flatten" | "unflatten" | "escape" | "unescape"
   | "path" | "typescript" | "diff";
 
-const VIEW_TABS: Array<{ id: JsonView; label: string }> = [
-  { id: "raw", label: "Format" },
-  { id: "tree", label: "Tree" },
-  { id: "table", label: "Table" },
-  { id: "validate", label: "Validate" },
-  { id: "minify", label: "Minify" },
-  { id: "sort", label: "Sort Keys" },
-  { id: "yaml", label: "YAML ⇄ JSON" },
-  { id: "schema", label: "Schema" },
-  { id: "path", label: "JSONPath" },
-  { id: "typescript", label: "TypeScript" },
-  { id: "diff", label: "Diff" },
-  { id: "flatten", label: "Flatten" },
-  { id: "unflatten", label: "Unflatten" },
-  { id: "escape", label: "Escape" },
-  { id: "unescape", label: "Unescape" },
+const VIEW_TABS: Array<{ id: JsonView; labelKey: string }> = [
+  { id: "raw", labelKey: "tool.csv.view.format" },
+  { id: "tree", labelKey: "tool.json.view.tree" },
+  { id: "table", labelKey: "tool.csv.view.table" },
+  { id: "validate", labelKey: "tool.csv.view.validate" },
+  { id: "minify", labelKey: "tool.json.view.minify" },
+  { id: "sort", labelKey: "tool.json.view.sortKeys" },
+  { id: "yaml", labelKey: "tool.json.view.yamlJson" },
+  { id: "schema", labelKey: "tool.json.view.schema" },
+  { id: "path", labelKey: "tool.json.view.jsonpath" },
+  { id: "typescript", labelKey: "tool.json.view.typescript" },
+  { id: "diff", labelKey: "tool.json.view.diff" },
+  { id: "flatten", labelKey: "tool.json.view.flatten" },
+  { id: "unflatten", labelKey: "tool.json.view.unflatten" },
+  { id: "escape", labelKey: "tool.json.view.escape" },
+  { id: "unescape", labelKey: "tool.json.view.unescape" },
 ];
 
 const SAMPLE_JSON = JSON.stringify({
@@ -117,6 +121,7 @@ function JsonTreeNode({
   depth,
   expandSignal,
   onCopyPath,
+  t = defaultT,
 }: {
   name?: string;
   value: unknown;
@@ -124,6 +129,7 @@ function JsonTreeNode({
   depth: number;
   expandSignal: { open: boolean; version: number };
   onCopyPath: (path: string) => void;
+  t?: TFn;
 }) {
   const isArray = Array.isArray(value);
   const isObject = Boolean(value && typeof value === "object" && !isArray);
@@ -148,7 +154,7 @@ function JsonTreeNode({
             className="link"
             style={{ color: "var(--ink)", fontWeight: 600 }}
             onClick={() => onCopyPath(path)}
-            title={`Copy path ${path}`}
+            title={t("tool.json.copyPathTitle", { path })}
           >
             {JSON.stringify(name)}:
           </button>
@@ -179,7 +185,7 @@ function JsonTreeNode({
           type="button"
           className="micro"
           onClick={() => onCopyPath(path)}
-          title={`Copy path ${path}`}
+          title={t("tool.json.copyPathTitle", { path })}
           style={{ padding: "1px 6px", borderRadius: "var(--r-key)", background: "var(--card-2)" }}
         >
           {summary}
@@ -196,6 +202,7 @@ function JsonTreeNode({
             depth={depth + 1}
             expandSignal={expandSignal}
             onCopyPath={onCopyPath}
+            t={t}
           />
         );
       })}
@@ -204,6 +211,8 @@ function JsonTreeNode({
 }
 
 function JsonStudioSurface(props: FeatureSurfaceProps) {
+  const { t: translate } = props;
+  const t = translate ?? ((key: string, vars?: Record<string, string | number>) => coreT(key, "en", vars));
   const opts = (props.input.options ?? {}) as Record<string, unknown>;
   const presetView = String(props.spec.preset?.view ?? "raw");
   const view = (String(opts.view ?? presetView) || "raw") as JsonView;
@@ -216,6 +225,8 @@ function JsonStudioSurface(props: FeatureSurfaceProps) {
   const yamlDir = String(opts.direction ?? "auto");
   const rootName = typeof opts.rootName === "string" && opts.rootName ? opts.rootName : "Root";
 
+  const activeTab = VIEW_TABS.find((tab) => tab.id === view);
+  const viewLabel = activeTab ? t(activeTab.labelKey) : view;
   const text = props.input.text ?? "";
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
@@ -416,17 +427,17 @@ function JsonStudioSurface(props: FeatureSurfaceProps) {
   };
 
   const syntaxBadge = useMemo(() => {
-    if (!text.trim()) return { tone: "neutral", label: "Waiting for input" };
+    if (!text.trim()) return { tone: "neutral", label: t("tool.json.badge.waiting") };
     if (view === "yaml" || view === "escape" || view === "unescape") {
       return live.errorMsg
         ? { tone: "error", label: live.errorMsg }
-        : { tone: "ok", label: `Valid · ${formatBytes(stats?.bytes ?? 0)}` };
+        : { tone: "ok", label: t("tool.json.badge.validSize", { size: formatBytes(stats?.bytes ?? 0) }) };
     }
     if (parsed?.error) {
-      return { tone: "error", label: `Line ${parsed.error.line}, Col ${parsed.error.column}: ${parsed.error.message}` };
+      return { tone: "error", label: t("tool.json.badge.errorAt", { line: parsed.error.line, column: parsed.error.column, message: parsed.error.message }) };
     }
-    return { tone: "ok", label: `Valid JSON · ${formatBytes(stats?.bytes ?? 0)}` };
-  }, [text, view, live.errorMsg, parsed, stats]);
+    return { tone: "ok", label: t("tool.json.badge.validJsonSize", { size: formatBytes(stats?.bytes ?? 0) }) };
+  }, [text, view, live.errorMsg, parsed, stats, t]);
 
   return (
     <section className="feature-surface dsh-feature-surface dsh-feature-json" aria-label="JSON Studio">
@@ -436,27 +447,27 @@ function JsonStudioSurface(props: FeatureSurfaceProps) {
         accept=".json,.yaml,.yml,.txt,application/json"
         className="sr-only"
         onChange={onFileChange}
-        aria-label="Open JSON or YAML file"
+        aria-label={t("tool.json.openAria")}
       />
 
       {/* Primary toolbar: Run MUST remain first button in .dsh-feature-toolbar */}
       <div className="dsh-feature-toolbar">
         <button type="button" className="btn btn--primary btn--sm" onClick={props.run} disabled={props.status === "running"}>
-          <Play size={14} /> Run
+          <Play size={14} /> {t("action.run")}
         </button>
         {props.status === "running" && (
           <button type="button" className="btn btn--quiet btn--sm" onClick={props.cancel}>
-            <Square size={13} /> Cancel
+            <Square size={13} /> {t("action.cancel")}
           </button>
         )}
         <button type="button" className="btn btn--quiet btn--sm" onClick={loadSample}>
-          <Sparkles size={14} /> Sample
+          <Sparkles size={14} /> {t("image.compress.sample")}
         </button>
         <button type="button" className="btn btn--quiet btn--sm" onClick={() => fileInputRef.current?.click()}>
-          <FileUp size={14} /> Open file
+          <FileUp size={14} /> {t("tool.csv.openFile")}
         </button>
         <button type="button" className="btn btn--quiet btn--sm" onClick={() => void handlePaste()}>
-          <ClipboardPaste size={14} /> Paste
+          <ClipboardPaste size={14} /> {t("action.paste")}
         </button>
         {text && (
           <button
@@ -464,7 +475,7 @@ function JsonStudioSurface(props: FeatureSurfaceProps) {
             className="btn btn--quiet btn--sm"
             onClick={() => props.setInput({ text: "", options: { ...opts, second: "" } })}
           >
-            <RotateCcw size={14} /> Clear
+            <RotateCcw size={14} /> {t("action.clear")}
           </button>
         )}
         <div style={{ marginLeft: "auto", display: "flex", gap: 6, flexWrap: "wrap" }}>
@@ -475,7 +486,7 @@ function JsonStudioSurface(props: FeatureSurfaceProps) {
             onClick={() => { props.copy(displayedText); markCopied("main"); }}
           >
             {copiedKey === "main" ? <Check size={14} /> : <Copy size={14} />}
-            {copiedKey === "main" ? "Copied" : "Copy"}
+            {copiedKey === "main" ? t("tool.copied") : t("action.copy")}
           </button>
           <button
             type="button"
@@ -483,16 +494,17 @@ function JsonStudioSurface(props: FeatureSurfaceProps) {
             disabled={!displayedText && !props.result}
             onClick={downloadOutput}
           >
-            <Download size={14} /> Download
+            <Download size={14} /> {t("action.download")}
           </button>
         </div>
       </div>
 
       {/* Mode & formatting bar */}
       <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8 }}>
-        <div className="pane__tabs" role="tablist" aria-label="JSON view mode" style={{ marginBottom: 0, flex: "1 1 380px", flexWrap: "wrap" }}>
+        <div className="pane__tabs" role="tablist" aria-label={t("tool.json.viewModeAria")} style={{ marginBottom: 0, flex: "1 1 380px", flexWrap: "wrap" }}>
           {(["raw", "tree", "table", "validate", "minify", "yaml", "schema", "path", "typescript", "diff"] as JsonView[]).map((id) => {
-            const label = VIEW_TABS.find((t) => t.id === id)?.label ?? id;
+            const tab = VIEW_TABS.find((x) => x.id === id);
+            const label = tab ? t(tab.labelKey) : id;
             return (
               <button
                 key={id}
@@ -509,30 +521,30 @@ function JsonStudioSurface(props: FeatureSurfaceProps) {
         </div>
 
         <label style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-          <span className="micro">More</span>
+          <span className="micro">{t("common.more")}</span>
           <select
             className="field"
-            aria-label="All JSON operations"
+            aria-label={t("tool.json.allOpsAria")}
             value={view}
             onChange={(e) => setOpt({ view: e.target.value })}
             style={{ width: "auto", minHeight: 34, padding: "4px 28px 4px 10px", fontSize: 12 }}
           >
-            {VIEW_TABS.map((t) => <option key={t.id} value={t.id}>{t.label}</option>)}
+            {VIEW_TABS.map((tab) => <option key={tab.id} value={tab.id}>{t(tab.labelKey)}</option>)}
           </select>
         </label>
 
         <label style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-          <span className="micro">Indent</span>
+          <span className="micro">{t("tool.json.indent")}</span>
           <select
             className="field"
-            aria-label="Indentation"
+            aria-label={t("tool.json.indentAria")}
             value={indentOpt}
             onChange={(e) => setOpt({ indent: e.target.value })}
             style={{ width: "auto", minHeight: 34, padding: "4px 28px 4px 10px", fontSize: 12 }}
           >
-            <option value="2">2 spaces</option>
-            <option value="4">4 spaces</option>
-            <option value="tab">Tab</option>
+            <option value="2">{t("tool.json.indent2")}</option>
+            <option value="4">{t("tool.json.indent4")}</option>
+            <option value="tab">{t("tool.json.indentTab")}</option>
           </select>
         </label>
 
@@ -543,7 +555,7 @@ function JsonStudioSurface(props: FeatureSurfaceProps) {
           aria-pressed={doSortKeys}
           onClick={() => setOpt({ sortKeys: !doSortKeys })}
         >
-          Sort keys
+          {t("tool.json.sortKeys")}
         </button>
         )}
       </div>
@@ -574,7 +586,7 @@ function JsonStudioSurface(props: FeatureSurfaceProps) {
 
       {view === "yaml" && (
         <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
-          <span className="micro">Direction</span>
+          <span className="micro">{t("tool.json.direction")}</span>
           {(["auto", "json-to-yaml", "yaml-to-json"] as const).map((dir) => (
             <button
               key={dir}
@@ -583,7 +595,7 @@ function JsonStudioSurface(props: FeatureSurfaceProps) {
               aria-pressed={yamlDir === dir}
               onClick={() => setOpt({ direction: dir })}
             >
-              {dir === "auto" ? "Auto-detect" : dir === "json-to-yaml" ? "JSON → YAML" : "YAML → JSON"}
+              {dir === "auto" ? t("tool.json.autoDetect") : dir === "json-to-yaml" ? t("tool.json.dir.jsonToYaml") : t("tool.json.dir.yamlToJson")}
             </button>
           ))}
         </div>
@@ -591,7 +603,7 @@ function JsonStudioSurface(props: FeatureSurfaceProps) {
 
       {view === "typescript" && (
         <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
-          <label className="micro" htmlFor="ts-root-name">Root Interface</label>
+          <label className="micro" htmlFor="ts-root-name">{t("tool.json.rootInterface")}</label>
           <input
             id="ts-root-name"
             className="field"
@@ -618,8 +630,8 @@ function JsonStudioSurface(props: FeatureSurfaceProps) {
         >
           <div className="pane__head" style={{ marginBottom: 10 }}>
             <div>
-              <span className="micro">Input</span>
-              <strong>{view === "diff" ? "Original JSON" : view === "yaml" ? "JSON or YAML" : "Source JSON"}</strong>
+              <span className="micro">{t("tool.json.input")}</span>
+              <strong>{view === "diff" ? t("tool.json.originalJson") : view === "yaml" ? t("tool.json.jsonOrYaml") : t("tool.json.sourceJson")}</strong>
             </div>
             <span
               className="chip tnum"
@@ -637,10 +649,10 @@ function JsonStudioSurface(props: FeatureSurfaceProps) {
 
           <textarea
             className="field tool-textarea"
-            aria-label="JSON input"
+            aria-label={t("tool.json.inputAria")}
             value={text}
             onChange={(e) => props.setInput({ text: e.target.value })}
-            placeholder='Paste JSON, drop a .json/.yaml file, or click Sample… e.g. {"hello": "world"}'
+            placeholder={t("tool.json.inputPlaceholder")}
             spellCheck={false}
             rows={14}
           />
@@ -648,22 +660,22 @@ function JsonStudioSurface(props: FeatureSurfaceProps) {
           {view === "diff" && (
             <div style={{ marginTop: 12, display: "grid", gap: 6 }}>
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-                <label className="micro" htmlFor="json-diff-second">Comparison JSON</label>
+                <label className="micro" htmlFor="json-diff-second">{t("tool.json.comparisonJson")}</label>
                 <button
                   type="button"
                   className="btn btn--quiet btn--sm"
                   onClick={() => props.setInput({ text: second, options: { ...opts, second: text } })}
                 >
-                  <ArrowLeftRight size={13} /> Swap
+                  <ArrowLeftRight size={13} /> {t("tool.json.swap")}
                 </button>
               </div>
               <textarea
                 id="json-diff-second"
                 className="field tool-textarea"
-                aria-label="Comparison JSON"
+                aria-label={t("tool.json.comparisonJson")}
                 value={second}
                 onChange={(e) => setOpt({ second: e.target.value })}
-                placeholder="Paste second JSON document to compare…"
+                placeholder={t("tool.json.secondPlaceholder")}
                 spellCheck={false}
                 rows={7}
                 style={{ minHeight: 140 }}
@@ -676,13 +688,13 @@ function JsonStudioSurface(props: FeatureSurfaceProps) {
         <div className="pane pane--output" style={{ minHeight: 420 }}>
           <div className="pane__head" style={{ marginBottom: 10 }}>
             <div>
-              <span className="micro">Output · {VIEW_TABS.find((t) => t.id === view)?.label ?? view}</span>
-              <strong>{live.errorMsg ? "Needs attention" : displayedText ? "Live preview" : "Ready"}</strong>
+              <span className="micro">{t("tool.json.outputLabel", { view: viewLabel })}</span>
+              <strong>{live.errorMsg ? t("tool.outputError") : displayedText ? t("tool.json.livePreview") : t("status.ready")}</strong>
             </div>
             {view === "tree" && parsed && !parsed.error && (
               <div style={{ display: "flex", gap: 6 }}>
-                <button type="button" className="btn btn--quiet btn--sm" onClick={() => setExpandSignal((s) => ({ open: true, version: s.version + 1 }))}>Expand all</button>
-                <button type="button" className="btn btn--quiet btn--sm" onClick={() => setExpandSignal((s) => ({ open: false, version: s.version + 1 }))}>Collapse all</button>
+                <button type="button" className="btn btn--quiet btn--sm" onClick={() => setExpandSignal((s) => ({ open: true, version: s.version + 1 }))}>{t("tool.json.expandAll")}</button>
+                <button type="button" className="btn btn--quiet btn--sm" onClick={() => setExpandSignal((s) => ({ open: false, version: s.version + 1 }))}>{t("tool.json.collapseAll")}</button>
               </div>
             )}
           </div>
@@ -691,12 +703,12 @@ function JsonStudioSurface(props: FeatureSurfaceProps) {
           {stats && (
             <div style={{ display: "grid", gridTemplateColumns: "repeat(6, minmax(0, 1fr))", gap: 6, marginBottom: 12 }}>
               {[
-                ["Size", formatBytes(stats.bytes)],
-                ["Depth", stats.depth],
-                ["Keys", stats.keys],
-                ["Objects", stats.objects],
-                ["Arrays", stats.arrays],
-                ["Values", stats.values],
+                [t("tool.json.stat.size"), formatBytes(stats.bytes)],
+                [t("tool.json.stat.depth"), stats.depth],
+                [t("tool.json.stat.keys"), stats.keys],
+                [t("tool.json.stat.objects"), stats.objects],
+                [t("tool.json.stat.arrays"), stats.arrays],
+                [t("tool.json.stat.values"), stats.values],
               ].map(([label, val]) => (
                 <div key={String(label)} className="card" style={{ padding: "6px 8px", borderRadius: "var(--r-key)", background: "var(--card)" }}>
                   <div className="micro" style={{ fontSize: 9 }}>{label}</div>
@@ -708,31 +720,31 @@ function JsonStudioSurface(props: FeatureSurfaceProps) {
 
           {live.minifyStats && (
             <div className="output-notice tnum" style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
-              <span>Before: <strong>{formatBytes(live.minifyStats.before)}</strong></span>
-              <span>After: <strong>{formatBytes(live.minifyStats.after)}</strong></span>
-              <span>Saved: <strong>{formatBytes(live.minifyStats.saved)}</strong> ({live.minifyStats.before ? Math.round((live.minifyStats.saved / live.minifyStats.before) * 100) : 0}%)</span>
+              <span>{t("tool.json.before")}: <strong>{formatBytes(live.minifyStats.before)}</strong></span>
+              <span>{t("tool.json.after")}: <strong>{formatBytes(live.minifyStats.after)}</strong></span>
+              <span>{t("tool.json.saved")}: <strong>{formatBytes(live.minifyStats.saved)}</strong> ({live.minifyStats.before ? Math.round((live.minifyStats.saved / live.minifyStats.before) * 100) : 0}%)</span>
             </div>
           )}
 
           {(props.error || live.errorMsg) && (
             <div className="output-error card" role="alert" style={{ marginBottom: 10 }}>
-              <strong>Syntax / conversion issue</strong>
+              <strong>{t("tool.json.issueTitle")}</strong>
               <p className="muted">{props.error || live.errorMsg}</p>
             </div>
           )}
 
           {!text.trim() && !props.result ? (
             <div className="pane__placeholder">
-              <strong className="muted">Paste or load JSON to begin</strong>
-              <p className="muted">Instant formatting, validation, tree explorer, JSONPath, TypeScript types, YAML conversion, and diff — all inside this tab.</p>
+              <strong className="muted">{t("tool.json.emptyTitle")}</strong>
+              <p className="muted">{t("tool.json.emptyBody")}</p>
               <button type="button" className="btn btn--quiet btn--sm" onClick={loadSample}>
-                <Sparkles size={14} /> Load sample JSON
+                <Sparkles size={14} /> {t("tool.json.loadSample")}
               </button>
             </div>
           ) : view === "tree" && parsed && !parsed.error ? (
             <div className="card" style={{ flex: 1, maxHeight: 460, overflow: "auto", padding: 12, background: "var(--inset)" }}>
               {copiedKey?.startsWith("path:") && (
-                <p className="micro" style={{ marginBottom: 6, color: "var(--success-ink)" }}>Copied path: {copiedKey.slice(5)}</p>
+                <p className="micro" style={{ marginBottom: 6, color: "var(--success-ink)" }}>{t("tool.json.copiedPath", { path: copiedKey.slice(5) })}</p>
               )}
               <JsonTreeNode
                 value={doSortKeys ? sortKeys(parsed.value) : parsed.value}
@@ -740,6 +752,7 @@ function JsonStudioSurface(props: FeatureSurfaceProps) {
                 depth={0}
                 expandSignal={expandSignal}
                 onCopyPath={(p) => { props.copy(p); markCopied(`path:${p}`); }}
+                t={t}
               />
             </div>
           ) : view === "table" && live.tableRows.length > 0 ? (
@@ -764,13 +777,13 @@ function JsonStudioSurface(props: FeatureSurfaceProps) {
             <div style={{ display: "grid", gap: 8, flex: 1, overflow: "auto", maxHeight: 460 }}>
               <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
                 <span className="chip" style={{ minHeight: 26, fontSize: 11, color: "var(--success-ink)", background: "var(--success-soft)" }}>
-                  +{live.diffRows.filter((r) => r.type === "added").length} added
+                  +{t("tool.json.diffAdded", { count: live.diffRows.filter((r) => r.type === "added").length })}
                 </span>
                 <span className="chip" style={{ minHeight: 26, fontSize: 11, color: "var(--danger-ink)", background: "var(--danger-soft)" }}>
-                  -{live.diffRows.filter((r) => r.type === "removed").length} removed
+                  -{t("tool.json.diffRemoved", { count: live.diffRows.filter((r) => r.type === "removed").length })}
                 </span>
                 <span className="chip" style={{ minHeight: 26, fontSize: 11, color: "var(--accent-ink)", background: "var(--accent-soft)" }}>
-                  ~{live.diffRows.filter((r) => r.type === "changed").length} changed
+                  ~{t("tool.json.diffChanged", { count: live.diffRows.filter((r) => r.type === "changed").length })}
                 </span>
               </div>
               <pre className="dsh-feature-text" style={{ flex: 1 }}>

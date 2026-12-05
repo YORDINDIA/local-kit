@@ -5,6 +5,7 @@ import {
   blobCss, borderRadius, boxShadow, buttonCss, fluidClamp, glassCss,
   neoBrutalCss, neoCss, spacingScale, textShadow, typeScale, type ShadowLayer,
 } from "./helpers/css";
+import { t as coreT } from "../../core/i18n";
 
 const MODES = [
   "css-shadow",
@@ -31,7 +32,8 @@ const DEFAULT_TEXT_LAYERS: ShadowLayer[] = [
   { x: 5, y: 7, blur: 12, color: "rgba(0,0,0,0.35)" },
 ];
 
-function CssShadowSurface({ spec, input, result, status, error, setInput, run, copy }: FeatureSurfaceProps) {
+function CssShadowSurface({ spec, input, result, status, error, setInput, run, copy, t: translate }: FeatureSurfaceProps) {
+  const t = translate ?? ((key: string, vars?: Record<string, string | number>) => coreT(key, "en", vars));
   const opts = (input.options ?? {}) as Record<string, unknown>;
   const modeRaw = String(opts.mode ?? spec.preset?.mode ?? "css-shadow");
   const mode: CssMode = (MODES as readonly string[]).includes(modeRaw) ? (modeRaw as CssMode) : "css-shadow";
@@ -102,8 +104,8 @@ function CssShadowSurface({ spec, input, result, status, error, setInput, run, c
   const fluidPreviewPx = useMemo(() => {
     const { minPx, maxPx, minVw, maxVw, previewVw } = fluidOpts;
     if (maxVw <= minVw) return minPx;
-    const t = Math.max(0, Math.min(1, (previewVw - minVw) / (maxVw - minVw)));
-    return Math.round((minPx + t * (maxPx - minPx)) * 10) / 10;
+    const frac = Math.max(0, Math.min(1, (previewVw - minVw) / (maxVw - minVw)));
+    return Math.round((minPx + frac * (maxPx - minPx)) * 10) / 10;
   }, [fluidOpts]);
 
   const downloadCss = () => {
@@ -137,17 +139,17 @@ function CssShadowSurface({ spec, input, result, status, error, setInput, run, c
   };
 
   return (
-    <section className="feature-surface css-shadow-surface" aria-label="CSS design studio">
+    <section className="feature-surface css-shadow-surface" aria-label={t("tool.css.studioAria")}>
       <div className="generic-surface">
         {/* Left: Controls */}
         <div className="pane pane--input" style={{ gap: 14 }}>
           <div className="pane__head" style={{ marginBottom: 0 }}>
             <div>
-              <span className="micro">CSS generator</span>
+              <span className="micro">{t("tool.css.generatorTag")}</span>
               <strong>{spec.name}</strong>
             </div>
             <button type="button" className="btn btn--quiet btn--sm" onClick={resetCurrent}>
-              <RotateCcw size={13} /> Reset
+              <RotateCcw size={13} /> {t("action.reset")}
             </button>
           </div>
 
@@ -158,19 +160,19 @@ function CssShadowSurface({ spec, input, result, status, error, setInput, run, c
             return (
               <div style={{ display: "grid", gap: 10 }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                  <span className="option-label">Shadow layers ({layers.length})</span>
+                  <span className="option-label">{t("tool.css.shadowLayers", { count: layers.length })}</span>
                   <button
                     type="button"
                     className="btn btn--quiet btn--sm"
                     onClick={() => setLayers([...layers, { x: 0, y: 16, blur: 32, spread: 0, color: "rgba(18,24,38,0.22)" }])}
                   >
-                    <Plus size={13} /> Add layer
+                    <Plus size={13} /> {t("tool.css.addLayer")}
                   </button>
                 </div>
                 {layers.map((layer, idx) => (
                   <div key={idx} className="card" style={{ padding: 10, display: "grid", gap: 8, background: "var(--card-2)" }}>
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                      <span className="micro">Layer {idx + 1}</span>
+                      <span className="micro">{t("tool.css.layerNum", { n: idx + 1 })}</span>
                       {layers.length > 1 && (
                         <button type="button" className="btn btn--quiet btn--sm" style={{ minHeight: 24, padding: "0 8px" }}
                           onClick={() => setLayers(layers.filter((_, i) => i !== idx))}>
@@ -179,17 +181,17 @@ function CssShadowSurface({ spec, input, result, status, error, setInput, run, c
                       )}
                     </div>
                     <div style={{ display: "grid", gridTemplateColumns: isBox ? "repeat(4, 1fr)" : "repeat(3, 1fr)", gap: 8 }}>
-                      <label className="option-field"><span className="micro">X</span><input type="number" className="field tnum" value={layer.x ?? 0} onChange={(e) => setLayers(layers.map((l, i) => i === idx ? { ...l, x: Number(e.target.value) } : l))} /></label>
-                      <label className="option-field"><span className="micro">Y</span><input type="number" className="field tnum" value={layer.y ?? 8} onChange={(e) => setLayers(layers.map((l, i) => i === idx ? { ...l, y: Number(e.target.value) } : l))} /></label>
-                      <label className="option-field"><span className="micro">Blur</span><input type="number" className="field tnum" min={0} value={layer.blur ?? 16} onChange={(e) => setLayers(layers.map((l, i) => i === idx ? { ...l, blur: Number(e.target.value) } : l))} /></label>
-                      {isBox && <label className="option-field"><span className="micro">Spread</span><input type="number" className="field tnum" value={layer.spread ?? 0} onChange={(e) => setLayers(layers.map((l, i) => i === idx ? { ...l, spread: Number(e.target.value) } : l))} /></label>}
+                      <label className="option-field"><span className="micro">{t("tool.css.axisX")}</span><input type="number" className="field tnum" value={layer.x ?? 0} onChange={(e) => setLayers(layers.map((l, i) => i === idx ? { ...l, x: Number(e.target.value) } : l))} /></label>
+                      <label className="option-field"><span className="micro">{t("tool.css.axisY")}</span><input type="number" className="field tnum" value={layer.y ?? 8} onChange={(e) => setLayers(layers.map((l, i) => i === idx ? { ...l, y: Number(e.target.value) } : l))} /></label>
+                      <label className="option-field"><span className="micro">{t("tool.css.blur")}</span><input type="number" className="field tnum" min={0} value={layer.blur ?? 16} onChange={(e) => setLayers(layers.map((l, i) => i === idx ? { ...l, blur: Number(e.target.value) } : l))} /></label>
+                      {isBox && <label className="option-field"><span className="micro">{t("tool.css.spread")}</span><input type="number" className="field tnum" value={layer.spread ?? 0} onChange={(e) => setLayers(layers.map((l, i) => i === idx ? { ...l, spread: Number(e.target.value) } : l))} /></label>}
                     </div>
                     <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
                       <input type="text" className="field" value={layer.color ?? "rgba(0,0,0,0.25)"} onChange={(e) => setLayers(layers.map((l, i) => i === idx ? { ...l, color: e.target.value } : l))} />
                       {isBox && (
                         <label className="check" style={{ whiteSpace: "nowrap" }}>
                           <input type="checkbox" checked={Boolean(layer.inset)} onChange={(e) => setLayers(layers.map((l, i) => i === idx ? { ...l, inset: e.target.checked } : l))} />
-                          <span>Inset</span>
+                          <span>{t("tool.css.inset")}</span>
                         </label>
                       )}
                     </div>
@@ -208,7 +210,7 @@ function CssShadowSurface({ spec, input, result, status, error, setInput, run, c
                 </label>
               ))}
               <label className="option-field">
-                <span className="option-label">Unit</span>
+                <span className="option-label">{t("tool.css.unit")}</span>
                 <select className="field" value={corners.unit} onChange={(e) => setCorners({ ...corners, unit: e.target.value })}>
                   <option value="px">px</option>
                   <option value="rem">rem</option>
@@ -220,87 +222,87 @@ function CssShadowSurface({ spec, input, result, status, error, setInput, run, c
 
           {mode === "type-scale" && (
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 10 }}>
-              <label className="option-field"><span className="option-label">Base (px)</span><input type="number" className="field tnum" min={8} max={48} value={scaleOpts.base} onChange={(e) => setScaleOpts({ ...scaleOpts, base: Number(e.target.value) || 16 })} /></label>
-              <label className="option-field"><span className="option-label">Ratio</span><input type="number" className="field tnum" min={1.05} max={2} step={0.01} value={scaleOpts.ratio} onChange={(e) => setScaleOpts({ ...scaleOpts, ratio: Number(e.target.value) || 1.25 })} /></label>
-              <label className="option-field"><span className="option-label">Steps</span><input type="number" className="field tnum" min={2} max={14} value={scaleOpts.steps} onChange={(e) => setScaleOpts({ ...scaleOpts, steps: Number(e.target.value) || 8 })} /></label>
+              <label className="option-field"><span className="option-label">{t("tool.css.basePx")}</span><input type="number" className="field tnum" min={8} max={48} value={scaleOpts.base} onChange={(e) => setScaleOpts({ ...scaleOpts, base: Number(e.target.value) || 16 })} /></label>
+              <label className="option-field"><span className="option-label">{t("tool.css.ratio")}</span><input type="number" className="field tnum" min={1.05} max={2} step={0.01} value={scaleOpts.ratio} onChange={(e) => setScaleOpts({ ...scaleOpts, ratio: Number(e.target.value) || 1.25 })} /></label>
+              <label className="option-field"><span className="option-label">{t("tool.css.steps")}</span><input type="number" className="field tnum" min={2} max={14} value={scaleOpts.steps} onChange={(e) => setScaleOpts({ ...scaleOpts, steps: Number(e.target.value) || 8 })} /></label>
             </div>
           )}
 
           {mode === "spacing-calculator" && (
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
-              <label className="option-field"><span className="option-label">Base unit (px)</span><input type="number" className="field tnum" min={1} max={64} value={spaceOpts.base} onChange={(e) => setSpaceOpts({ ...spaceOpts, base: Number(e.target.value) || 8 })} /></label>
-              <label className="option-field"><span className="option-label">Steps</span><input type="number" className="field tnum" min={2} max={16} value={spaceOpts.steps} onChange={(e) => setSpaceOpts({ ...spaceOpts, steps: Number(e.target.value) || 8 })} /></label>
+              <label className="option-field"><span className="option-label">{t("tool.css.baseUnitPx")}</span><input type="number" className="field tnum" min={1} max={64} value={spaceOpts.base} onChange={(e) => setSpaceOpts({ ...spaceOpts, base: Number(e.target.value) || 8 })} /></label>
+              <label className="option-field"><span className="option-label">{t("tool.css.steps")}</span><input type="number" className="field tnum" min={2} max={16} value={spaceOpts.steps} onChange={(e) => setSpaceOpts({ ...spaceOpts, steps: Number(e.target.value) || 8 })} /></label>
             </div>
           )}
 
           {mode === "glassmorphism-generator" && (
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
-              <label className="option-field"><span className="option-label">Blur ({glassOpts.blur}px)</span><input type="range" min={0} max={40} value={glassOpts.blur} onChange={(e) => setGlassOpts({ ...glassOpts, blur: Number(e.target.value) })} /></label>
-              <label className="option-field"><span className="option-label">Opacity ({glassOpts.opacity})</span><input type="range" min={0.05} max={0.85} step={0.05} value={glassOpts.opacity} onChange={(e) => setGlassOpts({ ...glassOpts, opacity: Number(e.target.value) })} /></label>
-              <label className="option-field"><span className="option-label">Radius (px)</span><input type="number" className="field tnum" min={0} max={80} value={glassOpts.radius} onChange={(e) => setGlassOpts({ ...glassOpts, radius: Number(e.target.value) })} /></label>
-              <label className="option-field"><span className="option-label">Border color</span><input type="text" className="field" value={glassOpts.borderColor} onChange={(e) => setGlassOpts({ ...glassOpts, borderColor: e.target.value })} /></label>
+              <label className="option-field"><span className="option-label">{t("tool.css.blurPx", { value: glassOpts.blur })}</span><input type="range" min={0} max={40} value={glassOpts.blur} onChange={(e) => setGlassOpts({ ...glassOpts, blur: Number(e.target.value) })} /></label>
+              <label className="option-field"><span className="option-label">{t("tool.css.opacityValue", { value: glassOpts.opacity })}</span><input type="range" min={0.05} max={0.85} step={0.05} value={glassOpts.opacity} onChange={(e) => setGlassOpts({ ...glassOpts, opacity: Number(e.target.value) })} /></label>
+              <label className="option-field"><span className="option-label">{t("tool.css.radiusPx")}</span><input type="number" className="field tnum" min={0} max={80} value={glassOpts.radius} onChange={(e) => setGlassOpts({ ...glassOpts, radius: Number(e.target.value) })} /></label>
+              <label className="option-field"><span className="option-label">{t("tool.css.borderColor")}</span><input type="text" className="field" value={glassOpts.borderColor} onChange={(e) => setGlassOpts({ ...glassOpts, borderColor: e.target.value })} /></label>
             </div>
           )}
 
           {mode === "neumorphism-generator" && (
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
               <label className="option-field">
-                <span className="option-label">Surface shape</span>
+                <span className="option-label">{t("tool.css.surfaceShape")}</span>
                 <select className="field" value={neoOpts.shape} onChange={(e) => setNeoOpts({ ...neoOpts, shape: e.target.value })}>
-                  <option value="flat">Flat</option>
-                  <option value="concave">Concave</option>
-                  <option value="convex">Convex</option>
-                  <option value="pressed">Pressed</option>
+                  <option value="flat">{t("tool.css.shapeFlat")}</option>
+                  <option value="concave">{t("tool.css.shapeConcave")}</option>
+                  <option value="convex">{t("tool.css.shapeConvex")}</option>
+                  <option value="pressed">{t("tool.css.shapePressed")}</option>
                 </select>
               </label>
-              <label className="option-field"><span className="option-label">Background</span><input type="color" className="field" value={neoOpts.background} onChange={(e) => setNeoOpts({ ...neoOpts, background: e.target.value })} /></label>
-              <label className="option-field"><span className="option-label">Distance ({neoOpts.size}px)</span><input type="range" min={2} max={40} value={neoOpts.size} onChange={(e) => setNeoOpts({ ...neoOpts, size: Number(e.target.value) })} /></label>
-              <label className="option-field"><span className="option-label">Radius ({neoOpts.radius}px)</span><input type="range" min={0} max={60} value={neoOpts.radius} onChange={(e) => setNeoOpts({ ...neoOpts, radius: Number(e.target.value) })} /></label>
+              <label className="option-field"><span className="option-label">{t("tool.css.background")}</span><input type="color" className="field" value={neoOpts.background} onChange={(e) => setNeoOpts({ ...neoOpts, background: e.target.value })} /></label>
+              <label className="option-field"><span className="option-label">{t("tool.css.distancePx", { value: neoOpts.size })}</span><input type="range" min={2} max={40} value={neoOpts.size} onChange={(e) => setNeoOpts({ ...neoOpts, size: Number(e.target.value) })} /></label>
+              <label className="option-field"><span className="option-label">{t("tool.css.radiusValuePx", { value: neoOpts.radius })}</span><input type="range" min={0} max={60} value={neoOpts.radius} onChange={(e) => setNeoOpts({ ...neoOpts, radius: Number(e.target.value) })} /></label>
             </div>
           )}
 
           {mode === "neo-brutalism-generator" && (
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
-              <label className="option-field"><span className="option-label">Border ({brutalOpts.border}px)</span><input type="range" min={1} max={12} value={brutalOpts.border} onChange={(e) => setBrutalOpts({ ...brutalOpts, border: Number(e.target.value) })} /></label>
-              <label className="option-field"><span className="option-label">Offset ({brutalOpts.offset}px)</span><input type="range" min={0} max={24} value={brutalOpts.offset} onChange={(e) => setBrutalOpts({ ...brutalOpts, offset: Number(e.target.value) })} /></label>
-              <label className="option-field"><span className="option-label">Background</span><input type="color" className="field" value={brutalOpts.background} onChange={(e) => setBrutalOpts({ ...brutalOpts, background: e.target.value })} /></label>
-              <label className="option-field"><span className="option-label">Shadow color</span><input type="color" className="field" value={brutalOpts.shadowColor} onChange={(e) => setBrutalOpts({ ...brutalOpts, shadowColor: e.target.value })} /></label>
+              <label className="option-field"><span className="option-label">{t("tool.css.borderPx", { value: brutalOpts.border })}</span><input type="range" min={1} max={12} value={brutalOpts.border} onChange={(e) => setBrutalOpts({ ...brutalOpts, border: Number(e.target.value) })} /></label>
+              <label className="option-field"><span className="option-label">{t("tool.css.offsetPx", { value: brutalOpts.offset })}</span><input type="range" min={0} max={24} value={brutalOpts.offset} onChange={(e) => setBrutalOpts({ ...brutalOpts, offset: Number(e.target.value) })} /></label>
+              <label className="option-field"><span className="option-label">{t("tool.css.background")}</span><input type="color" className="field" value={brutalOpts.background} onChange={(e) => setBrutalOpts({ ...brutalOpts, background: e.target.value })} /></label>
+              <label className="option-field"><span className="option-label">{t("tool.css.shadowColor")}</span><input type="color" className="field" value={brutalOpts.shadowColor} onChange={(e) => setBrutalOpts({ ...brutalOpts, shadowColor: e.target.value })} /></label>
             </div>
           )}
 
           {mode === "css-button-generator" && (
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
               <label className="option-field">
-                <span className="option-label">Variant</span>
+                <span className="option-label">{t("tool.css.variant")}</span>
                 <select className="field" value={btnOpts.variant} onChange={(e) => setBtnOpts({ ...btnOpts, variant: e.target.value })}>
-                  <option value="solid">Solid</option>
-                  <option value="outline">Outline</option>
-                  <option value="soft">Soft</option>
-                  <option value="neo-brutal">Neo-brutal</option>
+                  <option value="solid">{t("tool.css.variantSolid")}</option>
+                  <option value="outline">{t("tool.css.variantOutline")}</option>
+                  <option value="soft">{t("tool.css.variantSoft")}</option>
+                  <option value="neo-brutal">{t("tool.css.variantNeoBrutal")}</option>
                 </select>
               </label>
-              <label className="option-field"><span className="option-label">Accent</span><input type="color" className="field" value={btnOpts.background} onChange={(e) => setBtnOpts({ ...btnOpts, background: e.target.value, borderColor: e.target.value })} /></label>
-              <label className="option-field"><span className="option-label">Radius ({btnOpts.radius}px)</span><input type="range" min={0} max={50} value={btnOpts.radius} onChange={(e) => setBtnOpts({ ...btnOpts, radius: Number(e.target.value) })} /></label>
-              <label className="option-field"><span className="option-label">Padding X ({btnOpts.paddingX}px)</span><input type="range" min={8} max={48} value={btnOpts.paddingX} onChange={(e) => setBtnOpts({ ...btnOpts, paddingX: Number(e.target.value) })} /></label>
+              <label className="option-field"><span className="option-label">{t("tool.css.accent")}</span><input type="color" className="field" value={btnOpts.background} onChange={(e) => setBtnOpts({ ...btnOpts, background: e.target.value, borderColor: e.target.value })} /></label>
+              <label className="option-field"><span className="option-label">{t("tool.css.radiusValuePx", { value: btnOpts.radius })}</span><input type="range" min={0} max={50} value={btnOpts.radius} onChange={(e) => setBtnOpts({ ...btnOpts, radius: Number(e.target.value) })} /></label>
+              <label className="option-field"><span className="option-label">{t("tool.css.paddingXPx", { value: btnOpts.paddingX })}</span><input type="range" min={8} max={48} value={btnOpts.paddingX} onChange={(e) => setBtnOpts({ ...btnOpts, paddingX: Number(e.target.value) })} /></label>
             </div>
           )}
 
           {mode === "css-blob-generator" && (
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
-              <label className="option-field"><span className="option-label">Seed</span><input type="number" className="field tnum" min={1} value={blobOpts.seed} onChange={(e) => setBlobOpts({ ...blobOpts, seed: Number(e.target.value) || 1 })} /></label>
-              <label className="option-field"><span className="option-label">Control points</span><input type="number" className="field tnum" min={4} max={16} value={blobOpts.points} onChange={(e) => setBlobOpts({ ...blobOpts, points: Number(e.target.value) || 8 })} /></label>
+              <label className="option-field"><span className="option-label">{t("tool.css.seed")}</span><input type="number" className="field tnum" min={1} value={blobOpts.seed} onChange={(e) => setBlobOpts({ ...blobOpts, seed: Number(e.target.value) || 1 })} /></label>
+              <label className="option-field"><span className="option-label">{t("tool.css.controlPoints")}</span><input type="number" className="field tnum" min={4} max={16} value={blobOpts.points} onChange={(e) => setBlobOpts({ ...blobOpts, points: Number(e.target.value) || 8 })} /></label>
             </div>
           )}
 
           {mode === "responsive-font-calculator" && (
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
-              <label className="option-field"><span className="option-label">Min font (px)</span><input type="number" className="field tnum" min={8} max={200} value={fluidOpts.minPx} onChange={(e) => setFluidOpts({ ...fluidOpts, minPx: Number(e.target.value) || 16 })} /></label>
-              <label className="option-field"><span className="option-label">Max font (px)</span><input type="number" className="field tnum" min={10} max={300} value={fluidOpts.maxPx} onChange={(e) => setFluidOpts({ ...fluidOpts, maxPx: Number(e.target.value) || 36 })} /></label>
-              <label className="option-field"><span className="option-label">Min viewport (px)</span><input type="number" className="field tnum" min={200} max={2000} value={fluidOpts.minVw} onChange={(e) => setFluidOpts({ ...fluidOpts, minVw: Number(e.target.value) || 360 })} /></label>
-              <label className="option-field"><span className="option-label">Max viewport (px)</span><input type="number" className="field tnum" min={300} max={4000} value={fluidOpts.maxVw} onChange={(e) => setFluidOpts({ ...fluidOpts, maxVw: Number(e.target.value) || 1200 })} /></label>
+              <label className="option-field"><span className="option-label">{t("tool.css.minFontPx")}</span><input type="number" className="field tnum" min={8} max={200} value={fluidOpts.minPx} onChange={(e) => setFluidOpts({ ...fluidOpts, minPx: Number(e.target.value) || 16 })} /></label>
+              <label className="option-field"><span className="option-label">{t("tool.css.maxFontPx")}</span><input type="number" className="field tnum" min={10} max={300} value={fluidOpts.maxPx} onChange={(e) => setFluidOpts({ ...fluidOpts, maxPx: Number(e.target.value) || 36 })} /></label>
+              <label className="option-field"><span className="option-label">{t("tool.css.minViewportPx")}</span><input type="number" className="field tnum" min={200} max={2000} value={fluidOpts.minVw} onChange={(e) => setFluidOpts({ ...fluidOpts, minVw: Number(e.target.value) || 360 })} /></label>
+              <label className="option-field"><span className="option-label">{t("tool.css.maxViewportPx")}</span><input type="number" className="field tnum" min={300} max={4000} value={fluidOpts.maxVw} onChange={(e) => setFluidOpts({ ...fluidOpts, maxVw: Number(e.target.value) || 1200 })} /></label>
               <label className="option-field" style={{ gridColumn: "1 / -1" }}>
                 <span className="option-label" style={{ display: "flex", justifyContent: "space-between" }}>
-                  <span>Test viewport width</span>
+                  <span>{t("tool.css.testViewportWidth")}</span>
                   <span className="micro tnum">{fluidOpts.previewVw}px → {fluidPreviewPx}px</span>
                 </span>
                 <input type="range" min={280} max={1600} value={fluidOpts.previewVw} onChange={(e) => setFluidOpts({ ...fluidOpts, previewVw: Number(e.target.value) })} />
@@ -310,14 +312,14 @@ function CssShadowSurface({ spec, input, result, status, error, setInput, run, c
 
           <div className="pane__actions">
             <button type="button" className="btn btn--primary" disabled={status === "running"} onClick={run}>
-              <Sparkles size={15} /> Generate
+              <Sparkles size={15} /> {t("tool.css.generate")}
             </button>
             <button type="button" className="btn btn--quiet btn--sm" onClick={handleCopy}>
-              {copied ? <Check size={14} /> : <Copy size={14} />} {copied ? "Copied CSS" : "Copy CSS"}
+              {copied ? <Check size={14} /> : <Copy size={14} />} {copied ? t("tool.css.copiedCss") : t("tool.css.copyCss")}
             </button>
             {result && spec.exports?.includes("txt") && (
               <button type="button" className="btn btn--quiet btn--sm" onClick={downloadCss}>
-                <Download size={14} /> Download CSS
+                <Download size={14} /> {t("tool.css.downloadCss")}
               </button>
             )}
           </div>
@@ -327,14 +329,14 @@ function CssShadowSurface({ spec, input, result, status, error, setInput, run, c
         <div className="pane pane--output" aria-live="polite">
           <div className="pane__head">
             <div>
-              <span className="micro">Live preview</span>
+              <span className="micro">{t("tool.css.livePreview")}</span>
               <strong>{mode.replace(/-/g, " ")}</strong>
             </div>
           </div>
 
           {error && (
             <div className="output-error card">
-              <strong>CSS error</strong>
+              <strong>{t("tool.css.errorTitle")}</strong>
               <p className="muted">{error}</p>
             </div>
           )}
@@ -353,24 +355,24 @@ function CssShadowSurface({ spec, input, result, status, error, setInput, run, c
           >
             {mode === "css-shadow" && (
               <div style={{ width: 200, height: 120, borderRadius: 14, background: "var(--card)", display: "grid", placeItems: "center", fontWeight: 700, boxShadow: boxShadow(boxLayers) }}>
-                Card Surface
+                {t("tool.css.sampleCard")}
               </div>
             )}
             {mode === "border-radius" && (
               <div style={{ width: 180, height: 120, background: "var(--accent)", color: "#1d1c1a", display: "grid", placeItems: "center", fontWeight: 700, borderRadius: borderRadius(corners, corners.unit) }}>
-                Radius
+                {t("tool.css.radius")}
               </div>
             )}
             {mode === "text-shadow-generator" && (
               <div style={{ fontSize: 36, fontWeight: 800, color: "#fcfbf8", textShadow: textShadow(textLayers) }}>
-                Studio Type
+                {t("tool.css.sampleText")}
               </div>
             )}
             {mode === "type-scale" && (
               <div style={{ display: "grid", gap: 6, width: "100%" }}>
                 {typeScale(scaleOpts.base, scaleOpts.ratio, scaleOpts.steps).slice(-5).reverse().map((s) => (
                   <div key={s.step} style={{ fontSize: Math.min(44, s.px), lineHeight: 1.15, fontWeight: 600 }}>
-                    Step {s.step} · {s.px}px
+                    {t("tool.css.typeStep", { step: s.step, px: s.px })}
                   </div>
                 ))}
               </div>
@@ -397,7 +399,7 @@ function CssShadowSurface({ spec, input, result, status, error, setInput, run, c
                 borderRadius: glassOpts.radius,
                 boxShadow: "0 12px 40px rgba(15,23,42,0.18)",
               }}>
-                <strong>Frosted Glass</strong>
+                <strong>{t("tool.css.sampleGlass")}</strong>
                 <p style={{ fontSize: 12, opacity: 0.9, marginTop: 4 }}>backdrop-filter: blur({glassOpts.blur}px)</p>
               </div>
             )}
@@ -415,7 +417,7 @@ function CssShadowSurface({ spec, input, result, status, error, setInput, run, c
                   ? `inset ${neoOpts.size}px ${neoOpts.size}px ${neoOpts.size * 2}px rgba(163,177,198,0.65), inset -${neoOpts.size}px -${neoOpts.size}px ${neoOpts.size * 2}px rgba(255,255,255,0.9)`
                   : `${neoOpts.size}px ${neoOpts.size}px ${neoOpts.size * 2}px rgba(163,177,198,0.65), -${neoOpts.size}px -${neoOpts.size}px ${neoOpts.size * 2}px rgba(255,255,255,0.9)`,
               }}>
-                Soft UI
+                {t("tool.css.sampleSoft")}
               </div>
             )}
             {mode === "neo-brutalism-generator" && (
@@ -429,7 +431,7 @@ function CssShadowSurface({ spec, input, result, status, error, setInput, run, c
                 borderRadius: brutalOpts.radius,
                 boxShadow: `${brutalOpts.offset}px ${brutalOpts.offset}px 0 ${brutalOpts.shadowColor}`,
               }}>
-                Neo-Brutal Card
+                {t("tool.css.sampleBrutal")}
               </div>
             )}
             {mode === "css-button-generator" && (
@@ -445,7 +447,7 @@ function CssShadowSurface({ spec, input, result, status, error, setInput, run, c
                   fontWeight: 700,
                 }}
               >
-                Button Preview
+                {t("tool.css.sampleButton")}
               </button>
             )}
             {mode === "css-blob-generator" && (
@@ -460,7 +462,7 @@ function CssShadowSurface({ spec, input, result, status, error, setInput, run, c
             )}
             {mode === "responsive-font-calculator" && (
               <div style={{ fontSize: fluidPreviewPx, fontWeight: 700, lineHeight: 1.15, textAlign: "center" }}>
-                Fluid Heading ({fluidPreviewPx}px)
+                {t("tool.css.sampleFluid", { px: fluidPreviewPx })}
               </div>
             )}
           </div>

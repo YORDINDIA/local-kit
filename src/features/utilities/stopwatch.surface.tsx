@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Flag, Pause, Play, RotateCcw, SkipForward, Timer, Volume2, VolumeX } from "lucide-react";
 import type { FeatureSurface, FeatureSurfaceProps } from "../../core/ui-contract";
+import { t as coreT } from "../../core/i18n";
 
 type ClockMode = "stopwatch" | "timer" | "pomodoro";
 
@@ -49,7 +50,8 @@ function initialClockMode(specId: string, presetMode?: unknown): ClockMode {
   return "stopwatch";
 }
 
-function StopwatchSurface({ spec, input, result, setInput, run }: FeatureSurfaceProps) {
+function StopwatchSurface({ spec, input, result, setInput, run, t: translate }: FeatureSurfaceProps) {
+  const t = translate ?? ((key: string, vars?: Record<string, string | number>) => coreT(key, "en", vars));
   const [mode, setMode] = useState<ClockMode>(() => initialClockMode(spec.id, spec.preset?.mode));
   const [soundEnabled, setSoundEnabled] = useState(true);
 
@@ -183,38 +185,38 @@ function StopwatchSurface({ spec, input, result, setInput, run }: FeatureSurface
   const pomoPct = Math.max(0, Math.min(100, (pomoRemaining / pomoTotalMs) * 100));
 
   return (
-    <section className="feature-surface stopwatch-surface" data-qa="feature-stopwatch" aria-label="Time & focus studio">
+    <section className="feature-surface stopwatch-surface" data-qa="feature-stopwatch" aria-label={t("tool.stopwatch.studioLabel")}>
       <div className="pane" style={{ gap: 18 }}>
         <div className="pane__head" style={{ marginBottom: 0 }}>
           <div className="pane__tabs" style={{ marginBottom: 0, width: 320 }}>
-            <button type="button" className={mode === "stopwatch" ? "is-active" : ""} onClick={() => setMode("stopwatch")}>Stopwatch</button>
-            <button type="button" className={mode === "timer" ? "is-active" : ""} onClick={() => setMode("timer")}>Timer</button>
-            <button type="button" className={mode === "pomodoro" ? "is-active" : ""} onClick={() => setMode("pomodoro")}>Pomodoro</button>
+            <button type="button" className={mode === "stopwatch" ? "is-active" : ""} onClick={() => setMode("stopwatch")}>{t("tool.stopwatch.modeStopwatch")}</button>
+            <button type="button" className={mode === "timer" ? "is-active" : ""} onClick={() => setMode("timer")}>{t("tool.stopwatch.modeTimer")}</button>
+            <button type="button" className={mode === "pomodoro" ? "is-active" : ""} onClick={() => setMode("pomodoro")}>{t("tool.stopwatch.modePomodoro")}</button>
           </div>
           <button type="button" className="btn btn--quiet btn--sm" onClick={() => setSoundEnabled((s) => !s)}>
-            {soundEnabled ? <Volume2 size={14} /> : <VolumeX size={14} />} {soundEnabled ? "Chime on" : "Muted"}
+            {soundEnabled ? <Volume2 size={14} /> : <VolumeX size={14} />} {soundEnabled ? t("tool.stopwatch.chimeOn") : t("tool.stopwatch.muted")}
           </button>
         </div>
 
         {mode === "stopwatch" && (
           <div style={{ display: "grid", gap: 16 }}>
             <div className="card" style={{ padding: 28, textAlign: "center", background: "var(--inset)" }}>
-              <div className="micro">Elapsed time</div>
+              <div className="micro">{t("tool.stopwatch.elapsedTime")}</div>
               <div className="tnum" style={{ fontSize: "clamp(42px, 7vw, 68px)", fontWeight: 700, letterSpacing: "-0.03em", marginTop: 6 }}>
                 {formatClock(swElapsed, true)}
               </div>
               <div className="pane__actions" style={{ justifyContent: "center", marginTop: 18 }}>
                 <button type="button" className="btn btn--primary" onClick={() => setSwRunning((r) => !r)}>
-                  {swRunning ? <><Pause size={15} /> Pause</> : <><Play size={15} /> Start</>}
+                  {swRunning ? <><Pause size={15} /> {t("tool.stopwatch.pause")}</> : <><Play size={15} /> {t("tool.stopwatch.start")}</>}
                 </button>
                 <button type="button" className="btn btn--quiet" disabled={!swRunning && swElapsed === 0}
                   onClick={() => setLaps((prev) => [...prev, Math.round(swElapsed)])}>
-                  <Flag size={14} /> Lap
+                  <Flag size={14} /> {t("tool.stopwatch.lap")}
                 </button>
                 <button type="button" className="btn btn--quiet" onClick={() => { setSwRunning(false); setSwElapsed(0); setLaps([]); }}>
-                  <RotateCcw size={14} /> Reset
+                  <RotateCcw size={14} /> {t("action.reset")}
                 </button>
-                <button type="button" className="btn btn--quiet btn--sm" onClick={run}>Save summary</button>
+                <button type="button" className="btn btn--quiet btn--sm" onClick={run}>{t("tool.stopwatch.saveSummary")}</button>
               </div>
             </div>
 
@@ -223,9 +225,9 @@ function StopwatchSurface({ spec, input, result, setInput, run }: FeatureSurface
                 <table>
                   <thead>
                     <tr>
-                      <th>Lap</th>
-                      <th>Split</th>
-                      <th>Total</th>
+                      <th>{t("tool.stopwatch.lap")}</th>
+                      <th>{t("tool.stopwatch.split")}</th>
+                      <th>{t("common.total")}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -252,7 +254,7 @@ function StopwatchSurface({ spec, input, result, setInput, run }: FeatureSurface
         {mode === "timer" && (
           <div style={{ display: "grid", gap: 16 }}>
             <div className="card" style={{ padding: 28, textAlign: "center", background: "var(--inset)" }}>
-              <div className="micro">{timerRemaining === 0 ? "Time is up!" : "Countdown"}</div>
+              <div className="micro">{timerRemaining === 0 ? t("tool.stopwatch.timeIsUp") : t("tool.stopwatch.countdown")}</div>
               <div className="tnum" style={{ fontSize: "clamp(42px, 7vw, 68px)", fontWeight: 700, letterSpacing: "-0.03em", marginTop: 6 }}>
                 {formatClock(timerRemaining)}
               </div>
@@ -262,23 +264,23 @@ function StopwatchSurface({ spec, input, result, setInput, run }: FeatureSurface
               <div className="pane__actions" style={{ justifyContent: "center", marginTop: 18 }}>
                 <button type="button" className="btn btn--primary" disabled={timerRemaining === 0 && !timerRunning}
                   onClick={() => setTimerRunning((r) => !r)}>
-                  {timerRunning ? <><Pause size={15} /> Pause</> : <><Play size={15} /> Start</>}
+                  {timerRunning ? <><Pause size={15} /> {t("tool.stopwatch.pause")}</> : <><Play size={15} /> {t("tool.stopwatch.start")}</>}
                 </button>
                 <button type="button" className="btn btn--quiet" onClick={() => applyTimerPreset(timerMins, timerSecs)}>
-                  <RotateCcw size={14} /> Reset
+                  <RotateCcw size={14} /> {t("action.reset")}
                 </button>
-                <button type="button" className="btn btn--quiet btn--sm" onClick={run}>Log timer</button>
+                <button type="button" className="btn btn--quiet btn--sm" onClick={run}>{t("tool.stopwatch.logTimer")}</button>
               </div>
             </div>
 
             <div style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "end" }}>
               <label className="option-field" style={{ width: 110 }}>
-                <span className="option-label">Minutes</span>
+                <span className="option-label">{t("tool.stopwatch.minutes")}</span>
                 <input type="number" className="field tnum" min={0} max={999} value={timerMins}
                   onChange={(e) => applyTimerPreset(Math.max(0, Number(e.target.value) || 0), timerSecs)} />
               </label>
               <label className="option-field" style={{ width: 110 }}>
-                <span className="option-label">Seconds</span>
+                <span className="option-label">{t("tool.stopwatch.seconds")}</span>
                 <input type="number" className="field tnum" min={0} max={59} value={timerSecs}
                   onChange={(e) => applyTimerPreset(timerMins, Math.max(0, Math.min(59, Number(e.target.value) || 0)))} />
               </label>
@@ -293,7 +295,7 @@ function StopwatchSurface({ spec, input, result, setInput, run }: FeatureSurface
           <div style={{ display: "grid", gap: 16 }}>
             <div className="card" style={{ padding: 28, textAlign: "center", background: "var(--inset)" }}>
               <div className="micro">
-                {pomoPhase === "focus" ? "Focus session" : pomoPhase === "short" ? "Short break" : "Long break"} · Round {pomoRound} of {cycles}
+                {pomoPhase === "focus" ? t("tool.stopwatch.focusSession") : pomoPhase === "short" ? t("tool.stopwatch.shortBreak") : t("tool.stopwatch.longBreak")} · {t("tool.stopwatch.roundOf", { round: pomoRound, total: cycles })}
               </div>
               <div className="tnum" style={{ fontSize: "clamp(42px, 7vw, 68px)", fontWeight: 700, letterSpacing: "-0.03em", marginTop: 6 }}>
                 {formatClock(pomoRemaining)}
@@ -303,10 +305,10 @@ function StopwatchSurface({ spec, input, result, setInput, run }: FeatureSurface
               </div>
               <div className="pane__actions" style={{ justifyContent: "center", marginTop: 18 }}>
                 <button type="button" className="btn btn--primary" onClick={() => setPomoRunning((r) => !r)}>
-                  {pomoRunning ? <><Pause size={15} /> Pause</> : <><Play size={15} /> Start</>}
+                  {pomoRunning ? <><Pause size={15} /> {t("tool.stopwatch.pause")}</> : <><Play size={15} /> {t("tool.stopwatch.start")}</>}
                 </button>
                 <button type="button" className="btn btn--quiet" onClick={skipPomoPhase}>
-                  <SkipForward size={14} /> Next phase
+                  <SkipForward size={14} /> {t("tool.stopwatch.nextPhase")}
                 </button>
                 <button type="button" className="btn btn--quiet" onClick={() => {
                   setPomoRunning(false);
@@ -314,17 +316,17 @@ function StopwatchSurface({ spec, input, result, setInput, run }: FeatureSurface
                   setPomoRound(1);
                   setPomoRemaining(focusMin * 60 * 1000);
                 }}>
-                  <RotateCcw size={14} /> Reset
+                  <RotateCcw size={14} /> {t("action.reset")}
                 </button>
                 <button type="button" className="btn btn--quiet btn--sm" onClick={run}>
-                  <Timer size={14} /> Schedule
+                  <Timer size={14} /> {t("tool.stopwatch.schedule")}
                 </button>
               </div>
             </div>
 
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(120px, 1fr))", gap: 10 }}>
               <label className="option-field">
-                <span className="option-label">Focus (min)</span>
+                <span className="option-label">{t("tool.stopwatch.focusMin")}</span>
                 <input type="number" className="field tnum" min={1} max={120} value={focusMin}
                   onChange={(e) => {
                     const v = Math.max(1, Number(e.target.value) || 25);
@@ -333,17 +335,17 @@ function StopwatchSurface({ spec, input, result, setInput, run }: FeatureSurface
                   }} />
               </label>
               <label className="option-field">
-                <span className="option-label">Short break (min)</span>
+                <span className="option-label">{t("tool.stopwatch.shortBreakMin")}</span>
                 <input type="number" className="field tnum" min={1} max={60} value={shortMin}
                   onChange={(e) => setShortMin(Math.max(1, Number(e.target.value) || 5))} />
               </label>
               <label className="option-field">
-                <span className="option-label">Long break (min)</span>
+                <span className="option-label">{t("tool.stopwatch.longBreakMin")}</span>
                 <input type="number" className="field tnum" min={1} max={60} value={longMin}
                   onChange={(e) => setLongMin(Math.max(1, Number(e.target.value) || 15))} />
               </label>
               <label className="option-field">
-                <span className="option-label">Rounds</span>
+                <span className="option-label">{t("tool.stopwatch.rounds")}</span>
                 <input type="number" className="field tnum" min={1} max={12} value={cycles}
                   onChange={(e) => setCycles(Math.max(1, Number(e.target.value) || 4))} />
               </label>

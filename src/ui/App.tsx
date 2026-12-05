@@ -20,7 +20,7 @@ import { NotFound } from "./pages/NotFound";
 const FILE_INPUTS: readonly string[] = ["file", "files", "folder", "camera", "microphone", "screen", "mixed"];
 
 class RouteErrorBoundary extends Component<
-  { children: ReactNode; onGoHome: () => void },
+  { children: ReactNode; onGoHome: () => void; locale: Locale },
   { error: Error | null }
 > {
   state: { error: Error | null } = { error: null };
@@ -38,15 +38,15 @@ class RouteErrorBoundary extends Component<
       return (
         <section className="simple-hero">
           <div className="card error-boundary">
-            <p className="eyebrow micro">Workspace recovery</p>
-            <h1>This view could not render</h1>
-            <p className="lede">{this.state.error.message || "An unexpected error occurred inside this local surface."}</p>
+            <p className="eyebrow micro">{translate("app.errorEyebrow", this.props.locale)}</p>
+            <h1>{translate("app.errorTitle", this.props.locale)}</h1>
+            <p className="lede">{this.state.error.message || translate("app.errorFallback", this.props.locale)}</p>
             <div className="simple-hero__actions">
               <button className="btn btn--primary" onClick={() => this.setState({ error: null })}>
-                <RotateCcw size={15} /> Try again
+                <RotateCcw size={15} /> {translate("action.tryAgain", this.props.locale)}
               </button>
               <button className="btn btn--quiet" onClick={() => { this.setState({ error: null }); this.props.onGoHome(); }}>
-                Back to home
+                {translate("notFound.home", this.props.locale)}
               </button>
             </div>
           </div>
@@ -223,7 +223,7 @@ export default function App() {
       return;
     }
     if (route.kind === "home") {
-      document.querySelector<HTMLInputElement>('[data-qa="universal-drop"] input[aria-label="Choose files"]')?.click();
+      document.querySelector<HTMLInputElement>('[data-qa="universal-drop"] input[type="file"]:not([webkitdirectory])')?.click();
     }
   }, []);
 
@@ -299,7 +299,7 @@ export default function App() {
     return (
       <div className="app-boot" role="status">
         <span className="pulse-dot" />
-        <span>Opening local tools…</span>
+        <span>{t("app.opening")}</span>
       </div>
     );
   }
@@ -314,7 +314,7 @@ export default function App() {
         <main className="main-content" id="main">
           <TopBar onOpenDrawer={() => setDrawerOpen(true)} />
           <div className="content-wrap" data-qa="content">
-            <RouteErrorBoundary key={routeKey} onGoHome={() => navigate("/")}>
+            <RouteErrorBoundary key={routeKey} onGoHome={() => navigate("/")} locale={locale}>
               {content}
             </RouteErrorBoundary>
           </div>
@@ -331,7 +331,7 @@ export default function App() {
         )}
         {dragging && (
           <div className="global-drop" aria-hidden="true">
-            <div className="global-drop__inner card"><UploadCloud size={34} /><strong>Drop to work locally</strong><span>Files are read in this tab. Nothing is uploaded.</span></div>
+            <div className="global-drop__inner card"><UploadCloud size={34} /><strong>{t("app.dropTitle")}</strong><span>{t("app.dropBody")}</span></div>
           </div>
         )}
       </div>

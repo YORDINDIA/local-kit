@@ -2,11 +2,13 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Camera, Download, FlipHorizontal, RotateCcw, Upload, Video, VideoOff } from "lucide-react";
 import type { FeatureSurface, FeatureSurfaceProps } from "../../core/ui-contract";
+import { t as coreT } from "../../core/i18n";
 import { capturedFrameToBlob } from "./webcam-photo";
 
 /** Camera surface. The DOM camera API stays in the surface; the implementation
  * receives a captured File and remains worker-safe. */
-function WebcamPhotoSurface({ input, result, status, error, setInput, run, download }: FeatureSurfaceProps) {
+function WebcamPhotoSurface({ input, result, status, error, setInput, run, download, t: translate }: FeatureSurfaceProps) {
+  const t = translate ?? ((key: string, vars?: Record<string, string | number>) => coreT(key, "en", vars));
   const videoRef = useRef<HTMLVideoElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
@@ -94,13 +96,13 @@ function WebcamPhotoSurface({ input, result, status, error, setInput, run, downl
   };
 
   return (
-    <section className="feature-surface webcam-photo" aria-label="Webcam photo studio">
+    <section className="feature-surface webcam-photo" aria-label={t("image.webcam.label")}>
       <input
         ref={fileRef}
         type="file"
         accept="image/*"
         className="sr-only"
-        aria-label="Upload photo fallback"
+        aria-label={t("image.webcam.uploadFallback")}
         onChange={(e) => {
           onFallbackUpload(e.target.files?.[0]);
           e.target.value = "";
@@ -111,10 +113,10 @@ function WebcamPhotoSurface({ input, result, status, error, setInput, run, downl
         <div className="pane">
           <div className="pane__head">
             <div>
-              <span className="micro">Camera</span>
-              <strong>{cameraActive ? "Live viewfinder" : "Camera standby"}</strong>
+              <span className="micro">{t("kind.camera")}</span>
+              <strong>{cameraActive ? t("image.webcam.liveViewfinder") : t("image.webcam.standby")}</strong>
             </div>
-            <span className="chip">{cameraActive ? "Live" : "Off"}</span>
+            <span className="chip">{cameraActive ? t("image.webcam.live") : t("image.webcam.off")}</span>
           </div>
 
           <div className="feature-surface__stage" style={{ position: "relative", minHeight: 300, flex: 1 }}>
@@ -133,8 +135,8 @@ function WebcamPhotoSurface({ input, result, status, error, setInput, run, downl
             {!cameraActive && (
               <div className="pane__placeholder">
                 <span className="empty-glyph"><Camera size={20} /></span>
-                <strong>Ready when you are</strong>
-                <p className="muted">Camera permission is only requested when you click Start camera.</p>
+                <strong>{t("image.webcam.readyTitle")}</strong>
+                <p className="muted">{t("image.webcam.permissionHint")}</p>
               </div>
             )}
             {countdown > 0 && (
@@ -159,25 +161,25 @@ function WebcamPhotoSurface({ input, result, status, error, setInput, run, downl
           <div className="pane__actions">
             {!cameraActive ? (
               <button type="button" className="btn btn--primary" onClick={() => void start()}>
-                <Video size={15} /> Start camera
+                <Video size={15} /> {t("image.webcam.startCamera")}
               </button>
             ) : (
               <>
                 <button type="button" className="btn btn--primary" disabled={status === "running" || countdown > 0} onClick={() => void capture()}>
-                  <Camera size={15} /> Take photo
+                  <Camera size={15} /> {t("image.webcam.takePhoto")}
                 </button>
                 <button type="button" className="btn btn--quiet btn--sm" onClick={stop}>
-                  <VideoOff size={14} /> Stop
+                  <VideoOff size={14} /> {t("image.webcam.stop")}
                 </button>
               </>
             )}
 
             <button type="button" className={`chip${mirror ? " is-active" : ""}`} aria-pressed={mirror} onClick={() => setMirror((m) => !m)}>
-              <FlipHorizontal size={13} /> Mirror
+              <FlipHorizontal size={13} /> {t("image.webcam.mirror")}
             </button>
 
             <label style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-              <span className="micro">Timer</span>
+              <span className="micro">{t("image.webcam.timer")}</span>
               <select
                 className="field"
                 style={{ width: 90, minHeight: 34, padding: "4px 26px 4px 10px" }}
@@ -196,13 +198,13 @@ function WebcamPhotoSurface({ input, result, status, error, setInput, run, downl
             </label>
 
             <button type="button" className="btn btn--quiet btn--sm" onClick={() => fileRef.current?.click()}>
-              <Upload size={14} /> Upload file
+              <Upload size={14} /> {t("image.webcam.uploadFile")}
             </button>
           </div>
 
           {(camError || error) && (
             <div className="output-error card" style={{ marginTop: 12 }}>
-              <strong>Camera notice</strong>
+              <strong>{t("image.webcam.cameraNotice")}</strong>
               <p className="muted">{camError || error}</p>
             </div>
           )}
@@ -211,8 +213,8 @@ function WebcamPhotoSurface({ input, result, status, error, setInput, run, downl
         <div className="pane pane--output" aria-live="polite">
           <div className="pane__head">
             <div>
-              <span className="micro">Captured photo</span>
-              <strong>{previewUrl ? "Ready to save" : "No photo taken yet"}</strong>
+              <span className="micro">{t("image.webcam.capturedPhoto")}</span>
+              <strong>{previewUrl ? t("image.webcam.readyToSave") : t("image.webcam.noPhoto")}</strong>
             </div>
             {result?.metadata?.width && (
               <span className="micro tnum">{String(result.metadata.width)}×{String(result.metadata.height)}</span>
@@ -223,21 +225,21 @@ function WebcamPhotoSurface({ input, result, status, error, setInput, run, downl
             <>
               <div className="output-actions">
                 <button type="button" className="btn btn--primary btn--sm" onClick={() => download(0)}>
-                  <Download size={14} /> Download PNG
+                  <Download size={14} /> {t("image.webcam.downloadPng")}
                 </button>
                 <button type="button" className="btn btn--quiet btn--sm" onClick={() => setInput({ files: [] })}>
-                  <RotateCcw size={14} /> Clear
+                  <RotateCcw size={14} /> {t("action.clear")}
                 </button>
               </div>
               <div className="preview preview--image">
-                <img src={previewUrl} alt="Captured webcam frame" />
+                <img src={previewUrl} alt={t("image.webcam.capturedAlt")} />
               </div>
             </>
           ) : (
             <div className="pane__placeholder">
               <span className="empty-glyph"><Camera size={20} /></span>
-              <strong>Snapshot appears here</strong>
-              <p className="muted">Start the camera and click Take photo, or upload a photo to process locally.</p>
+              <strong>{t("image.webcam.snapshotTitle")}</strong>
+              <p className="muted">{t("image.webcam.emptyHint")}</p>
             </div>
           )}
         </div>

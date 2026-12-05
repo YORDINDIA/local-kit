@@ -357,12 +357,12 @@ function ImageCompressSurface({ spec, input, result, status, progress, error, se
             </div>
 
             <label className="option-field">
-              <span className="option-label">Longest side (px)</span>
+              <span className="option-label">{t("image.compress.longestSide")}</span>
               <input
                 type="number"
                 className="field"
                 min={1}
-                placeholder="Leave empty for original size"
+                placeholder={t("image.compress.originalPlaceholder")}
                 value={input.options?.maxDimension === undefined ? "" : String(input.options.maxDimension)}
                 onChange={(e) => setInput({ options: { ...(input.options ?? {}), maxDimension: e.target.value === "" ? undefined : Number(e.target.value) } })}
               />
