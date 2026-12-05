@@ -10,6 +10,7 @@ import { CATEGORY_IDS } from "../../core/types";
 import { href as localeHref, LOCALES, navigate as routeNavigate, type Locale } from "../../core/routes";
 import { i18n, registry, t as translate } from "../lib/bridge";
 import { categoryIcon } from "../lib/categoryMeta";
+import { visibleCategories } from "../lib/catalogCounts";
 import { useApp } from "../lib/context";
 
 function usePopover() {
@@ -77,8 +78,7 @@ export function Rail() {
     return location.route.kind === "category" && location.route.id === path.slice(1);
   };
 
-  const activeCatIds = CATEGORY_IDS.filter((id) => (categories.find((c) => c.id === id)?.count ?? 0) > 0);
-  const secondaryCatIds = CATEGORY_IDS.filter((id) => (categories.find((c) => c.id === id)?.count ?? 0) === 0);
+  const activeCatIds = visibleCategories(categories).map((category) => category.id);
 
   const item = (path: string, label: string, Icon: LucideIcon, badge?: number) => (
     <button
@@ -131,11 +131,6 @@ export function Rail() {
         <div className="rail__group">
           <p className="rail__label micro">{t("common.tools")}</p>
           {activeCatIds.map(renderCategory)}
-          {secondaryCatIds.length > 0 && (
-            <div className="rail__subgroup">
-              {secondaryCatIds.map(renderCategory)}
-            </div>
-          )}
         </div>
       </div>
       <div className="rail__footer">
@@ -144,12 +139,12 @@ export function Rail() {
         <button
           className="rail-item rail-item--collapse"
           onClick={() => setPrefs({ sidebarCollapsed: !prefs.sidebarCollapsed })}
-          aria-label={prefs.sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+          aria-label={prefs.sidebarCollapsed ? t("shell.expandSidebar") : t("shell.collapseSidebar")}
           aria-pressed={prefs.sidebarCollapsed}
-          title={prefs.sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+          title={prefs.sidebarCollapsed ? t("shell.expandSidebar") : t("shell.collapseSidebar")}
         >
           {prefs.sidebarCollapsed ? <PanelLeftOpen /> : <PanelLeftClose />}
-          <span>{prefs.sidebarCollapsed ? "Expand" : "Collapse"}</span>
+          <span>{prefs.sidebarCollapsed ? t("shell.expand") : t("shell.collapse")}</span>
         </button>
       </div>
     </aside>
@@ -165,12 +160,12 @@ export function TopBar({ onOpenDrawer }: { onOpenDrawer: () => void }) {
   const crumbs = breadcrumbs(location);
   return (
     <header className="topbar">
-      <button className="icon-btn menu-trigger" onClick={onOpenDrawer} aria-label="Open navigation"><Menu size={18} /></button>
-      <button className="wordmark" onClick={() => navigate("/")} aria-label={t("shell.homeLabel")}>
+      <button className="icon-btn menu-trigger" onClick={onOpenDrawer} aria-label={t("shell.openNav")}><Menu size={18} /></button>
+      <button className="wordmark" dir="ltr" onClick={() => navigate("/")} aria-label={t("shell.homeLabel")}>
         local<i>.</i>kit
       </button>
       <span className="divider-slash" aria-hidden="true">/</span>
-      <nav className="breadcrumbs" aria-label="Breadcrumb">
+      <nav className="breadcrumbs" aria-label={t("shell.breadcrumb")}>
         {crumbs.map((crumb, index) => (
           <span key={`${crumb.label}-${index}`} style={{ display: "inline-flex", alignItems: "center", gap: 9 }}>
             {index > 0 && <span className="divider-slash" aria-hidden="true">/</span>}
@@ -188,7 +183,7 @@ export function TopBar({ onOpenDrawer }: { onOpenDrawer: () => void }) {
       </button>
       <div className="topbar__actions">
         <div className="lang-picker" ref={lang.ref}>
-          <button className="icon-btn" onClick={() => lang.setOpen(!lang.open)} aria-label="Language" aria-expanded={lang.open} aria-haspopup="menu">
+          <button className="icon-btn" onClick={() => lang.setOpen(!lang.open)} aria-label={t("shell.language")} aria-expanded={lang.open} aria-haspopup="menu">
             <Languages size={17} />
           </button>
           {lang.open && (
@@ -217,19 +212,19 @@ export function TopBar({ onOpenDrawer }: { onOpenDrawer: () => void }) {
             <span>{t("status.local")}</span>
           </button>
           {local.open && (
-            <div className="menu-popover menu-popover--wide" role="dialog" aria-label="Local processing">
+            <div className="menu-popover menu-popover--wide" role="dialog" aria-label={t("shell.localProcessing")}>
               <p className="menu-popover__title">{t("status.local")} <span className="micro">· no server</span></p>
-              <div className="local-card__row"><ShieldCheck size={18} /><span><strong>{t("status.ready")}</strong><small>Every tool reads your input inside this browser tab. There is no upload endpoint.</small></span></div>
-              <div className="local-card__row"><Globe2 size={18} /><span><strong>{t("home.offlineReady")}</strong><small>The shell and cached assets open without a network connection.</small></span></div>
-              <div className="local-card__row"><BookOpen size={18} /><span><strong>Optional local metadata</strong><small>Favorites, settings and recent names stay in this browser.</small></span></div>
+              <div className="local-card__row"><ShieldCheck size={18} /><span><strong>{t("status.ready")}</strong><small>{t("shell.localToolsBody")}</small></span></div>
+              <div className="local-card__row"><Globe2 size={18} /><span><strong>{t("home.offlineReady")}</strong><small>{t("shell.offlineBody")}</small></span></div>
+              <div className="local-card__row"><BookOpen size={18} /><span><strong>{t("shell.metaTitle")}</strong><small>{t("shell.metaBody")}</small></span></div>
               <button className="link btn btn--sm" onClick={() => { local.setOpen(false); navigate("/privacy"); }}>{t("home.privacyLink")} <ChevronDown size={14} /></button>
             </div>
           )}
         </div>
-        <button className="icon-btn" onClick={toggleThemeSafe} aria-label="Toggle theme" title="Toggle theme" data-qa="theme-toggle">
+        <button className="icon-btn" onClick={toggleThemeSafe} aria-label={t("shell.toggleTheme")} title={t("shell.toggleTheme")} data-qa="theme-toggle">
           <ThemeIcon />
         </button>
-        <button className="icon-btn topbar__shortcuts" onClick={() => setShortcutsOpen(true)} aria-label="Keyboard shortcuts" title="Keyboard shortcuts (Shift + ?)"><Keyboard size={17} /></button>
+        <button className="icon-btn topbar__shortcuts" onClick={() => setShortcutsOpen(true)} aria-label={t("shell.shortcuts")} title={t("shell.shortcutsTitle")}><Keyboard size={17} /></button>
       </div>
     </header>
   );
@@ -261,10 +256,10 @@ function breadcrumbs(location: ReturnType<typeof useApp>["location"]): Array<{ l
   if (location.route.kind === "tool") {
     const tool = registry().findTool(location.route.id);
     const category = tool && categories.find((item) => item.id === tool.category);
-    return [home, { label: category?.label ?? "Tools", path: `/${tool?.category ?? "images"}` }, { label: tool?.name ?? location.route.id }];
+    return [home, { label: category?.label ?? translate("shell.tools", location.locale), path: `/${tool?.category ?? "images"}` }, { label: tool?.name ?? location.route.id }];
   }
   const label = translate(`nav.${location.route.id}`, location.locale);
-  return [home, { label: label === location.route.id ? "Workspace" : label }];
+  return [home, { label: label === location.route.id ? translate("shell.workspace", location.locale) : label }];
 }
 
 /* ------------------------------ mobile pieces ------------------------------ */
@@ -279,7 +274,7 @@ export function MobileBar({ onOpenDrawer }: { onOpenDrawer: () => void }) {
     { path: "more", label: t("common.more"), icon: Menu, action: onOpenDrawer },
   ];
   return (
-    <nav className="bottom-tabs" aria-label="Mobile navigation">
+    <nav className="bottom-tabs" aria-label={t("shell.mobileNav")}>
       {items.map(({ path, label, icon: Icon, action }) => {
         const active = location.route.kind === "home" && path === "/"
           || location.route.kind === "page" && path === `/${location.route.id}`;
@@ -311,11 +306,11 @@ export function Drawer({ open, onClose }: { open: boolean; onClose: () => void }
   );
   return (
     <>
-      <button className="drawer-scrim" onClick={onClose} aria-label="Close navigation" />
-      <aside className="drawer" aria-label="All navigation">
+      <button className="drawer-scrim" onClick={onClose} aria-label={t("shell.closeNav")} />
+      <aside className="drawer" aria-label={t("shell.allNav")}>
         <div className="drawer__head">
-          <span className="wordmark">local<i>.</i>kit</span>
-          <button className="icon-btn" onClick={onClose} aria-label="Close navigation"><X size={17} /></button>
+          <span className="wordmark" dir="ltr">local<i>.</i>kit</span>
+          <button className="icon-btn" onClick={onClose} aria-label={t("shell.closeNav")}><X size={17} /></button>
         </div>
         <div className="drawer__scroll">
           <div className="drawer__group">
@@ -325,7 +320,7 @@ export function Drawer({ open, onClose }: { open: boolean; onClose: () => void }
           </div>
           <div className="drawer__group">
             <p className="micro" style={{ padding: "4px 10px 8px" }}>{t("nav.categories")}</p>
-            {categories.map((category) => (
+            {visibleCategories(categories).map((category) => (
               <button key={category.id} className={`drawer__item${location.route.kind === "category" && location.route.id === category.id ? " is-active" : ""}`} onClick={() => go(`/${category.id}`)}>
                 <span className="rail-dot" style={{ background: category.accent }} />
                 <span>{category.label}</span><small>{category.count}</small>

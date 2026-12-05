@@ -24,7 +24,7 @@ State colors:
 - 72px sticky rail on desktop; bottom tab bar below 900px.
 - Four breakpoints: 1180 px (grid column counts), 900 px (rail hides, grids collapse), 720 px (compact top bar and drawer), 620 px (one-column phone layout).
 - 52px top bar with wordmark, slanted breadcrumb separators, search pill, language, Local badge, theme toggle.
-- Home: header strip, hero, universal drop, stats, category chips, quick actions, recent files, your tools, most used, browse map, category showcases, privacy band, footer.
+- Home: header strip, hero, universal drop, stats, quick actions, recent files, your tools, most used, browse map, privacy band, footer.
 - Category pages: header, Featured cards, Popular links, filterable directory with sort and input-kind chips.
 - Tool pages: breadcrumb, options panel, live preview, output, copy/export, progress and cancel; below it honest how-to and FAQ copy.
 - Tinted folder-style category cards with original Agnes AI artwork.

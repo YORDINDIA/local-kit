@@ -36,7 +36,8 @@ export function SectionHead({ title, detail, action }: { title: string; detail?:
 }
 
 export function StatusPulse({ once = false, label }: { once?: boolean; label?: string }) {
-  return <span className={`pulse-dot${once ? " pulse-dot--once" : ""}`} role="img" aria-label={label ?? "Local status"} />;
+  const { t } = useApp();
+  return <span className={`pulse-dot${once ? " pulse-dot--once" : ""}`} role="img" aria-label={label ?? t("status.localStatus")} />;
 }
 
 export function CoverArt({ category, label, className = "", pinned = false }: {
@@ -81,16 +82,16 @@ export function CategoryBadge({ id, label }: { id: CategoryId; label?: string })
 
 function useCategories() { return registry().CATEGORY_META; }
 
-export function kindLabel(kind: ToolSpec["input"]): string {
+export function kindLabel(kind: ToolSpec["input"], t: (key: string) => string): string {
   switch (kind) {
-    case "text": return "Text";
-    case "file": return "File";
-    case "files": return "Files";
-    case "folder": return "Folder";
-    case "camera": return "Camera";
-    case "microphone": return "Mic";
-    case "screen": return "Screen";
-    case "none": return "Browser";
+    case "text": return t("kind.text");
+    case "file": return t("kind.file");
+    case "files": return t("kind.files");
+    case "folder": return t("kind.folder");
+    case "camera": return t("kind.camera");
+    case "microphone": return t("kind.mic");
+    case "screen": return t("kind.screen");
+    case "none": return t("kind.none");
   }
 }
 
@@ -101,7 +102,7 @@ export function ToolRow({ tool, index, showStar = true, showCategory = false, pi
   showCategory?: boolean;
   pinned?: boolean;
 }) {
-  const { favorites, toggleFavorite, openTool } = useApp();
+  const { favorites, toggleFavorite, openTool, t } = useApp();
   const favorite = favorites.includes(tool.id);
   const categories = useCategories();
   const category = categories.find((item) => item.id === tool.category);
@@ -112,8 +113,8 @@ export function ToolRow({ tool, index, showStar = true, showCategory = false, pi
       <button className="tool-row__main" onClick={() => openTool(tool.id)}>
         <span className="tool-row__title">
           {tool.name}
-          {tool.featured && <span className="tag tag--accent">Featured</span>}
-          {tool.popular && <span className="tag">Popular</span>}
+          {tool.featured && <span className="tag tag--accent">{t("tag.featured")}</span>}
+          {tool.popular && <span className="tag">{t("tag.popular")}</span>}
         </span>
         <span className="tool-row__description">{tool.description}</span>
       </button>
@@ -122,36 +123,37 @@ export function ToolRow({ tool, index, showStar = true, showCategory = false, pi
           {category?.label ?? tool.category}
         </span>
       )}
-      <span className="tool-row__kind micro">{kindLabel(tool.input)}</span>
+      <span className="tool-row__kind micro">{kindLabel(tool.input, t)}</span>
       {showStar && (
         <button
           className={`star-btn${favorite ? " is-starred" : ""}`}
           onClick={() => toggleFavorite(tool.id)}
-          aria-label={`${favorite ? "Remove" : "Add"} ${tool.name} ${favorite ? "from" : "to"} favorites`}
+          aria-label={t(favorite ? "row.removeFavorite" : "row.addFavorite", { name: tool.name })}
           aria-pressed={favorite}
         >
           {favorite ? <Check size={15} /> : <Star size={15} />}
         </button>
       )}
-      <button className="row-open" onClick={() => openTool(tool.id)} aria-label={`Open ${tool.name}`}>
+      <button className="row-open" onClick={() => openTool(tool.id)} aria-label={t("row.openNamed", { name: tool.name })}>
         <ArrowUpRight className="icon-flip" size={17} />
       </button>
     </div>
   );
 }
 
-export function EmptyState({ icon, title, detail, action, art }: {
+export function EmptyState({ icon, title, detail, action, art, heading }: {
   icon: ReactNode;
   title: string;
   detail: string;
   action?: ReactNode;
   art?: boolean;
+  heading?: boolean;
 }) {
   return (
     <div className="empty-state card">
       {art && <img className="empty-state__art" src={asset("/art/empty.webp")} alt="" />}
       <span className="empty-state__icon">{icon}</span>
-      <strong>{title}</strong>
+      <strong role={heading ? "heading" : undefined} aria-level={heading ? 2 : undefined}>{title}</strong>
       <p className="muted">{detail}</p>
       {action}
     </div>

@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight, BookOpen, Heart, Image as ImageIcon, LockKeyh
 import type { CategoryId, RecentFileRecord, ToolSpec } from "../../core/types";
 import { asset } from "../../core/routes";
 import { registry } from "../lib/bridge";
+import { folderToolCount, publicToolCount, visibleCategories } from "../lib/catalogCounts";
 import { toolIcon } from "../lib/categoryMeta";
 import { useApp } from "../lib/context";
 import { bytes, fileExtension, timeAgo } from "../lib/format";
@@ -11,8 +12,9 @@ import { UniversalDrop } from "../components/UniversalDrop";
 
 export function Home() {
   const api = registry();
-  const categories = api.CATEGORY_META;
-  const activeCategoryCount = categories.filter((c) => c.count > 0).length;
+  // Categories with no tools (Career) are hidden until they have tools.
+  const categories = visibleCategories(api.CATEGORY_META);
+  const toolCount = publicToolCount(api.TOOLS);
   const { t, navigate, favorites, recentFiles, locale, openTool, toggleFavorite, setHandoff } = useApp();
   const resolve = (id: string) => api.findTool(id) ?? api.TOOLS.find((tool) => tool.id === id);
   const quick = (api.FEATURED_IDS.length ? api.FEATURED_IDS : ["image-compress", "json-studio", "regex-tester", "pdf-merge", "word-counter", "qr-generator", "color-tools", "unit-converter"])
@@ -23,7 +25,6 @@ export function Home() {
     "pdf-to-text", "image-to-pdf", "case-converter", "url-encoder",
   ]).map(resolve).filter(Boolean) as ToolSpec[];
   const favoriteTools = favorites.map(resolve).filter(Boolean) as ToolSpec[];
-  const showcaseIds: CategoryId[] = ["images", "developer", "pdf"];
 
   const reopenRecentFile = async (record: RecentFileRecord) => {
     if (record.blob) {
@@ -46,57 +47,37 @@ export function Home() {
           <AccentHeading as="h1" className="display-xl">{t("home.heroTitle")}</AccentHeading>
           <p className="lede">{t("home.lede")}</p>
           <div className="hero__actions">
-            <button className="btn btn--primary" onClick={() => navigate("/developer")}>
-              {t("home.browseTools", { count: api.TOOLS.length })} <ArrowRight className="icon-flip" size={16} />
-            </button>
+            <a className="btn btn--primary" href="#browse">
+              {t("home.browseTools", { count: toolCount })} <ArrowRight className="icon-flip" size={16} />
+            </a>
             <button className="btn btn--quiet" onClick={() => navigate("/favorites")}>
               {t("home.yourTools")} <Star size={15} />
             </button>
           </div>
         </div>
         <figure className="hero__workbench card graph-paper">
-          <img src={asset("/art/hero.webp")} alt="" decoding="async" />
+          <img className="hero__art hero__art--light" src={asset("/art/hero.webp")} alt="" decoding="async" />
+          <img className="hero__art hero__art--dark" src={asset("/art/hero-dark.webp")} alt="" decoding="async" />
           <figcaption className="hero__workbench-foot">
             <span className="pulse-dot" />
             <span className="micro">{t("home.localByDesign")} · {t("home.noAccountNoUpload")}</span>
           </figcaption>
         </figure>
+        <div className="hero__drop">
+          <UniversalDrop />
+        </div>
       </section>
 
-      <section className="section section--drop">
-        <UniversalDrop />
-      </section>
-
-      <section className="section section--tight" aria-label="Workspace numbers">
+      <section className="section section--tight" aria-label={t("home.workspaceNumbers")}>
         <StatStrip items={[
-          { value: String(api.TOOLS.length), label: t("common.tools") },
-          { value: String(activeCategoryCount), label: t("nav.categories") },
-          { value: "0", label: "Uploads" },
+          { value: String(toolCount), label: t("common.tools") },
+          { value: String(categories.length), label: t("nav.categories") },
+          { value: "0", label: t("home.statUploads") },
         ]} />
       </section>
 
       <section className="section">
-        <SectionHead
-          title={t("home.pickCategory")}
-          detail={t("home.pickCategoryDetail")}
-          action={<button className="link" onClick={() => navigate("/settings")}>{t("home.setDefaults")} <ArrowUpRight className="icon-flip" size={13} /></button>}
-        />
-        <div className="chip-row">
-          {categories.map((category) => (
-            <button key={category.id} className="chip" onClick={() => navigate(`/${category.id}`)}>
-              <span className="rail-dot" style={{ background: category.accent }} />
-              {category.label}<span className="faint tnum">{category.count}</span>
-            </button>
-          ))}
-        </div>
-      </section>
-
-      <section className="section">
-        <SectionHead
-          title={t("home.quick")}
-          detail={t("home.quickActionsDetail")}
-          action={<span className="swipe-hint micro" aria-hidden="true">Swipe to browse <ArrowRight className="icon-flip" size={12} /></span>}
-        />
+        <SectionHead title={t("home.quick")} detail={t("home.quickActionsDetail")} />
         <div className="quick-grid">
           {quickTools.map((tool, index) => {
             const Icon = toolIcon(tool);
@@ -128,7 +109,7 @@ export function Home() {
                 </span>
                 <span className="recent-file__body">
                   <strong>{record.name}</strong>
-                  <span className="micro">{fileExtension(record.name)} · {bytes(record.size)} · {timeAgo(record.openedAt, locale)}{record.blob ? " · Saved copy" : ""}</span>
+                  <span className="micro">{fileExtension(record.name)} · {bytes(record.size)} · {timeAgo(record.openedAt, locale)}{record.blob ? ` · ${t("home.savedCopy")}` : ""}</span>
                 </span>
                 <CategoryBadge id={(registry().findTool(record.toolId)?.category ?? "images") as CategoryId} />
                 <button className="btn btn--quiet btn--sm" onClick={() => void reopenRecentFile(record)}>{t("home.reopen")} <ArrowUpRight className="icon-flip" size={13} /></button>
@@ -138,8 +119,8 @@ export function Home() {
         ) : (
           <div className="recent-files recent-files--empty card">
             <span className="recent-files__empty-icon"><BookOpen size={20} /></span>
-            <div><strong>No recent files yet</strong><p className="muted">Drop a file above. Its name and thumbnail appear here, never its contents.</p></div>
-            <button className="btn btn--quiet btn--sm" onClick={() => navigate("/recent")}>See recent tools</button>
+            <div><strong>{t("home.noRecentTitle")}</strong><p className="muted">{t("home.noRecentBody")}</p></div>
+            <button className="btn btn--quiet btn--sm" onClick={() => navigate("/recent")}>{t("home.seeRecentTools")}</button>
           </div>
         )}
       </section>
@@ -147,8 +128,8 @@ export function Home() {
       <section className="section">
         <SectionHead
           title={t("home.yourTools")}
-          detail="Favorites stay in this browser. Nothing is synced."
-          action={<button className="link" onClick={() => navigate("/favorites")}>All {t("nav.favorites").toLowerCase()} <ArrowUpRight className="icon-flip" size={13} /></button>}
+          detail={t("home.favoritesDetail")}
+          action={<button className="link" onClick={() => navigate("/favorites")}>{t("home.allFavorites")} <ArrowUpRight className="icon-flip" size={13} /></button>}
         />
         {favoriteTools.length ? (
           <div className="your-tools card">
@@ -157,7 +138,7 @@ export function Home() {
         ) : (
           <div className="your-tools your-tools--empty card">
             <div className="your-tools__heart"><Heart size={22} /></div>
-            <div><strong className="tile-title">Star a tool to keep it close</strong><p className="muted">Favorites appear here and in the rail. Clear them any time in Settings.</p></div>
+            <div><strong className="tile-title">{t("home.starTitle")}</strong><p className="muted">{t("home.starBody")}</p></div>
             <div className="your-tools__suggest">
               {quickTools.slice(0, 3).map((tool) => (
                 <button key={tool.id} className="chip" onClick={() => toggleFavorite(tool.id)}><Star size={13} /> {tool.name}</button>
@@ -170,7 +151,7 @@ export function Home() {
       <section className="section">
         <SectionHead
           title={t("home.mostUsed")}
-          detail="Sixteen tools people open again and again."
+          detail={t("home.mostUsedDetail")}
           action={<button className="link" onClick={() => navigate("/recent")}>{t("nav.recent")} <ArrowUpRight className="icon-flip" size={13} /></button>}
         />
         <div className="most-used">
@@ -185,49 +166,24 @@ export function Home() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section" id="browse">
         <SectionHead
           title={t("home.browse")}
-          detail={`${categories.length} folders, each with its own set of local tools.`}
-          action={<span className="swipe-hint micro" aria-hidden="true">Swipe folders <ArrowRight className="icon-flip" size={12} /></span>}
+          detail={t("home.browseDetail", { count: categories.length })}
         />
+        <p className="muted micro">{t("home.foldersNote")}</p>
         <div className="folder-grid">
-          {categories.map((category) => (
+          {categories.map((category, position) => (
             <button key={category.id} className="folder-card" onClick={() => navigate(`/${category.id}`)} style={{ "--tint": category.tint } as CSSProperties}>
               <CoverArt category={category.id} label={category.label} />
               <div className="folder-card__body">
-                <span className="micro tnum">{String(category.index + 1).padStart(2, "0")} / {categories.length}</span>
+                <span className="micro tnum">{String(position + 1).padStart(2, "0")} / {categories.length}</span>
                 <strong className="tile-title">{category.label}</strong>
                 <span className="muted">{category.description}</span>
-                <span className="folder-card__foot micro"><span className="tnum">{category.count}</span> {t("common.tools").toLowerCase()} <ArrowRight className="icon-flip" size={13} /></span>
+                <span className="folder-card__foot micro"><span className="tnum">{folderToolCount(api.toolsForCategory, category.id)}</span> {t("common.tools").toLowerCase()} <ArrowRight className="icon-flip" size={13} /></span>
               </div>
             </button>
           ))}
-        </div>
-      </section>
-
-      <section className="section">
-        <SectionHead title="Category showcases" detail="A closer look at three busy folders." />
-        <div className="showcase-grid">
-          {showcaseIds.map((id) => {
-            const category = categories.find((item) => item.id === id)!;
-            const tools = api.toolsForCategory(id).filter((tool) => tool.popular || tool.featured).slice(0, 4);
-            return (
-              <article className="showcase card" key={id} style={{ background: category.tint }}>
-                <header>
-                  <span className="micro">{category.label} · showcase</span>
-                  <h3 className="tile-title">Popular in {category.label}</h3>
-                  <p>{category.description}</p>
-                </header>
-                <ul>
-                  {tools.map((tool) => (
-                    <li key={tool.id}><button onClick={() => openTool(tool.id)}>{tool.name}<ArrowUpRight className="icon-flip" size={14} /></button></li>
-                  ))}
-                </ul>
-                <button className="link" onClick={() => navigate(`/${id}`)}>Open folder <ArrowRight className="icon-flip" size={13} /></button>
-              </article>
-            );
-          })}
         </div>
       </section>
 
@@ -246,9 +202,9 @@ export function Home() {
       </section>
 
       <footer className="site-footer">
-        <button className="wordmark" onClick={() => navigate("/")}>local<i>.</i>kit</button>
+        <button className="wordmark" dir="ltr" onClick={() => navigate("/")}>local<i>.</i>kit</button>
         <span className="micro">{t("home.footer")}</span>
-        <nav aria-label="Footer">
+        <nav aria-label={t("home.footerNav")}>
           <button className="link" onClick={() => navigate("/privacy")}>{t("nav.privacy")}</button>
           <button className="link" onClick={() => navigate("/settings")}>{t("nav.settings")}</button>
           <button className="link" onClick={() => navigate("/contact")}>{t("nav.contact")}</button>

@@ -2,12 +2,13 @@ import { useMemo, useState, type CSSProperties } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Search, SlidersHorizontal, Sparkles } from "lucide-react";
 import type { CategoryId, InputKind, ToolSpec } from "../../core/types";
 import { registry } from "../lib/bridge";
-import { toolIcon } from "../lib/categoryMeta";
+import { visibleInputKinds } from "../lib/catalogCounts";
 import { useApp } from "../lib/context";
+import { sortDirectory, type DirectorySort } from "../lib/categorySort";
+import { toolIcon } from "../lib/categoryMeta";
 import { AccentHeading, CoverArt, EmptyState, kindLabel, SectionHead, ToolRow } from "../components/Primitives";
 
-type Sort = "recommended" | "popular" | "recent" | "az";
-const SORTS: Array<{ id: Sort; key: string }> = [
+const SORTS: Array<{ id: DirectorySort; key: string }> = [
   { id: "recommended", key: "category.sort.recommended" },
   { id: "popular", key: "category.sort.popular" },
   { id: "recent", key: "category.sort.recent" },
@@ -21,11 +22,12 @@ export function CategoryPage({ id }: { id: CategoryId }) {
   const tools = api.toolsForCategory(id);
   const { navigate, openTool, recentTools, t } = useApp();
   const [query, setQuery] = useState("");
-  const [sort, setSort] = useState<Sort>("recommended");
+  const [sort, setSort] = useState<DirectorySort>("recommended");
   const [kind, setKind] = useState<InputKind | "all">("all");
 
   const featured = tools.filter((tool) => tool.featured).slice(0, 3);
   const popular = tools.filter((tool) => tool.popular).slice(0, 10);
+  const shownKinds = visibleInputKinds(KINDS, tools);
   const visible = useMemo(() => {
     const needle = query.trim().toLowerCase();
     const filtered = tools.filter((tool) => {
@@ -33,12 +35,7 @@ export function CategoryPage({ id }: { id: CategoryId }) {
       if (!needle) return true;
       return `${tool.name} ${tool.description} ${tool.keywords.join(" ")}`.toLowerCase().includes(needle);
     });
-    return [...filtered].sort((a, b) => {
-      if (sort === "az") return a.name.localeCompare(b.name);
-      if (sort === "popular") return Number(Boolean(b.popular)) - Number(Boolean(a.popular)) || b.keywords.length - a.keywords.length;
-      if (sort === "recent") return recentTools.indexOf(b.id) - recentTools.indexOf(a.id) || 0;
-      return Number(Boolean(b.featured)) - Number(Boolean(a.featured)) || Number(Boolean(b.popular)) - Number(Boolean(a.popular)) || a.name.localeCompare(b.name);
-    });
+    return sortDirectory(filtered, sort, recentTools);
   }, [tools, query, kind, sort, recentTools]);
 
   return (
@@ -48,7 +45,7 @@ export function CategoryPage({ id }: { id: CategoryId }) {
         <div className="category-hero__grid">
           <div>
             <p className="micro eyebrow">{t("nav.categories")} / {String((meta?.index ?? 0) + 1).padStart(2, "0")}</p>
-            <AccentHeading as="h1">{`${meta?.label ?? id} tools`}</AccentHeading>
+            <AccentHeading as="h1">{t("category.toolsHeading", { label: meta?.label ?? id })}</AccentHeading>
             <p className="lede">{meta?.description}</p>
             <div className="category-hero__meta micro">
               <span className="pulse-dot" />
@@ -64,6 +61,7 @@ export function CategoryPage({ id }: { id: CategoryId }) {
       {tools.length === 0 ? (
         <section className="section">
           <EmptyState
+            heading
             icon={<Sparkles size={22} />}
             title={t("category.emptyTitle")}
             detail={t("category.emptyDetail")}
@@ -72,6 +70,43 @@ export function CategoryPage({ id }: { id: CategoryId }) {
         </section>
       ) : (
         <>
+          <section className="section">
+            <SectionHead title={t("category.directoryTitle")} detail={t("category.directoryDetail", { count: tools.length })} />
+            <div className="directory card graph-paper">
+              <div className="directory__bar">
+                <label className="filter-input">
+                  <Search size={16} />
+                  <span className="sr-only">{t("category.filter")}</span>
+                  <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder={`${t("category.filterPlaceholder")} (${meta?.label ?? id})`} />
+                </label>
+                <div className="segmented" role="group" aria-label={t("category.sortLabel")}>
+                  {SORTS.map((option) => (
+                    <button key={option.id} className={sort === option.id ? "is-active" : ""} onClick={() => setSort(option.id)} aria-pressed={sort === option.id}>{t(option.key)}</button>
+                  ))}
+                </div>
+              </div>
+              <div className="directory__chips">
+                <span className="micro"><SlidersHorizontal size={12} /> {t("category.inputKind")}</span>
+                {shownKinds.map((value) => (
+                  <button key={value} className="chip" aria-pressed={kind === value} onClick={() => setKind(value)}>
+                    {value === "all" ? t("common.all") : kindLabel(value, t)}
+                    <span className="faint tnum">{value === "all" ? tools.length : tools.filter((tool) => tool.input === value).length}</span>
+                  </button>
+                ))}
+              </div>
+              <div className="directory__list">
+                {visible.map((tool, index) => <ToolRow key={tool.id} tool={tool} index={index} />)}
+                {visible.length === 0 && (
+                  <EmptyState
+                    icon={<Search size={22} />}
+                    title={t("category.noMatches")}
+                    detail={t("category.noMatchesDetail")}
+                    action={<button className="btn btn--quiet btn--sm" onClick={() => { setQuery(""); setKind("all"); }}>{t("category.clearFilters")}</button>}
+                  />
+                )}
+              </div>
+            </div>
+          </section>
           {featured.length > 0 && (
             <section className="section">
               <SectionHead title={t("category.featuredTitle")} detail={t("category.featuredDetail")} />
@@ -94,43 +129,6 @@ export function CategoryPage({ id }: { id: CategoryId }) {
             </section>
           )}
 
-          <section className="section">
-            <SectionHead title={t("category.directoryTitle")} detail={t("category.directoryDetail", { count: tools.length })} />
-            <div className="directory card graph-paper">
-              <div className="directory__bar">
-                <label className="filter-input">
-                  <Search size={16} />
-                  <span className="sr-only">{t("category.filter")}</span>
-                  <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder={`${t("category.filterPlaceholder")} (${meta?.label ?? id})`} />
-                </label>
-                <div className="segmented" role="group" aria-label={t("category.sortLabel")}>
-                  {SORTS.map((option) => (
-                    <button key={option.id} className={sort === option.id ? "is-active" : ""} onClick={() => setSort(option.id)} aria-pressed={sort === option.id}>{t(option.key)}</button>
-                  ))}
-                </div>
-              </div>
-              <div className="directory__chips">
-                <span className="micro"><SlidersHorizontal size={12} /> {t("category.inputKind")}</span>
-                {KINDS.map((value) => (
-                  <button key={value} className="chip" aria-pressed={kind === value} onClick={() => setKind(value)}>
-                    {value === "all" ? t("common.all") : kindLabel(value)}
-                    <span className="faint tnum">{value === "all" ? tools.length : tools.filter((tool) => tool.input === value).length}</span>
-                  </button>
-                ))}
-              </div>
-              <div className="directory__list">
-                {visible.map((tool, index) => <ToolRow key={tool.id} tool={tool} index={index} />)}
-                {visible.length === 0 && (
-                  <EmptyState
-                    icon={<Search size={22} />}
-                    title={t("category.noMatches")}
-                    detail={t("category.noMatchesDetail")}
-                    action={<button className="btn btn--quiet btn--sm" onClick={() => { setQuery(""); setKind("all"); }}>{t("category.clearFilters")}</button>}
-                  />
-                )}
-              </div>
-            </div>
-          </section>
         </>
       )}
     </>

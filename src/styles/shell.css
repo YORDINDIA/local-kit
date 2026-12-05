@@ -66,7 +66,6 @@
 }
 .rail__brand span { color: var(--accent); }
 .rail__group + .rail__group { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--rule); }
-.rail__subgroup { margin-top: 4px; padding-top: 4px; border-top: 1px dashed var(--rule); }
 .rail__label { margin: 0 0 3px; text-align: center; font-size: 9.5px; letter-spacing: .04em; }
 .rail-item {
   position: relative;

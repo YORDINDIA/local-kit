@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboa
 import { ArrowUpRight, Command, CornerDownLeft, FileText, FolderOpen, Search, Star } from "lucide-react";
 import type { CategoryId } from "../../core/types";
 import { registry, search, type SearchItem } from "../lib/bridge";
+import { visibleCategories } from "../lib/catalogCounts";
 import { useApp } from "../lib/context";
 
 const FOCUSABLE = 'input:not([disabled]), button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])';
@@ -16,7 +17,7 @@ export function CommandPalette() {
   const api = registry();
   const result = useMemo(() => search(query, {
     tools: api.TOOLS,
-    categories: api.CATEGORY_META,
+    categories: visibleCategories(api.CATEGORY_META),
     favorites, recentTools, recentFiles, locale, limit: 40,
   }), [query, api, favorites, recentTools, recentFiles, locale]);
 
@@ -104,7 +105,7 @@ export function CommandPalette() {
             autoComplete="off"
             spellCheck={false}
           />
-          <kbd>Esc</kbd>
+          <kbd>{t("palette.esc")}</kbd>
         </div>
         <div className="palette__results" id="palette-results" ref={listRef} role="listbox" aria-label={t("palette.results")}>
           {result.groups.map((group) => (
@@ -140,14 +141,14 @@ export function CommandPalette() {
             <div className="palette__empty">
               <Command size={22} />
               <strong>{t("palette.empty")}</strong>
-              <span className="muted">Try a tool name, a category or a page.</span>
+              <span className="muted">{t("palette.emptyHint")}</span>
             </div>
           )}
         </div>
         <div className="palette__footer micro">
-          <span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
-          <span><kbd>↵</kbd> Open</span>
-          <span><kbd>*</kbd> Theme: {prefs.theme}</span>
+          <span><kbd>↑</kbd><kbd>↓</kbd> {t("palette.navigate")}</span>
+          <span><kbd>↵</kbd> {t("palette.open")}</span>
+          <span><kbd>*</kbd> {t("palette.theme", { theme: prefs.theme })}</span>
         </div>
       </div>
     </div>
