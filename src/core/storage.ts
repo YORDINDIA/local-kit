@@ -1,5 +1,5 @@
 // Local persistence. IndexedDB `everything-local` v3 with an in-memory fallback.
-// Raw file bytes are stored only when preferences.keepFileCopies is true.
+// File contents are never stored. Only metadata (names, sizes, times, tool ids, thumbnails) is kept.
 
 import { DEFAULT_PREFERENCES, type Preferences, type RecentFileRecord } from "./types";
 
@@ -40,8 +40,6 @@ export interface PdfSessionRecord {
 export interface AddRecentFileOptions {
   /** Override the stored thumbnail. Use `null` to skip thumbnail generation. */
   thumb?: string | null;
-  /** Override preferences.keepFileCopies for this call. */
-  keepCopy?: boolean;
 }
 
 export interface StorageEstimate {
@@ -66,6 +64,11 @@ function memStore(store: StoreName): Map<string, unknown> {
     memory.set(store, map);
   }
   return map;
+}
+
+/** True when this browser has IndexedDB. An open failure is handled where the result is checked. */
+function hasIndexedDb(): boolean {
+  return typeof indexedDB !== "undefined";
 }
 
 let dbPromise: Promise<IDBDatabase | null> | null = null;
@@ -137,43 +140,39 @@ async function writeTx(store: StoreName, make: (objectStore: IDBObjectStore) => 
 /** Read one value from a store, returning `fallback` when absent or unavailable. */
 export async function readLocal<T>(store: StoreName, key: string, fallback: T): Promise<T> {
   const mirror = memStore(store);
+  // Without IndexedDB, the mirror is the only store.
+  if (!hasIndexedDb()) return mirror.has(key) ? (mirror.get(key) as T) : fallback;
   const record = await readRequest<StoredRecord | undefined>(store, (os) => os.get(key));
-  if (record && record.value !== undefined) {
-    mirror.set(key, record.value);
-    return record.value as T;
-  }
-  if (mirror.has(key)) return mirror.get(key) as T;
-  return fallback;
+  // A failed read falls back to the mirror. A missing row is a missing value.
+  if (record === null) return mirror.has(key) ? (mirror.get(key) as T) : fallback;
+  return record && record.value !== undefined ? (record.value as T) : fallback;
 }
 
 /** Write one value to a store. Also mirrors the value in memory. */
-export async function writeLocal(store: StoreName, key: string, value: unknown): Promise<void> {
+export async function writeLocal(store: StoreName, key: string, value: unknown): Promise<boolean> {
   memStore(store).set(key, value);
-  await writeTx(store, (os) => { os.put({ key, value } satisfies StoredRecord); });
+  return writeTx(store, (os) => { os.put({ key, value } satisfies StoredRecord); });
 }
 
 /** Delete one key from a store and its memory mirror. */
-export async function deleteLocal(store: StoreName, key: string): Promise<void> {
+export async function deleteLocal(store: StoreName, key: string): Promise<boolean> {
   memStore(store).delete(key);
-  await writeTx(store, (os) => { os.delete(key); });
+  return writeTx(store, (os) => { os.delete(key); });
 }
 
 /** Return every stored value in a store, preferring IndexedDB. */
 export async function readAllLocal<T>(store: StoreName): Promise<T[]> {
+  if (!hasIndexedDb()) return [...memStore(store).values()] as T[];
   const records = await readRequest<StoredRecord[]>(store, (os) => os.getAll());
-  if (records && records.length) {
-    const mirror = memStore(store);
-    mirror.clear();
-    for (const record of records) mirror.set(record.key, record.value);
-    return records.map((record) => record.value as T);
-  }
-  return [...memStore(store).values()] as T[];
+  // A failed read falls back to the mirror. A successful empty read returns [].
+  if (records === null) return [...memStore(store).values()] as T[];
+  return records.map((record) => record.value as T);
 }
 
 /** Remove all keys in a store. */
-export async function clearStore(store: StoreName): Promise<void> {
+export async function clearStore(store: StoreName): Promise<boolean> {
   memStore(store).clear();
-  await writeTx(store, (os) => { os.clear(); });
+  return writeTx(store, (os) => { os.clear(); });
 }
 
 function asStringList(value: unknown): string[] {
@@ -185,6 +184,7 @@ function asStringList(value: unknown): string[] {
 /* -------------------------------------------------------------------------- */
 
 export async function getPreferences(): Promise<Preferences> {
+  await migrateFileBodies();
   const stored = await readLocal<Partial<Preferences>>("kv", KV_PREFERENCES, {});
   const theme = stored.theme;
   return {
@@ -235,8 +235,14 @@ export async function pushRecentTool(toolId: string): Promise<string[]> {
   return list;
 }
 
-export async function clearRecentTools(): Promise<void> {
-  await writeLocal("recents", RECENT_TOOLS_KEY, []);
+/**
+ * Deletes the recent tools list. Returns false when the delete fails.
+ * Without IndexedDB the list lives only in the memory mirror, which this function clears, so the result is true.
+ */
+export async function clearRecentTools(): Promise<boolean> {
+  const deleted = await deleteLocal("recents", RECENT_TOOLS_KEY);
+  // No IndexedDB in this browser: nothing persisted remains, so the result is true.
+  return deleted || !hasIndexedDb();
 }
 
 /* -------------------------------------------------------------------------- */
@@ -332,8 +338,12 @@ export async function makeThumbnail(file: File): Promise<string | undefined> {
 }
 
 export async function getRecentFiles(): Promise<RecentFileRecord[]> {
-  const ids = asStringList(await readLocal<unknown>("recents", RECENT_FILES_KEY, []));
-  if (ids.length) {
+  await migrateFileBodies();
+  // The recents list decides what is listed. Rows outside the list are never listed.
+  // The scan of every file row runs only when the list was never written.
+  const stored = await readLocal<unknown>("recents", RECENT_FILES_KEY, null);
+  if (Array.isArray(stored)) {
+    const ids = asStringList(stored);
     const records = await Promise.all(
       ids.map((id) => readLocal<RecentFileRecord | null>("files", id, null)),
     );
@@ -348,21 +358,23 @@ export async function addRecentFile(
   file: File,
   toolId: string,
   opts?: AddRecentFileOptions,
-): Promise<RecentFileRecord>;
+): Promise<RecentFileRecord | null>;
 export async function addRecentFile(
   files: File[],
   toolId: string,
   opts?: AddRecentFileOptions,
-): Promise<RecentFileRecord[]>;
+): Promise<RecentFileRecord[] | null>;
 export async function addRecentFile(
   input: File | File[],
   toolId: string,
   opts: AddRecentFileOptions = {},
-): Promise<RecentFileRecord | RecentFileRecord[]> {
+): Promise<RecentFileRecord | RecentFileRecord[] | null> {
   const files = (Array.isArray(input) ? input : [input]).slice(0, RECENT_FILE_PER_CALL_LIMIT);
   const preferences = await getPreferences();
-  const keepCopy = opts.keepCopy ?? preferences.keepFileCopies;
   const records: RecentFileRecord[] = [];
+  const saved: RecentFileRecord[] = [];
+  // Set when a row write fails with IndexedDB present. The call then returns null.
+  let rowWriteFailed = false;
 
   for (const file of files) {
     if (!file) continue;
@@ -379,52 +391,168 @@ export async function addRecentFile(
       toolId,
       openedAt: Date.now(),
       ...(thumb ? { thumb } : {}),
-      ...(keepCopy ? { blob: file } : {}),
     };
     records.push(record);
-    if (preferences.rememberFiles) await writeLocal("files", record.id, record);
+    // A row that fails to write is not listed, so the list names only rows the store holds.
+    // Without IndexedDB, writeLocal reports false and the memory mirror is the only store.
+    if (!preferences.rememberFiles || (await writeLocal("files", record.id, record)) || !hasIndexedDb()) saved.push(record);
+    else rowWriteFailed = true;
   }
 
-  if (preferences.rememberFiles && records.length) {
+  if (preferences.rememberFiles && saved.length) {
     const existing = await getRecentFiles();
-    const seen = new Set(records.map((record) => record.id));
-    const merged = [...records, ...existing.filter((record) => !seen.has(record.id))]
+    const seen = new Set(saved.map((record) => record.id));
+    const merged = [...saved, ...existing.filter((record) => !seen.has(record.id))]
       .sort((a, b) => b.openedAt - a.openedAt)
       .slice(0, RECENT_FILE_TOTAL_LIMIT);
     const keep = new Set(merged.map((record) => record.id));
+    // A row whose prune delete fails stays in the list, so the list names every row the store still holds.
+    const failed: string[] = [];
     for (const record of existing) {
-      if (!keep.has(record.id)) await deleteLocal("files", record.id);
+      if (keep.has(record.id)) continue;
+      if (!(await deleteLocal("files", record.id)) && hasIndexedDb()) failed.push(record.id);
     }
-    await writeLocal("recents", RECENT_FILES_KEY, merged.map((record) => record.id));
+    await writeLocal("recents", RECENT_FILES_KEY, [...merged.map((record) => record.id), ...failed]);
   }
 
+  if (rowWriteFailed) return null;
   return Array.isArray(input) ? records : records[0];
 }
 
-export async function removeRecentFile(id: string): Promise<void> {
+/**
+ * Removes one recent file row and its list entry. Returns false when the row
+ * delete or the list write fails. The list keeps the row when the delete fails.
+ */
+export async function removeRecentFile(id: string): Promise<boolean> {
+  const persistent = hasIndexedDb();
   const ids = (await getRecentFiles()).filter((record) => record.id !== id).map((record) => record.id);
-  await deleteLocal("files", id);
-  await writeLocal("recents", RECENT_FILES_KEY, ids);
+  if (!(await deleteLocal("files", id)) && persistent) return false;
+  return (await writeLocal("recents", RECENT_FILES_KEY, ids)) || !persistent;
 }
 
-export async function clearRecentFiles(): Promise<void> {
-  const existing = await getRecentFiles();
-  for (const record of existing) await deleteLocal("files", record.id);
+/**
+ * Deletes every row in the files store, including rows the recents list does not name.
+ * Stops at the first failed delete and returns false. The recents list then keeps only
+ * the rows that remain, so the list and the store agree. Without IndexedDB, rows exist
+ * only in the memory mirror, which this function clears, so the result is true.
+ */
+export async function clearRecentFiles(): Promise<boolean> {
+  const persistent = hasIndexedDb();
+  const stored: StoredRecord[] | null = persistent
+    ? await readRequest<StoredRecord[]>("files", (os) => os.getAll())
+    : [];
+  if (stored === null) return false;
+  const ids = new Set<string>([
+    ...stored.map((record) => record.key),
+    ...(persistent ? [] : memStore("files").keys()),
+    ...asStringList(await readLocal<unknown>("recents", RECENT_FILES_KEY, [])),
+  ]);
+  const order = [...ids];
+  for (let index = 0; index < order.length; index += 1) {
+    if ((await deleteLocal("files", order[index])) || !persistent) continue;
+    await writeLocal("recents", RECENT_FILES_KEY, order.slice(index));
+    return false;
+  }
+  // Every row is gone. A failed list write does not fail the clear: getRecentFiles drops stale ids.
   await writeLocal("recents", RECENT_FILES_KEY, []);
+  return true;
 }
 
-/** Remove stored file blobs while keeping names, sizes and thumbnails. */
-export async function dropFileCopies(): Promise<number> {
-  let dropped = 0;
-  const records = await readAllLocal<RecentFileRecord>("files");
-  for (const record of records) {
-    if (record.blob) {
-      dropped += 1;
-      await writeLocal("files", record.id, { ...record, blob: undefined });
+/* -------------------------------------------------------------------------- */
+/* One-time migration: delete stored file bodies                               */
+/* -------------------------------------------------------------------------- */
+
+/** Read every row in a store from IndexedDB, with its key. Returns null when the read fails, so an empty store is not confused with a failed read. */
+async function readStoredRows(store: StoreName): Promise<StoredRecord[] | null> {
+  return readRequest<StoredRecord[]>(store, (os) => os.getAll());
+}
+
+function hasBlob(value: unknown): value is RecentFileRecord & { blob: unknown } {
+  return Boolean(value) && typeof value === "object" && "blob" in (value as object);
+}
+
+/**
+ * Remove the blob from one row in a single readwrite transaction. The row is written only
+ * when it still exists and still has a blob, so a row deleted by another tab is not recreated.
+ * The row keeps its stored key.
+ */
+async function stripBlobFromRow(key: string): Promise<boolean> {
+  const db = await openDb();
+  if (!db) return false;
+  return new Promise<boolean>((resolve) => {
+    try {
+      const tx = db.transaction("files", "readwrite");
+      const objectStore = tx.objectStore("files");
+      const request = objectStore.get(key);
+      request.onsuccess = () => {
+        const row = request.result as StoredRecord | undefined;
+        if (!row || !hasBlob(row.value)) return;
+        const { blob: _body, ...metadata } = row.value;
+        objectStore.put({ key, value: metadata } satisfies StoredRecord);
+      };
+      tx.oncomplete = () => resolve(true);
+      tx.onerror = () => resolve(false);
+      tx.onabort = () => resolve(false);
+    } catch {
+      resolve(false);
+    }
+  });
+}
+
+const FILE_BODY_MIGRATION_KEY = "migration:file-bodies-v1";
+let fileBodyMigration: Promise<void> | null = null;
+
+/**
+ * Delete every stored file body and keep the history metadata. Runs once per
+ * browser profile, guarded by a flag in the kv store. Later calls reuse the
+ * same promise, so the migration runs at most once per page load.
+ */
+export function migrateFileBodies(): Promise<void> {
+  if (!fileBodyMigration) {
+    fileBodyMigration = runFileBodyMigration().catch(() => undefined);
+  }
+  return fileBodyMigration;
+}
+
+async function runFileBodyMigration(): Promise<void> {
+  if (await readLocal<boolean>("kv", FILE_BODY_MIGRATION_KEY, false)) return;
+
+  // Every write below must succeed. Any failure leaves the flag unset, so the next load retries.
+  let complete = true;
+
+  if (hasIndexedDb()) {
+    // A failed read leaves the flag unset. Each stored row is stripped under its own key.
+    const rows = await readStoredRows("files");
+    if (rows === null) {
+      complete = false;
+    } else {
+      for (const row of rows) {
+        if (!hasBlob(row.value)) continue;
+        if (!(await stripBlobFromRow(row.key))) complete = false;
+      }
+    }
+  } else {
+    // No IndexedDB: the memory mirror holds the rows.
+    const mirror = memStore("files");
+    for (const [key, value] of [...mirror]) {
+      if (!hasBlob(value)) continue;
+      const { blob: _body, ...metadata } = value;
+      mirror.set(key, metadata);
     }
   }
-  // pdfBlobs belongs to PDF sessions and is intentionally left untouched.
-  return dropped;
+
+  // pdfBlobs holds file bodies. No code path writes to it in this version.
+  if (!(await clearStore("pdfBlobs"))) complete = false;
+
+  // Preference removed in this version. Drop the stored key too.
+  const stored = await readLocal<Record<string, unknown>>("kv", KV_PREFERENCES, {});
+  if ("keepFileCopies" in stored) {
+    const { keepFileCopies: _removed, ...rest } = stored;
+    if (!(await writeLocal("kv", KV_PREFERENCES, rest))) complete = false;
+  }
+
+  if (!complete) return;
+  await writeLocal("kv", FILE_BODY_MIGRATION_KEY, true);
 }
 
 function createRecordId(): string {
@@ -509,7 +637,40 @@ export async function estimateStorage(): Promise<StorageEstimate> {
   return { usage: usage || approximated, quota, records };
 }
 
-export async function eraseAllLocalData(): Promise<void> {
+/**
+ * Clears every store. Returns true only when every store clear succeeds. Every store is
+ * attempted even after a failure. Without IndexedDB, nothing persists and the memory
+ * mirror is already empty, so the result is true.
+ */
+export async function eraseAllLocalData(): Promise<boolean> {
   memory.clear();
-  for (const store of STORE_NAMES) await clearStore(store);
+  let cleared = true;
+  // Without IndexedDB, no store exists and nothing persisted remains.
+  if (hasIndexedDb()) {
+    for (const store of STORE_NAMES) {
+      if (!(await clearStore(store))) cleared = false;
+    }
+  }
+  if (!eraseInvoiceDrafts()) cleared = false;
+  return cleared;
+}
+
+/** Remove invoice drafts (lk:doc:*) from localStorage. Returns false when a removal throws. */
+function eraseInvoiceDrafts(): boolean {
+  if (typeof localStorage === "undefined") return true;
+  let keys: string[];
+  try {
+    keys = Object.keys(localStorage).filter((key) => key.startsWith("lk:doc:"));
+  } catch {
+    return false;
+  }
+  let ok = true;
+  for (const key of keys) {
+    try {
+      localStorage.removeItem(key);
+    } catch {
+      ok = false;
+    }
+  }
+  return ok;
 }

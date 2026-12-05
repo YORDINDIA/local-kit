@@ -128,7 +128,6 @@ function fallbackStorage() {
     removeFavorite: async (id: string) => { const next = read<string[]>("favorites", []).filter((v) => v !== id); write("favorites", next); return next; },
     getRecentTools: async () => read<string[]>("recentTools", []),
     pushRecentTool: async (id: string) => { const next = [id, ...read<string[]>("recentTools", []).filter((v) => v !== id)].slice(0, 12); write("recentTools", next); return next; },
-    clearRecentTools: async () => write("recentTools", []),
     getRecentFiles: async () => read<RecentFileRecord[]>("recentFiles", []),
     addRecentFile: async (file: File | File[], toolId: string) => {
       const incoming = Array.isArray(file) ? file : [file];
@@ -140,20 +139,19 @@ function fallbackStorage() {
       write("recentFiles", [...records, ...read<RecentFileRecord[]>("recentFiles", [])].slice(0, 24));
       return Array.isArray(file) ? records : records[0];
     },
-    removeRecentFile: async (id: string) => write("recentFiles", read<RecentFileRecord[]>("recentFiles", []).filter((r) => r.id !== id)),
-    clearRecentFiles: async () => write("recentFiles", []),
-    dropFileCopies: async () => 0,
     saveProject: async (_record?: ProjectRecord | ProjectRecord[]) => undefined,
     getProjects: async () => [] as ProjectRecord[],
     estimateStorage: async (): Promise<StorageEstimate> => ({ usage: 0, quota: 0, records: 0 }),
-    eraseAllLocalData: async () => {
-      for (const key of Object.keys(localStorage)) if (key.startsWith("local.kit.")) localStorage.removeItem(key);
-      prefs = DEFAULT_PREFERENCES;
-    },
   };
 }
 
-type StorageApi = ReturnType<typeof fallbackStorage>;
+// The core module provides these four; the fallback does not, so they are typed here. No stub exists.
+type StorageApi = ReturnType<typeof fallbackStorage> & {
+  clearRecentTools: () => Promise<boolean>;
+  clearRecentFiles: () => Promise<boolean>;
+  removeRecentFile: (id: string) => Promise<boolean>;
+  eraseAllLocalData: () => Promise<boolean>;
+};
 type I18nApi = {
   t: (key: string, locale?: string, vars?: Record<string, string | number>) => string;
   LOCALE_LABELS: Record<string, string>;
@@ -257,16 +255,15 @@ export const storage = {
   pushRecentTool: async (id: string): Promise<string[]> => {
     try { return (await state.storage.pushRecentTool(id)) ?? [id]; } catch { return [id]; }
   },
-  clearRecentTools: async (): Promise<void> => { try { await state.storage.clearRecentTools(); } catch { /* noop */ } },
+  clearRecentTools: async (): Promise<boolean> => { try { return await state.storage.clearRecentTools(); } catch { return false; } },
   recentFiles: async (): Promise<RecentFileRecord[]> => {
     try { return (await state.storage.getRecentFiles()) ?? []; } catch { return []; }
   },
   addRecentFile: async (files: File | File[], toolId: string) => {
     try { return await state.storage.addRecentFile(files, toolId); } catch { return null; }
   },
-  removeRecentFile: async (id: string): Promise<void> => { try { await state.storage.removeRecentFile(id); } catch { /* noop */ } },
-  clearRecentFiles: async (): Promise<void> => { try { await state.storage.clearRecentFiles(); } catch { /* noop */ } },
-  dropFileCopies: async (): Promise<number> => { try { return await state.storage.dropFileCopies(); } catch { return 0; } },
+  removeRecentFile: async (id: string): Promise<boolean> => { try { return await state.storage.removeRecentFile(id); } catch { return false; } },
+  clearRecentFiles: async (): Promise<boolean> => { try { return await state.storage.clearRecentFiles(); } catch { return false; } },
   estimate: async (): Promise<StorageEstimate> => {
     try { return (await state.storage.estimateStorage()) ?? { usage: 0, quota: 0, records: 0 }; }
     catch { return { usage: 0, quota: 0, records: 0 }; }
@@ -277,7 +274,7 @@ export const storage = {
   projects: async (): Promise<ProjectRecord[]> => {
     try { return (await state.storage.getProjects()) ?? []; } catch { return []; }
   },
-  eraseAll: async (): Promise<void> => { try { await state.storage.eraseAllLocalData(); } catch { /* noop */ } },
+  eraseAll: async (): Promise<boolean> => { try { return await state.storage.eraseAllLocalData(); } catch { return false; } },
 };
 
 /* -------------------------------- shortcut API ---------------------------- */

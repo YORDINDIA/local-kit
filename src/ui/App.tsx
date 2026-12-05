@@ -13,6 +13,7 @@ import { Home } from "./pages/Home";
 import { CategoryPage } from "./pages/Category";
 import { ToolWorkspace } from "./pages/ToolWorkspace";
 import { ContactPage, PrivacyPage, SavedPage, SettingsPage, ShortcutsDialog, ShortcutsPage } from "./pages/InfoPages";
+import { NotFound } from "./pages/NotFound";
 
 /** Input kinds that open a file chooser. Other kinds focus the text box instead. */
 const FILE_INPUTS: readonly string[] = ["file", "files", "folder", "camera", "microphone", "screen", "mixed"];
@@ -138,6 +139,17 @@ export default function App() {
 
   const refreshRecentFiles = useCallback(async () => {
     setRecentFiles(await storage.recentFiles());
+  }, []);
+
+  // Reload every list that erase or clear can change: preferences, favorites, recent tools, recent files.
+  const refreshLocalState = useCallback(async () => {
+    const [loadedPrefs, favs, recent, files] = await Promise.all([
+      storage.prefs(), storage.favorites(), storage.recentTools(), storage.recentFiles(),
+    ]);
+    setPrefsState({ ...DEFAULT_PREFERENCES, ...loadedPrefs });
+    setFavorites(favs);
+    setRecentTools(recent.slice(0, 12));
+    setRecentFiles(files);
   }, []);
 
   const toggleFavorite = useCallback((id: string) => {
@@ -271,10 +283,10 @@ export default function App() {
     location, locale, prefs, effectiveTheme, favorites, recentTools, recentFiles,
     paletteOpen, shortcutsOpen, handoff, navigate, openTool, openCategory, setPrefs,
     toggleFavorite, setPaletteOpen, setShortcutsOpen, toggleTheme, setHandoff,
-    refreshRecentFiles, t,
+    refreshRecentFiles, refreshLocalState, t,
   }), [location, locale, prefs, effectiveTheme, favorites, recentTools, recentFiles,
     paletteOpen, shortcutsOpen, handoff, navigate, openTool, openCategory, setPrefs,
-    toggleFavorite, toggleTheme, refreshRecentFiles, t]);
+    toggleFavorite, toggleTheme, refreshRecentFiles, refreshLocalState, t]);
 
   if (!coreReady || !prefsReady) {
     return (
@@ -333,18 +345,13 @@ function renderRoute(
 ) {
   void actions.coreTick;
   const route = location.route;
+  if (route.kind === "notfound") return <NotFound />;
   if (route.kind === "home") return <Home />;
   if (route.kind === "category") return <CategoryPage id={route.id} />;
   if (route.kind === "tool") {
-    const spec = registry().findTool(route.id) ?? registry().TOOLS.find((tool) => tool.id === route.id);
-    if (!spec) return (
-      <section className="simple-hero">
-        <p className="eyebrow micro">404 / local tool</p>
-        <h1>Tool not found</h1>
-        <p className="lede">This tool is not in the catalog. Browse a category to find another local tool.</p>
-        <button className="btn btn--primary" onClick={() => actions.navigate("/")}>Back to home</button>
-      </section>
-    );
+    // Only the canonical tool slugs that generate-routes prerenders. Aliases do not count.
+    const spec = registry().TOOLS.find((tool) => tool.id === route.id);
+    if (!spec) return <NotFound />;
     return <ToolWorkspace key={spec.id} spec={spec} />;
   }
   if (route.kind === "page") {

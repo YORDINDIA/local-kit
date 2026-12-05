@@ -38,8 +38,8 @@ const PAGES: Array<{ label: string; path: string; prepare?: (page: Page) => Prom
       await settleAnimations(page);
     },
   },
-  // The not-found view has no h1 on the build today (see the not-found view test below). Measure it as is.
-  { label: "not-found", path: "/this-route-does-not-exist/", noHeading: true },
+  // The not-found view renders an h1 (P5-B), so wait for it like the other pages.
+  { label: "not-found", path: "/this-route-does-not-exist/" },
 ];
 
 interface Node { target: string[]; summary: string }
@@ -142,7 +142,6 @@ test.describe("axe rule sets", () => {
   }
 
   test("not-found view: heading and home link", async ({ page }) => {
-    test.fail(true, "The not-found view is not built yet");
     await page.goto("/this-route-does-not-exist/", { waitUntil: "domcontentloaded" });
     await expect(page.locator("h1").filter({ hasText: /not found|page not found|404/i }).first()).toBeVisible({ timeout: 10000 });
     await expect(page.locator('a[href="/"]').first()).toBeVisible();

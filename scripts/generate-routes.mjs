@@ -11,6 +11,8 @@ const ENTRY = new URL("index.html", DIST);
 const SITE_URL = (process.env.SITE_URL || "https://toolkit.love").replace(/\/+$/, "");
 const BASE_PATH = (process.env.BASE_PATH || process.env.VITE_BASE || "").replace(/\/+$/, "");
 const publicUrl = (path) => `${BASE_PATH}${path === "/" ? "/" : path.startsWith("/") ? path : `/${path}`}`;
+// Root for built assets and public files: "/" locally, "/<base>/" on a sub-path deploy.
+const ASSET_ROOT = publicUrl("/");
 // SITE_URL may be the origin or the full Pages URL. Avoid doubling the base.
 const SITE_ROOT = BASE_PATH && SITE_URL.endsWith(BASE_PATH) ? SITE_URL.slice(0, -BASE_PATH.length) : SITE_URL;
 
@@ -23,12 +25,18 @@ const LOCALE_NAME = {
 const PAGES = {
   recent: ["Recent files", "Files you opened in this browser, with local metadata only."],
   favorites: ["Favorites", "Your starred tools and quick actions in this browser."],
-  settings: ["Settings", "Theme, recent files, local copies, and data controls."],
-  privacy: ["Privacy", "No uploads, no account, no trackers, and no cloud processing."],
+  settings: ["Settings", "Theme, recent files, and data controls."],
+  privacy: ["Privacy", "No uploads, no account, and no cloud processing."],
   contact: ["Contact", "Ways to reach the local.kit project."],
   shortcuts: ["Keyboard shortcuts", "Search, open, paste, and editor shortcuts."],
 };
 const TOOL_FALLBACK = "Use this free browser tool. Nothing is uploaded.";
+// dist/404.html serves unknown paths on GitHub Pages. It is not indexed.
+const NOT_FOUND_META = {
+  title: "Page not found — local.kit",
+  description: "This address does not match a page in local.kit. Check the spelling, or start again from home.",
+  type: "website",
+};
 
 function esc(value) {
   return String(value)
@@ -46,11 +54,6 @@ function localePath(locale, routePath) {
 function fileUrl(routePath) {
   if (routePath === "/") return "index.html";
   return `${routePath.replace(/^\/+|\/+$/g, "")}/index.html`;
-}
-
-function depthOf(routePath) {
-  const full = routePath === "/" ? "/" : routePath.replace(/\/+$/, "") + "/";
-  return full.split("/").filter(Boolean).length;
 }
 
 function metaFor(route, registry) {
@@ -85,16 +88,15 @@ function metaFor(route, registry) {
   return { title: `${title} — local.kit`, description, type: "website" };
 }
 
-function rewriteHtml(template, routePath, locale, meta) {
-  const depth = depthOf(routePath);
-  const rel = depth === 0 ? "./" : "../".repeat(depth);
+function rewriteHtml(template, routePath, locale, meta, { indexable = true } = {}) {
   let html = template;
 
-  // Adjust built asset and public paths to this route's depth. This runs
-  // before metadata is injected so absolute canonical URLs are untouched.
+  // Point built asset and public paths at the site root so they resolve at every depth.
+  // This runs before metadata is injected so absolute canonical URLs are untouched.
   const baseSegment = BASE_PATH.replace(/^\/+|\/+$/g, "");
-  const assetPattern = new RegExp(`\\b(src|href)="(?:\\.\\/|\\/)?(?:${baseSegment}\\/)?((?:assets|art)\\/|sw\\.js)`, "g");
-  html = html.replace(assetPattern, `$1="${rel}$2`);
+  const escapeRegex = (value) => value.replace(/[.*+?^${}()|[\]\\\/]/g, "\\$&");
+  const assetPattern = new RegExp(`\\b(src|href)="(?:\\.\\/|\\/)?(?:${escapeRegex(baseSegment)}\\/)?((?:assets|art)\\/|sw\\.js)`, "g");
+  html = html.replace(assetPattern, `$1="${ASSET_ROOT}$2`);
 
   const dir = locale === "ar" ? "rtl" : "ltr";
   html = /<html[^>]*>/.test(html)
@@ -111,6 +113,8 @@ function rewriteHtml(template, routePath, locale, meta) {
   html = /<meta\s+name="description"[^>]*\/?>/.test(html)
     ? html.replace(/<meta\s+name="description"[^>]*\/?>/, descTag)
     : html.replace("<head>", `<head>\n    ${descTag}`);
+
+  if (!indexable) return html.replace("</head>", "  <meta name=\"robots\" content=\"noindex\" />\n  </head>");
 
   const canonical = `${SITE_ROOT}${publicUrl(routePath)}`;
   const alternates = LOCALES.map((loc) => `<link rel="alternate" hreflang="${loc}" href="${SITE_ROOT}${publicUrl(localePath(loc, routePath))}" />`);
@@ -192,6 +196,9 @@ async function main() {
     }
   }
 
+  const notFound = rewriteHtml(template, "/", "en", NOT_FOUND_META, { indexable: false });
+  if (!dryRun) await writeFile(new URL("404.html", DIST), notFound, "utf8");
+
   if (!dryRun) await injectServiceWorkerPrecache(routePaths);
   const urls = sitemap.map((path) => `  <url><loc>${esc(SITE_ROOT + publicUrl(path))}</loc></url>`).join("\n");
   if (!dryRun) {
@@ -202,7 +209,7 @@ async function main() {
     for (const expected of [
       '<html lang="zh" dir="ltr">', "<title>Word Counter", 'rel="canonical" href="https://toolkit.love/zh/tools/word-counter/"',
       'hreflang="ar" href="https://toolkit.love/ar/tools/word-counter/"', 'hreflang="x-default"',
-      'src="../../../assets/index-', 'name="description"',
+      'src="/assets/index-', 'name="description"',
     ]) {
       if (!sample.includes(expected)) throw new Error(`Dry-run HTML missing: ${expected}`);
     }

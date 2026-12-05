@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import { ArrowRight, ArrowUpRight, BookOpen, Heart, Image as ImageIcon, LockKeyhole, ShieldCheck, Star } from "lucide-react";
-import type { CategoryId, RecentFileRecord, ToolSpec } from "../../core/types";
+import type { CategoryId, ToolSpec } from "../../core/types";
 import { asset } from "../../core/routes";
 import { registry } from "../lib/bridge";
 import { folderToolCount, publicToolCount, visibleCategories } from "../lib/catalogCounts";
@@ -15,7 +15,7 @@ export function Home() {
   // Categories with no tools (Career) are hidden until they have tools.
   const categories = visibleCategories(api.CATEGORY_META);
   const toolCount = publicToolCount(api.TOOLS);
-  const { t, navigate, favorites, recentFiles, locale, openTool, toggleFavorite, setHandoff } = useApp();
+  const { t, navigate, favorites, recentFiles, locale, openTool, toggleFavorite } = useApp();
   const resolve = (id: string) => api.findTool(id) ?? api.TOOLS.find((tool) => tool.id === id);
   const quick = (api.FEATURED_IDS.length ? api.FEATURED_IDS : ["image-compress", "json-studio", "regex-tester", "pdf-merge", "word-counter", "qr-generator", "color-tools", "unit-converter"])
     .map(resolve).filter(Boolean) as ToolSpec[];
@@ -25,19 +25,6 @@ export function Home() {
     "pdf-to-text", "image-to-pdf", "case-converter", "url-encoder",
   ]).map(resolve).filter(Boolean) as ToolSpec[];
   const favoriteTools = favorites.map(resolve).filter(Boolean) as ToolSpec[];
-
-  const reopenRecentFile = async (record: RecentFileRecord) => {
-    if (record.blob) {
-      const file = new File([record.blob], record.name, { type: record.type || record.blob.type || "application/octet-stream" });
-      const textLike = /\.(txt|md|csv|tsv|json|jsonl|ya?ml|js|jsx|ts|tsx|py|css|html|xml|log)$/i.test(file.name) || file.type.startsWith("text/");
-      let text: string | undefined;
-      if (textLike) {
-        try { text = await file.text(); } catch { text = undefined; }
-      }
-      setHandoff({ files: [file], text, source: "picker", at: Date.now() });
-    }
-    openTool(record.toolId === "home" ? "file-inspector" : record.toolId);
-  };
 
   return (
     <>
@@ -109,10 +96,9 @@ export function Home() {
                 </span>
                 <span className="recent-file__body">
                   <strong>{record.name}</strong>
-                  <span className="micro">{fileExtension(record.name)} · {bytes(record.size)} · {timeAgo(record.openedAt, locale)}{record.blob ? ` · ${t("home.savedCopy")}` : ""}</span>
+                  <span className="micro">{fileExtension(record.name)} · {bytes(record.size)} · {timeAgo(record.openedAt, locale)}</span>
                 </span>
                 <CategoryBadge id={(registry().findTool(record.toolId)?.category ?? "images") as CategoryId} />
-                <button className="btn btn--quiet btn--sm" onClick={() => void reopenRecentFile(record)}>{t("home.reopen")} <ArrowUpRight className="icon-flip" size={13} /></button>
               </div>
             ))}
           </div>
@@ -195,8 +181,8 @@ export function Home() {
           <button className="btn btn--quiet" onClick={() => navigate("/privacy")}>{t("home.privacyLink")} <ArrowUpRight className="icon-flip" size={15} /></button>
         </div>
         <div className="privacy-band__marks">
-          {["No uploads", "No sign-up", "No tracking", "Optional local history"].map((label) => (
-            <span key={label}><ShieldCheck size={16} /> {label}</span>
+          {(["p5a.noUploadsTitle", "p5a.privacyNoSignup", "p5a.privacyLocalHistory"] as const).map((key) => (
+            <span key={key}><ShieldCheck size={16} /> {t(key)}</span>
           ))}
         </div>
       </section>

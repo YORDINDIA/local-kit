@@ -98,6 +98,8 @@ export function CategoryPage({ id }: { id: CategoryId }) {
                 {visible.map((tool, index) => <ToolRow key={tool.id} tool={tool} index={index} />)}
                 {visible.length === 0 && (
                   <EmptyState
+                    art
+                    artSrc="/art/no-match.webp"
                     icon={<Search size={22} />}
                     title={t("category.noMatches")}
                     detail={t("category.noMatchesDetail")}

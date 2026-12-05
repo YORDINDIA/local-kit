@@ -24,7 +24,8 @@ export type Route =
   | { kind: "home" }
   | { kind: "category"; id: CategoryId }
   | { kind: "tool"; id: string }
-  | { kind: "page"; id: "recent" | "favorites" | "settings" | "privacy" | "contact" | "shortcuts" };
+  | { kind: "page"; id: "recent" | "favorites" | "settings" | "privacy" | "contact" | "shortcuts" }
+  | { kind: "notfound" };
 
 export interface ParsedLocation {
   locale: Locale;
@@ -45,7 +46,7 @@ export function parsePath(pathname: string): ParsedLocation {
   if (["recent", "favorites", "settings", "privacy", "contact", "shortcuts"].includes(parts[0])) {
     return { locale, route: { kind: "page", id: parts[0] as Extract<Route, { kind: "page" }>["id"] } };
   }
-  return { locale, route: { kind: "home" } };
+  return { locale, route: { kind: "notfound" } };
 }
 
 export function prefix(locale: string): string {

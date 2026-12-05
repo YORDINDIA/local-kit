@@ -11,9 +11,9 @@
   "contact": {},
   "settings": {},
   "not-found": {
-   "landmark-one-main": 1,
-   "page-has-heading-one": 1,
-   "region": 1
+   "landmark-one-main": 0,
+   "page-has-heading-one": 0,
+   "region": 0
   },
   "command-palette": {
    "aria-input-field-name": 1

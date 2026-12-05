@@ -30,6 +30,7 @@ export interface AppContextValue {
   toggleTheme: () => void;
   setHandoff: (handoff: Handoff | null) => void;
   refreshRecentFiles: () => Promise<void>;
+  refreshLocalState: () => Promise<void>;
   t: (key: string, vars?: Record<string, string | number>) => string;
 }
 

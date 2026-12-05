@@ -6,7 +6,7 @@ Thank you for helping improve local.kit.
 
 - Search existing issues first.
 - For a large change, open an issue with the proposed approach before writing code.
-- All tools must run locally. Do not add an upload endpoint, account system, analytics, or third-party runtime asset.
+- All tools must run locally. Do not add an upload endpoint, account system, or third-party runtime asset. Where Cloudflare Web Analytics is enabled for the host, the page loads its script from static.cloudflareinsights.com and sends page-view beacons to cloudflareinsights.com. The Content Security Policy allows no other third-party origin. Tool files and their contents stay in the browser and are not stored, except small preview thumbnails.
 
 ## Development
 

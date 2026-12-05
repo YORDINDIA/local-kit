@@ -29,9 +29,9 @@ Users open a tool, paste text or select local files, adjust the available contro
 ## Capabilities and Constraints
 
 - Cover the current Jellykit tool inventory across Images, PDF, Data, Developer, Text, Design, Files, Utilities, Business, Social, Security, and Media.
-- No sign-up, account system, file upload, cloud processing, analytics, or external asset dependency.
+- No sign-up, account system, file upload endpoint, or cloud processing. Where Cloudflare Web Analytics is enabled for the host, the page loads its script from static.cloudflareinsights.com and sends page-view beacons to cloudflareinsights.com. The Content Security Policy allows no other third-party origin. Tool files and their contents stay in the browser and are not stored, except small preview thumbnails.
 - Support local drag and drop, paste, keyboard shortcuts, offline reload after the app is cached, cancellation, and clear failure states.
-- Store only local metadata such as favorites, settings, recent names, and optional thumbnails. Do not persist raw file contents or secrets.
+- Store only local metadata such as favorites, settings, recent file and tool names, and optional thumbnails. Never persist file contents or secrets.
 - Ask for camera, microphone, or screen permissions only after a user action.
 
 ## Brand Commitments

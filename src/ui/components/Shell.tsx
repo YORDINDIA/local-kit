@@ -12,6 +12,7 @@ import { i18n, registry, t as translate } from "../lib/bridge";
 import { categoryIcon } from "../lib/categoryMeta";
 import { visibleCategories } from "../lib/catalogCounts";
 import { useApp } from "../lib/context";
+import { searchShortcut } from "../lib/platform";
 
 function usePopover() {
   const [open, setOpen] = useState(false);
@@ -176,10 +177,10 @@ export function TopBar({ onOpenDrawer }: { onOpenDrawer: () => void }) {
         ))}
       </nav>
       <span className="topbar__spacer" />
-      <button className="search-pill" onClick={() => setPaletteOpen(true)}>
+      <button className="search-pill" onClick={() => setPaletteOpen(true)} aria-label={`${t("palette.placeholder")} ${searchShortcut()}`}>
         <Search size={16} />
         <span>{t("palette.placeholder")}</span>
-        <kbd>⌘K</kbd>
+        <kbd>{searchShortcut()}</kbd>
       </button>
       <div className="topbar__actions">
         <div className="lang-picker" ref={lang.ref}>
@@ -212,11 +213,11 @@ export function TopBar({ onOpenDrawer }: { onOpenDrawer: () => void }) {
             <span>{t("status.local")}</span>
           </button>
           {local.open && (
-            <div className="menu-popover menu-popover--wide" role="dialog" aria-label={t("shell.localProcessing")}>
-              <p className="menu-popover__title">{t("status.local")} <span className="micro">· no server</span></p>
-              <div className="local-card__row"><ShieldCheck size={18} /><span><strong>{t("status.ready")}</strong><small>{t("shell.localToolsBody")}</small></span></div>
-              <div className="local-card__row"><Globe2 size={18} /><span><strong>{t("home.offlineReady")}</strong><small>{t("shell.offlineBody")}</small></span></div>
-              <div className="local-card__row"><BookOpen size={18} /><span><strong>{t("shell.metaTitle")}</strong><small>{t("shell.metaBody")}</small></span></div>
+            <div className="menu-popover menu-popover--wide" role="dialog" aria-label={t("category.localProcessing")}>
+              <p className="menu-popover__title">{t("status.local")} <span className="micro">· {t("p5a.localNoServer")}</span></p>
+              <div className="local-card__row"><ShieldCheck size={18} /><span><strong>{t("status.ready")}</strong><small>{t("p5a.localReadsInput")}</small></span></div>
+              <div className="local-card__row"><Globe2 size={18} /><span><strong>{t("home.offlineReady")}</strong><small>{t("p5a.localOfflineBody")}</small></span></div>
+              <div className="local-card__row"><BookOpen size={18} /><span><strong>{t("p5a.localMetaTitle")}</strong><small>{t("p5a.localMetaBody")}</small></span></div>
               <button className="link btn btn--sm" onClick={() => { local.setOpen(false); navigate("/privacy"); }}>{t("home.privacyLink")} <ChevronDown size={14} /></button>
             </div>
           )}
@@ -258,6 +259,7 @@ function breadcrumbs(location: ReturnType<typeof useApp>["location"]): Array<{ l
     const category = tool && categories.find((item) => item.id === tool.category);
     return [home, { label: category?.label ?? translate("shell.tools", location.locale), path: `/${tool?.category ?? "images"}` }, { label: tool?.name ?? location.route.id }];
   }
+  if (location.route.kind === "notfound") return [home, { label: translate("notFound.title", location.locale) }];
   const label = translate(`nav.${location.route.id}`, location.locale);
   return [home, { label: label === location.route.id ? translate("shell.workspace", location.locale) : label }];
 }

@@ -141,17 +141,18 @@ export function ToolRow({ tool, index, showStar = true, showCategory = false, pi
   );
 }
 
-export function EmptyState({ icon, title, detail, action, art, heading }: {
+export function EmptyState({ icon, title, detail, action, art, artSrc = "/art/empty.webp", heading }: {
   icon: ReactNode;
   title: string;
   detail: string;
   action?: ReactNode;
   art?: boolean;
+  artSrc?: string;
   heading?: boolean;
 }) {
   return (
     <div className="empty-state card">
-      {art && <img className="empty-state__art" src={asset("/art/empty.webp")} alt="" />}
+      {art && <img className="empty-state__art" src={asset(artSrc)} alt="" />}
       <span className="empty-state__icon">{icon}</span>
       <strong role={heading ? "heading" : undefined} aria-level={heading ? 2 : undefined}>{title}</strong>
       <p className="muted">{detail}</p>

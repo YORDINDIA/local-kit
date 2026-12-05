@@ -1,5 +1,12 @@
 /* App shell: sticky rail, top bar, floating mobile pill dock, drawer, popovers. */
 
+/* Mobile bottom tab bar. Its height, offset, and the page clearance below the last element derive from these tokens. */
+:root {
+  --tab-dock-h: 60px;
+  --tab-dock-offset: 10px;
+  --tab-dock-space: calc(var(--tab-dock-h) + var(--tab-dock-offset) + 16px + env(safe-area-inset-bottom, 0px));
+}
+
 .app-shell {
   display: grid;
   grid-template-columns: var(--rail-w) minmax(0, 1fr);
@@ -278,22 +285,22 @@
 
 /* 721 to 900 px: bottom tabs and the drawer (opened by More). */
 @media (max-width: 900px) {
-  .app-shell { display: block; padding: 12px 16px 92px; }
+  .app-shell { display: block; padding: 12px 16px var(--tab-dock-space); }
   .rail { display: none; }
   .content-wrap { max-width: 800px; padding: 0 2px 40px; }
   .search-pill { width: auto; min-width: 0; }
   .search-pill > span, .search-pill kbd { display: none; }
-  .shell-toast { bottom: 84px; }
+  .shell-toast { bottom: calc(var(--tab-dock-h) + var(--tab-dock-offset) + 14px + env(safe-area-inset-bottom, 0px)); }
   .bottom-tabs {
     position: fixed;
     z-index: 40;
     inset-inline-end: 12px;
-    bottom: 10px;
+    bottom: calc(var(--tab-dock-offset) + env(safe-area-inset-bottom, 0px));
     inset-inline-start: 12px;
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     gap: 4px;
-    height: 60px;
+    height: var(--tab-dock-h);
     padding: 5px;
     border: 1px solid var(--rule-2);
     border-radius: 999px;

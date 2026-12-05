@@ -4,7 +4,7 @@ import { beforeAll, describe, expect, it, vi } from "vitest";
 import { getPreferences, setPreferences, addFavorite, removeFavorite, getFavorites,
   pushRecentTool, getRecentTools, clearRecentTools, addRecentFile, getRecentFiles,
   removeRecentFile, clearRecentFiles, saveProject, getProjects, eraseAllLocalData,
-  estimateStorage } from "../../src/core/storage";
+  estimateStorage, readAllLocal } from "../../src/core/storage";
 import { t, LOCALE_LABELS, isRTL, normalizeLocale } from "../../src/core/i18n";
 import { normalizeText, rankTools, searchAll, MAX_RESULTS } from "../../src/core/search";
 import { installGlobalShortcuts, type GlobalShortcutHandlers } from "../../src/core/shortcuts";
@@ -28,7 +28,7 @@ describe("storage memory fallback", () => {
   it("stores preferences, favorites and recent tools", async () => {
     await eraseAllLocalData();
     expect((await getPreferences()).theme).toBe("light");
-    await setPreferences({ theme: "dark", keepFileCopies: true });
+    await setPreferences({ theme: "dark" });
     expect((await getPreferences()).theme).toBe("dark");
     expect(await addFavorite("json-studio")).toEqual(["json-studio"]);
     expect(await addFavorite("regex-tester")).toEqual(["regex-tester", "json-studio"]);
@@ -38,12 +38,10 @@ describe("storage memory fallback", () => {
     expect((await estimateStorage()).records).toBeGreaterThan(0);
     await clearRecentTools();
     expect(await getRecentTools()).toEqual([]);
-    await setPreferences({ keepFileCopies: false });
   });
 
   it("stores recent file metadata without raw bytes by default", async () => {
     await eraseAllLocalData();
-    await setPreferences({ keepFileCopies: false });
     const file = new File(["hello"], "notes.txt", { type: "text/plain" });
     const record = await addRecentFile(file, "text-cleaner");
     expect(record.name).toBe("notes.txt");
@@ -68,6 +66,21 @@ describe("storage memory fallback", () => {
     await eraseAllLocalData();
     expect(await getProjects()).toEqual([]);
     expect((await estimateStorage()).records).toBe(0);
+  });
+
+  it("erase removes file rows from the files store", async () => {
+    await eraseAllLocalData();
+    const file = new File(["hello"], "erase.txt", { type: "text/plain" });
+    await addRecentFile(file, "text-cleaner");
+    expect(await readAllLocal("files")).toHaveLength(1);
+    expect(await eraseAllLocalData()).toBe(true);
+    expect(await readAllLocal("files")).toEqual([]);
+  });
+
+  it("clearRecentTools returns true without IndexedDB", async () => {
+    await pushRecentTool("word-counter");
+    expect(await clearRecentTools()).toBe(true);
+    expect(await getRecentTools()).toEqual([]);
   });
 });
 

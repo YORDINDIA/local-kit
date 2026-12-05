@@ -114,7 +114,7 @@ describe("directory sort comparator", () => {
 
 describe("redesign locale keys", () => {
   const REDESIGN_KEYS = [
-    "home.foldersNote", "home.statUploads", "home.savedCopy", "home.noRecentTitle", "home.noRecentBody",
+    "home.foldersNote", "home.statUploads", "home.noRecentTitle", "home.noRecentBody",
     "home.seeRecentTools", "home.favoritesDetail", "home.starTitle", "home.starBody", "home.mostUsedDetail",
     "home.browseDetail", "category.toolsHeading", "shell.tools", "shell.workspace", "shell.toggleTheme",
     "tag.featured", "tag.popular", "row.addFavorite", "row.removeFavorite", "row.openNamed",

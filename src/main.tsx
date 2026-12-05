@@ -7,6 +7,7 @@ import "@fontsource-variable/jetbrains-mono";
 import "@fontsource-variable/doto";
 import App from "./ui/App";
 import "./styles/index.css";
+import "./styles/states.css";
 
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {

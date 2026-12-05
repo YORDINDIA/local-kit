@@ -125,7 +125,6 @@ export interface Preferences {
   theme: "light" | "dark" | "system";
   sidebarCollapsed: boolean;
   rememberFiles: boolean;
-  keepFileCopies: boolean;
   exportFormats: Record<string, string>;
   locale: string;
 }
@@ -134,7 +133,6 @@ export const DEFAULT_PREFERENCES: Preferences = {
   theme: "light",
   sidebarCollapsed: false,
   rememberFiles: true,
-  keepFileCopies: false,
   exportFormats: {},
   locale: "en",
 };

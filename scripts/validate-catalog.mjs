@@ -602,7 +602,7 @@ const OPTIONS = {
   ],
   ogImage: [
     { key: "title", label: "Title", type: "text", default: "local.kit", placeholder: "Open Graph title" },
-    { key: "code", label: "Subtitle or description", type: "textarea", default: "Free, private browser tools. Nothing leaves your device.", placeholder: "Card body text" },
+    { key: "code", label: "Subtitle or description", type: "textarea", default: "Free, private browser tools. Your files stay on your device.", placeholder: "Card body text" },
     { key: "width", label: "Width (px)", type: "number", default: 1200, min: 320, max: 4096 },
     { key: "height", label: "Height (px)", type: "number", default: 630, min: 200, max: 4096 },
     { key: "padding", label: "Padding (px)", type: "number", default: 72, min: 12, max: 200 },
