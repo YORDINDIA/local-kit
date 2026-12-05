@@ -1258,8 +1258,8 @@ test("batch-rename -> zip", async ({ page }, testInfo) => {
   expect(formatMismatch("zip", await downloadItem(page, item))).toBeNull();
 });
 
-// entry: encrypt-file/blob (ok/byte): Menu item is data-format "enc" (sample.txt.enc). Header from crypto.ts:6.
-test("encrypt-file -> blob", async ({ page }, testInfo) => {
+// entry: encrypt-file/enc (ok/byte): Menu item is data-format "enc" (sample.txt.enc). Header from crypto.ts:6.
+test("encrypt-file -> enc", async ({ page }, testInfo) => {
   const tool = { id: "encrypt-file", input: "file", accepts: ["*/*"], multiple: false } as ToolInput;
   await runTool(page, tool, { files: ["sample.txt"], options: { password: "secret123" } });
   const item = await openExportItem(page, "enc");
@@ -1267,8 +1267,8 @@ test("encrypt-file -> blob", async ({ page }, testInfo) => {
   expect(formatMismatch("lk-encrypted", await downloadItem(page, item))).toBeNull();
 });
 
-// entry: decrypt-file/blob (ok/byte): Round trip: encrypt, then decrypt the downloaded bytes. Menu item is data-format "txt". Byte rule: sha1 equals sample.txt.
-test("decrypt-file -> blob", async ({ page }, testInfo) => {
+// entry: decrypt-file/txt (ok/byte): Round trip: encrypt, then decrypt the downloaded bytes. Menu item is data-format "txt". Byte rule: sha1 equals sample.txt.
+test("decrypt-file -> txt", async ({ page }, testInfo) => {
   const enc = { id: "encrypt-file", input: "file", accepts: ["*/*"], multiple: false } as ToolInput;
   await runTool(page, enc, { files: ["sample.txt"], options: { password: "secret123" } });
   const encrypted = await downloadItem(page, await openExportItem(page, "enc"));

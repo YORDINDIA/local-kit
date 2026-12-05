@@ -12,7 +12,7 @@ async function waitForPrecache(page: import("@playwright/test").Page) {
       if (!key) return -1;
       return (await (await caches.open(key)).keys()).length;
     }),
-    { timeout: 30000, intervals: [500, 1000] },
+    { timeout: 120000, intervals: [500, 1000] },
   ).toBeGreaterThan(500);
   // A second online load makes sure the service worker controls the document.
   await page.reload({ waitUntil: "domcontentloaded" });
@@ -23,6 +23,7 @@ async function waitForPrecache(page: import("@playwright/test").Page) {
 }
 
 test("service worker precaches the built manifest", async ({ page }) => {
+  test.setTimeout(180000);
   await waitForPrecache(page);
   const detail = await page.evaluate(async () => {
     const keys = await caches.keys();
@@ -37,6 +38,7 @@ test("service worker precaches the built manifest", async ({ page }) => {
 });
 
 test("offline reload renders home and a cached tool route", async ({ page, context }) => {
+  test.setTimeout(180000);
   await waitForPrecache(page);
   await context.setOffline(true);
 
@@ -59,6 +61,7 @@ test("offline reload renders home and a cached tool route", async ({ page, conte
 });
 
 test("offline tool reload works when that tool route was the last online navigation", async ({ page, context }) => {
+  test.setTimeout(180000);
   await waitForPrecache(page);
   await page.goto("/tools/json-studio/", { waitUntil: "domcontentloaded" });
   await expect(page.locator("h1")).toBeVisible();

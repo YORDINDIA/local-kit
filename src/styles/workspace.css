@@ -39,6 +39,27 @@
 .pane__actions > .micro { display: inline-flex; align-items: center; gap: 3px; }
 .pane__actions .icon-btn { margin-inline-start: auto; width: 36px; height: 36px; }
 
+/* Narrow screens: keep pane content inside the viewport. */
+@media (max-width: 900px) {
+  .pane, .generic-surface > * { min-width: 0; max-width: 100%; }
+  .generic-surface { grid-template-columns: minmax(0, 1fr); }
+  .pane__head { flex-wrap: wrap; }
+  .pane__head > * { min-width: 0; max-width: 100%; }
+  .pane__tabs { max-width: 100%; }
+  .pane__actions .btn, .pane__actions > .micro, .pane__head strong { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+  .stopwatch-surface .pane__tabs { width: auto !important; }
+  .pane__tabs { flex-wrap: wrap; }
+  .pane__tabs button { flex: 1 1 auto; white-space: nowrap; }
+  .output-actions { flex-wrap: wrap; }
+  .feature-surface > *, .pane > * { min-width: 0; }
+  .invoice-generator { min-width: 0; }
+  .invoice-generator .card[style*="minmax(120px"] { grid-template-columns: repeat(3, minmax(0, 1fr)) 34px !important; }
+  .invoice-generator .card[style*="minmax(120px"] > input:first-child { grid-column: 1 / -1; }
+  .invoice-generator .card > * { min-width: 0; }
+  .pane .card[style*="display: flex"] { flex-wrap: wrap; }
+  .dsh-feature-toolbar > div { flex-wrap: wrap; min-width: 0; max-width: 100%; }
+}
+
 .dropzone { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 220px; padding: 20px; border-style: dashed; text-align: center; }
 .dropzone > svg { color: var(--local); }
 .dropzone strong { font-size: 15px; }

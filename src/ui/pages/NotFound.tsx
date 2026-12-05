@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { asset, href } from "../../core/routes";
 import { useApp } from "../lib/context";
 
@@ -9,14 +8,6 @@ import { useApp } from "../lib/context";
 export function NotFound() {
   const { t, locale } = useApp();
   const home = href("/", locale);
-  const pageTitle = t("notFound.title");
-  useEffect(() => {
-    const previous = document.title;
-    document.title = `${pageTitle} — local.kit`;
-    return () => {
-      document.title = previous;
-    };
-  }, [pageTitle]);
   return (
     <section className="not-found card" aria-labelledby="not-found-title">
       <img

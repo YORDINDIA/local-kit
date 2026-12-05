@@ -11,6 +11,7 @@ import type { ToolImplementation, ToolResult } from "../../core/types";
 import { PdfInvalidError, PdfProtectedError, parseOptions, readBytes, requireFiles, safeName, stringOpt } from "./helpers/pdf";
 import { encryptPdf, type PdfEncryptMode } from "./helpers/encrypt";
 import { destroy, openPdf, renderPages } from "./helpers/pdfjs";
+import { t } from "../../core/i18n";
 
 const ENCRYPT_SUFFIX: Record<PdfEncryptMode, string> = {
   protect: "protected",
@@ -25,7 +26,7 @@ const impl: ToolImplementation = async (input, ctx): Promise<ToolResult> => {
   const bytes = await readBytes(file, ctx);
 
   if (mode === "protect" || mode === "change-password" || mode === "restrict") {
-    const result = await encryptPdf(mode, bytes, o);
+    const result = await encryptPdf(mode, bytes, o, input.locale);
     return {
       files: [{ name: safeName(file.name, ENCRYPT_SUFFIX[mode]), blob: new Blob([result.bytes as BlobPart], { type: "application/pdf" }) }],
       preview: { kind: "pdf", mime: "application/pdf" },
@@ -33,14 +34,14 @@ const impl: ToolImplementation = async (input, ctx): Promise<ToolResult> => {
       notice: result.notice,
     };
   }
-  if (mode !== "unlock") throw new PdfInvalidError("Unknown PDF protection mode.");
+  if (mode !== "unlock") throw new PdfInvalidError(t("tool.pdfUnlock.unknownMode", input.locale));
 
   // Verify the document opens with an empty password before attempting a rebuild.
   let probe;
   try { probe = await openPdf(bytes, ""); }
   catch (err) {
     if (err instanceof PdfProtectedError) {
-      throw new PdfProtectedError("This PDF requires a password. Browser-side password removal is not available.");
+      throw new PdfProtectedError(t("tool.pdfUnlock.passwordRequired", input.locale));
     }
     throw err;
   }
@@ -59,7 +60,7 @@ const impl: ToolImplementation = async (input, ctx): Promise<ToolResult> => {
     files: [{ name: safeName(file.name, "unlocked"), blob: new Blob([saved as BlobPart], { type: "application/pdf" }) }],
     preview: { kind: "pdf", mime: "application/pdf" },
     metadata: { pages: rendered.length, wasEncrypted },
-    notice: "The output is rebuilt from rendered pages so restrictions and encryption are gone. Selectable text, links and form fields are not preserved.",
+    notice: t("tool.pdfUnlock.rebuiltNotice", input.locale),
   };
 };
 export default impl;

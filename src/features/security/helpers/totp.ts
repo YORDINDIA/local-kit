@@ -1,16 +1,17 @@
 // TOTP/HOTP with otpauth URI parsing and local QR generation.
 
 import type { ToolRunContext } from "../../../core/types";
+import { t } from "../../../core/i18n";
 
 const BASE32 = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
 
-export function base32Decode(input: string): Uint8Array {
+export function base32Decode(input: string, locale?: string): Uint8Array {
   const clean = input.toUpperCase().replace(/[=\s-]/g, "").replace(/0/g, "O").replace(/1/g, "I");
-  if (!clean) throw new Error("Enter a Base32 secret.");
+  if (!clean) throw new Error(t("tool.totp.base32Empty", locale));
   let bits = "";
   for (const c of clean) {
     const idx = BASE32.indexOf(c);
-    if (idx < 0) throw new Error(`Invalid Base32 character: ${c}`);
+    if (idx < 0) throw new Error(t("tool.totp.base32Invalid", locale, { char: c }));
     bits += idx.toString(2).padStart(5, "0");
   }
   const bytes: number[] = [];
@@ -37,16 +38,16 @@ export interface Otpauth {
   counter: number;
 }
 
-export function parseOtpauth(uri: string): Otpauth {
+export function parseOtpauth(uri: string, locale?: string): Otpauth {
   let url: URL;
   try { url = new URL(uri.trim()); }
-  catch { throw new Error("Enter a valid otpauth:// URI."); }
-  if (url.protocol !== "otpauth:") throw new Error("The URI must start with otpauth://");
+  catch { throw new Error(t("tool.totp.uriInvalid", locale)); }
+  if (url.protocol !== "otpauth:") throw new Error(t("tool.totp.uriProtocol", locale));
   const type = url.host.toLowerCase();
-  if (type !== "totp" && type !== "hotp") throw new Error(`Unsupported OTP type: ${type}`);
+  if (type !== "totp" && type !== "hotp") throw new Error(t("tool.totp.typeUnsupported", locale, { type }));
   const params = url.searchParams;
   const secret = params.get("secret") ?? "";
-  if (!secret) throw new Error("The otpauth URI has no secret.");
+  if (!secret) throw new Error(t("tool.totp.noSecret", locale));
   const algo = (params.get("algorithm") ?? "SHA-1").toUpperCase();
   const digits = Number(params.get("digits") ?? 6);
   return {
@@ -61,9 +62,9 @@ export function parseOtpauth(uri: string): Otpauth {
   };
 }
 
-export async function hotp(secret: string, counter: number, opts: { digits?: number; algorithm?: string } = {}): Promise<string> {
-  if (!globalThis.crypto?.subtle) throw new Error("WebCrypto is unavailable in this context.");
-  const keyBytes = base32Decode(secret);
+export async function hotp(secret: string, counter: number, opts: { digits?: number; algorithm?: string; locale?: string } = {}): Promise<string> {
+  if (!globalThis.crypto?.subtle) throw new Error(t("tool.totp.noWebCrypto", opts.locale));
+  const keyBytes = base32Decode(secret, opts.locale);
   const msg = new Uint8Array(8);
   new DataView(msg.buffer).setUint32(0, Math.floor(counter / 2 ** 32), false);
   new DataView(msg.buffer).setUint32(4, counter >>> 0, false);
@@ -76,10 +77,10 @@ export async function hotp(secret: string, counter: number, opts: { digits?: num
   return String(binary % 10 ** digits).padStart(digits, "0");
 }
 
-export async function totp(secret: string, opts: { digits?: number; period?: number; algorithm?: string; at?: number } = {}): Promise<string> {
+export async function totp(secret: string, opts: { digits?: number; period?: number; algorithm?: string; at?: number; locale?: string } = {}): Promise<string> {
   const period = opts.period ?? 30;
   const counter = Math.floor((opts.at ?? Date.now()) / 1000 / period);
-  return hotp(secret, counter, { digits: opts.digits, algorithm: opts.algorithm });
+  return hotp(secret, counter, { digits: opts.digits, algorithm: opts.algorithm, locale: opts.locale });
 }
 
 export function otpauthUri(cfg: Otpauth): string {

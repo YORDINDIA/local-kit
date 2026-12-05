@@ -4,8 +4,8 @@ Source: `scripts/generate-export-matrix.mjs` from four inputs: declared export p
 
 ## Summary
 
-- Registry declared pairs: 597 = generic 183 + text 216 + surface 198. Check: pass.
-- Declared pairs by partition: generic 183 on 170 tools, text 216 on 201 tools, surface 198 on 173 tools.
+- Registry declared pairs: 597 = generic 182 + text 217 + surface 198. Check: pass.
+- Declared pairs by partition: generic 182 on 169 tools, text 217 on 202 tools, surface 198 on 173 tools.
 - Hidden MP4: 10 on 10 tools (not declared): generic file 8, surface file 2.
 - Byte status, all rows including hidden: ok 595, known-bad 0, blocked 4, skipped 8.
 - HTML pairs declared: 9.
@@ -13,10 +13,10 @@ Source: `scripts/generate-export-matrix.mjs` from four inputs: declared export p
 ## Reconciliation with the approved matrix
 
 - Baseline rows: generic 197, surface 43, html 1.
-- Current state, declared pairs: keep 156, rebuild 3, change 2, hold 37, new relative to the baseline 399.
-- Current state, removed: remove 33 (baseline pairs no longer declared, excluding hidden MP4).
+- Current state, declared pairs: keep 154, rebuild 3, change 2, hold 37, new relative to the baseline 401.
+- Current state, removed: remove 35 (baseline pairs no longer declared, excluding hidden MP4).
 - Current state, hidden MP4: rebuild (hidden) 8, hidden 2.
-- D (declared pairs absent from the baseline matrix; baseline change targets count as present): 399 = new binary and html 22, new text 216 (non-surface), new surface 161 (149 of them text formats).
+- D (declared pairs absent from the baseline matrix; baseline change targets count as present): 401 = new binary and html 23, new text 217 (non-surface), new surface 161 (149 of them text formats).
 
 ### A. Remove pairs still declared (4)
 
@@ -45,7 +45,7 @@ Source: `scripts/generate-export-matrix.mjs` from four inputs: declared export p
 - `video-speed:mp4`
 - `video-trim:mp4`
 
-### D. Declared pairs new relative to the baseline (399)
+### D. Declared pairs new relative to the baseline (401)
 
 - `audio-spectrogram:png`
 - `audio-waveform:png`
@@ -56,6 +56,7 @@ Source: `scripts/generate-export-matrix.mjs` from four inputs: declared export p
 - `batch-rename:zip`
 - `batch-resize:zip`
 - `batch-rotate:zip`
+- `encrypt-file:enc`
 - `gif-frames:zip`
 - `gif-maker:gif`
 - `image-to-ascii:html`
@@ -108,6 +109,7 @@ Source: `scripts/generate-export-matrix.mjs` from four inputs: declared export p
 - `curl-generator:txt`
 - `cursive-text-generator:txt`
 - `date-difference:txt`
+- `decrypt-file:txt`
 - `decrypt-text:txt`
 - `dice-roller:txt`
 - `dot-case:txt`
@@ -486,13 +488,12 @@ Source: `scripts/generate-export-matrix.mjs` from four inputs: declared export p
 | color-extractor | png | file | ok (byte) | keep | keep |
 | colorize-image | png | file | ok (byte) | keep | keep |
 | contact-sheet | png | files | ok (byte) | keep | keep |
-| decrypt-file | blob | file | ok (byte) | keep | keep |
 | docx-to-pdf | pdf | files | ok (byte) | keep | keep |
 | duotone-generator | png | file | ok (byte) | keep | keep |
 | ean-barcode | png | text | ok (byte) | keep | keep |
 | edge-detection | png | file | ok (byte) | keep | keep |
 | emboss-image | png | file | ok (byte) | keep | keep |
-| encrypt-file | blob | file | ok (byte) | keep | keep |
+| encrypt-file | enc | file | ok (byte) | none (new) | new |
 | extract-audio | wav | file | ok (byte) | keep | keep |
 | favicon-generator | png | file | ok (byte) | keep | keep |
 | film-grain | png | file | ok (byte) | keep | keep |
@@ -678,6 +679,7 @@ Source: `scripts/generate-export-matrix.mjs` from four inputs: declared export p
 | curl-generator | txt | text | ok (byte) | none (new) | new |
 | cursive-text-generator | txt | text | ok (byte) | none (new) | new |
 | date-difference | txt | none | ok (byte) | none (new) | new |
+| decrypt-file | txt | file | ok (byte) | none (new) | new |
 | decrypt-text | txt | text | ok (byte) | none (new) | new |
 | dice-roller | txt | none | ok (byte) | none (new) | new |
 | dot-case | txt | text | ok (byte) | none (new) | new |
@@ -1085,7 +1087,9 @@ Source: `scripts/generate-export-matrix.mjs` from four inputs: declared export p
 | batch-rename | blob | keep | not declared |
 | color-blindness-simulator | png | keep | not declared |
 | css-pattern-generator | png | hold | not declared |
+| decrypt-file | blob | keep | not declared |
 | duplicate-files | blob | remove | not declared |
+| encrypt-file | blob | keep | not declared |
 | file-compare | blob | remove | not declared |
 | file-size-analyzer | blob | remove | not declared |
 | gif-maker | png | remove | not declared |
@@ -1111,3 +1115,5 @@ Source: `scripts/generate-export-matrix.mjs` from four inputs: declared export p
 | video-to-gif | mp4 | remove | not declared |
 | video-to-gif | webm | remove | not declared |
 | zip-browser | zip | hold | not declared |
+
+The `decrypt-file` blob and `encrypt-file` blob pairs in the list above were superseded by the export overrides in `scripts/validate-catalog.mjs`: `encrypt-file` exports `enc`, and `decrypt-file` exports `txt`.

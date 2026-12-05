@@ -1,8 +1,8 @@
 {
   "generatedBy": "Expected export results for generic binary and HTML pairs. Includes surface HTML rows that moved to the surface file and hidden MP4 rows.",
-  "totalPairs": 191,
+  "totalPairs": 190,
   "counts": {
-    "ok/byte": 183,
+    "ok/byte": 182,
     "known-bad/verify": 0,
     "known-bad/setup": 0,
     "skipped/byte": 8
@@ -600,23 +600,6 @@
       "signature": "png"
     },
     {
-      "tool": "decrypt-file",
-      "format": "blob",
-      "input": "file",
-      "accepts": [
-        "*/*"
-      ],
-      "multiple": false,
-      "category": "files",
-      "impl": "encrypt-file",
-      "status": "ok",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Round trip with encrypt output. Export data-format is txt (sample.txt). Byte rule: sha1 equals sample.txt f963206468c231bdb686ef958ff21678b7135794.",
-      "firstFailingCheck": "",
-      "signature": "blob"
-    },
-    {
       "tool": "docx-to-pdf",
       "format": "pdf",
       "input": "files",
@@ -700,7 +683,7 @@
     },
     {
       "tool": "encrypt-file",
-      "format": "blob",
+      "format": "enc",
       "input": "file",
       "accepts": [
         "*/*"

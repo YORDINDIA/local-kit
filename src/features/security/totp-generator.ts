@@ -6,6 +6,7 @@ import {
   secondsRemaining, totp,
 } from "./helpers/totp";
 import { randomValues } from "./helpers/random";
+import { t } from "../../core/i18n";
 
 const impl: ToolImplementation = async (input, ctx): Promise<ToolResult> => {
   const o = (input.options ?? {}) as Record<string, unknown>;
@@ -20,7 +21,7 @@ const impl: ToolImplementation = async (input, ctx): Promise<ToolResult> => {
   let counter = Number(o.counter) || 0;
 
   if (raw.startsWith("otpauth://")) {
-    const parsed = parseOtpauth(raw);
+    const parsed = parseOtpauth(raw, input.locale);
     secret = parsed.secret;
     issuer = parsed.issuer;
     label = parsed.label;
@@ -30,13 +31,13 @@ const impl: ToolImplementation = async (input, ctx): Promise<ToolResult> => {
     mode = parsed.type;
     counter = parsed.counter;
   }
-  if (!secret) throw new Error("Enter a Base32 secret or an otpauth:// URI.");
+  if (!secret) throw new Error(t("tool.totp.secretRequired", input.locale));
   // Validate early with a specific error.
-  base32Decode(secret);
+  base32Decode(secret, input.locale);
 
   const code = await (mode === "hotp"
-    ? hotp(secret, counter, { digits, algorithm })
-    : totp(secret, { digits, period, algorithm }));
+    ? hotp(secret, counter, { digits, algorithm, locale: input.locale })
+    : totp(secret, { digits, period, algorithm, locale: input.locale }));
   assertAlive(ctx);
   const uri = otpauthUri({ type: mode as "totp" | "hotp", label, secret, issuer, algorithm: algorithm as "SHA-1", digits: digits as 6, period, counter });
   const qrPng = await qrDataUrl(uri);

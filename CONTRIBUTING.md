@@ -21,7 +21,7 @@ Run the full check before opening a pull request:
 npm run verify
 ```
 
-This validates the catalog, types, unit tests, production build, static routes, service worker, and 639 browser tests.
+This validates the catalog, types, unit tests, production build, static routes, service worker, and 1,745 browser tests.
 
 ## Tool changes
 

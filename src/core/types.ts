@@ -18,7 +18,7 @@ export type PreviewKind =
 export type ExportFormat =
   | "txt" | "json" | "csv" | "html" | "md" | "svg"
   | "png" | "jpeg" | "webp" | "avif" | "gif" | "ico"
-  | "pdf" | "zip" | "wav" | "webm" | "mp4" | "blob";
+  | "pdf" | "zip" | "wav" | "webm" | "mp4" | "blob" | "enc";
 
 export type OptionType =
   | "select" | "text" | "textarea" | "number" | "boolean"

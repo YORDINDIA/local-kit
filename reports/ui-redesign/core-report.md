@@ -32,7 +32,7 @@ Public API:
 | `clearRecentTools` | `() => Promise<void>` | Clears tool history |
 | `addRecentFile` | `(File, toolId, opts?) => Promise<RecentFileRecord>` and `(File[], toolId, opts?) => Promise<RecentFileRecord[]>` | Max 12 per call, 24 total; evicts oldest |
 | `getRecentFiles` | `() => Promise<RecentFileRecord[]>` | Reads the id index, then records |
-| `removeRecentFile` | `(id) => Promise<void>` | Removes index entry and record |
+| `removeRecentFile` | `(id) => Promise<boolean>` | Removes index entry and record; returns false when the row delete fails on persistent storage |
 | `clearRecentFiles` | `() => Promise<void>` | Removes all recent file records |
 | `dropFileCopies` | `() => Promise<number>` | Strips stored blobs; `pdfBlobs` left alone |
 | `saveProject` | `(project?: ProjectRecord \| ProjectRecord[]) => Promise<void>` | Upsert; caps at 60 |

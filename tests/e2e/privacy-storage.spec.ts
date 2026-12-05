@@ -97,6 +97,7 @@ test("migration removes the stored body, keeps the record, runs once, and raises
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push("pageerror: " + error.message));
   page.on("console", (message) => { if (message.type() === "error") errors.push("console: " + message.text()); });
+  page.on("response", (response) => { if (response.status() >= 400) errors.push(`http ${response.status()}: ${response.url()}`); });
 
   await page.goto("/", { waitUntil: "load" });
   await expect(page.locator("h1").first()).toBeVisible();

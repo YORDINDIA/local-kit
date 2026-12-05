@@ -11,7 +11,7 @@ export default defineConfig({
   retries: 0,
   reporter: [
     ["list"],
-    ["json", { outputFile: "/tmp/qa-playwright-results.json" }],
+    ["json", { outputFile: "./tests/e2e/.results/results.json" }],
   ],
   timeout: 60000,
   expect: { timeout: 10000 },

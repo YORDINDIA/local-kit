@@ -32,8 +32,8 @@ Audit basis: baseline build of HEAD 374118e plus P3 files, screenshots at 390x84
    - src/ui/pages/InfoPages.tsx:~270: new paragraph under the privacy lede, key p5a.privacyAnalytics, 8 locales. Text (en): "This site uses Cloudflare Web Analytics to count page views. Your files never leave your device."
    - scripts/validate-catalog.mjs:552 and src/core/registry.ts:62 (ogImage default subtitle): "Nothing leaves your device." changed to "Your files stay on your device." in both files, kept identical. check:catalog passes. These two files and scripts/generate-routes.mjs are outside the owned list; edited on the round 3 instruction.
    - scripts/generate-routes.mjs:27 (privacy meta description): "no trackers" removed. New text: "No uploads, no account, and no cloud processing."
-3. Not-found view and generate-routes asset paths: not changed (P5-B lane, D-P5A-4). tests/e2e/a11y-extended.spec.ts:145 keeps test.fail(true, "P5 adds the not-found view").
-4. Breakpoint (D-P5A-6): src/styles/shell.css:287-288 changed from max-width 900px to 899px for the block that holds the bottom tab bar, the drawer rules, and the rail hide. The 720 px and 620 px blocks are unchanged. Effect: at exactly 900 px the rail shows and the bottom tab bar is hidden (desktop layout).
+3. Not-found view: the view ships on this branch (P5-B, D-P5B-2). `dist/404.html` uses absolute asset paths (`/art/`, `/assets/`). `tests/e2e/a11y-extended.spec.ts` has no `test.fail` marker.
+4. Breakpoint: `src/styles/shell.css:287` uses `max-width: 900px`, inclusive (D-P5A-14). The block holds the bottom tab bar, the drawer, and the rail hide. At 900 px the bottom tab bar shows and the rail is hidden. The 720 px and 620 px blocks are unchanged.
 5. Recent list and clear (D-P5A-7, storage):
    - src/core/storage.ts getRecentFiles: when the recents key holds an array, only the rows named in that array are listed. The scan of every file row runs only when the key was never written. An orphan row is never listed.
    - src/core/storage.ts clearRecentFiles: stops at the first failed delete, writes recents to the rows that remain, and returns false. Without IndexedDB, writes reach only the memory mirror. That case is not a failure, and the function returns true.
@@ -71,7 +71,7 @@ Modified:
 - src/core/i18n.ts (keys, see i18n)
 - src/core/storage.ts (round 1 migration, round 2 boolean writes, round 3 recents and clear)
 - src/core/types.ts (round 1, keepFileCopies removed)
-- src/styles/shell.css (round 2 tab bar tokens, round 3 breakpoint 899px)
+- src/styles/shell.css (round 2 tab bar tokens; round 3 breakpoint, now `max-width: 900px` inclusive)
 - src/ui/components/Shell.tsx (round 2 aria-label, round 3 platform label)
 - src/ui/lib/bridge.ts (round 2, dead dropFileCopies removed)
 - src/ui/pages/Home.tsx (round 1 Reopen removal, round 3 privacy band list)
@@ -115,7 +115,7 @@ Not changed in the patch: playwright.config.ts, tests/e2e/privacy.spec.ts, inter
 - Search label, 1440x900 (probe, same assertions as the spec):
   - Default platform (navigator.platform "MacIntel"): visible "Search tools, categories, pages… ⌘K"; aria-label "Search tools, categories, pages… ⌘K". Equal.
   - navigator.platform "Win32": visible "Search tools, categories, pages… Ctrl K"; aria-label identical. Equal.
-- tests/e2e/a11y-extended.spec.ts:145 test.fail marker present.
+- tests/e2e/a11y-extended.spec.ts has no test.fail marker.
 
 ## Open items
 

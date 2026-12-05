@@ -6,6 +6,7 @@ import {
   CHARSETS, base64url, entropyBits, generatePassword, generatePassphrase, pickChars,
   randomValues, strengthLabel,
 } from "./helpers/random";
+import { t } from "../../core/i18n";
 
 const impl: ToolImplementation = async (input, ctx): Promise<ToolResult> => {
   const o = (input.options ?? {}) as Record<string, unknown>;
@@ -21,23 +22,23 @@ const impl: ToolImplementation = async (input, ctx): Promise<ToolResult> => {
       separator: String(o.separator ?? "-"),
       capitalize: o.capitalize === true,
       digit: o.addDigit === true,
-    }, ctx));
+    }, ctx, input.locale));
     const bits = entropyBits(words, pool);
     return {
       text: values.join("\n"),
-      json: { mode, values, entropyBits: bits, strength: strengthLabel(bits), words },
-      metadata: { count, mode, entropyBits: bits, strength: strengthLabel(bits) },
+      json: { mode, values, entropyBits: bits, strength: strengthLabel(bits, input.locale), words },
+      metadata: { count, mode, entropyBits: bits, strength: strengthLabel(bits, input.locale) },
     };
   }
 
   if (mode === "pin") {
     const length = Math.max(3, Math.min(16, Number(o.length) || 6));
-    for (let i = 0; i < count; i++) values.push(pickChars(length, CHARSETS.digits, ctx));
+    for (let i = 0; i < count; i++) values.push(pickChars(length, CHARSETS.digits, ctx, input.locale));
     const bits = entropyBits(length, 10);
     return {
       text: values.join("\n"),
-      json: { mode, values, entropyBits: bits, strength: strengthLabel(bits) },
-      metadata: { count, mode, entropyBits: bits, strength: strengthLabel(bits) },
+      json: { mode, values, entropyBits: bits, strength: strengthLabel(bits, input.locale) },
+      metadata: { count, mode, entropyBits: bits, strength: strengthLabel(bits, input.locale) },
     };
   }
 
@@ -45,19 +46,19 @@ const impl: ToolImplementation = async (input, ctx): Promise<ToolResult> => {
     const bytes = Math.max(1, Math.min(128, Number(o.bytes) || 32));
     const pool = mode === "hex" ? 16 : 64;
     for (let i = 0; i < count; i++) {
-      const raw = randomValues(bytes, ctx);
+      const raw = randomValues(bytes, ctx, input.locale);
       if (mode === "hex") values.push([...raw].map((b) => b.toString(16).padStart(2, "0")).join(""));
       else if (mode === "base64") values.push(base64url(raw));
       else if (mode === "secret") {
         const encoding = String(o.encoding ?? "base64url");
         values.push(encoding === "hex" ? [...raw].map((b) => b.toString(16).padStart(2, "0")).join("") : btoa(String.fromCharCode(...raw)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""));
-      } else values.push(pickChars(Math.max(8, Number(o.length) || bytes * 2), String(o.charset ?? CHARSETS.url), ctx));
+      } else values.push(pickChars(Math.max(8, Number(o.length) || bytes * 2), String(o.charset ?? CHARSETS.url), ctx, input.locale));
     }
     const bits = mode === "hex" ? entropyBits(bytes * 2, 16) : entropyBits(bytes, 256);
     return {
       text: values.join("\n"),
-      json: { mode, values, entropyBits: bits, strength: strengthLabel(bits), bytes },
-      metadata: { count, mode, entropyBits: bits, strength: strengthLabel(bits) },
+      json: { mode, values, entropyBits: bits, strength: strengthLabel(bits, input.locale), bytes },
+      metadata: { count, mode, entropyBits: bits, strength: strengthLabel(bits, input.locale) },
     };
   }
 
@@ -71,13 +72,13 @@ const impl: ToolImplementation = async (input, ctx): Promise<ToolResult> => {
     length, lower, upper, digits, symbols,
     avoidAmbiguous: o.avoidAmbiguous === true,
     custom: String(o.customCharset ?? ""),
-  }, ctx));
+  }, ctx, input.locale));
   const bits = entropyBits(length, poolSize);
   return {
     text: values.join("\n"),
-    json: { mode: "password", values, entropyBits: bits, strength: strengthLabel(bits) },
-    metadata: { count, mode: "password", entropyBits: bits, strength: strengthLabel(bits) },
-    notice: "Values are generated with crypto.getRandomValues and rejection sampling. Nothing is stored or uploaded.",
+    json: { mode: "password", values, entropyBits: bits, strength: strengthLabel(bits, input.locale) },
+    metadata: { count, mode: "password", entropyBits: bits, strength: strengthLabel(bits, input.locale) },
+    notice: t("tool.random.generatedNotice", input.locale),
   };
 };
 export default impl;

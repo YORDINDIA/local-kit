@@ -57,6 +57,11 @@ export function ToolWorkspace({ spec }: { spec: ToolSpec }) {
   const [progressLabel, setProgressLabel] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<ToolResult | null>(null);
+  // Revoke a tool's blob preview URL when its result is replaced or the page unmounts.
+  useEffect(() => {
+    const previewData = result?.preview?.data;
+    return () => { if (typeof previewData === "string" && previewData.startsWith("blob:")) URL.revokeObjectURL(previewData); };
+  }, [result]);
   const [elapsed, setElapsed] = useState(0);
   const [copied, setCopied] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);

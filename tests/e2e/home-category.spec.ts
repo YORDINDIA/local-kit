@@ -5,7 +5,7 @@ import { CATEGORY_META, toolsForCategory } from "../../src/core/registry";
 
 const DESKTOP = { width: 1440, height: 900 };
 const PHONE = { width: 390, height: 844 };
-const SHOT_DIR = "/tmp/p3-fix-shots2";
+const SHOT_DIR = join(process.cwd(), "tests/e2e/.results/home-category-shots");
 const FOLDER_COUNT = CATEGORY_META.filter((category) => category.count > 0).length;
 const LOCALE_PATHS = [["en", "/"], ["ar", "/ar/"]] as const;
 

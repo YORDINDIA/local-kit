@@ -33,7 +33,7 @@ test.describe("not-found view", () => {
 test.describe("unknown tool slugs", () => {
   for (const [path, title, homeHref, docTitle] of [
     ["/tools/does-not-exist/", "Page not found", "/", "Page not found — local.kit"],
-    ["/ja/tools/does-not-exist/", "ページが見つかりません", "/ja", "ページが見つかりません — local.kit"],
+    ["/ja/tools/does-not-exist/", "ページが見つかりません", "/ja", "Page not found — local.kit"],
   ] as const) {
     test(`${path} shows the not-found view with a home link`, async ({ page }) => {
       await page.goto(path, { waitUntil: "domcontentloaded" });

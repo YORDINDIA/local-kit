@@ -314,7 +314,7 @@ select.field { appearance: none; padding-inline-end: 32px; background-image: lin
 .checks { display: grid; gap: 6px; }
 .check, .region-row { display: flex; align-items: center; gap: 8px; font-size: 13px; }
 .compare-overlay { position: absolute; inset: 0; pointer-events: none; }
-@media (max-width: 900px) { .surface-grid { grid-template-columns: 1fr; } }
+@media (max-width: 900px) { .surface-grid { grid-template-columns: minmax(0, 1fr); } .surface-grid > * { min-width: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

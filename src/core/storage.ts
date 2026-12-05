@@ -71,33 +71,56 @@ function hasIndexedDb(): boolean {
   return typeof indexedDB !== "undefined";
 }
 
+// The pending or open database. Cleared after a failed or blocked open, so the next call retries.
 let dbPromise: Promise<IDBDatabase | null> | null = null;
 
+/**
+ * Return the shared database promise. Concurrent calls share one open request.
+ * A failed or blocked open resolves null for the call that hit it and clears the cache.
+ * A connection that arrives after a blocked result is closed at once.
+ */
 function openDb(): Promise<IDBDatabase | null> {
   if (typeof indexedDB === "undefined") return Promise.resolve(null);
-  if (!dbPromise) {
-    dbPromise = new Promise<IDBDatabase | null>((resolve) => {
-      let request: IDBOpenDBRequest;
-      try {
-        request = indexedDB.open(DB_NAME, DB_VERSION);
-      } catch {
-        resolve(null);
-        return;
-      }
-      request.onupgradeneeded = () => {
-        const db = request.result;
-        for (const store of STORE_NAMES) {
-          if (!db.objectStoreNames.contains(store)) {
-            db.createObjectStore(store, { keyPath: "key" });
-          }
-        }
-      };
-      request.onsuccess = () => resolve(request.result);
-      request.onerror = () => resolve(null);
-      request.onblocked = () => resolve(null);
-    }).catch(() => null);
+  if (dbPromise) return dbPromise;
+  let request: IDBOpenDBRequest;
+  try {
+    request = indexedDB.open(DB_NAME, DB_VERSION);
+  } catch {
+    // Not cached: the next call opens again.
+    return Promise.resolve(null);
   }
-  return dbPromise;
+  let settled = false;
+  let owner: Promise<IDBDatabase | null> | null = null;
+  let settle: (db: IDBDatabase | null) => void = () => undefined;
+  // Clear the cache only while this request still owns it, so a newer open is not cleared.
+  const failOpen = () => {
+    settled = true;
+    if (dbPromise === owner) dbPromise = null;
+    settle(null);
+  };
+  owner = new Promise<IDBDatabase | null>((resolve) => { settle = resolve; });
+  dbPromise = owner;
+  request.onupgradeneeded = () => {
+    const db = request.result;
+    for (const store of STORE_NAMES) {
+      if (!db.objectStoreNames.contains(store)) {
+        db.createObjectStore(store, { keyPath: "key" });
+      }
+    }
+  };
+  request.onsuccess = () => {
+    const db = request.result;
+    if (settled) {
+      // Late success after a blocked result. No caller holds this connection.
+      db.close();
+      return;
+    }
+    settled = true;
+    settle(db);
+  };
+  request.onerror = () => { if (!settled) failOpen(); };
+  request.onblocked = () => { if (!settled) failOpen(); };
+  return owner;
 }
 
 async function readRequest<T>(

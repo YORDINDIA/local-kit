@@ -25,12 +25,15 @@ const impl: ToolImplementation = asyncImpl(async (input, ctx) => {
     }
     const zip = zipSync(entries, { level: 6 });
     const blob = new Blob([zip as BlobPart], { type: "application/zip" });
-    // One frame: a PNG. Two or more frames: one ZIP of PNG files.
+    // One frame: a PNG. Two or more frames: one ZIP of PNG files, plus the first frame as a PNG file.
+    // The PNG file lets a PNG export find a source. The preview is an object URL string, which exports cannot read.
     const frameNames = Object.keys(entries);
+    const firstName = frameNames[0];
+    const firstPng = new Blob([entries[firstName] as BlobPart], { type: "image/png" });
     const files = frameNames.length === 1
-      ? [{ name: frameNames[0], blob: new Blob([entries[frameNames[0]] as BlobPart], { type: "image/png" }) }]
-      : [{ name: "video-frames.zip", blob }];
-    return { files, preview: { kind: "image", data: URL.createObjectURL(new Blob([entries[Object.keys(entries)[0]] as BlobPart], { type: "image/png" })), mime: "image/png", caption: `${bounded.length} extracted frames` }, json: { frames: bounded.length, times: bounded, width: source.width, height: source.height } };
+      ? [{ name: firstName, blob: firstPng }]
+      : [{ name: "video-frames.zip", blob }, { name: firstName, blob: firstPng }];
+    return { files, preview: { kind: "image", data: URL.createObjectURL(new Blob([entries[firstName] as BlobPart], { type: "image/png" })), mime: "image/png", caption: `${bounded.length} extracted frames` }, json: { frames: bounded.length, times: bounded, width: source.width, height: source.height } };
   } finally { releaseVideo(source); }
 });
 export default impl;

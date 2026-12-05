@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import DOMPurify from "dompurify";
-import QRCode from "qrcode";
 import { Camera, Check, Copy, Download, QrCode, ScanLine, Sparkles, Square, Upload, X } from "lucide-react";
 import type { FeatureSurface, FeatureSurfaceProps } from "../../core/ui-contract";
 import { renderQr, vcardPayload, wifiPayload } from "./helpers/qr";
+import { t as coreT } from "../../core/i18n";
 
 type ContentTab = "link" | "text" | "wifi" | "email" | "phone" | "sms" | "vcard" | "location" | "url";
 
@@ -35,7 +35,8 @@ function saveText(text: string, name: string): void {
   window.setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1000);
 }
 
-function QrGeneratorSurface({ spec, input, result, status, error, setInput, run, cancel, copy }: FeatureSurfaceProps) {
+function QrGeneratorSurface({ spec, input, result, status, error, setInput, run, cancel, copy, t: translate }: FeatureSurfaceProps) {
+  const t = translate ?? ((key: string, vars?: Record<string, string | number>) => coreT(key, "en", vars));
   const isScanner = spec.id === "qr-scanner" || spec.preset?.kind === "qr-scanner";
   const scannedCodes = ((result?.json as { codes?: string[] } | undefined)?.codes) ?? [];
   const fileRef = useRef<HTMLInputElement>(null);
@@ -146,13 +147,8 @@ function QrGeneratorSurface({ spec, input, result, status, error, setInput, run,
       setLiveSvg("");
       return;
     }
-    void QRCode.toString(payload, {
-      type: "svg",
-      errorCorrectionLevel: ec,
-      margin: 2,
-      color: { dark: darkColor, light: lightColor },
-    }).then((svg) => {
-      if (active) setLiveSvg(DOMPurify.sanitize(svg, { USE_PROFILES: { svg: true } }));
+    void renderQr({ text: payload, format: "svg", errorCorrection: ec, margin: 2, dark: darkColor, light: lightColor }).then((out) => {
+      if (active) setLiveSvg(DOMPurify.sanitize(out.text ?? "", { USE_PROFILES: { svg: true } }));
     }).catch(() => {
       if (active) setLiveSvg("");
     });
@@ -227,7 +223,7 @@ function QrGeneratorSurface({ spec, input, result, status, error, setInput, run,
               ) : (
                 <ScanLine size={24} />
               )}
-              <strong>{scanFile ? scanFile.name : "Drop a QR code screenshot or photo"}</strong>
+              <strong>{scanFile ? scanFile.name : t("tool.qr.dropScanImage")}</strong>
               <span className="muted">Or leave empty and scan directly with your device camera.</span>
               <div className="dropzone__actions">
                 <button type="button" className="btn btn--quiet btn--sm" onClick={() => fileRef.current?.click()}>
@@ -251,7 +247,7 @@ function QrGeneratorSurface({ spec, input, result, status, error, setInput, run,
                 </button>
               ) : (
                 <button type="button" className="btn btn--primary" onClick={run}>
-                  {scanFile ? <ScanLine size={15} /> : <Camera size={15} />} {scanFile ? "Scan QR" : "Scan with camera"}
+                  {scanFile ? <ScanLine size={15} /> : <Camera size={15} />} {scanFile ? t("tool.qr.scanNow") : t("tool.qr.scanCamera")}
                 </button>
               )}
             </div>
@@ -261,7 +257,7 @@ function QrGeneratorSurface({ spec, input, result, status, error, setInput, run,
             <div className="pane__head">
               <div>
                 <span className="micro">Decoded output</span>
-                <strong>{result?.text ? "QR payload" : "Waiting to scan"}</strong>
+                <strong>{result?.text ? t("tool.qr.payload") : t("tool.qr.waitingScan")}</strong>
               </div>
             </div>
 
@@ -274,7 +270,7 @@ function QrGeneratorSurface({ spec, input, result, status, error, setInput, run,
               <>
                 <div className="output-actions">
                   <button type="button" className="btn btn--quiet btn--sm" onClick={() => handleCopy(result.text ?? "")}>
-                    {copied ? <Check size={14} /> : <Copy size={14} />} {copied ? "Copied" : "Copy payload"}
+                    {copied ? <Check size={14} /> : <Copy size={14} />} {copied ? t("tool.copied") : t("tool.qr.copyPayload")}
                   </button>
                   <button
                     type="button"
@@ -502,7 +498,7 @@ function QrGeneratorSurface({ spec, input, result, status, error, setInput, run,
           <div className="pane__head">
             <div>
               <span className="micro">Live QR preview</span>
-              <strong>{payload ? "Scannable vector" : "Enter content"}</strong>
+              <strong>{payload ? t("tool.qr.scannableVector") : t("tool.qr.enterContent")}</strong>
             </div>
             <span className="micro">EC: {ec}</span>
           </div>
@@ -516,7 +512,7 @@ function QrGeneratorSurface({ spec, input, result, status, error, setInput, run,
 
           <div className="output-actions">
             <button type="button" className="btn btn--quiet btn--sm" disabled={!payload} onClick={() => handleCopy(payload)}>
-              {copied ? <Check size={14} /> : <Copy size={14} />} {copied ? "Copied" : "Copy payload"}
+              {copied ? <Check size={14} /> : <Copy size={14} />} {copied ? t("tool.copied") : t("tool.qr.copyPayload")}
             </button>
             <button type="button" className="btn btn--quiet btn--sm" disabled={!payload} onClick={() => void triggerDownload("svg")}>
               <Download size={14} /> SVG

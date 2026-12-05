@@ -6,6 +6,7 @@ import { isRTL } from "../core/i18n";
 import { initCore, installShortcuts, registry, storage, t as translate } from "./lib/bridge";
 import { AppContext, type Handoff } from "./lib/context";
 import { collectDroppedFiles } from "./lib/recommend";
+import { pageTitle } from "./lib/pageTitle";
 import { Rail, TopBar, MobileBar, Drawer } from "./components/Shell";
 import { CommandPalette } from "./components/CommandPalette";
 import { readClipboard } from "./components/UniversalDrop";
@@ -126,6 +127,12 @@ export default function App() {
     root.dir = isRTL(locale) ? "rtl" : "ltr";
     document.querySelector('meta[name="theme-color"]')?.setAttribute("content", effectiveTheme === "dark" ? "#121110" : "#e8e6e1");
   }, [effectiveTheme, locale]);
+
+  // The document title follows the route and locale, including the not-found view.
+  const documentTitle = pageTitle(location.route, locale);
+  useEffect(() => {
+    document.title = documentTitle;
+  }, [documentTitle]);
 
   const setPrefs = useCallback((patch: Partial<Preferences>) => {
     void storage.setPrefs(patch).then((saved) => {

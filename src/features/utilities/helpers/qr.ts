@@ -1,6 +1,4 @@
 // QR and barcode rendering helpers. DOM is only touched inside functions.
-import QRCode from "qrcode";
-import bwipjs from "bwip-js/browser";
 
 export interface QrOptions {
   text: string;
@@ -15,6 +13,7 @@ export interface QrOptions {
 export async function renderQr(o: QrOptions): Promise<{ blob: Blob; text?: string; mime: string }> {
   const text = o.text;
   if (!text) throw new Error("Enter text or a URL to encode.");
+  const QRCode = (await import("qrcode")).default;
   const format = o.format ?? "png";
   const margin = Math.max(0, Math.min(20, o.margin ?? 2));
   if (format === "svg") {
@@ -51,6 +50,7 @@ export interface BarcodeOptions {
 
 export async function renderBarcode(o: BarcodeOptions): Promise<Blob> {
   if (!o.text) throw new Error("Enter the barcode value.");
+  const bwipjs = (await import("bwip-js/browser")).default;
   const canvas = document.createElement("canvas");
   bwipjs.toCanvas(canvas, {
     bcid: o.bcid,

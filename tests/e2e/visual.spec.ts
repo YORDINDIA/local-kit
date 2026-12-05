@@ -2,7 +2,7 @@ import { mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test, type Page } from "@playwright/test";
 
-const SHOTS = join(process.cwd(), "tests/e2e/screenshots");
+const SHOTS = join(process.cwd(), "tests/e2e/.results/screenshots");
 mkdirSync(SHOTS, { recursive: true });
 
 const SIZES = [

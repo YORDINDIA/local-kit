@@ -1816,6 +1816,9 @@ const NO_FILE_EXPORT_TOOLS = new Set(["pomodoro-timer", "stopwatch", "timer"]);
 // Declared exports that the generator cannot derive. Keyed by tool slug.
 // Every entry is the output of the export rules. Edit here, then run --generate.
 const EXPORT_OVERRIDES = {
+  // Encrypt writes the .enc file. Decrypt returns the plain text.
+  "encrypt-file": ["enc"],
+  "decrypt-file": ["txt"],
   "css-pattern-generator": ["txt"],
   "color-blindness-simulator": ["txt", "json"],
   "metronome": ["wav"],
@@ -1950,7 +1953,6 @@ function exportsFor(slug, cat) {
   }
   if (cat === "files") {
     if (slug.startsWith("zip")) return ["zip"];
-    if (slug === "encrypt-file" || slug === "decrypt-file") return ["blob"];
     if (slug === "file-inspector" || slug === "file-type-detector" || slug === "folder-inspector") return ["json"];
     return ["blob"];
   }
@@ -1961,7 +1963,6 @@ function exportsFor(slug, cat) {
   if (cat === "business") return DOC_GEN.has(slug) ? ["pdf", "html"] : ["txt"];
   if (cat === "social") return SOCIAL_TEXT.has(slug) ? ["txt"] : ["png"];
   if (cat === "security") {
-    if (slug === "encrypt-file" || slug === "decrypt-file") return ["blob"];
     return ["txt"];
   }
   if (cat === "media") {

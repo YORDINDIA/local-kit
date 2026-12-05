@@ -1,8 +1,8 @@
 {
   "generatedBy": "Expected export results for generic text pairs, including the SVG inspector TXT pair. Ten rows are still pending.",
-  "totalPairs": 216,
+  "totalPairs": 217,
   "counts": {
-    "ok/byte": 216
+    "ok/byte": 217
   },
   "removedPairs": [
     {
@@ -2941,6 +2941,21 @@
       "stage": "byte",
       "decision": null,
       "reason": ""
+    },
+    {
+      "tool": "decrypt-file",
+      "format": "txt",
+      "input": "file",
+      "accepts": [
+        "*/*"
+      ],
+      "multiple": false,
+      "category": "files",
+      "impl": "encrypt-file",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "Round trip with encrypt output. Export data-format is txt (sample.txt). Byte rule: sha1 equals sample.txt f963206468c231bdb686ef958ff21678b7135794."
     }
   ]
 }

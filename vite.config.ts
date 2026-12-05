@@ -6,7 +6,8 @@ export default defineConfig({
   base: process.env.VITE_BASE || "/",
   build: {
     target: "es2022",
-    chunkSizeWarningLimit: 900,
+    // bwip-js/browser is one 925 kB module (symbology data included) and cannot be split.
+    chunkSizeWarningLimit: 1000,
     rollupOptions: {
       output: {
         manualChunks(id) {

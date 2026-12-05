@@ -1,6 +1,7 @@
 // Pattern-based batch rename. Results are bundled as a ZIP.
 
 import type { ToolImplementation, ToolResult } from "../../core/types";
+import { t } from "../../core/i18n";
 import { makeZip } from "./helpers/zip";
 
 interface RenameRule { find: string; replace: string }
@@ -20,7 +21,7 @@ function parseRules(raw: unknown): RenameRule[] {
 
 const impl: ToolImplementation = async (input, ctx): Promise<ToolResult> => {
   const files = input.files ?? [];
-  if (!files.length) throw new Error("Choose files to rename.");
+  if (!files.length) throw new Error(t("tool.rename.chooseFiles", input.locale));
   const opts = (input.options ?? {}) as Record<string, unknown>;
   const prefix = String(opts.prefix ?? "");
   const suffix = String(opts.suffix ?? "");
