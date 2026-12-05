@@ -34,7 +34,7 @@ npm run verify
 npm run preview
 ```
 
-`npm run verify` runs catalog validation, TypeScript, 320 unit tests, a production build, 4,528 static route pages, and 1,745 Playwright browser tests. It also checks that no external network request is made, that offline routes render, and that axe reports zero WCAG A/AA violations.
+`npm run verify` runs catalog validation, TypeScript, 332 unit tests, a production build, 4,528 static route pages, and 1,745 Playwright browser tests. It also checks that no external network request is made, that offline routes render, and that axe reports zero WCAG A/AA violations.
 
 ## Structure
 
