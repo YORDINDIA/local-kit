@@ -661,7 +661,9 @@ T["line-counter"] = async (input, ctx) => {
 
 T["fancy-text-generator"] = async (input, ctx) => {
   const text = requiredText(input);
-  const style = sopt(input, "style", "bold");
+  // The preset passes the tool id as style. Use the tool default when the style is not a known style.
+  const requested = sopt(input, "style", "bold");
+  const style = FANCY[requested] ? requested : "bold";
   tick(ctx, text.length, Math.max(text.length, 1), "Styling");
   const all = bopt(input, "all", false);
   if (all) {

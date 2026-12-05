@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
+import { PDFDocument, StandardFonts, rgb } from "@cantoo/pdf-lib";
 import { Download, EyeOff, FileText, Plus, Sparkles, Square, Trash2, Upload, X } from "lucide-react";
 import type { FeatureSurface, FeatureSurfaceProps } from "../../core/ui-contract";
 import { inspectPdf, renderPages, type PdfPageInfo } from "./helpers/pdfjs";

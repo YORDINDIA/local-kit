@@ -5,6 +5,7 @@ import {
 } from "lucide-react";
 import type { FeatureSurface, FeatureSurfaceProps } from "../../core/ui-contract";
 import { EFFECT_NAMES } from "./helpers/effects";
+import { canEncode } from "./helpers/canvas";
 
 interface EditorDraft {
   aspect: string;
@@ -129,6 +130,8 @@ function PhotoEditorSurface({ input, result, status, progress, error, setInput, 
   const [natural, setNatural] = useState<{ width: number; height: number } | null>(null);
   const [zoom, setZoom] = useState<"fit" | number>("fit");
   const [viewMode, setViewMode] = useState<"edited" | "original">("edited");
+  const [webpOk, setWebpOk] = useState<boolean | null>(null);
+  const [formatNotice, setFormatNotice] = useState("");
   const [copied, setCopied] = useState(false);
 
   const draft = history[histIdx] ?? DEFAULT_DRAFT;
@@ -173,6 +176,23 @@ function PhotoEditorSurface({ input, result, status, progress, error, setInput, 
       return updated;
     });
   }, [histIdx, natural, setInput]);
+
+  // Probe WebP encode support once. WebP is offered only when this browser writes real WebP bytes.
+  useEffect(() => {
+    let active = true;
+    void canEncode("webp").then((ok) => {
+      if (active) setWebpOk(ok);
+    });
+    return () => { active = false; };
+  }, []);
+
+  // A WebP choice that this browser cannot write moves to PNG, with a notice.
+  useEffect(() => {
+    if (webpOk === false && draft.format === "webp") {
+      commit({ format: "png" });
+      setFormatNotice("This browser cannot save WebP images. PNG is selected.");
+    }
+  }, [webpOk, draft.format, commit]);
 
   const undo = useCallback(() => {
     if (histIdx <= 0) return;
@@ -523,12 +543,13 @@ function PhotoEditorSurface({ input, result, status, progress, error, setInput, 
             </label>
             <label className="option-field">
               <span className="option-label">Export format</span>
-              <select className="field" value={draft.format} onChange={(e) => commit({ format: e.target.value as EditorDraft["format"] })}>
+              <select className="field" value={draft.format} onChange={(e) => { setFormatNotice(""); commit({ format: e.target.value as EditorDraft["format"] }); }}>
                 <option value="png">PNG</option>
                 <option value="jpeg">JPEG</option>
-                <option value="webp">WebP</option>
+                {webpOk === true && <option value="webp">WebP</option>}
               </select>
             </label>
+            {formatNotice && <p className="micro output-notice" role="status" style={{ gridColumn: "1 / -1" }}>{formatNotice}</p>}
           </div>
         </div>
       </div>

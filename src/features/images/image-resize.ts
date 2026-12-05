@@ -11,14 +11,21 @@ function targetSize(width: number, height: number, options: Record<string, unkno
   }
   const requestedW = Number(options.width);
   const requestedH = Number(options.height);
-  if (Number.isFinite(requestedW) && requestedW > 0 && Number.isFinite(requestedH) && requestedH > 0) {
-    return { w: Math.round(requestedW), h: Math.round(requestedH) };
+  // lockAspect defaults to on. Lock on with both sides: fit inside the box. Lock off with one side:
+  // the missing side keeps the source size, so the output changes with the toggle.
+  const lock = options.lockAspect !== false;
+  const hasW = Number.isFinite(requestedW) && requestedW > 0;
+  const hasH = Number.isFinite(requestedH) && requestedH > 0;
+  if (hasW && hasH) {
+    if (!lock) return { w: Math.round(requestedW), h: Math.round(requestedH) };
+    const scale = Math.min(requestedW / width, requestedH / height);
+    return { w: Math.max(1, Math.round(width * scale)), h: Math.max(1, Math.round(height * scale)) };
   }
-  if (Number.isFinite(requestedW) && requestedW > 0) {
-    return { w: Math.round(requestedW), h: Math.max(1, Math.round(height * requestedW / width)) };
+  if (hasW) {
+    return { w: Math.round(requestedW), h: lock ? Math.max(1, Math.round(height * requestedW / width)) : height };
   }
-  if (Number.isFinite(requestedH) && requestedH > 0) {
-    return { w: Math.max(1, Math.round(width * requestedH / height)), h: Math.round(requestedH) };
+  if (hasH) {
+    return { w: lock ? Math.max(1, Math.round(width * requestedH / height)) : width, h: Math.round(requestedH) };
   }
   const maxSide = Number(options.maxSide);
   if (Number.isFinite(maxSide) && maxSide > 0) {
@@ -50,7 +57,7 @@ const impl: ToolImplementation = async (input, ctx): Promise<ToolResult> => {
     outputs.push(await encodeCanvas(image.canvas, `${baseName(image.name)}-resized`, parseFormat(options.format, "png"), parseNumber(options.quality, 0.95, 0.01, 1), ctx.signal));
     report(ctx, 20 + ((index + 1) / images.length) * 75, `Resized ${index + 1}/${images.length}`);
   }
-  if (batch || outputs.length > 1) return { files: [{ name: "resized-images.zip", blob: await buildZip(outputs, ctx.signal, ctx) }], metadata: { sizes: sizes.join(", ") } };
+  if (outputs.length > 1) return { files: [{ name: "resized-images.zip", blob: await buildZip(outputs, ctx.signal, ctx) }], metadata: { sizes: sizes.join(", ") } };
   return {
     files: outputs,
     preview: { kind: "image", data: outputs[0].blob, mime: outputs[0].blob.type, caption: outputs[0].name },

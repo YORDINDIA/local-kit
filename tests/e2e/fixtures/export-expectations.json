@@ -1,1301 +1,13 @@
 {
-  "generatedBy": "P0 probe on HEAD snapshot",
-  "totalPairs": 199,
+  "generatedBy": "Expected export results for generic binary and HTML pairs. Includes surface HTML rows that moved to the surface file and hidden MP4 rows.",
+  "totalPairs": 191,
   "counts": {
-    "known-bad/byte": 178,
-    "known-bad/setup": 18,
-    "blocked/byte": 2,
-    "ok/byte": 1
+    "ok/byte": 183,
+    "known-bad/verify": 0,
+    "known-bad/setup": 0,
+    "skipped/byte": 8
   },
   "pairs": [
-    {
-      "tool": "screenshot-studio",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": false,
-      "category": "images",
-      "impl": "screenshot-studio",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "image-convert",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": false,
-      "category": "images",
-      "impl": "image-convert",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "image-resize",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": false,
-      "category": "images",
-      "impl": "image-resize",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "pdf-to-images",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "application/pdf"
-      ],
-      "multiple": false,
-      "category": "images",
-      "impl": "pdf-to-images",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "images-to-pdf",
-      "format": "pdf",
-      "input": "files",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": true,
-      "category": "images",
-      "impl": "images-to-pdf",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .pdf name (ToolWorkspace.tsx:212-224). Expected pdf signature.",
-      "firstFailingCheck": "",
-      "signature": "pdf"
-    },
-    {
-      "tool": "image-crop",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": false,
-      "category": "images",
-      "impl": "image-crop",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "image-rotate",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": false,
-      "category": "images",
-      "impl": "image-rotate",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "batch-resize",
-      "format": "png",
-      "input": "files",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": true,
-      "category": "images",
-      "impl": "image-resize",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "batch-convert",
-      "format": "png",
-      "input": "files",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": true,
-      "category": "images",
-      "impl": "image-convert",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "image-redact",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": false,
-      "category": "images",
-      "impl": "image-redact",
-      "status": "known-bad",
-      "stage": "setup",
-      "decision": null,
-      "reason": "Run fails before export: The runner stopped Mark at least one region to redact.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "image-pixelate",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": false,
-      "category": "images",
-      "impl": "pixelate-image",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "image-split",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": false,
-      "category": "images",
-      "impl": "image-split",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "image-combine",
-      "format": "png",
-      "input": "files",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": true,
-      "category": "images",
-      "impl": "image-combine",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "contact-sheet",
-      "format": "png",
-      "input": "files",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": true,
-      "category": "images",
-      "impl": "contact-sheet",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "color-extractor",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": false,
-      "category": "images",
-      "impl": "image-palette",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "image-palette",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": false,
-      "category": "images",
-      "impl": "image-palette",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "image-watermark",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": false,
-      "category": "images",
-      "impl": "image-watermark",
-      "status": "known-bad",
-      "stage": "setup",
-      "decision": null,
-      "reason": "Run fails before export: The runner stopped Enter watermark text.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "image-filters",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": false,
-      "category": "images",
-      "impl": "image-effects",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "image-effects",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": false,
-      "category": "images",
-      "impl": "image-effects",
-      "status": "known-bad",
-      "stage": "setup",
-      "decision": null,
-      "reason": "Run fails before export: The runner stopped Unknown effect \"image-effects\". Choose one of: grayscale, sepia, invert, duotone, posterize, threshold, emboss, edges, sketch, halftone, pixelate, colorize, vignette, grain, blur, sharpen, gamma, hue, solarize, colorblind, noir, warm, matte, cool, vintage, faded.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "grayscale-image",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": false,
-      "category": "images",
-      "impl": "image-effects",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "sepia-filter",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": false,
-      "category": "images",
-      "impl": "image-effects",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "invert-image",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": false,
-      "category": "images",
-      "impl": "image-effects",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "duotone-generator",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": false,
-      "category": "images",
-      "impl": "image-effects",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "posterize-image",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": false,
-      "category": "images",
-      "impl": "image-effects",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "threshold-image",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": false,
-      "category": "images",
-      "impl": "image-effects",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "emboss-image",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": false,
-      "category": "images",
-      "impl": "image-effects",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "edge-detection",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": false,
-      "category": "images",
-      "impl": "image-effects",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "photo-to-sketch",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": false,
-      "category": "images",
-      "impl": "image-effects",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "halftone-generator",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": false,
-      "category": "images",
-      "impl": "image-effects",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "pixel-art-maker",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": false,
-      "category": "images",
-      "impl": "pixelate-image",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "colorize-image",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": false,
-      "category": "images",
-      "impl": "image-effects",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "vignette-effect",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": false,
-      "category": "images",
-      "impl": "image-effects",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "film-grain",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": false,
-      "category": "images",
-      "impl": "image-effects",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "blur-image",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": false,
-      "category": "images",
-      "impl": "image-effects",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "sharpen-image",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": false,
-      "category": "images",
-      "impl": "image-effects",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "gamma-correction",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": false,
-      "category": "images",
-      "impl": "image-effects",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "hue-shift",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": false,
-      "category": "images",
-      "impl": "image-effects",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "solarize-image",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": false,
-      "category": "images",
-      "impl": "image-effects",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "image-color-blindness",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": false,
-      "category": "images",
-      "impl": "image-color-blindness",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "image-viewer",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": false,
-      "category": "images",
-      "impl": "image-viewer",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "image-transform",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": false,
-      "category": "images",
-      "impl": "image-rotate",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "image-flip",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": false,
-      "category": "images",
-      "impl": "image-rotate",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "batch-rotate",
-      "format": "png",
-      "input": "files",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": true,
-      "category": "images",
-      "impl": "image-rotate",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "batch-crop",
-      "format": "png",
-      "input": "files",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": true,
-      "category": "images",
-      "impl": "image-crop",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "image-border",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": false,
-      "category": "images",
-      "impl": "image-border",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "rounded-corners",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": false,
-      "category": "images",
-      "impl": "image-border",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "circle-crop",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": false,
-      "category": "images",
-      "impl": "image-border",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "screenshot-stitch-vertical",
-      "format": "png",
-      "input": "files",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": true,
-      "category": "images",
-      "impl": "image-combine",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "screenshot-stitch-horizontal",
-      "format": "png",
-      "input": "files",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": true,
-      "category": "images",
-      "impl": "image-combine",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "browser-mockup",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": false,
-      "category": "images",
-      "impl": "browser-mockup",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "macos-window-frame",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": false,
-      "category": "images",
-      "impl": "browser-mockup",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "windows-window-frame",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": false,
-      "category": "images",
-      "impl": "browser-mockup",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "phone-mockup",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": false,
-      "category": "images",
-      "impl": "browser-mockup",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "laptop-mockup",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": false,
-      "category": "images",
-      "impl": "browser-mockup",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "jpg-to-png",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": false,
-      "category": "images",
-      "impl": "image-convert",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "png-to-jpg",
-      "format": "jpeg",
-      "input": "file",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": false,
-      "category": "images",
-      "impl": "image-convert",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .jpeg name (ToolWorkspace.tsx:212-224). Expected jpeg signature.",
-      "firstFailingCheck": "",
-      "signature": "jpeg"
-    },
-    {
-      "tool": "jpg-to-webp",
-      "format": "webp",
-      "input": "file",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": false,
-      "category": "images",
-      "impl": "image-convert",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .webp name (ToolWorkspace.tsx:212-224). Expected webp signature.",
-      "firstFailingCheck": "",
-      "signature": "webp"
-    },
-    {
-      "tool": "png-to-webp",
-      "format": "webp",
-      "input": "file",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": false,
-      "category": "images",
-      "impl": "image-convert",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .webp name (ToolWorkspace.tsx:212-224). Expected webp signature.",
-      "firstFailingCheck": "",
-      "signature": "webp"
-    },
-    {
-      "tool": "webp-to-jpg",
-      "format": "jpeg",
-      "input": "file",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": false,
-      "category": "images",
-      "impl": "image-convert",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .jpeg name (ToolWorkspace.tsx:212-224). Expected jpeg signature.",
-      "firstFailingCheck": "",
-      "signature": "jpeg"
-    },
-    {
-      "tool": "webp-to-png",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": false,
-      "category": "images",
-      "impl": "image-convert",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "avif-to-jpg",
-      "format": "jpeg",
-      "input": "file",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": false,
-      "category": "images",
-      "impl": "image-convert",
-      "status": "blocked",
-      "stage": "byte",
-      "decision": null,
-      "reason": "No AVIF fixture on this machine. Sample input cannot be created in headless Chromium.",
-      "firstFailingCheck": "",
-      "signature": "jpeg"
-    },
-    {
-      "tool": "avif-to-png",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": false,
-      "category": "images",
-      "impl": "image-convert",
-      "status": "blocked",
-      "stage": "byte",
-      "decision": null,
-      "reason": "No AVIF fixture on this machine. Sample input cannot be created in headless Chromium.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "bmp-to-png",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": false,
-      "category": "images",
-      "impl": "image-convert",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "gif-to-png",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": false,
-      "category": "images",
-      "impl": "image-convert",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "gif-maker",
-      "format": "png",
-      "input": "files",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": true,
-      "category": "images",
-      "impl": "gif-maker",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "favicon-generator",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": false,
-      "category": "images",
-      "impl": "favicon-generator",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "text-favicon",
-      "format": "ico",
-      "input": "text",
-      "accepts": null,
-      "multiple": false,
-      "category": "images",
-      "impl": "favicon-generator",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .ico name (ToolWorkspace.tsx:212-224). Expected ico signature.",
-      "firstFailingCheck": "",
-      "signature": "ico"
-    },
-    {
-      "tool": "text-favicon",
-      "format": "png",
-      "input": "text",
-      "accepts": null,
-      "multiple": false,
-      "category": "images",
-      "impl": "favicon-generator",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "image-to-ico",
-      "format": "ico",
-      "input": "file",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": false,
-      "category": "images",
-      "impl": "favicon-generator",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .ico name (ToolWorkspace.tsx:212-224). Expected ico signature.",
-      "firstFailingCheck": "",
-      "signature": "ico"
-    },
-    {
-      "tool": "image-to-ico",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": false,
-      "category": "images",
-      "impl": "favicon-generator",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "app-icon-generator",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": false,
-      "category": "images",
-      "impl": "favicon-generator",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "remove-background",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": false,
-      "category": "images",
-      "impl": "remove-background",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "remove-white-background",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": false,
-      "category": "images",
-      "impl": "remove-background",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "signature-extractor",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": false,
-      "category": "images",
-      "impl": "remove-background",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Format pick writes result text under a .png name; an image result has no text, so the file is 0 bytes (ToolWorkspace.tsx:214). Setup passes: the signature-ink.png fixture yields a result. Expected PNG signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "green-screen-remover",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": false,
-      "category": "images",
-      "impl": "remove-background",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "meme-generator",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": false,
-      "category": "images",
-      "impl": "meme-generator",
-      "status": "known-bad",
-      "stage": "setup",
-      "decision": null,
-      "reason": "Run fails before export: The runner stopped Enter top and/or bottom meme text.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
     {
       "tool": "add-caption",
       "format": "png",
@@ -1306,10 +18,10 @@
       "multiple": false,
       "category": "images",
       "impl": "meme-generator",
-      "status": "known-bad",
-      "stage": "setup",
+      "status": "ok",
+      "stage": "byte",
       "decision": null,
-      "reason": "Run fails before export: The runner stopped Enter a caption.",
+      "reason": "",
       "firstFailingCheck": "",
       "signature": "png"
     },
@@ -1323,1384 +35,32 @@
       "multiple": false,
       "category": "images",
       "impl": "image-watermark",
-      "status": "known-bad",
-      "stage": "setup",
-      "decision": null,
-      "reason": "Run fails before export: The runner stopped Enter watermark text.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "image-to-ascii",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": false,
-      "category": "images",
-      "impl": "image-to-ascii",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "sprite-sheet-generator",
-      "format": "png",
-      "input": "files",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": true,
-      "category": "images",
-      "impl": "sprite-sheet-generator",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "placeholder-image",
-      "format": "png",
-      "input": "none",
-      "accepts": null,
-      "multiple": false,
-      "category": "images",
-      "impl": "placeholder-image",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "batch-images",
-      "format": "png",
-      "input": "folder",
-      "accepts": [
-        "*/*"
-      ],
-      "multiple": true,
-      "category": "images",
-      "impl": "batch-images",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "pdf-images",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "application/pdf"
-      ],
-      "multiple": false,
-      "category": "images",
-      "impl": "pdf-to-images",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "svg-to-png",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "image/svg+xml",
-        ".svg"
-      ],
-      "multiple": false,
-      "category": "images",
-      "impl": "svg-tools",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "color-blindness-simulator",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": false,
-      "category": "images",
-      "impl": "image-color-blindness",
-      "status": "known-bad",
-      "stage": "setup",
-      "decision": null,
-      "reason": "Run fails before export: The runner stopped Enter one colour per line, for example #ff6b6b, rgb(40,90,200).",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "gif-frames",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "image/gif"
-      ],
-      "multiple": false,
-      "category": "images",
-      "impl": "gif-maker",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "pdf-compress",
-      "format": "pdf",
-      "input": "file",
-      "accepts": [
-        "application/pdf"
-      ],
-      "multiple": false,
-      "category": "pdf",
-      "impl": "pdf-compress",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .pdf name (ToolWorkspace.tsx:212-224). Expected pdf signature.",
-      "firstFailingCheck": "",
-      "signature": "pdf"
-    },
-    {
-      "tool": "pdf-merge",
-      "format": "pdf",
-      "input": "files",
-      "accepts": [
-        "application/pdf"
-      ],
-      "multiple": true,
-      "category": "pdf",
-      "impl": "pdf-merge",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .pdf name (ToolWorkspace.tsx:212-224). Expected pdf signature.",
-      "firstFailingCheck": "",
-      "signature": "pdf"
-    },
-    {
-      "tool": "pdf-split",
-      "format": "pdf",
-      "input": "file",
-      "accepts": [
-        "application/pdf"
-      ],
-      "multiple": false,
-      "category": "pdf",
-      "impl": "pdf-split",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .pdf name (ToolWorkspace.tsx:212-224). Expected pdf signature.",
-      "firstFailingCheck": "",
-      "signature": "pdf"
-    },
-    {
-      "tool": "pdf-unlock",
-      "format": "pdf",
-      "input": "file",
-      "accepts": [
-        "application/pdf"
-      ],
-      "multiple": false,
-      "category": "pdf",
-      "impl": "pdf-unlock",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .pdf name (ToolWorkspace.tsx:212-224). Expected pdf signature.",
-      "firstFailingCheck": "",
-      "signature": "pdf"
-    },
-    {
-      "tool": "pdf-extract",
-      "format": "pdf",
-      "input": "file",
-      "accepts": [
-        "application/pdf"
-      ],
-      "multiple": false,
-      "category": "pdf",
-      "impl": "pdf-split",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .pdf name (ToolWorkspace.tsx:212-224). Expected pdf signature.",
-      "firstFailingCheck": "",
-      "signature": "pdf"
-    },
-    {
-      "tool": "pdf-delete-pages",
-      "format": "pdf",
-      "input": "file",
-      "accepts": [
-        "application/pdf"
-      ],
-      "multiple": false,
-      "category": "pdf",
-      "impl": "pdf-split",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .pdf name (ToolWorkspace.tsx:212-224). Expected pdf signature.",
-      "firstFailingCheck": "",
-      "signature": "pdf"
-    },
-    {
-      "tool": "pdf-reorder",
-      "format": "pdf",
-      "input": "file",
-      "accepts": [
-        "application/pdf"
-      ],
-      "multiple": false,
-      "category": "pdf",
-      "impl": "pdf-split",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .pdf name (ToolWorkspace.tsx:212-224). Expected pdf signature.",
-      "firstFailingCheck": "",
-      "signature": "pdf"
-    },
-    {
-      "tool": "pdf-rotate",
-      "format": "pdf",
-      "input": "file",
-      "accepts": [
-        "application/pdf"
-      ],
-      "multiple": false,
-      "category": "pdf",
-      "impl": "pdf-split",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .pdf name (ToolWorkspace.tsx:212-224). Expected pdf signature.",
-      "firstFailingCheck": "",
-      "signature": "pdf"
-    },
-    {
-      "tool": "pdf-duplicate",
-      "format": "pdf",
-      "input": "file",
-      "accepts": [
-        "application/pdf"
-      ],
-      "multiple": false,
-      "category": "pdf",
-      "impl": "pdf-split",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .pdf name (ToolWorkspace.tsx:212-224). Expected pdf signature.",
-      "firstFailingCheck": "",
-      "signature": "pdf"
-    },
-    {
-      "tool": "pdf-reverse",
-      "format": "pdf",
-      "input": "file",
-      "accepts": [
-        "application/pdf"
-      ],
-      "multiple": false,
-      "category": "pdf",
-      "impl": "pdf-split",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .pdf name (ToolWorkspace.tsx:212-224). Expected pdf signature.",
-      "firstFailingCheck": "",
-      "signature": "pdf"
-    },
-    {
-      "tool": "pdf-annotate",
-      "format": "pdf",
-      "input": "file",
-      "accepts": [
-        "application/pdf"
-      ],
-      "multiple": false,
-      "category": "pdf",
-      "impl": "pdf-annotate",
-      "status": "known-bad",
-      "stage": "setup",
-      "decision": null,
-      "reason": "Run fails before export: The runner stopped No annotations were provided. Add at least one highlight, underline, note or ink mark.",
-      "firstFailingCheck": "",
-      "signature": "pdf"
-    },
-    {
-      "tool": "pdf-sign",
-      "format": "pdf",
-      "input": "file",
-      "accepts": [
-        "application/pdf"
-      ],
-      "multiple": false,
-      "category": "pdf",
-      "impl": "pdf-annotate",
-      "status": "known-bad",
-      "stage": "setup",
-      "decision": null,
-      "reason": "Run fails before export: The runner stopped Type a signature name.",
-      "firstFailingCheck": "",
-      "signature": "pdf"
-    },
-    {
-      "tool": "pdf-remove-metadata",
-      "format": "pdf",
-      "input": "file",
-      "accepts": [
-        "application/pdf"
-      ],
-      "multiple": false,
-      "category": "pdf",
-      "impl": "pdf-inspector",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .pdf name (ToolWorkspace.tsx:212-224). Expected pdf signature.",
-      "firstFailingCheck": "",
-      "signature": "pdf"
-    },
-    {
-      "tool": "pdf-size-analyzer",
-      "format": "pdf",
-      "input": "file",
-      "accepts": [
-        "application/pdf"
-      ],
-      "multiple": false,
-      "category": "pdf",
-      "impl": "pdf-inspector",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .pdf name (ToolWorkspace.tsx:212-224). Expected pdf signature.",
-      "firstFailingCheck": "",
-      "signature": "pdf"
-    },
-    {
-      "tool": "pdf-watermark",
-      "format": "pdf",
-      "input": "file",
-      "accepts": [
-        "application/pdf"
-      ],
-      "multiple": false,
-      "category": "pdf",
-      "impl": "pdf-annotate",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .pdf name (ToolWorkspace.tsx:212-224). Expected pdf signature.",
-      "firstFailingCheck": "",
-      "signature": "pdf"
-    },
-    {
-      "tool": "pdf-screenshot",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "application/pdf"
-      ],
-      "multiple": false,
-      "category": "pdf",
-      "impl": "pdf-to-images",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "pdf-screenshot",
-      "format": "jpeg",
-      "input": "file",
-      "accepts": [
-        "application/pdf"
-      ],
-      "multiple": false,
-      "category": "pdf",
-      "impl": "pdf-to-images",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .jpeg name (ToolWorkspace.tsx:212-224). Expected jpeg signature.",
-      "firstFailingCheck": "",
-      "signature": "jpeg"
-    },
-    {
-      "tool": "pdf-screenshot",
-      "format": "webp",
-      "input": "file",
-      "accepts": [
-        "application/pdf"
-      ],
-      "multiple": false,
-      "category": "pdf",
-      "impl": "pdf-to-images",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .webp name (ToolWorkspace.tsx:212-224). Expected webp signature.",
-      "firstFailingCheck": "",
-      "signature": "webp"
-    },
-    {
-      "tool": "pdf-delete-blank",
-      "format": "pdf",
-      "input": "file",
-      "accepts": [
-        "application/pdf"
-      ],
-      "multiple": false,
-      "category": "pdf",
-      "impl": "pdf-split",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .pdf name (ToolWorkspace.tsx:212-224). Expected pdf signature.",
-      "firstFailingCheck": "",
-      "signature": "pdf"
-    },
-    {
-      "tool": "pdf-compare",
-      "format": "pdf",
-      "input": "file",
-      "accepts": [
-        "application/pdf"
-      ],
-      "multiple": false,
-      "category": "pdf",
-      "impl": "pdf-compare",
-      "status": "known-bad",
-      "stage": "setup",
-      "decision": null,
-      "reason": "Run fails before export: The runner stopped Choose at least one PDF file.",
-      "firstFailingCheck": "",
-      "signature": "pdf"
-    },
-    {
-      "tool": "pdf-header-footer",
-      "format": "pdf",
-      "input": "file",
-      "accepts": [
-        "application/pdf"
-      ],
-      "multiple": false,
-      "category": "pdf",
-      "impl": "pdf-annotate",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .pdf name (ToolWorkspace.tsx:212-224). Expected pdf signature.",
-      "firstFailingCheck": "",
-      "signature": "pdf"
-    },
-    {
-      "tool": "pdf-add-date",
-      "format": "pdf",
-      "input": "file",
-      "accepts": [
-        "application/pdf"
-      ],
-      "multiple": false,
-      "category": "pdf",
-      "impl": "pdf-annotate",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .pdf name (ToolWorkspace.tsx:212-224). Expected pdf signature.",
-      "firstFailingCheck": "",
-      "signature": "pdf"
-    },
-    {
-      "tool": "pdf-bates",
-      "format": "pdf",
-      "input": "file",
-      "accepts": [
-        "application/pdf"
-      ],
-      "multiple": false,
-      "category": "pdf",
-      "impl": "pdf-annotate",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .pdf name (ToolWorkspace.tsx:212-224). Expected pdf signature.",
-      "firstFailingCheck": "",
-      "signature": "pdf"
-    },
-    {
-      "tool": "text-to-pdf",
-      "format": "pdf",
-      "input": "text",
-      "accepts": [
-        ".txt",
-        ".md"
-      ],
-      "multiple": false,
-      "category": "pdf",
-      "impl": "text-to-pdf",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .pdf name (ToolWorkspace.tsx:212-224). Expected pdf signature.",
-      "firstFailingCheck": "",
-      "signature": "pdf"
-    },
-    {
-      "tool": "markdown-to-pdf",
-      "format": "pdf",
-      "input": "text",
-      "accepts": [
-        ".txt",
-        ".md"
-      ],
-      "multiple": false,
-      "category": "pdf",
-      "impl": "text-to-pdf",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .pdf name (ToolWorkspace.tsx:212-224). Expected pdf signature.",
-      "firstFailingCheck": "",
-      "signature": "pdf"
-    },
-    {
-      "tool": "docx-to-pdf",
-      "format": "pdf",
-      "input": "text",
-      "accepts": [
-        ".docx"
-      ],
-      "multiple": false,
-      "category": "pdf",
-      "impl": "text-to-pdf",
-      "status": "known-bad",
-      "stage": "setup",
-      "decision": null,
-      "reason": "Run fails before export: The runner stopped Choose at least one PDF file.",
-      "firstFailingCheck": "",
-      "signature": "pdf"
-    },
-    {
-      "tool": "pptx-to-pdf",
-      "format": "pdf",
-      "input": "text",
-      "accepts": [
-        ".pptx"
-      ],
-      "multiple": false,
-      "category": "pdf",
-      "impl": "text-to-pdf",
-      "status": "known-bad",
-      "stage": "setup",
-      "decision": null,
-      "reason": "Run fails before export: The runner stopped Choose at least one PDF file.",
-      "firstFailingCheck": "",
-      "signature": "pdf"
-    },
-    {
-      "tool": "html-to-pdf",
-      "format": "pdf",
-      "input": "text",
-      "accepts": [
-        ".html",
-        ".htm"
-      ],
-      "multiple": false,
-      "category": "pdf",
-      "impl": "text-to-pdf",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .pdf name (ToolWorkspace.tsx:212-224). Expected pdf signature.",
-      "firstFailingCheck": "",
-      "signature": "pdf"
-    },
-    {
-      "tool": "pdf-to-html",
-      "format": "html",
-      "input": "file",
-      "accepts": [
-        "application/pdf"
-      ],
-      "multiple": false,
-      "category": "pdf",
-      "impl": "pdf-to-text",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .html name (ToolWorkspace.tsx:212-224). Expected html signature.",
-      "firstFailingCheck": "",
-      "signature": "html"
-    },
-    {
-      "tool": "pdf-presentation",
-      "format": "html",
-      "input": "file",
-      "accepts": [
-        "application/pdf"
-      ],
-      "multiple": false,
-      "category": "pdf",
-      "impl": "pdf-presentation",
       "status": "ok",
       "stage": "byte",
-      "decision": "decision pending P4",
-      "reason": "Per-file .html download is a self-contained HTML file. Byte check passes. The PDF format item in the menu still writes result text under a .pdf name (see question in report).",
-      "firstFailingCheck": "",
-      "signature": "html"
-    },
-    {
-      "tool": "pdf-presentation",
-      "format": "pdf",
-      "input": "file",
-      "accepts": [
-        "application/pdf"
-      ],
-      "multiple": false,
-      "category": "pdf",
-      "impl": "pdf-presentation",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": "decision pending P4",
-      "reason": "PDF menu item writes result text under a .pdf name (ToolWorkspace.tsx:212-224). Expected PDF signature.",
-      "firstFailingCheck": "",
-      "signature": "pdf"
-    },
-    {
-      "tool": "pdf-to-webp",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "application/pdf"
-      ],
-      "multiple": false,
-      "category": "pdf",
-      "impl": "pdf-to-images",
-      "status": "known-bad",
-      "stage": "byte",
       "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
+      "reason": "",
       "firstFailingCheck": "",
       "signature": "png"
     },
     {
-      "tool": "pdf-to-webp",
-      "format": "jpeg",
-      "input": "file",
-      "accepts": [
-        "application/pdf"
-      ],
-      "multiple": false,
-      "category": "pdf",
-      "impl": "pdf-to-images",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .jpeg name (ToolWorkspace.tsx:212-224). Expected jpeg signature.",
-      "firstFailingCheck": "",
-      "signature": "jpeg"
-    },
-    {
-      "tool": "pdf-to-webp",
-      "format": "webp",
-      "input": "file",
-      "accepts": [
-        "application/pdf"
-      ],
-      "multiple": false,
-      "category": "pdf",
-      "impl": "pdf-to-images",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .webp name (ToolWorkspace.tsx:212-224). Expected webp signature.",
-      "firstFailingCheck": "",
-      "signature": "webp"
-    },
-    {
-      "tool": "pdf-to-jpg",
+      "tool": "app-icon-generator",
       "format": "png",
       "input": "file",
       "accepts": [
-        "application/pdf"
+        "image/*"
       ],
       "multiple": false,
-      "category": "pdf",
-      "impl": "pdf-to-images",
-      "status": "known-bad",
+      "category": "images",
+      "impl": "favicon-generator",
+      "status": "ok",
       "stage": "byte",
       "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
+      "reason": "",
       "firstFailingCheck": "",
       "signature": "png"
     },
     {
-      "tool": "pdf-to-jpg",
-      "format": "jpeg",
-      "input": "file",
-      "accepts": [
-        "application/pdf"
-      ],
-      "multiple": false,
-      "category": "pdf",
-      "impl": "pdf-to-images",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .jpeg name (ToolWorkspace.tsx:212-224). Expected jpeg signature.",
-      "firstFailingCheck": "",
-      "signature": "jpeg"
-    },
-    {
-      "tool": "pdf-to-jpg",
-      "format": "webp",
-      "input": "file",
-      "accepts": [
-        "application/pdf"
-      ],
-      "multiple": false,
-      "category": "pdf",
-      "impl": "pdf-to-images",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .webp name (ToolWorkspace.tsx:212-224). Expected webp signature.",
-      "firstFailingCheck": "",
-      "signature": "webp"
-    },
-    {
-      "tool": "pdf-to-png",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "application/pdf"
-      ],
-      "multiple": false,
-      "category": "pdf",
-      "impl": "pdf-to-images",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "pdf-to-png",
-      "format": "jpeg",
-      "input": "file",
-      "accepts": [
-        "application/pdf"
-      ],
-      "multiple": false,
-      "category": "pdf",
-      "impl": "pdf-to-images",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .jpeg name (ToolWorkspace.tsx:212-224). Expected jpeg signature.",
-      "firstFailingCheck": "",
-      "signature": "jpeg"
-    },
-    {
-      "tool": "pdf-to-png",
-      "format": "webp",
-      "input": "file",
-      "accepts": [
-        "application/pdf"
-      ],
-      "multiple": false,
-      "category": "pdf",
-      "impl": "pdf-to-images",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .webp name (ToolWorkspace.tsx:212-224). Expected webp signature.",
-      "firstFailingCheck": "",
-      "signature": "webp"
-    },
-    {
-      "tool": "pdf-extract-odd-even",
-      "format": "pdf",
-      "input": "file",
-      "accepts": [
-        "application/pdf"
-      ],
-      "multiple": false,
-      "category": "pdf",
-      "impl": "pdf-split",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .pdf name (ToolWorkspace.tsx:212-224). Expected pdf signature.",
-      "firstFailingCheck": "",
-      "signature": "pdf"
-    },
-    {
-      "tool": "pdf-protect",
-      "format": "pdf",
-      "input": "file",
-      "accepts": [
-        "application/pdf"
-      ],
-      "multiple": false,
-      "category": "pdf",
-      "impl": "pdf-unlock",
-      "status": "known-bad",
-      "stage": "setup",
-      "decision": null,
-      "reason": "Run fails before export: The runner stopped Encrypting a PDF with AES-256 is not available in this browser build. pdf-lib has no write-side encryption. Use a desktop PDF tool.",
-      "firstFailingCheck": "",
-      "signature": "pdf"
-    },
-    {
-      "tool": "pdf-change-password",
-      "format": "pdf",
-      "input": "file",
-      "accepts": [
-        "application/pdf"
-      ],
-      "multiple": false,
-      "category": "pdf",
-      "impl": "pdf-unlock",
-      "status": "known-bad",
-      "stage": "setup",
-      "decision": null,
-      "reason": "Run fails before export: The runner stopped Changing a PDF password requires decrypting and re-encrypting the document. This browser build cannot write PDF encryption. Use a desktop PDF tool.",
-      "firstFailingCheck": "",
-      "signature": "pdf"
-    },
-    {
-      "tool": "pdf-restrict",
-      "format": "pdf",
-      "input": "file",
-      "accepts": [
-        "application/pdf"
-      ],
-      "multiple": false,
-      "category": "pdf",
-      "impl": "pdf-unlock",
-      "status": "known-bad",
-      "stage": "setup",
-      "decision": null,
-      "reason": "Run fails before export: The runner stopped Setting PDF permission flags requires an encrypted security handler. This browser build cannot write PDF encryption. Use a desktop PDF tool.",
-      "firstFailingCheck": "",
-      "signature": "pdf"
-    },
-    {
-      "tool": "pdf-n-up",
-      "format": "pdf",
-      "input": "files",
-      "accepts": [
-        "application/pdf"
-      ],
-      "multiple": true,
-      "category": "pdf",
-      "impl": "pdf-merge",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .pdf name (ToolWorkspace.tsx:212-224). Expected pdf signature.",
-      "firstFailingCheck": "",
-      "signature": "pdf"
-    },
-    {
-      "tool": "pdf-booklet",
-      "format": "pdf",
-      "input": "files",
-      "accepts": [
-        "application/pdf"
-      ],
-      "multiple": true,
-      "category": "pdf",
-      "impl": "pdf-merge",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .pdf name (ToolWorkspace.tsx:212-224). Expected pdf signature.",
-      "firstFailingCheck": "",
-      "signature": "pdf"
-    },
-    {
-      "tool": "pdf-crop",
-      "format": "pdf",
-      "input": "file",
-      "accepts": [
-        "application/pdf"
-      ],
-      "multiple": false,
-      "category": "pdf",
-      "impl": "pdf-split",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .pdf name (ToolWorkspace.tsx:212-224). Expected pdf signature.",
-      "firstFailingCheck": "",
-      "signature": "pdf"
-    },
-    {
-      "tool": "pdf-resize",
-      "format": "pdf",
-      "input": "file",
-      "accepts": [
-        "application/pdf"
-      ],
-      "multiple": false,
-      "category": "pdf",
-      "impl": "pdf-split",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .pdf name (ToolWorkspace.tsx:212-224). Expected pdf signature.",
-      "firstFailingCheck": "",
-      "signature": "pdf"
-    },
-    {
-      "tool": "pdf-margins",
-      "format": "pdf",
-      "input": "file",
-      "accepts": [
-        "application/pdf"
-      ],
-      "multiple": false,
-      "category": "pdf",
-      "impl": "pdf-split",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .pdf name (ToolWorkspace.tsx:212-224). Expected pdf signature.",
-      "firstFailingCheck": "",
-      "signature": "pdf"
-    },
-    {
-      "tool": "pdf-interleave",
-      "format": "pdf",
-      "input": "files",
-      "accepts": [
-        "application/pdf"
-      ],
-      "multiple": true,
-      "category": "pdf",
-      "impl": "pdf-merge",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .pdf name (ToolWorkspace.tsx:212-224). Expected pdf signature.",
-      "firstFailingCheck": "",
-      "signature": "pdf"
-    },
-    {
-      "tool": "code-to-image",
-      "format": "png",
-      "input": "none",
-      "accepts": null,
-      "multiple": false,
-      "category": "developer",
-      "impl": "code-to-image",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "og-image-maker",
-      "format": "png",
-      "input": "none",
-      "accepts": null,
-      "multiple": false,
-      "category": "developer",
-      "impl": "code-to-image",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "file-size-analyzer",
-      "format": "blob",
-      "input": "folder",
-      "accepts": [
-        "*/*"
-      ],
-      "multiple": true,
-      "category": "files",
-      "impl": "file-inspector",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": "decision pending P4: no real blob output (text-only result)",
-      "reason": "Export writes result text under a .blob name (ToolWorkspace.tsx:212-224). Expected blob signature.",
-      "firstFailingCheck": "",
-      "signature": null
-    },
-    {
-      "tool": "batch-rename",
-      "format": "blob",
-      "input": "file",
-      "accepts": [
-        "*/*"
-      ],
-      "multiple": false,
-      "category": "files",
-      "impl": "batch-rename",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .blob name (ToolWorkspace.tsx:212-224). Expected blob signature.",
-      "firstFailingCheck": "",
-      "signature": "zip"
-    },
-    {
-      "tool": "duplicate-files",
-      "format": "blob",
-      "input": "folder",
-      "accepts": [
-        "*/*"
-      ],
-      "multiple": true,
-      "category": "files",
-      "impl": "file-inspector",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": "decision pending P4: no real blob output (text-only result)",
-      "reason": "Export writes result text under a .blob name (ToolWorkspace.tsx:212-224). Expected blob signature.",
-      "firstFailingCheck": "",
-      "signature": null
-    },
-    {
-      "tool": "file-compare",
-      "format": "blob",
-      "input": "files",
-      "accepts": [
-        "*/*"
-      ],
-      "multiple": true,
-      "category": "files",
-      "impl": "file-inspector",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": "decision pending P4: no real blob output (text-only result)",
-      "reason": "Export writes result text under a .blob name (ToolWorkspace.tsx:212-224). Expected blob signature.",
-      "firstFailingCheck": "",
-      "signature": null
-    },
-    {
-      "tool": "encrypt-file",
-      "format": "blob",
-      "input": "file",
-      "accepts": [
-        "*/*"
-      ],
-      "multiple": false,
-      "category": "files",
-      "impl": "encrypt-file",
-      "status": "known-bad",
-      "stage": "setup",
-      "decision": null,
-      "reason": "Run fails before export: The runner stopped Enter a password.",
-      "firstFailingCheck": "",
-      "signature": "lk-encrypted"
-    },
-    {
-      "tool": "decrypt-file",
-      "format": "blob",
-      "input": "file",
-      "accepts": [
-        "*/*"
-      ],
-      "multiple": false,
-      "category": "files",
-      "impl": "encrypt-file",
-      "status": "known-bad",
-      "stage": "setup",
-      "decision": "decision pending P4: no real blob output (text-only result)",
-      "reason": "Run fails before export: The runner stopped Enter a password.",
-      "firstFailingCheck": "",
-      "signature": null
-    },
-    {
-      "tool": "barcode-generator",
-      "format": "png",
-      "input": "text",
-      "accepts": null,
-      "multiple": false,
-      "category": "utilities",
-      "impl": "barcode-generator",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "ean-barcode",
-      "format": "png",
-      "input": "text",
-      "accepts": null,
-      "multiple": false,
-      "category": "utilities",
-      "impl": "barcode-generator",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "upc-barcode",
-      "format": "png",
-      "input": "text",
-      "accepts": null,
-      "multiple": false,
-      "category": "utilities",
-      "impl": "barcode-generator",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "social-image-maker",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "*/*"
-      ],
-      "multiple": false,
-      "category": "social",
-      "impl": "social-image-maker",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "social-image-resizer",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "*/*"
-      ],
-      "multiple": false,
-      "category": "social",
-      "impl": "social-image-maker",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "instagram-post-image",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "*/*"
-      ],
-      "multiple": false,
-      "category": "social",
-      "impl": "social-image-maker",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "instagram-story-image",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "*/*"
-      ],
-      "multiple": false,
-      "category": "social",
-      "impl": "social-image-maker",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "x-post-image",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "*/*"
-      ],
-      "multiple": false,
-      "category": "social",
-      "impl": "social-image-maker",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "x-header-image",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "*/*"
-      ],
-      "multiple": false,
-      "category": "social",
-      "impl": "social-image-maker",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "linkedin-post-image",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "*/*"
-      ],
-      "multiple": false,
-      "category": "social",
-      "impl": "social-image-maker",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "linkedin-banner-image",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "*/*"
-      ],
-      "multiple": false,
-      "category": "social",
-      "impl": "social-image-maker",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "youtube-thumbnail-image",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "*/*"
-      ],
-      "multiple": false,
-      "category": "social",
-      "impl": "social-image-maker",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "youtube-banner-image",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "*/*"
-      ],
-      "multiple": false,
-      "category": "social",
-      "impl": "social-image-maker",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "profile-picture-maker",
-      "format": "png",
-      "input": "file",
-      "accepts": [
-        "*/*"
-      ],
-      "multiple": false,
-      "category": "social",
-      "impl": "social-image-maker",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .png name (ToolWorkspace.tsx:212-224). Expected png signature.",
-      "firstFailingCheck": "",
-      "signature": "png"
-    },
-    {
-      "tool": "audio-inspector",
-      "format": "wav",
-      "input": "file",
-      "accepts": [
-        "audio/*"
-      ],
-      "multiple": false,
-      "category": "media",
-      "impl": "audio-inspector",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .wav name (ToolWorkspace.tsx:212-224). Expected wav signature.",
-      "firstFailingCheck": "",
-      "signature": "wav"
-    },
-    {
-      "tool": "audio-trimmer",
+      "tool": "audio-converter",
       "format": "wav",
       "input": "file",
       "accepts": [
@@ -2709,248 +69,10 @@
       "multiple": false,
       "category": "media",
       "impl": "audio-trimmer",
-      "status": "known-bad",
+      "status": "ok",
       "stage": "byte",
       "decision": null,
-      "reason": "Export writes result text under a .wav name (ToolWorkspace.tsx:212-224). Expected wav signature.",
-      "firstFailingCheck": "",
-      "signature": "wav"
-    },
-    {
-      "tool": "video-frames",
-      "format": "webm",
-      "input": "file",
-      "accepts": [
-        "video/*"
-      ],
-      "multiple": false,
-      "category": "media",
-      "impl": "video-inspector",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .webm name (ToolWorkspace.tsx:212-224). Expected webm signature.",
-      "firstFailingCheck": "",
-      "signature": "webm"
-    },
-    {
-      "tool": "video-frames",
-      "format": "mp4",
-      "input": "file",
-      "accepts": [
-        "video/*"
-      ],
-      "multiple": false,
-      "category": "media",
-      "impl": "video-inspector",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .mp4 name (ToolWorkspace.tsx:212-224). Expected mp4 signature.",
-      "firstFailingCheck": "",
-      "signature": "mp4"
-    },
-    {
-      "tool": "video-trim",
-      "format": "webm",
-      "input": "file",
-      "accepts": [
-        "video/*"
-      ],
-      "multiple": false,
-      "category": "media",
-      "impl": "video-inspector",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .webm name (ToolWorkspace.tsx:212-224). Expected webm signature.",
-      "firstFailingCheck": "",
-      "signature": "webm"
-    },
-    {
-      "tool": "video-trim",
-      "format": "mp4",
-      "input": "file",
-      "accepts": [
-        "video/*"
-      ],
-      "multiple": false,
-      "category": "media",
-      "impl": "video-inspector",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .mp4 name (ToolWorkspace.tsx:212-224). Expected mp4 signature.",
-      "firstFailingCheck": "",
-      "signature": "mp4"
-    },
-    {
-      "tool": "audio-waveform",
-      "format": "wav",
-      "input": "file",
-      "accepts": [
-        "audio/*"
-      ],
-      "multiple": false,
-      "category": "media",
-      "impl": "audio-inspector",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .wav name (ToolWorkspace.tsx:212-224). Expected wav signature.",
-      "firstFailingCheck": "",
-      "signature": "wav"
-    },
-    {
-      "tool": "video-inspector",
-      "format": "webm",
-      "input": "file",
-      "accepts": [
-        "video/*"
-      ],
-      "multiple": false,
-      "category": "media",
-      "impl": "video-inspector",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .webm name (ToolWorkspace.tsx:212-224). Expected webm signature.",
-      "firstFailingCheck": "",
-      "signature": "webm"
-    },
-    {
-      "tool": "video-inspector",
-      "format": "mp4",
-      "input": "file",
-      "accepts": [
-        "video/*"
-      ],
-      "multiple": false,
-      "category": "media",
-      "impl": "video-inspector",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .mp4 name (ToolWorkspace.tsx:212-224). Expected mp4 signature.",
-      "firstFailingCheck": "",
-      "signature": "mp4"
-    },
-    {
-      "tool": "video-thumbnails",
-      "format": "webm",
-      "input": "file",
-      "accepts": [
-        "video/*"
-      ],
-      "multiple": false,
-      "category": "media",
-      "impl": "video-inspector",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .webm name (ToolWorkspace.tsx:212-224). Expected webm signature.",
-      "firstFailingCheck": "",
-      "signature": "webm"
-    },
-    {
-      "tool": "video-thumbnails",
-      "format": "mp4",
-      "input": "file",
-      "accepts": [
-        "video/*"
-      ],
-      "multiple": false,
-      "category": "media",
-      "impl": "video-inspector",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .mp4 name (ToolWorkspace.tsx:212-224). Expected mp4 signature.",
-      "firstFailingCheck": "",
-      "signature": "mp4"
-    },
-    {
-      "tool": "video-to-gif",
-      "format": "webm",
-      "input": "file",
-      "accepts": [
-        "video/*"
-      ],
-      "multiple": false,
-      "category": "media",
-      "impl": "gif-maker-media",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": "decision pending P4",
-      "reason": "Export writes result text under a .webm name (ToolWorkspace.tsx:212-224). Expected webm signature.",
-      "firstFailingCheck": "",
-      "signature": "webm"
-    },
-    {
-      "tool": "video-to-gif",
-      "format": "mp4",
-      "input": "file",
-      "accepts": [
-        "video/*"
-      ],
-      "multiple": false,
-      "category": "media",
-      "impl": "gif-maker-media",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": "decision pending P4",
-      "reason": "Export writes result text under a .mp4 name (ToolWorkspace.tsx:212-224). Expected mp4 signature.",
-      "firstFailingCheck": "",
-      "signature": "mp4"
-    },
-    {
-      "tool": "audio-spectrogram",
-      "format": "wav",
-      "input": "file",
-      "accepts": [
-        "audio/*"
-      ],
-      "multiple": false,
-      "category": "media",
-      "impl": "audio-inspector",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .wav name (ToolWorkspace.tsx:212-224). Expected wav signature.",
-      "firstFailingCheck": "",
-      "signature": "wav"
-    },
-    {
-      "tool": "extract-audio",
-      "format": "wav",
-      "input": "file",
-      "accepts": [
-        "video/*"
-      ],
-      "multiple": false,
-      "category": "media",
-      "impl": "video-inspector",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .wav name (ToolWorkspace.tsx:212-224). Expected wav signature.",
-      "firstFailingCheck": "",
-      "signature": "wav"
-    },
-    {
-      "tool": "audio-volume",
-      "format": "wav",
-      "input": "file",
-      "accepts": [
-        "audio/*"
-      ],
-      "multiple": false,
-      "category": "media",
-      "impl": "audio-trimmer",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .wav name (ToolWorkspace.tsx:212-224). Expected wav signature.",
+      "reason": "",
       "firstFailingCheck": "",
       "signature": "wav"
     },
@@ -2964,299 +86,10 @@
       "multiple": false,
       "category": "media",
       "impl": "audio-trimmer",
-      "status": "known-bad",
+      "status": "ok",
       "stage": "byte",
       "decision": null,
-      "reason": "Export writes result text under a .wav name (ToolWorkspace.tsx:212-224). Expected wav signature.",
-      "firstFailingCheck": "",
-      "signature": "wav"
-    },
-    {
-      "tool": "video-crop",
-      "format": "webm",
-      "input": "file",
-      "accepts": [
-        "video/*"
-      ],
-      "multiple": false,
-      "category": "media",
-      "impl": "video-inspector",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .webm name (ToolWorkspace.tsx:212-224). Expected webm signature.",
-      "firstFailingCheck": "",
-      "signature": "webm"
-    },
-    {
-      "tool": "video-crop",
-      "format": "mp4",
-      "input": "file",
-      "accepts": [
-        "video/*"
-      ],
-      "multiple": false,
-      "category": "media",
-      "impl": "video-inspector",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .mp4 name (ToolWorkspace.tsx:212-224). Expected mp4 signature.",
-      "firstFailingCheck": "",
-      "signature": "mp4"
-    },
-    {
-      "tool": "video-compress",
-      "format": "webm",
-      "input": "file",
-      "accepts": [
-        "video/*"
-      ],
-      "multiple": false,
-      "category": "media",
-      "impl": "video-inspector",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .webm name (ToolWorkspace.tsx:212-224). Expected webm signature.",
-      "firstFailingCheck": "",
-      "signature": "webm"
-    },
-    {
-      "tool": "video-compress",
-      "format": "mp4",
-      "input": "file",
-      "accepts": [
-        "video/*"
-      ],
-      "multiple": false,
-      "category": "media",
-      "impl": "video-inspector",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .mp4 name (ToolWorkspace.tsx:212-224). Expected mp4 signature.",
-      "firstFailingCheck": "",
-      "signature": "mp4"
-    },
-    {
-      "tool": "video-resize",
-      "format": "webm",
-      "input": "file",
-      "accepts": [
-        "video/*"
-      ],
-      "multiple": false,
-      "category": "media",
-      "impl": "video-inspector",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .webm name (ToolWorkspace.tsx:212-224). Expected webm signature.",
-      "firstFailingCheck": "",
-      "signature": "webm"
-    },
-    {
-      "tool": "video-resize",
-      "format": "mp4",
-      "input": "file",
-      "accepts": [
-        "video/*"
-      ],
-      "multiple": false,
-      "category": "media",
-      "impl": "video-inspector",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .mp4 name (ToolWorkspace.tsx:212-224). Expected mp4 signature.",
-      "firstFailingCheck": "",
-      "signature": "mp4"
-    },
-    {
-      "tool": "mute-video",
-      "format": "webm",
-      "input": "file",
-      "accepts": [
-        "video/*"
-      ],
-      "multiple": false,
-      "category": "media",
-      "impl": "video-inspector",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .webm name (ToolWorkspace.tsx:212-224). Expected webm signature.",
-      "firstFailingCheck": "",
-      "signature": "webm"
-    },
-    {
-      "tool": "mute-video",
-      "format": "mp4",
-      "input": "file",
-      "accepts": [
-        "video/*"
-      ],
-      "multiple": false,
-      "category": "media",
-      "impl": "video-inspector",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .mp4 name (ToolWorkspace.tsx:212-224). Expected mp4 signature.",
-      "firstFailingCheck": "",
-      "signature": "mp4"
-    },
-    {
-      "tool": "gif-maker-media",
-      "format": "gif",
-      "input": "files",
-      "accepts": [
-        "image/*"
-      ],
-      "multiple": true,
-      "category": "media",
-      "impl": "gif-maker-media",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .gif name (ToolWorkspace.tsx:212-224). Expected gif signature.",
-      "firstFailingCheck": "",
-      "signature": "gif"
-    },
-    {
-      "tool": "audio-speed",
-      "format": "wav",
-      "input": "file",
-      "accepts": [
-        "audio/*"
-      ],
-      "multiple": false,
-      "category": "media",
-      "impl": "audio-trimmer",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .wav name (ToolWorkspace.tsx:212-224). Expected wav signature.",
-      "firstFailingCheck": "",
-      "signature": "wav"
-    },
-    {
-      "tool": "audio-tempo",
-      "format": "wav",
-      "input": "file",
-      "accepts": [
-        "audio/*"
-      ],
-      "multiple": false,
-      "category": "media",
-      "impl": "audio-trimmer",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .wav name (ToolWorkspace.tsx:212-224). Expected wav signature.",
-      "firstFailingCheck": "",
-      "signature": "wav"
-    },
-    {
-      "tool": "audio-pitch",
-      "format": "wav",
-      "input": "file",
-      "accepts": [
-        "audio/*"
-      ],
-      "multiple": false,
-      "category": "media",
-      "impl": "audio-trimmer",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .wav name (ToolWorkspace.tsx:212-224). Expected wav signature.",
-      "firstFailingCheck": "",
-      "signature": "wav"
-    },
-    {
-      "tool": "reverse-audio",
-      "format": "wav",
-      "input": "file",
-      "accepts": [
-        "audio/*"
-      ],
-      "multiple": false,
-      "category": "media",
-      "impl": "audio-trimmer",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .wav name (ToolWorkspace.tsx:212-224). Expected wav signature.",
-      "firstFailingCheck": "",
-      "signature": "wav"
-    },
-    {
-      "tool": "normalize-audio",
-      "format": "wav",
-      "input": "file",
-      "accepts": [
-        "audio/*"
-      ],
-      "multiple": false,
-      "category": "media",
-      "impl": "audio-trimmer",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .wav name (ToolWorkspace.tsx:212-224). Expected wav signature.",
-      "firstFailingCheck": "",
-      "signature": "wav"
-    },
-    {
-      "tool": "remove-silence",
-      "format": "wav",
-      "input": "file",
-      "accepts": [
-        "audio/*"
-      ],
-      "multiple": false,
-      "category": "media",
-      "impl": "audio-trimmer",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .wav name (ToolWorkspace.tsx:212-224). Expected wav signature.",
-      "firstFailingCheck": "",
-      "signature": "wav"
-    },
-    {
-      "tool": "stereo-to-mono",
-      "format": "wav",
-      "input": "file",
-      "accepts": [
-        "audio/*"
-      ],
-      "multiple": false,
-      "category": "media",
-      "impl": "audio-trimmer",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .wav name (ToolWorkspace.tsx:212-224). Expected wav signature.",
-      "firstFailingCheck": "",
-      "signature": "wav"
-    },
-    {
-      "tool": "audio-converter",
-      "format": "wav",
-      "input": "file",
-      "accepts": [
-        "audio/*"
-      ],
-      "multiple": false,
-      "category": "media",
-      "impl": "audio-trimmer",
-      "status": "known-bad",
-      "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .wav name (ToolWorkspace.tsx:212-224). Expected wav signature.",
+      "reason": "",
       "firstFailingCheck": "",
       "signature": "wav"
     },
@@ -3270,16 +103,621 @@
       "multiple": false,
       "category": "media",
       "impl": "audio-trimmer",
-      "status": "known-bad",
-      "stage": "setup",
+      "status": "ok",
+      "stage": "byte",
       "decision": null,
-      "reason": "Run fails before export: The runner stopped Choose at least two audio files.",
+      "reason": "",
       "firstFailingCheck": "",
       "signature": "wav"
     },
     {
-      "tool": "video-rotate",
-      "format": "webm",
+      "tool": "audio-pitch",
+      "format": "wav",
+      "input": "file",
+      "accepts": [
+        "audio/*"
+      ],
+      "multiple": false,
+      "category": "media",
+      "impl": "audio-trimmer",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "wav"
+    },
+    {
+      "tool": "audio-spectrogram",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "audio/*"
+      ],
+      "multiple": false,
+      "category": "media",
+      "impl": "audio-inspector",
+      "status": "ok",
+      "stage": "byte",
+      "decision": "declared pair, not in the baseline matrix",
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "audio-speed",
+      "format": "wav",
+      "input": "file",
+      "accepts": [
+        "audio/*"
+      ],
+      "multiple": false,
+      "category": "media",
+      "impl": "audio-trimmer",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "wav"
+    },
+    {
+      "tool": "audio-tempo",
+      "format": "wav",
+      "input": "file",
+      "accepts": [
+        "audio/*"
+      ],
+      "multiple": false,
+      "category": "media",
+      "impl": "audio-trimmer",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "wav"
+    },
+    {
+      "tool": "audio-trimmer",
+      "format": "wav",
+      "input": "file",
+      "accepts": [
+        "audio/*"
+      ],
+      "multiple": false,
+      "category": "media",
+      "impl": "audio-trimmer",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "wav"
+    },
+    {
+      "tool": "audio-volume",
+      "format": "wav",
+      "input": "file",
+      "accepts": [
+        "audio/*"
+      ],
+      "multiple": false,
+      "category": "media",
+      "impl": "audio-trimmer",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "wav"
+    },
+    {
+      "tool": "audio-waveform",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "audio/*"
+      ],
+      "multiple": false,
+      "category": "media",
+      "impl": "audio-inspector",
+      "status": "ok",
+      "stage": "byte",
+      "decision": "declared pair, not in the baseline matrix",
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "avif-to-jpg",
+      "format": "jpeg",
+      "input": "file",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": false,
+      "category": "images",
+      "impl": "image-convert",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "jpeg"
+    },
+    {
+      "tool": "avif-to-png",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": false,
+      "category": "images",
+      "impl": "image-convert",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "barcode-generator",
+      "format": "png",
+      "input": "text",
+      "accepts": null,
+      "multiple": false,
+      "category": "utilities",
+      "impl": "barcode-generator",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "batch-convert",
+      "format": "zip",
+      "input": "files",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": true,
+      "category": "images",
+      "impl": "image-convert",
+      "status": "ok",
+      "stage": "byte",
+      "decision": "declared pair, not in the baseline matrix",
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "zip"
+    },
+    {
+      "tool": "batch-crop",
+      "format": "png",
+      "input": "files",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": true,
+      "category": "images",
+      "impl": "image-crop",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "batch-crop",
+      "format": "zip",
+      "input": "files",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": true,
+      "category": "images",
+      "impl": "image-crop",
+      "status": "ok",
+      "stage": "byte",
+      "decision": "declared pair, not in the baseline matrix",
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "zip"
+    },
+    {
+      "tool": "batch-images",
+      "format": "jpeg",
+      "input": "folder",
+      "accepts": [
+        "*/*"
+      ],
+      "multiple": true,
+      "category": "images",
+      "impl": "batch-images",
+      "status": "ok",
+      "stage": "byte",
+      "decision": "declared pair, not in the baseline matrix",
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "jpeg"
+    },
+    {
+      "tool": "batch-images",
+      "format": "png",
+      "input": "folder",
+      "accepts": [
+        "*/*"
+      ],
+      "multiple": true,
+      "category": "images",
+      "impl": "batch-images",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "batch-images",
+      "format": "webp",
+      "input": "folder",
+      "accepts": [
+        "*/*"
+      ],
+      "multiple": true,
+      "category": "images",
+      "impl": "batch-images",
+      "status": "ok",
+      "stage": "byte",
+      "decision": "declared pair, not in the baseline matrix",
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "webp"
+    },
+    {
+      "tool": "batch-rename",
+      "format": "zip",
+      "input": "file",
+      "accepts": [
+        "*/*"
+      ],
+      "multiple": false,
+      "category": "files",
+      "impl": "batch-rename",
+      "status": "ok",
+      "stage": "byte",
+      "decision": "declared pair, not in the baseline matrix",
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "zip"
+    },
+    {
+      "tool": "batch-resize",
+      "format": "png",
+      "input": "files",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": true,
+      "category": "images",
+      "impl": "image-resize",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "batch-resize",
+      "format": "zip",
+      "input": "files",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": true,
+      "category": "images",
+      "impl": "image-resize",
+      "status": "ok",
+      "stage": "byte",
+      "decision": "declared pair, not in the baseline matrix",
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "zip"
+    },
+    {
+      "tool": "batch-rotate",
+      "format": "png",
+      "input": "files",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": true,
+      "category": "images",
+      "impl": "image-rotate",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "batch-rotate",
+      "format": "zip",
+      "input": "files",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": true,
+      "category": "images",
+      "impl": "image-rotate",
+      "status": "ok",
+      "stage": "byte",
+      "decision": "declared pair, not in the baseline matrix",
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "zip"
+    },
+    {
+      "tool": "blur-image",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": false,
+      "category": "images",
+      "impl": "image-effects",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "bmp-to-png",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": false,
+      "category": "images",
+      "impl": "image-convert",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "browser-mockup",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": false,
+      "category": "images",
+      "impl": "browser-mockup",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "circle-crop",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": false,
+      "category": "images",
+      "impl": "image-border",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "code-to-image",
+      "format": "png",
+      "input": "none",
+      "accepts": null,
+      "multiple": false,
+      "category": "developer",
+      "impl": "code-to-image",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "color-extractor",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": false,
+      "category": "images",
+      "impl": "image-palette",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "colorize-image",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": false,
+      "category": "images",
+      "impl": "image-effects",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "contact-sheet",
+      "format": "png",
+      "input": "files",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": true,
+      "category": "images",
+      "impl": "contact-sheet",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "decrypt-file",
+      "format": "blob",
+      "input": "file",
+      "accepts": [
+        "*/*"
+      ],
+      "multiple": false,
+      "category": "files",
+      "impl": "encrypt-file",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "Round trip with encrypt output. Export data-format is txt (sample.txt). Byte rule: sha1 equals sample.txt f963206468c231bdb686ef958ff21678b7135794.",
+      "firstFailingCheck": "",
+      "signature": "blob"
+    },
+    {
+      "tool": "docx-to-pdf",
+      "format": "pdf",
+      "input": "files",
+      "accepts": [
+        ".docx"
+      ],
+      "multiple": false,
+      "category": "pdf",
+      "impl": "text-to-pdf",
+      "status": "ok",
+      "stage": "byte",
+      "reason": "Minimal sample-input.docx -> PDF. Two-run compare masks /CreationDate and /ModDate (inflated stream 0, same-length zeros). Former known-bad removed.",
+      "firstFailingCheck": "",
+      "signature": "pdf"
+    },
+    {
+      "tool": "duotone-generator",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": false,
+      "category": "images",
+      "impl": "image-effects",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "ean-barcode",
+      "format": "png",
+      "input": "text",
+      "accepts": null,
+      "multiple": false,
+      "category": "utilities",
+      "impl": "barcode-generator",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "edge-detection",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": false,
+      "category": "images",
+      "impl": "image-effects",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "emboss-image",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": false,
+      "category": "images",
+      "impl": "image-effects",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "encrypt-file",
+      "format": "blob",
+      "input": "file",
+      "accepts": [
+        "*/*"
+      ],
+      "multiple": false,
+      "category": "files",
+      "impl": "encrypt-file",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "Export data-format is enc (sample.txt.enc). Header YORD-ENC-v1 from crypto.ts:6. Driver maps blob to enc.",
+      "firstFailingCheck": "",
+      "signature": "lk-encrypted"
+    },
+    {
+      "tool": "extract-audio",
+      "format": "wav",
       "input": "file",
       "accepts": [
         "video/*"
@@ -3287,15 +725,799 @@
       "multiple": false,
       "category": "media",
       "impl": "video-inspector",
-      "status": "known-bad",
+      "status": "ok",
       "stage": "byte",
       "decision": null,
-      "reason": "Export writes result text under a .webm name (ToolWorkspace.tsx:212-224). Expected webm signature.",
+      "reason": "",
       "firstFailingCheck": "",
-      "signature": "webm"
+      "signature": "wav"
     },
     {
-      "tool": "video-rotate",
+      "tool": "favicon-generator",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": false,
+      "category": "images",
+      "impl": "favicon-generator",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "film-grain",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": false,
+      "category": "images",
+      "impl": "image-effects",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "gamma-correction",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": false,
+      "category": "images",
+      "impl": "image-effects",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "gif-frames",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "image/gif"
+      ],
+      "multiple": false,
+      "category": "images",
+      "impl": "gif-maker",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "gif-frames",
+      "format": "zip",
+      "input": "file",
+      "accepts": [
+        "image/gif"
+      ],
+      "multiple": false,
+      "category": "images",
+      "impl": "gif-maker",
+      "status": "ok",
+      "stage": "byte",
+      "decision": "declared pair, not in the baseline matrix",
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "zip"
+    },
+    {
+      "tool": "gif-maker",
+      "format": "gif",
+      "input": "files",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": true,
+      "category": "images",
+      "impl": "gif-maker",
+      "status": "ok",
+      "stage": "byte",
+      "decision": "declared pair, not in the baseline matrix",
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "gif"
+    },
+    {
+      "tool": "gif-maker-media",
+      "format": "gif",
+      "input": "files",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": true,
+      "category": "media",
+      "impl": "gif-maker-media",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "gif"
+    },
+    {
+      "tool": "gif-to-png",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": false,
+      "category": "images",
+      "impl": "image-convert",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "grayscale-image",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": false,
+      "category": "images",
+      "impl": "image-effects",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "green-screen-remover",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": false,
+      "category": "images",
+      "impl": "remove-background",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "halftone-generator",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": false,
+      "category": "images",
+      "impl": "image-effects",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "html-to-pdf",
+      "format": "pdf",
+      "input": "text",
+      "accepts": [
+        ".html",
+        ".htm"
+      ],
+      "multiple": false,
+      "category": "pdf",
+      "impl": "text-to-pdf",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "pdf"
+    },
+    {
+      "tool": "hue-shift",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": false,
+      "category": "images",
+      "impl": "image-effects",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "image-border",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": false,
+      "category": "images",
+      "impl": "image-border",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "image-color-blindness",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": false,
+      "category": "images",
+      "impl": "image-color-blindness",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "image-combine",
+      "format": "png",
+      "input": "files",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": true,
+      "category": "images",
+      "impl": "image-combine",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "image-convert",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": false,
+      "category": "images",
+      "impl": "image-convert",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "image-crop",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": false,
+      "category": "images",
+      "impl": "image-crop",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "image-effects",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": false,
+      "category": "images",
+      "impl": "image-effects",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "image-filters",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": false,
+      "category": "images",
+      "impl": "image-effects",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "image-flip",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": false,
+      "category": "images",
+      "impl": "image-rotate",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "image-palette",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": false,
+      "category": "images",
+      "impl": "image-palette",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "image-pixelate",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": false,
+      "category": "images",
+      "impl": "pixelate-image",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "image-redact",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": false,
+      "category": "images",
+      "impl": "image-redact",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "image-resize",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": false,
+      "category": "images",
+      "impl": "image-resize",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "image-rotate",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": false,
+      "category": "images",
+      "impl": "image-rotate",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "image-split",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": false,
+      "category": "images",
+      "impl": "image-split",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "image-to-ascii",
+      "format": "html",
+      "input": "file",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": false,
+      "category": "images",
+      "impl": "image-to-ascii",
+      "status": "ok",
+      "stage": "byte",
+      "decision": "declared pair, not in the baseline matrix",
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "html"
+    },
+    {
+      "tool": "image-to-ico",
+      "format": "ico",
+      "input": "file",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": false,
+      "category": "images",
+      "impl": "favicon-generator",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "ico"
+    },
+    {
+      "tool": "image-to-ico",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": false,
+      "category": "images",
+      "impl": "favicon-generator",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "image-transform",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": false,
+      "category": "images",
+      "impl": "image-rotate",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "image-transform",
+      "format": "zip",
+      "input": "files",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": true,
+      "category": "images",
+      "impl": "image-rotate",
+      "status": "ok",
+      "stage": "byte",
+      "decision": "declared pair, not in the baseline matrix",
+      "reason": "Two inputs: ZIP item appears only for two or more inputs. Test input changed from one file to two.",
+      "firstFailingCheck": "",
+      "signature": "zip"
+    },
+    {
+      "tool": "image-viewer",
+      "format": "html",
+      "input": "file",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": false,
+      "category": "images",
+      "impl": "image-viewer",
+      "status": "ok",
+      "stage": "byte",
+      "decision": "declared pair, not in the baseline matrix",
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "html"
+    },
+    {
+      "tool": "image-watermark",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": false,
+      "category": "images",
+      "impl": "image-watermark",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "images-to-pdf",
+      "format": "pdf",
+      "input": "files",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": true,
+      "category": "images",
+      "impl": "images-to-pdf",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "pdf"
+    },
+    {
+      "tool": "instagram-post-image",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "*/*"
+      ],
+      "multiple": false,
+      "category": "social",
+      "impl": "social-image-maker",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "instagram-story-image",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "*/*"
+      ],
+      "multiple": false,
+      "category": "social",
+      "impl": "social-image-maker",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "invert-image",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": false,
+      "category": "images",
+      "impl": "image-effects",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "jpg-to-png",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": false,
+      "category": "images",
+      "impl": "image-convert",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "jpg-to-webp",
+      "format": "webp",
+      "input": "file",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": false,
+      "category": "images",
+      "impl": "image-convert",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "webp"
+    },
+    {
+      "tool": "laptop-mockup",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": false,
+      "category": "images",
+      "impl": "browser-mockup",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "linkedin-banner-image",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "*/*"
+      ],
+      "multiple": false,
+      "category": "social",
+      "impl": "social-image-maker",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "linkedin-post-image",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "*/*"
+      ],
+      "multiple": false,
+      "category": "social",
+      "impl": "social-image-maker",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "macos-window-frame",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": false,
+      "category": "images",
+      "impl": "browser-mockup",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "markdown-to-pdf",
+      "format": "pdf",
+      "input": "text",
+      "accepts": [
+        ".txt",
+        ".md"
+      ],
+      "multiple": false,
+      "category": "pdf",
+      "impl": "text-to-pdf",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "pdf"
+    },
+    {
+      "tool": "meme-generator",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": false,
+      "category": "images",
+      "impl": "meme-generator",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "mute-video",
       "format": "mp4",
       "input": "file",
       "accepts": [
@@ -3304,15 +1526,15 @@
       "multiple": false,
       "category": "media",
       "impl": "video-inspector",
-      "status": "known-bad",
+      "status": "skipped",
       "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .mp4 name (ToolWorkspace.tsx:212-224). Expected mp4 signature.",
+      "decision": "MP4 hidden until the Firefox gate is approved",
+      "reason": "MP4 hidden until a Firefox gate is approved",
       "firstFailingCheck": "",
       "signature": "mp4"
     },
     {
-      "tool": "video-speed",
+      "tool": "mute-video",
       "format": "webm",
       "input": "file",
       "accepts": [
@@ -3321,15 +1543,1262 @@
       "multiple": false,
       "category": "media",
       "impl": "video-inspector",
-      "status": "known-bad",
+      "status": "ok",
       "stage": "byte",
       "decision": null,
-      "reason": "Export writes result text under a .webm name (ToolWorkspace.tsx:212-224). Expected webm signature.",
+      "reason": "",
       "firstFailingCheck": "",
       "signature": "webm"
     },
     {
-      "tool": "video-speed",
+      "tool": "normalize-audio",
+      "format": "wav",
+      "input": "file",
+      "accepts": [
+        "audio/*"
+      ],
+      "multiple": false,
+      "category": "media",
+      "impl": "audio-trimmer",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "wav"
+    },
+    {
+      "tool": "og-image-maker",
+      "format": "png",
+      "input": "none",
+      "accepts": null,
+      "multiple": false,
+      "category": "developer",
+      "impl": "code-to-image",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "pdf-add-date",
+      "format": "pdf",
+      "input": "file",
+      "accepts": [
+        "application/pdf"
+      ],
+      "multiple": false,
+      "category": "pdf",
+      "impl": "pdf-annotate",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "pdf"
+    },
+    {
+      "tool": "pdf-annotate",
+      "format": "pdf",
+      "input": "file",
+      "accepts": [
+        "application/pdf"
+      ],
+      "multiple": false,
+      "category": "pdf",
+      "impl": "pdf-annotate",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "pdf"
+    },
+    {
+      "tool": "pdf-bates",
+      "format": "pdf",
+      "input": "file",
+      "accepts": [
+        "application/pdf"
+      ],
+      "multiple": false,
+      "category": "pdf",
+      "impl": "pdf-annotate",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "pdf"
+    },
+    {
+      "tool": "pdf-booklet",
+      "format": "pdf",
+      "input": "files",
+      "accepts": [
+        "application/pdf"
+      ],
+      "multiple": true,
+      "category": "pdf",
+      "impl": "pdf-merge",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "pdf"
+    },
+    {
+      "tool": "pdf-change-password",
+      "format": "pdf",
+      "input": "file",
+      "accepts": [
+        "application/pdf"
+      ],
+      "multiple": false,
+      "category": "pdf",
+      "impl": "pdf-unlock",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "Byte check also requires /Encrypt in the output.",
+      "firstFailingCheck": "",
+      "signature": "pdf"
+    },
+    {
+      "tool": "pdf-compress",
+      "format": "pdf",
+      "input": "file",
+      "accepts": [
+        "application/pdf"
+      ],
+      "multiple": false,
+      "category": "pdf",
+      "impl": "pdf-compress",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "pdf"
+    },
+    {
+      "tool": "pdf-crop",
+      "format": "pdf",
+      "input": "file",
+      "accepts": [
+        "application/pdf"
+      ],
+      "multiple": false,
+      "category": "pdf",
+      "impl": "pdf-split",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "pdf"
+    },
+    {
+      "tool": "pdf-delete-blank",
+      "format": "pdf",
+      "input": "file",
+      "accepts": [
+        "application/pdf"
+      ],
+      "multiple": false,
+      "category": "pdf",
+      "impl": "pdf-split",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "pdf"
+    },
+    {
+      "tool": "pdf-delete-pages",
+      "format": "pdf",
+      "input": "file",
+      "accepts": [
+        "application/pdf"
+      ],
+      "multiple": false,
+      "category": "pdf",
+      "impl": "pdf-split",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "pdf"
+    },
+    {
+      "tool": "pdf-duplicate",
+      "format": "pdf",
+      "input": "file",
+      "accepts": [
+        "application/pdf"
+      ],
+      "multiple": false,
+      "category": "pdf",
+      "impl": "pdf-split",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "pdf"
+    },
+    {
+      "tool": "pdf-extract",
+      "format": "pdf",
+      "input": "file",
+      "accepts": [
+        "application/pdf"
+      ],
+      "multiple": false,
+      "category": "pdf",
+      "impl": "pdf-split",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "pdf"
+    },
+    {
+      "tool": "pdf-extract-odd-even",
+      "format": "pdf",
+      "input": "file",
+      "accepts": [
+        "application/pdf"
+      ],
+      "multiple": false,
+      "category": "pdf",
+      "impl": "pdf-split",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "pdf"
+    },
+    {
+      "tool": "pdf-header-footer",
+      "format": "pdf",
+      "input": "file",
+      "accepts": [
+        "application/pdf"
+      ],
+      "multiple": false,
+      "category": "pdf",
+      "impl": "pdf-annotate",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "pdf"
+    },
+    {
+      "tool": "pdf-images",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "application/pdf"
+      ],
+      "multiple": false,
+      "category": "images",
+      "impl": "pdf-to-images",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "pdf-images",
+      "format": "zip",
+      "input": "file",
+      "accepts": [
+        "application/pdf"
+      ],
+      "multiple": false,
+      "category": "images",
+      "impl": "pdf-to-images",
+      "status": "ok",
+      "stage": "byte",
+      "decision": "declared pair, not in the baseline matrix",
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "zip"
+    },
+    {
+      "tool": "pdf-interleave",
+      "format": "pdf",
+      "input": "files",
+      "accepts": [
+        "application/pdf"
+      ],
+      "multiple": true,
+      "category": "pdf",
+      "impl": "pdf-merge",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "pdf"
+    },
+    {
+      "tool": "pdf-margins",
+      "format": "pdf",
+      "input": "file",
+      "accepts": [
+        "application/pdf"
+      ],
+      "multiple": false,
+      "category": "pdf",
+      "impl": "pdf-split",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "pdf"
+    },
+    {
+      "tool": "pdf-merge",
+      "format": "pdf",
+      "input": "files",
+      "accepts": [
+        "application/pdf"
+      ],
+      "multiple": true,
+      "category": "pdf",
+      "impl": "pdf-merge",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "pdf"
+    },
+    {
+      "tool": "pdf-n-up",
+      "format": "pdf",
+      "input": "files",
+      "accepts": [
+        "application/pdf"
+      ],
+      "multiple": true,
+      "category": "pdf",
+      "impl": "pdf-merge",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "pdf"
+    },
+    {
+      "tool": "pdf-page-numbers",
+      "format": "pdf",
+      "input": "file",
+      "accepts": [
+        "application/pdf"
+      ],
+      "multiple": false,
+      "category": "pdf",
+      "impl": "pdf-annotate",
+      "status": "ok",
+      "stage": "byte",
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "pdf"
+    },
+    {
+      "tool": "pdf-presentation",
+      "format": "html",
+      "input": "file",
+      "accepts": [
+        "application/pdf"
+      ],
+      "multiple": false,
+      "category": "pdf",
+      "impl": "pdf-presentation",
+      "status": "ok",
+      "stage": "byte",
+      "decision": "Open item",
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "html"
+    },
+    {
+      "tool": "pdf-protect",
+      "format": "pdf",
+      "input": "file",
+      "accepts": [
+        "application/pdf"
+      ],
+      "multiple": false,
+      "category": "pdf",
+      "impl": "pdf-unlock",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "Byte check also requires /Encrypt in the output.",
+      "firstFailingCheck": "",
+      "signature": "pdf"
+    },
+    {
+      "tool": "pdf-remove-metadata",
+      "format": "pdf",
+      "input": "file",
+      "accepts": [
+        "application/pdf"
+      ],
+      "multiple": false,
+      "category": "pdf",
+      "impl": "pdf-inspector",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "pdf"
+    },
+    {
+      "tool": "pdf-reorder",
+      "format": "pdf",
+      "input": "file",
+      "accepts": [
+        "application/pdf"
+      ],
+      "multiple": false,
+      "category": "pdf",
+      "impl": "pdf-split",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "pdf"
+    },
+    {
+      "tool": "pdf-resize",
+      "format": "pdf",
+      "input": "file",
+      "accepts": [
+        "application/pdf"
+      ],
+      "multiple": false,
+      "category": "pdf",
+      "impl": "pdf-split",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "pdf"
+    },
+    {
+      "tool": "pdf-restrict",
+      "format": "pdf",
+      "input": "file",
+      "accepts": [
+        "application/pdf"
+      ],
+      "multiple": false,
+      "category": "pdf",
+      "impl": "pdf-unlock",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "Byte check also requires /Encrypt in the output.",
+      "firstFailingCheck": "",
+      "signature": "pdf"
+    },
+    {
+      "tool": "pdf-reverse",
+      "format": "pdf",
+      "input": "file",
+      "accepts": [
+        "application/pdf"
+      ],
+      "multiple": false,
+      "category": "pdf",
+      "impl": "pdf-split",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "pdf"
+    },
+    {
+      "tool": "pdf-rotate",
+      "format": "pdf",
+      "input": "file",
+      "accepts": [
+        "application/pdf"
+      ],
+      "multiple": false,
+      "category": "pdf",
+      "impl": "pdf-split",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "pdf"
+    },
+    {
+      "tool": "pdf-screenshot",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "application/pdf"
+      ],
+      "multiple": false,
+      "category": "pdf",
+      "impl": "pdf-to-images",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "pdf-sign",
+      "format": "pdf",
+      "input": "file",
+      "accepts": [
+        "application/pdf"
+      ],
+      "multiple": false,
+      "category": "pdf",
+      "impl": "pdf-annotate",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "pdf"
+    },
+    {
+      "tool": "pdf-split",
+      "format": "pdf",
+      "input": "file",
+      "accepts": [
+        "application/pdf"
+      ],
+      "multiple": false,
+      "category": "pdf",
+      "impl": "pdf-split",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "pdf"
+    },
+    {
+      "tool": "pdf-to-html",
+      "format": "html",
+      "input": "file",
+      "accepts": [
+        "application/pdf"
+      ],
+      "multiple": false,
+      "category": "pdf",
+      "impl": "pdf-to-text",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "html"
+    },
+    {
+      "tool": "pdf-to-images",
+      "format": "jpeg",
+      "input": "file",
+      "accepts": [
+        "application/pdf"
+      ],
+      "multiple": false,
+      "category": "images",
+      "impl": "pdf-to-images",
+      "status": "ok",
+      "stage": "byte",
+      "decision": "declared pair, not in the baseline matrix",
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "jpeg"
+    },
+    {
+      "tool": "pdf-to-images",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "application/pdf"
+      ],
+      "multiple": false,
+      "category": "images",
+      "impl": "pdf-to-images",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "pdf-to-jpg",
+      "format": "jpeg",
+      "input": "file",
+      "accepts": [
+        "application/pdf"
+      ],
+      "multiple": false,
+      "category": "pdf",
+      "impl": "pdf-to-images",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "jpeg"
+    },
+    {
+      "tool": "pdf-to-png",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "application/pdf"
+      ],
+      "multiple": false,
+      "category": "pdf",
+      "impl": "pdf-to-images",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "pdf-to-webp",
+      "format": "webp",
+      "input": "file",
+      "accepts": [
+        "application/pdf"
+      ],
+      "multiple": false,
+      "category": "pdf",
+      "impl": "pdf-to-images",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "webp"
+    },
+    {
+      "tool": "pdf-unlock",
+      "format": "pdf",
+      "input": "file",
+      "accepts": [
+        "application/pdf"
+      ],
+      "multiple": false,
+      "category": "pdf",
+      "impl": "pdf-unlock",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "pdf"
+    },
+    {
+      "tool": "pdf-watermark",
+      "format": "pdf",
+      "input": "file",
+      "accepts": [
+        "application/pdf"
+      ],
+      "multiple": false,
+      "category": "pdf",
+      "impl": "pdf-annotate",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "pdf"
+    },
+    {
+      "tool": "phone-mockup",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": false,
+      "category": "images",
+      "impl": "browser-mockup",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "photo-to-sketch",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": false,
+      "category": "images",
+      "impl": "image-effects",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "pixel-art-maker",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": false,
+      "category": "images",
+      "impl": "pixelate-image",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "placeholder-image",
+      "format": "png",
+      "input": "none",
+      "accepts": null,
+      "multiple": false,
+      "category": "images",
+      "impl": "placeholder-image",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "png-to-jpg",
+      "format": "jpeg",
+      "input": "file",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": false,
+      "category": "images",
+      "impl": "image-convert",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "jpeg"
+    },
+    {
+      "tool": "png-to-webp",
+      "format": "webp",
+      "input": "file",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": false,
+      "category": "images",
+      "impl": "image-convert",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "webp"
+    },
+    {
+      "tool": "posterize-image",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": false,
+      "category": "images",
+      "impl": "image-effects",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "pptx-to-pdf",
+      "format": "pdf",
+      "input": "files",
+      "accepts": [
+        ".pptx"
+      ],
+      "multiple": false,
+      "category": "pdf",
+      "impl": "text-to-pdf",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "Minimal sample-input.pptx -> PDF. Two-run compare. Date fields checked with the same mask (pdf-date-fields annotation records the count).",
+      "firstFailingCheck": "",
+      "signature": "pdf"
+    },
+    {
+      "tool": "profile-picture-maker",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "*/*"
+      ],
+      "multiple": false,
+      "category": "social",
+      "impl": "social-image-maker",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "remove-background",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": false,
+      "category": "images",
+      "impl": "remove-background",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "remove-metadata",
+      "format": "jpeg",
+      "input": "file",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": false,
+      "category": "images",
+      "impl": "remove-metadata",
+      "status": "ok",
+      "stage": "byte",
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "jpeg"
+    },
+    {
+      "tool": "remove-metadata",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": false,
+      "category": "images",
+      "impl": "remove-metadata",
+      "status": "ok",
+      "stage": "byte",
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "remove-silence",
+      "format": "wav",
+      "input": "file",
+      "accepts": [
+        "audio/*"
+      ],
+      "multiple": false,
+      "category": "media",
+      "impl": "audio-trimmer",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "wav"
+    },
+    {
+      "tool": "remove-white-background",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": false,
+      "category": "images",
+      "impl": "remove-background",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "reverse-audio",
+      "format": "wav",
+      "input": "file",
+      "accepts": [
+        "audio/*"
+      ],
+      "multiple": false,
+      "category": "media",
+      "impl": "audio-trimmer",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "wav"
+    },
+    {
+      "tool": "rounded-corners",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": false,
+      "category": "images",
+      "impl": "image-border",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "screenshot-stitch-horizontal",
+      "format": "png",
+      "input": "files",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": true,
+      "category": "images",
+      "impl": "image-combine",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "screenshot-stitch-vertical",
+      "format": "png",
+      "input": "files",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": true,
+      "category": "images",
+      "impl": "image-combine",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "screenshot-studio",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": false,
+      "category": "images",
+      "impl": "screenshot-studio",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "sepia-filter",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": false,
+      "category": "images",
+      "impl": "image-effects",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "sharpen-image",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": false,
+      "category": "images",
+      "impl": "image-effects",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "signature-extractor",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": false,
+      "category": "images",
+      "impl": "remove-background",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "social-image-maker",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "*/*"
+      ],
+      "multiple": false,
+      "category": "social",
+      "impl": "social-image-maker",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "social-image-resizer",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "*/*"
+      ],
+      "multiple": false,
+      "category": "social",
+      "impl": "social-image-maker",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "solarize-image",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": false,
+      "category": "images",
+      "impl": "image-effects",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "sprite-sheet-generator",
+      "format": "png",
+      "input": "files",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": true,
+      "category": "images",
+      "impl": "sprite-sheet-generator",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "stereo-to-mono",
+      "format": "wav",
+      "input": "file",
+      "accepts": [
+        "audio/*"
+      ],
+      "multiple": false,
+      "category": "media",
+      "impl": "audio-trimmer",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "wav"
+    },
+    {
+      "tool": "svg-to-png",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "image/svg+xml",
+        ".svg"
+      ],
+      "multiple": false,
+      "category": "images",
+      "impl": "svg-tools",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "text-favicon",
+      "format": "ico",
+      "input": "text",
+      "accepts": null,
+      "multiple": false,
+      "category": "images",
+      "impl": "favicon-generator",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "ico"
+    },
+    {
+      "tool": "text-favicon",
+      "format": "png",
+      "input": "text",
+      "accepts": null,
+      "multiple": false,
+      "category": "images",
+      "impl": "favicon-generator",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "text-to-pdf",
+      "format": "pdf",
+      "input": "text",
+      "accepts": [
+        ".txt",
+        ".md"
+      ],
+      "multiple": false,
+      "category": "pdf",
+      "impl": "text-to-pdf",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "pdf"
+    },
+    {
+      "tool": "threshold-image",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": false,
+      "category": "images",
+      "impl": "image-effects",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "upc-barcode",
+      "format": "png",
+      "input": "text",
+      "accepts": null,
+      "multiple": false,
+      "category": "utilities",
+      "impl": "barcode-generator",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "video-compress",
       "format": "mp4",
       "input": "file",
       "accepts": [
@@ -3338,10 +2807,44 @@
       "multiple": false,
       "category": "media",
       "impl": "video-inspector",
-      "status": "known-bad",
+      "status": "skipped",
+      "stage": "byte",
+      "decision": "MP4 hidden until the Firefox gate is approved",
+      "reason": "MP4 hidden until a Firefox gate is approved",
+      "firstFailingCheck": "",
+      "signature": "mp4"
+    },
+    {
+      "tool": "video-compress",
+      "format": "webm",
+      "input": "file",
+      "accepts": [
+        "video/*"
+      ],
+      "multiple": false,
+      "category": "media",
+      "impl": "video-inspector",
+      "status": "ok",
       "stage": "byte",
       "decision": null,
-      "reason": "Export writes result text under a .mp4 name (ToolWorkspace.tsx:212-224). Expected mp4 signature.",
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "webm"
+    },
+    {
+      "tool": "video-converter",
+      "format": "mp4",
+      "input": "file",
+      "accepts": [
+        "video/*"
+      ],
+      "multiple": false,
+      "category": "media",
+      "impl": "video-inspector",
+      "status": "skipped",
+      "stage": "byte",
+      "decision": "MP4 hidden until the Firefox gate is approved",
+      "reason": "MP4 hidden until a Firefox gate is approved",
       "firstFailingCheck": "",
       "signature": "mp4"
     },
@@ -3355,15 +2858,15 @@
       "multiple": false,
       "category": "media",
       "impl": "video-inspector",
-      "status": "known-bad",
+      "status": "ok",
       "stage": "byte",
       "decision": null,
-      "reason": "Export writes result text under a .webm name (ToolWorkspace.tsx:212-224). Expected webm signature.",
+      "reason": "",
       "firstFailingCheck": "",
       "signature": "webm"
     },
     {
-      "tool": "video-converter",
+      "tool": "video-crop",
       "format": "mp4",
       "input": "file",
       "accepts": [
@@ -3372,12 +2875,369 @@
       "multiple": false,
       "category": "media",
       "impl": "video-inspector",
-      "status": "known-bad",
+      "status": "skipped",
       "stage": "byte",
-      "decision": null,
-      "reason": "Export writes result text under a .mp4 name (ToolWorkspace.tsx:212-224). Expected mp4 signature.",
+      "decision": "MP4 hidden until the Firefox gate is approved",
+      "reason": "MP4 hidden until a Firefox gate is approved",
       "firstFailingCheck": "",
       "signature": "mp4"
+    },
+    {
+      "tool": "video-crop",
+      "format": "webm",
+      "input": "file",
+      "accepts": [
+        "video/*"
+      ],
+      "multiple": false,
+      "category": "media",
+      "impl": "video-inspector",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "webm"
+    },
+    {
+      "tool": "video-frames",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "video/*"
+      ],
+      "multiple": false,
+      "category": "media",
+      "impl": "video-inspector",
+      "status": "ok",
+      "stage": "byte",
+      "decision": "declared pair, not in the baseline matrix",
+      "reason": "Input: start=1 on sample.webm. The count control is not in the UI; with start=1 one frame falls inside the 1.508 s clip, and the impl returns PNG for one frame.",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "video-frames",
+      "format": "zip",
+      "input": "file",
+      "accepts": [
+        "video/*"
+      ],
+      "multiple": false,
+      "category": "media",
+      "impl": "video-inspector",
+      "status": "ok",
+      "stage": "byte",
+      "decision": "declared pair, not in the baseline matrix",
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "zip"
+    },
+    {
+      "tool": "video-resize",
+      "format": "mp4",
+      "input": "file",
+      "accepts": [
+        "video/*"
+      ],
+      "multiple": false,
+      "category": "media",
+      "impl": "video-inspector",
+      "status": "skipped",
+      "stage": "byte",
+      "decision": "MP4 hidden until the Firefox gate is approved",
+      "reason": "MP4 hidden until a Firefox gate is approved",
+      "firstFailingCheck": "",
+      "signature": "mp4"
+    },
+    {
+      "tool": "video-resize",
+      "format": "webm",
+      "input": "file",
+      "accepts": [
+        "video/*"
+      ],
+      "multiple": false,
+      "category": "media",
+      "impl": "video-inspector",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "webm"
+    },
+    {
+      "tool": "video-rotate",
+      "format": "mp4",
+      "input": "file",
+      "accepts": [
+        "video/*"
+      ],
+      "multiple": false,
+      "category": "media",
+      "impl": "video-inspector",
+      "status": "skipped",
+      "stage": "byte",
+      "decision": "MP4 hidden until the Firefox gate is approved",
+      "reason": "MP4 hidden until a Firefox gate is approved",
+      "firstFailingCheck": "",
+      "signature": "mp4"
+    },
+    {
+      "tool": "video-rotate",
+      "format": "webm",
+      "input": "file",
+      "accepts": [
+        "video/*"
+      ],
+      "multiple": false,
+      "category": "media",
+      "impl": "video-inspector",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "webm"
+    },
+    {
+      "tool": "video-speed",
+      "format": "mp4",
+      "input": "file",
+      "accepts": [
+        "video/*"
+      ],
+      "multiple": false,
+      "category": "media",
+      "impl": "video-inspector",
+      "status": "skipped",
+      "stage": "byte",
+      "decision": "MP4 hidden until the Firefox gate is approved",
+      "reason": "MP4 hidden until a Firefox gate is approved",
+      "firstFailingCheck": "",
+      "signature": "mp4"
+    },
+    {
+      "tool": "video-speed",
+      "format": "webm",
+      "input": "file",
+      "accepts": [
+        "video/*"
+      ],
+      "multiple": false,
+      "category": "media",
+      "impl": "video-inspector",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "webm"
+    },
+    {
+      "tool": "video-thumbnails",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "video/*"
+      ],
+      "multiple": false,
+      "category": "media",
+      "impl": "video-inspector",
+      "status": "ok",
+      "stage": "byte",
+      "decision": "declared pair, not in the baseline matrix",
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "video-to-gif",
+      "format": "gif",
+      "input": "file",
+      "accepts": [
+        "video/*"
+      ],
+      "multiple": false,
+      "category": "media",
+      "impl": "gif-maker-media",
+      "status": "ok",
+      "stage": "byte",
+      "decision": "declared pair, not in the baseline matrix",
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "gif"
+    },
+    {
+      "tool": "video-trim",
+      "format": "mp4",
+      "input": "file",
+      "accepts": [
+        "video/*"
+      ],
+      "multiple": false,
+      "category": "media",
+      "impl": "video-inspector",
+      "status": "skipped",
+      "stage": "byte",
+      "decision": "MP4 hidden until the Firefox gate is approved",
+      "reason": "MP4 hidden until a Firefox gate is approved",
+      "firstFailingCheck": "",
+      "signature": "mp4"
+    },
+    {
+      "tool": "video-trim",
+      "format": "webm",
+      "input": "file",
+      "accepts": [
+        "video/*"
+      ],
+      "multiple": false,
+      "category": "media",
+      "impl": "video-inspector",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "webm"
+    },
+    {
+      "tool": "vignette-effect",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": false,
+      "category": "images",
+      "impl": "image-effects",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "webp-to-jpg",
+      "format": "jpeg",
+      "input": "file",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": false,
+      "category": "images",
+      "impl": "image-convert",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "jpeg"
+    },
+    {
+      "tool": "webp-to-png",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": false,
+      "category": "images",
+      "impl": "image-convert",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "windows-window-frame",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "image/*"
+      ],
+      "multiple": false,
+      "category": "images",
+      "impl": "browser-mockup",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "x-header-image",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "*/*"
+      ],
+      "multiple": false,
+      "category": "social",
+      "impl": "social-image-maker",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "x-post-image",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "*/*"
+      ],
+      "multiple": false,
+      "category": "social",
+      "impl": "social-image-maker",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "youtube-banner-image",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "*/*"
+      ],
+      "multiple": false,
+      "category": "social",
+      "impl": "social-image-maker",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
+    },
+    {
+      "tool": "youtube-thumbnail-image",
+      "format": "png",
+      "input": "file",
+      "accepts": [
+        "*/*"
+      ],
+      "multiple": false,
+      "category": "social",
+      "impl": "social-image-maker",
+      "status": "ok",
+      "stage": "byte",
+      "decision": null,
+      "reason": "",
+      "firstFailingCheck": "",
+      "signature": "png"
     }
   ]
 }

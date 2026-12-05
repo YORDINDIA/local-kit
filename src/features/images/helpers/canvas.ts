@@ -210,7 +210,8 @@ export function getCapabilities(): Promise<Capabilities> {
       for (const format of ["png", "jpeg", "webp", "avif", "gif", "bmp"] as ImageFormat[]) {
         try {
           const blob = await canvasToBlob(probe, format, 0.8);
-          encode[format] = blob.type === FORMAT_MIME[format] || blob.size > 0;
+          // Strict match only. A browser that cannot encode returns PNG, which must count as a failure.
+          encode[format] = blob.type === FORMAT_MIME[format];
         } catch {
           encode[format] = false;
         }
@@ -224,15 +225,45 @@ export function getCapabilities(): Promise<Capabilities> {
   return capabilityCache;
 }
 
+const strictEncodeCache = new Map<ImageFormat, Promise<boolean>>();
+
+/** True only when this browser returns a blob whose type equals the requested MIME type.
+ * A browser that cannot encode returns PNG, which counts as false. Cached per format. */
+export function canEncode(format: ImageFormat): Promise<boolean> {
+  const cached = strictEncodeCache.get(format);
+  if (cached) return cached;
+  const probe = (async () => {
+    try {
+      const canvas = makeCanvas(2, 2);
+      const ctx = get2d(canvas);
+      ctx.fillStyle = "#224466";
+      ctx.fillRect(0, 0, 2, 2);
+      const blob = await canvasToBlob(canvas, format, 0.8);
+      return blob.type === FORMAT_MIME[format];
+    } catch {
+      return false;
+    }
+  })();
+  strictEncodeCache.set(format, probe);
+  return probe;
+}
+
+function formatLabel(format: ImageFormat): string {
+  return format === "webp" ? "WebP" : format === "avif" ? "AVIF" : format.toUpperCase();
+}
+
+/** Throws before any bytes are produced when this browser cannot write the format.
+ * Writers never fall back to other bytes under the requested file name. */
+export async function assertCanEncode(format: ImageFormat): Promise<void> {
+  if (!(await canEncode(format))) {
+    throw new Error(`This browser cannot save ${formatLabel(format)} images. Choose PNG or JPEG.`);
+  }
+}
+
 /** Assert that a given export format can be encoded here, with a clear message. */
 export async function requireEncodeFormat(format: ImageFormat): Promise<void> {
-  if (format === "ico") return; // ICO is a container we build ourselves from PNG chunks.
-  const caps = await getCapabilities();
-  if (caps.encode[format] === false) {
-    throw new Error(
-      `This browser cannot encode ${format.toUpperCase()}. PNG and JPEG always work; ${format.toUpperCase()} export is unavailable.`,
-    );
-  }
+  if (format === "ico") return; // ICO is a container built by buildIco (ico.ts), not a canvas writer.
+  await assertCanEncode(format);
 }
 
 /** Read pixels, run a synchronous transform, write pixels back. */

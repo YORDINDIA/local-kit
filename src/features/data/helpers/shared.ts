@@ -903,7 +903,7 @@ function mockOutput(input: ToolRunInput, records: Array<Record<string, unknown>>
   tick(ctx, records.length, Math.max(records.length, 1), "Formatting");
   if (format === "csv") {
     const headers = Object.keys(records[0] ?? {});
-    return output(csvText({ headers, rows: records.map((r) => Object.fromEntries(headers.map((h) => [h, String(r[h])]))) }));
+    return output(csvText({ headers, rows: records.map((r) => Object.fromEntries(headers.map((h) => [h, String(r[h])]))) }), { json: records });
   }
   if (format === "sql") {
     const headers = Object.keys(records[0] ?? {});
@@ -927,7 +927,7 @@ T["mock-csv"] = async (input, ctx) => {
   }
   if (!fields.length) throw new Error("No columns supplied for mock CSV.");
   const records = mockRecords({ ...input, options: { ...input.options, kind: "custom" } }, ctx, fields);
-  return output(csvText({ headers: fields, rows: records.map((r) => Object.fromEntries(fields.map((f) => [f, String(r[f])]))) }), { metadata: { records: records.length, columns: fields.length } });
+  return output(csvText({ headers: fields, rows: records.map((r) => Object.fromEntries(fields.map((f) => [f, String(r[f])]))) }), { json: records, metadata: { records: records.length, columns: fields.length } });
 };
 
 T["mock-json"] = async (input, ctx) => {
@@ -953,8 +953,9 @@ T["average-calculator"] = async (input, ctx) => {
 
 T["weighted-average"] = async (input, ctx) => {
   const raw = String(sopt(input, "weights", ""));
-  const weights = raw.split(/[\s,;]+/).filter(Boolean).map(Number);
   const values = numbersFrom(input);
+  // No weights control in the registry: an empty weights option means equal weights.
+  const weights = raw.trim() ? raw.split(/[\s,;]+/).filter(Boolean).map(Number) : values.map(() => 1);
   if (weights.length !== values.length) throw new Error("The number of weights must match the number of values.");
   const total = weights.reduce((a, b) => a + b, 0);
   if (!total) throw new Error("The sum of weights must not be zero.");

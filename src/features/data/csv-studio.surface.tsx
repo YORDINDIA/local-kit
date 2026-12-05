@@ -118,6 +118,7 @@ function CsvStudioSurface(props: FeatureSurfaceProps) {
   const view = (String(opts.view ?? presetView) || "table") as CsvView;
   const delimiter = String(opts.delimiter ?? (view === "from-tsv" ? "\t" : "auto"));
   const hasHeader = opts.hasHeader !== false;
+  const hasOpt = (key: string) => (props.spec.options ?? []).some((o) => o.key === key);
   const query = typeof opts.query === "string" ? opts.query : "";
   const sortBy = typeof opts.sortBy === "string" ? opts.sortBy : "";
   const descending = Boolean(opts.descending);
@@ -244,13 +245,53 @@ function CsvStudioSurface(props: FeatureSurfaceProps) {
     };
   }), [activeHeaders, activeRows]);
 
+  // Rows behind the clean and duplicates CSV output. The JSON download reads the same rows.
+  const outputRows = useMemo<Record<string, string>[] | null>(() => {
+    if (view === "clean") {
+      const seen = new Set<string>();
+      return activeRows
+        .map((r) => Object.fromEntries(activeHeaders.map((h) => [h, (r[h] ?? "").trim()])))
+        .filter((r) => Object.values(r).some((v) => v !== ""))
+        .filter((r) => {
+          const k = activeHeaders.map((h) => r[h]).join("\u0000");
+          if (seen.has(k)) return false;
+          seen.add(k);
+          return true;
+        });
+    }
+    if (view === "duplicates") {
+      const groups = new Map<string, number[]>();
+      activeRows.forEach((row, i) => {
+        const k = activeHeaders.map((h) => row[h] ?? "").join("\u0000");
+        groups.set(k, [...(groups.get(k) ?? []), i]);
+      });
+      if (removeDupes) {
+        return activeRows.filter((_, i) => {
+          const k = activeHeaders.map((h) => activeRows[i][h] ?? "").join("\u0000");
+          return groups.get(k)![0] === i;
+        });
+      }
+      const dupIdx = new Set<number>();
+      groups.forEach((idx) => { if (idx.length > 1) idx.forEach((n) => dupIdx.add(n)); });
+      return activeRows.filter((_, i) => dupIdx.has(i));
+    }
+    return null;
+  }, [view, activeRows, activeHeaders, removeDupes]);
+
+  const noDuplicateRows = view === "duplicates" && !removeDupes && (outputRows?.length ?? 0) === 0;
+  const jsonRows = outputRows ?? filteredRows;
+
   const textOutput = useMemo(() => {
     if (!text.trim() && !props.result?.text) return "";
     if (props.result?.text && !text.trim()) return props.result.text;
     if (!activeHeaders.length && !activeRows.length) return props.result?.text ?? "";
     try {
       if (view === "json") return JSON.stringify(filteredRows, null, 2);
-      if (view === "from-json" || view === "format") return csvText({ headers: activeHeaders, rows: filteredRows });
+      if (view === "from-json") {
+        const fromJson = csvText({ headers: activeHeaders, rows: filteredRows }, resolveDelimiter(delimiter) ?? ",");
+        return hasHeader ? fromJson : fromJson.split("\n").slice(1).join("\n");
+      }
+      if (view === "format") return csvText({ headers: activeHeaders, rows: filteredRows });
       if (view === "tsv") return csvText({ headers: activeHeaders, rows: filteredRows }, "\t");
       if (view === "from-tsv") return csvText({ headers: activeHeaders, rows: filteredRows }, ",");
       if (view === "delimiter") return csvText({ headers: activeHeaders, rows: filteredRows }, resolveDelimiter(toDelim) ?? ";");
@@ -261,33 +302,11 @@ function CsvStudioSurface(props: FeatureSurfaceProps) {
         ].join("\n\n");
       }
       if (view === "clean") {
-        const seen = new Set<string>();
-        const cleaned = activeRows
-          .map((r) => Object.fromEntries(activeHeaders.map((h) => [h, (r[h] ?? "").trim()])))
-          .filter((r) => Object.values(r).some((v) => v !== ""))
-          .filter((r) => {
-            const k = activeHeaders.map((h) => r[h]).join("\u0000");
-            if (seen.has(k)) return false;
-            seen.add(k);
-            return true;
-          });
-        return csvText({ headers: activeHeaders, rows: cleaned });
+        return csvText({ headers: activeHeaders, rows: outputRows ?? [] });
       }
       if (view === "duplicates") {
-        const groups = new Map<string, number[]>();
-        activeRows.forEach((row, i) => {
-          const k = activeHeaders.map((h) => row[h] ?? "").join("\u0000");
-          groups.set(k, [...(groups.get(k) ?? []), i]);
-        });
-        const dup = Array.from(groups.entries()).filter(([, idx]) => idx.length > 1);
-        if (removeDupes) {
-          const kept = activeRows.filter((_, i) => {
-            const k = activeHeaders.map((h) => activeRows[i][h] ?? "").join("\u0000");
-            return groups.get(k)![0] === i;
-          });
-          return csvText({ headers: activeHeaders, rows: kept });
-        }
-        return dup.map(([k, idx]) => `Rows ${idx.map((n) => n + 1).join(", ")}: ${k.split("\u0000").join(" | ")}`).join("\n") || "No duplicate rows found.";
+        if (noDuplicateRows) return "No duplicate rows found.";
+        return csvText({ headers: activeHeaders, rows: outputRows ?? [] });
       }
       if (view === "validate") {
         const issues: string[] = [...parsed.errors];
@@ -326,7 +345,28 @@ function CsvStudioSurface(props: FeatureSurfaceProps) {
     } catch (err) {
       return (err as Error).message;
     }
-  }, [text, props.result, activeHeaders, activeRows, filteredRows, view, toDelim, tableName, dialect, removeDupes, parsed.errors, splitCol, splitBy, mergeCols, mergeTarget, mergeSep]);
+  }, [text, props.result, activeHeaders, activeRows, filteredRows, view, toDelim, tableName, dialect, removeDupes, parsed.errors, splitCol, splitBy, mergeCols, mergeTarget, mergeSep, outputRows, noDuplicateRows]);
+
+  const downloadTsvJson = () => {
+    const out = JSON.stringify(filteredRows, null, 2);
+    const url = URL.createObjectURL(new Blob([out + "\n"], { type: "application/json;charset=utf-8" }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${props.spec.id}.json`;
+    document.body.append(a);
+    a.click();
+    window.setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1000);
+  };
+
+  const downloadJson = () => {
+    const url = URL.createObjectURL(new Blob([JSON.stringify(jsonRows, null, 2)], { type: "application/json;charset=utf-8" }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${props.spec.id}.json`;
+    document.body.append(a);
+    a.click();
+    window.setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1000);
+  };
 
   const isTextOutputView = ["json", "from-json", "clean", "duplicates", "split", "merge", "validate", "format", "sql", "tsv", "from-tsv", "delimiter"].includes(view);
 
@@ -336,7 +376,7 @@ function CsvStudioSurface(props: FeatureSurfaceProps) {
       props.download();
       return;
     }
-    const ext = view === "json" ? "json" : view === "sql" ? "sql" : view === "tsv" ? "tsv" : "csv";
+    const ext = view === "json" ? "json" : view === "sql" ? (props.spec.id === "json-to-sql" ? "txt" : "sql") : view === "tsv" ? "tsv" : "csv";
     const blob = new Blob([out], { type: "text/plain;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -392,6 +432,7 @@ function CsvStudioSurface(props: FeatureSurfaceProps) {
             {copied ? <Check size={14} /> : <Copy size={14} />}
             {copied ? "Copied" : "Copy"}
           </button>
+          {!noDuplicateRows && (
           <button
             type="button"
             className="btn btn--quiet btn--sm"
@@ -400,6 +441,17 @@ function CsvStudioSurface(props: FeatureSurfaceProps) {
           >
             <Download size={14} /> Download
           </button>
+          )}
+          {["csv-analyzer", "csv-cleaner", "csv-delimiter-converter", "csv-duplicates"].includes(props.spec.id) && jsonRows.length > 0 && (
+            <button type="button" className="btn btn--quiet btn--sm" onClick={downloadJson}>
+              <Download size={14} /> Download JSON
+            </button>
+          )}
+          {props.spec.id === "tsv-to-csv" && (
+            <button type="button" className="btn btn--quiet btn--sm" disabled={!filteredRows.length} onClick={downloadTsvJson}>
+              <Download size={14} /> Download JSON
+            </button>
+          )}
         </div>
       </div>
 
@@ -436,6 +488,7 @@ function CsvStudioSurface(props: FeatureSurfaceProps) {
           </select>
         </label>
 
+        {hasOpt("delimiter") && (
         <label style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
           <span className="micro">Delimiter</span>
           <select
@@ -452,7 +505,9 @@ function CsvStudioSurface(props: FeatureSurfaceProps) {
             <option value="|">Pipe (|)</option>
           </select>
         </label>
+        )}
 
+        {hasOpt("hasHeader") && (
         <button
           type="button"
           className={`chip${hasHeader ? " is-active" : ""}`}
@@ -461,6 +516,7 @@ function CsvStudioSurface(props: FeatureSurfaceProps) {
         >
           Has header
         </button>
+        )}
       </div>
 
       {/* Mode-specific inline options */}
@@ -639,6 +695,7 @@ function CsvStudioSurface(props: FeatureSurfaceProps) {
           onXChange={(c) => setOpt({ x: c })}
           onYChange={(c) => setOpt({ y: c })}
           onTitleChange={(t) => setOpt({ title: t })}
+          fileBase={props.spec.id}
         />
       ) : view === "columns" || view === "missing" ? (
         <div className="dsh-feature-html" style={{ padding: 0 }}>

@@ -67,7 +67,7 @@ const FAMILIES = [
   F("image-split", "image-split"),
   F("image-combine", "image-combine screenshot-stitch-vertical screenshot-stitch-horizontal", "combine"),
   F("contact-sheet", "contact-sheet"),
-  F("image-palette", "color-extractor image-palette", "palette", "color"),
+  F("image-palette", "color-extractor image-palette", "palette", null),
   F("image-dimensions", "image-dimensions"),
   F("image-compare", "image-compare"),
   F("image-watermark", "image-watermark add-text-to-image", "watermark", "text"),
@@ -81,7 +81,7 @@ const FAMILIES = [
   F("meme-generator", "meme-generator add-caption", "watermark"),
   F("sprite-sheet-generator", "sprite-sheet-generator"),
   F("placeholder-image", "placeholder-image"),
-  F("image-to-base64", "image-to-base64", null, "base64"),
+  F("image-to-base64", "image-to-base64", null, null),
   F("batch-images", "batch-images"),
   F("images-to-pdf", "images-to-pdf", null, null, "pdf-files-security"),
   F("gif-maker", "gif-maker gif-frames", "gif", null, "images-design"),
@@ -132,7 +132,7 @@ const FAMILIES = [
   // Data, text, and developer ---------------------------------------------
   F("csv-studio", "csv-studio csv-analyzer csv-cleaner csv-chart csv-duplicates csv-missing csv-split-column csv-merge-columns csv-sort-filter csv-to-json json-to-csv tsv-to-csv csv-to-tsv csv-delimiter-converter csv-validator csv-formatter csv-to-sql json-to-sql", "csv", "csvStudio"),
   F("json-studio", "json-studio json-formatter json-validator json-viewer json-schema json-diff json-minifier json-sort-keys json-flatten json-unflatten json-escape json-unescape json-path json-to-typescript yaml-json", "json", "jsonStudio"),
-  F("statistics-calculator", "statistics-calculator standard-deviation percentile-calculator average-calculator weighted-average", "stats", "finance", "text-data-dev"),
+  F("statistics-calculator", "statistics-calculator standard-deviation percentile-calculator average-calculator weighted-average", "stats", null, "text-data-dev"),
   F("mock-data-generator", "mock-data-generator mock-json mock-csv", "mock"),
   F("regex-tester", "regex-tester regex-library regex-escape regex-splitter regex-match-extractor", "regex", "regex"),
   F("diff-checker", "diff-checker text-diff markdown-diff", "diff"),
@@ -159,7 +159,7 @@ const FAMILIES = [
   F("extract-urls", "extract-urls extract-emails extract-hashtags extract-mentions extract-numbers extract-phone-numbers markdown-link-extractor", "extract"),
   F("find-replace", "find-replace", "findReplace", "findReplace"),
   F("lorem-ipsum", "lorem-ipsum"),
-  F("markdown-editor", "markdown-editor markdown-preview markdown-to-html html-to-markdown markdown-toc markdown-formatter", "markdown", "markdown"),
+  F("markdown-editor", "markdown-editor markdown-preview markdown-to-html html-to-markdown markdown-toc markdown-formatter", "markdown", null),
   F("fancy-text-generator", "fancy-text-generator bold-text-generator italic-text-generator cursive-text-generator strikethrough-text upside-down-text small-caps-text bubble-text fancy-to-plain-text", "fancy"),
 
   // Utilities, business, social, and media --------------------------------
@@ -268,7 +268,7 @@ function presetFor(mode, slug) {
     case "pixelate": return { scope: slug === "image-pixelate" ? "selection" : "full" };
     case "combine": return { axis: COMBINE[slug] ?? "grid" };
     case "palette": return { mode: PALETTE[slug] ?? "colors" };
-    case "imageEffects": return { effect: slug };
+    case "imageEffects": return { effect: slug === "image-effects" ? "grayscale" : slug };
     case "frame": return { shape: FRAME[slug] ?? "border" };
     case "colorBlind": return { mode: COLOR_BLIND[slug] ?? "image" };
     case "mockup": return { frame: slug };
@@ -283,7 +283,7 @@ function presetFor(mode, slug) {
     case "layout": return { mode: slug };
     case "codeImage": return { source: slug === "og-image-maker" ? "og" : "code" };
     case "pdfMode": return { mode: slug.replace(/^pdf-/, "") };
-    case "pdfFormat": return { format: slug === "pdf-images" ? "images" : slug.replace(/^pdf-to-/, "") };
+    case "pdfFormat": return { format: slug === "pdf-images" ? "images" : slug === "pdf-to-images" ? "png" : slug.replace(/^pdf-to-/, "") };
     case "docToPdf": return { source: slug.replace(/-to-pdf$/, "") };
     case "zip": return { tab: ZIP[slug] ?? "extract" };
     case "fileTool": return { mode: slug };
@@ -346,6 +346,35 @@ function presetFor(mode, slug) {
 
 // Option sets are shared by reference so the generated registry stays small.
 const OPTIONS = {
+  batchImages: [
+    { key: "format", label: "Output format", type: "select", default: "webp", options: [{ value: "webp", label: "WebP" }, { value: "png", label: "PNG" }, { value: "jpeg", label: "JPEG" }] },
+  ],
+  pdfProtect: [
+    { key: "password", label: "Open password", type: "password", default: "" },
+    { key: "ownerPassword", label: "Owner password (optional)", type: "password", default: "" },
+    { key: "allowPrinting", label: "Allow printing", type: "boolean", default: true },
+    { key: "allowCopying", label: "Allow copying text", type: "boolean", default: true },
+    { key: "allowEditing", label: "Allow editing and forms", type: "boolean", default: true },
+  ],
+  pdfChangePassword: [
+    { key: "currentPassword", label: "Current password (empty if none)", type: "password", default: "" },
+    { key: "password", label: "New open password", type: "password", default: "" },
+    { key: "ownerPassword", label: "Owner password (optional)", type: "password", default: "" },
+    { key: "allowPrinting", label: "Allow printing", type: "boolean", default: true },
+    { key: "allowCopying", label: "Allow copying text", type: "boolean", default: true },
+    { key: "allowEditing", label: "Allow editing and forms", type: "boolean", default: true },
+  ],
+  pdfRestrict: [
+    { key: "currentPassword", label: "Current password (empty if none)", type: "password", default: "" },
+    { key: "ownerPassword", label: "Owner password (required)", type: "password", default: "" },
+    { key: "allowPrinting", label: "Allow printing", type: "boolean", default: false },
+    { key: "allowCopying", label: "Allow copying text", type: "boolean", default: false },
+    { key: "allowEditing", label: "Allow editing and forms", type: "boolean", default: false },
+  ],
+  pdfToImages: [
+    { key: "format", label: "Output format", type: "select", default: "png", options: [{ value: "png", label: "PNG" }, { value: "jpeg", label: "JPEG" }] },
+    { key: "dpi", label: "Resolution (DPI)", type: "number", default: 150, min: 72, max: 600 },
+  ],
   imageCompress: [
     { key: "format", label: "Output format", type: "select", default: "same", options: [{ value: "same", label: "Same as source" }, { value: "png", label: "PNG" }, { value: "jpeg", label: "JPEG" }, { value: "webp", label: "WebP" }, { value: "avif", label: "AVIF" }] },
     { key: "quality", label: "Quality", type: "range", default: 80, min: 1, max: 100, step: 1 },
@@ -355,6 +384,10 @@ const OPTIONS = {
     { key: "format", label: "Output format", type: "select", default: "png", options: [{ value: "png", label: "PNG" }, { value: "jpeg", label: "JPEG" }, { value: "webp", label: "WebP" }, { value: "avif", label: "AVIF" }, { value: "gif", label: "GIF" }] },
     { key: "quality", label: "Quality", type: "range", default: 85, min: 1, max: 100, step: 1, showWhen: { key: "format", equals: "jpeg" } },
     { key: "background", label: "Background for transparency", type: "color", default: "#ffffff" },
+  ],
+  imageConvertAlpha: [
+    { key: "format", label: "Output format", type: "select", default: "png", options: [{ value: "png", label: "PNG" }, { value: "jpeg", label: "JPEG" }, { value: "webp", label: "WebP" }, { value: "avif", label: "AVIF" }, { value: "gif", label: "GIF" }] },
+    { key: "quality", label: "Quality", type: "range", default: 85, min: 1, max: 100, step: 1, showWhen: { key: "format", equals: "jpeg" } },
   ],
   imageResize: [
     { key: "width", label: "Width (px)", type: "number", min: 1 },
@@ -373,6 +406,7 @@ const OPTIONS = {
     { key: "preset", label: "Look", type: "select", default: "default", options: [{ value: "default", label: "Default" }, { value: "strong", label: "Strong" }, { value: "subtle", label: "Subtle" }] },
   ],
   pdfMerge: [{ key: "outputName", label: "Output file name", type: "text", default: "merged.pdf" }],
+  pdfMosaic: [{ key: "outputName", label: "Output file name", type: "text", default: "", placeholder: "Automatic from the source name" }],
   pdfSplit: [
     { key: "mode", label: "Split mode", type: "select", default: "ranges", options: [{ value: "ranges", label: "Page ranges" }, { value: "each", label: "Every page" }, { value: "every-n", label: "Every N pages" }] },
     { key: "ranges", label: "Ranges", type: "text", placeholder: "1-3, 5, 8-10", showWhen: { key: "mode", equals: "ranges" } },
@@ -467,9 +501,14 @@ const OPTIONS = {
     { key: "tab", label: "Mode", type: "select", default: "create", options: [{ value: "create", label: "Create" }, { value: "extract", label: "Extract" }, { value: "browse", label: "Browse" }] },
     { key: "compression", label: "Compression", type: "select", default: "balanced", options: [{ value: "store", label: "Store" }, { value: "fast", label: "Fast" }, { value: "balanced", label: "Balanced" }, { value: "smallest", label: "Smallest" }] },
   ],
+  imageConvertBg: [
+    { key: "format", label: "Output format", type: "select", default: "png", options: [{ value: "png", label: "PNG" }, { value: "jpeg", label: "JPEG" }, { value: "webp", label: "WebP" }, { value: "avif", label: "AVIF" }, { value: "gif", label: "GIF" }] },
+    { key: "quality", label: "Quality", type: "range", default: 85, min: 1, max: 100, step: 1, showWhen: { key: "format", equals: "jpeg" } },
+    { key: "background", label: "Background for transparency", type: "color", default: "#ffffff", showWhen: { key: "format", equals: "jpeg" } },
+  ],
   textAnalyzer: [
     { key: "focus", label: "Show", type: "select", default: "all", options: [{ value: "all", label: "All counts" }, { value: "words", label: "Words" }, { value: "reading", label: "Reading time" }] },
-    { key: "readingSpeed", label: "Words per minute", type: "number", default: 200, min: 1 },
+    { key: "wpm", label: "Words per minute", type: "number", default: 200, min: 1 },
   ],
   qr: [
     { key: "mode", label: "Content", type: "select", default: "text", options: [{ value: "text", label: "Text / URL" }, { value: "wifi", label: "Wi-Fi" }, { value: "vcard", label: "Contact" }] },
@@ -477,7 +516,7 @@ const OPTIONS = {
     { key: "format", label: "Format", type: "select", default: "png", options: [{ value: "png", label: "PNG" }, { value: "svg", label: "SVG" }] },
     { key: "errorCorrection", label: "Error correction", type: "select", default: "M", options: [{ value: "L", label: "L (7%)" }, { value: "M", label: "M (15%)" }, { value: "Q", label: "Q (25%)" }, { value: "H", label: "H (30%)" }] },
     { key: "ssid", label: "Network name (SSID)", type: "text", default: "", showWhen: { key: "mode", equals: "wifi" } },
-    { key: "password", label: "Wi-Fi password", type: "text", default: "", showWhen: { key: "mode", equals: "wifi" } },
+    { key: "password", label: "Wi-Fi password", type: "password", default: "", showWhen: { key: "mode", equals: "wifi" } },
     { key: "encryption", label: "Security", type: "select", default: "WPA", options: [{ value: "WPA", label: "WPA/WPA2" }, { value: "WEP", label: "WEP" }, { value: "nopass", label: "None" }], showWhen: { key: "mode", equals: "wifi" } },
     { key: "hidden", label: "Hidden network", type: "boolean", default: false, showWhen: { key: "mode", equals: "wifi" } },
     { key: "name", label: "Full name", type: "text", default: "", showWhen: { key: "mode", equals: "vcard" } },
@@ -488,7 +527,7 @@ const OPTIONS = {
   ],
   wifiQr: [
     { key: "ssid", label: "Network name (SSID)", type: "text", default: "" },
-    { key: "password", label: "Password", type: "text", default: "" },
+    { key: "password", label: "Password", type: "password", default: "" },
     { key: "encryption", label: "Security", type: "select", default: "WPA", options: [{ value: "WPA", label: "WPA/WPA2" }, { value: "WEP", label: "WEP" }, { value: "nopass", label: "None" }] },
     { key: "hidden", label: "Hidden network", type: "boolean", default: false },
     { key: "size", label: "Image size (px)", type: "number", default: 512, min: 64, max: 2048 },
@@ -507,7 +546,21 @@ const OPTIONS = {
   audioEdit: [
     { key: "start", label: "Start (seconds)", type: "number", default: 0, min: 0 },
     { key: "end", label: "End (seconds)", type: "number", min: 0 },
-    { key: "fade", label: "Fade (seconds)", type: "number", default: 0, min: 0 },
+  ],
+  audioVolume: [
+    { key: "start", label: "Start (seconds)", type: "number", default: 0, min: 0 },
+    { key: "end", label: "End (seconds)", type: "number", min: 0 },
+    { key: "fadeIn", label: "Fade in (seconds)", type: "number", default: 0, min: 0 },
+    { key: "fadeOut", label: "Fade out (seconds)", type: "number", default: 0, min: 0 },
+  ],
+  audioFade: [
+    { key: "start", label: "Start (seconds)", type: "number", default: 0, min: 0 },
+    { key: "end", label: "End (seconds)", type: "number", min: 0 },
+    { key: "fadeIn", label: "Fade in (seconds)", type: "number", default: 2, min: 0 },
+    { key: "fadeOut", label: "Fade out (seconds)", type: "number", default: 2, min: 0 },
+  ],
+  videoStart: [
+    { key: "start", label: "Start (seconds)", type: "number", default: 0, min: 0 },
   ],
   videoEdit: [
     { key: "quality", label: "Quality", type: "select", default: "medium", options: [{ value: "low", label: "Low" }, { value: "medium", label: "Medium" }, { value: "high", label: "High" }] },
@@ -923,10 +976,17 @@ const OPTIONS = {
     { key: "platform", label: "Platform size", type: "select", default: "instagram-post", options: [{ value: "instagram-post", label: "Instagram post" }, { value: "instagram-story", label: "Instagram story" }, { value: "x-post", label: "X post" }, { value: "linkedin-post", label: "LinkedIn post" }, { value: "youtube-thumbnail", label: "YouTube thumbnail" }] },
   ],
   textLines: [{ key: "separator", label: "Separator", type: "text", default: "\n" }],
-  markdown: [{ key: "sanitize", label: "Sanitize output", type: "boolean", default: true }],
   regex: [{ key: "flags", label: "Flags", type: "text", default: "g", placeholder: "gimsuy" }],
   base64: [{ key: "mode", label: "Mode", type: "select", default: "encode", options: [{ value: "encode", label: "Encode" }, { value: "decode", label: "Decode" }] }],
   urlTool: [{ key: "mode", label: "Mode", type: "select", default: "parse", options: [{ value: "parse", label: "Parse" }, { value: "encode", label: "Encode" }, { value: "decode", label: "Decode" }, { value: "clean", label: "Clean" }] }],
+  cipherText: [{ key: "password", label: "tool.option.password", type: "password", default: "" }],
+  jwtGenerator: [
+    { key: "secret", label: "tool.option.secret", type: "password", default: "" },
+    { key: "algorithm", label: "tool.option.algorithm", type: "select", default: "HS256", options: [{ value: "HS256", label: "HS256" }, { value: "HS512", label: "HS512" }] },
+  ],
+  queryStringBuilder: [{ key: "spaceEncoding", label: "tool.option.spaceEncoding", type: "select", default: "+", options: [{ value: "+", label: "+" }, { value: "%20", label: "%20" }] }],
+  utmBuilder: [{ key: "lowercase", label: "tool.option.lowercase", type: "boolean", default: false }],
+  conventionalCommit: [{ key: "type", label: "tool.option.commitType", type: "select", default: "feat", options: [{ value: "feat", label: "feat" }, { value: "fix", label: "fix" }, { value: "docs", label: "docs" }, { value: "chore", label: "chore" }, { value: "refactor", label: "refactor" }, { value: "test", label: "test" }] }],
   hash: [
     { key: "algorithm", label: "Algorithm", type: "select", default: "SHA-256", options: [{ value: "SHA-1", label: "SHA-1" }, { value: "SHA-256", label: "SHA-256" }, { value: "SHA-384", label: "SHA-384" }, { value: "SHA-512", label: "SHA-512" }] },
   ],
@@ -1107,7 +1167,8 @@ const OPTIONS = {
     { key: "time", label: "Source date/time", type: "text", default: "", placeholder: "ISO string (leave empty for now)" },
     { key: "zones", label: "Target time zones", type: "textarea", default: "UTC, Asia/Kolkata, America/New_York, Europe/London" },
   ],
-  text: [{ key: "wrap", label: "Wrap output", type: "boolean", default: false }],
+  // No text option: text-to-pdf always wraps lines, so no output switch exists.
+  text: [],
   layout: [
     { key: "value", label: "Pixels (px)", type: "number", default: 24 },
     { key: "root", label: "Root font size (px)", type: "number", default: 16, min: 1, max: 100 },
@@ -1175,10 +1236,175 @@ const OPTIONS = {
     { key: "height", label: "Bar height (mm)", type: "number", default: 12, min: 5, max: 100 },
     { key: "includeText", label: "Show digits", type: "boolean", default: true },
   ],
+  imageTransform: [
+    { key: "format", label: "Output format", type: "select", default: "png", options: [{ value: "png", label: "PNG" }, { value: "jpeg", label: "JPEG" }, { value: "webp", label: "WebP" }] },
+    { key: "angle", label: "Rotation (degrees)", type: "number", default: 0, min: -360, max: 360 },
+    { key: "flipH", label: "Flip horizontally", type: "boolean", default: false },
+    { key: "flipV", label: "Flip vertically", type: "boolean", default: false },
+  ],
+  audioJoiner: [
+    { key: "gapSeconds", label: "Gap between files (seconds)", type: "number", default: 0, min: 0, max: 60, step: 0.1 },
+    { key: "crossfadeSeconds", label: "Crossfade (seconds)", type: "number", default: 0, min: 0, max: 30, step: 0.1 },
+  ],
+  watermarkText: [
+    { key: "text", label: "Text", type: "text", default: "", placeholder: "Text to add to the image" },
+  ],
+  memeText: [
+    { key: "topText", label: "Top text", type: "text", default: "", placeholder: "Top line" },
+    { key: "bottomText", label: "Bottom text", type: "text", default: "", placeholder: "Bottom line" },
+  ],
+  captionText: [
+    { key: "caption", label: "Caption", type: "text", default: "", placeholder: "Caption text" },
+  ],
+  colorBlindType: [
+    { key: "type", label: "Vision type", type: "select", default: "deuteranopia", options: [
+      { value: "protanopia", label: "Protanopia" }, { value: "deuteranopia", label: "Deuteranopia" },
+      { value: "tritanopia", label: "Tritanopia" }, { value: "protanomaly", label: "Protanomaly" },
+      { value: "deuteranomaly", label: "Deuteranomaly" }, { value: "tritanomaly", label: "Tritanomaly" },
+      { value: "achromatopsia", label: "Achromatopsia" },
+    ] },
+  ],
+  imageRedact: [
+    { key: "x", label: "Left edge (0 to 1 of width)", type: "number", default: 0.1, min: 0, max: 1, step: 0.01 },
+    { key: "y", label: "Top edge (0 to 1 of height)", type: "number", default: 0.1, min: 0, max: 1, step: 0.01 },
+    { key: "width", label: "Width (0 to 1 of image)", type: "number", default: 0.3, min: 0.01, max: 1, step: 0.01 },
+    { key: "height", label: "Height (0 to 1 of image)", type: "number", default: 0.2, min: 0.01, max: 1, step: 0.01 },
+  ],
+  pdfAnnotate: [
+    { key: "text", label: "Annotation text", type: "text", default: "", placeholder: "Note text" },
+    { key: "x", label: "X position (points from left)", type: "number", default: 60, min: 0 },
+    { key: "y", label: "Y position (points from bottom)", type: "number", default: 80, min: 0 },
+  ],
+  pdfSign: [
+    { key: "name", label: "Signature text", type: "text", default: "", placeholder: "Your name" },
+    { key: "x", label: "X position (points from left)", type: "number", default: 60, min: 0 },
+    { key: "y", label: "Y position (points from bottom)", type: "number", default: 80, min: 0 },
+  ],
+  encryptPassword: [
+    { key: "password", label: "Password", type: "password", default: "" },
+  ],
   pdfMergeExtra: [],
 };
 
+// Image Effects picker: the Effect select is owned by the image-effects row only.
+const EFFECT_CHOICES = [
+  { value: "grayscale", label: "Grayscale" },
+  { value: "sepia", label: "Sepia" },
+  { value: "invert", label: "Invert" },
+  { value: "duotone", label: "Duotone" },
+  { value: "posterize", label: "Posterize" },
+  { value: "threshold", label: "Threshold" },
+  { value: "emboss", label: "Emboss" },
+  { value: "edges", label: "Edges" },
+  { value: "sketch", label: "Sketch" },
+  { value: "halftone", label: "Halftone" },
+  { value: "pixelate", label: "Pixelate" },
+  { value: "colorize", label: "Colorize" },
+  { value: "vignette", label: "Vignette" },
+  { value: "grain", label: "Grain" },
+  { value: "blur", label: "Blur" },
+  { value: "sharpen", label: "Sharpen" },
+  { value: "gamma", label: "Gamma" },
+  { value: "hue", label: "Hue" },
+  { value: "solarize", label: "Solarize" },
+  { value: "colorblind", label: "Colorblind" },
+  { value: "noir", label: "Noir" },
+  { value: "warm", label: "Warm" },
+  { value: "matte", label: "Matte" },
+  { value: "cool", label: "Cool" },
+  { value: "vintage", label: "Vintage" },
+  { value: "faded", label: "Faded" },
+];
+OPTIONS.imageEffectsPicker = [
+  { key: "effect", label: "Effect", type: "select", default: "grayscale", options: EFFECT_CHOICES },
+  ...OPTIONS.imageEffects,
+];
+// Image Flipper: default Horizontal. None is not offered; flip mode mirrors horizontally anyway.
+OPTIONS.imageFlip = [
+  { key: "flip", label: "Flip", type: "select", default: "horizontal", options: [{ value: "horizontal", label: "Horizontal" }, { value: "vertical", label: "Vertical" }] },
+];
+
+// Per-tool option overrides. Each entry derives one named option set for one tool.
+// omit: option keys removed for that tool. defaults: option defaults replaced for that tool.
+const TOOL_OPTION_OVERRIDES = {
+  "json-sort-keys": { defaults: { sortKeys: true } },
+  "json-escape": { omit: ["sortKeys"] },
+  "json-unescape": { omit: ["sortKeys"] },
+  "json-validator": { omit: ["sortKeys"] },
+  "json-diff": { omit: ["sortKeys"] },
+  "json-to-sql": { omit: ["delimiter", "hasHeader"] },
+  "tsv-to-csv": { omit: ["delimiter"] },
+};
+
+function optionSetFor(slug, baseKey) {
+  const override = TOOL_OPTION_OVERRIDES[slug];
+  if (!override) return baseKey;
+  const base = baseKey ? OPTIONS[baseKey] : undefined;
+  if (!base) throw new Error(`Override for ${slug} needs a family option set.`);
+  const omit = override.omit ?? [];
+  const defaults = override.defaults ?? {};
+  for (const key of [...omit, ...Object.keys(defaults)]) {
+    if (!base.some((o) => o.key === key)) throw new Error(`Override for ${slug} names ${key}, which ${baseKey} does not have.`);
+  }
+  const name = `${baseKey}__${slug.replace(/[^a-zA-Z0-9]/g, "_")}`;
+  OPTIONS[name] = base
+    .filter((o) => !omit.includes(o.key))
+    .map((o) => (Object.hasOwn(defaults, o.key) ? { ...o, default: defaults[o.key] } : o));
+  return name;
+}
+
 const SLUG_OPTIONS = {
+  "image-effects": "imageEffectsPicker",
+  "image-flip": "imageFlip",
+  "audio-volume": "audioVolume",
+  "video-frames": "videoStart",
+  "video-thumbnails": "videoStart",
+  "video-inspector": "videoStart",
+  "text-analyzer": "textAnalyzer",
+  "word-counter": "textAnalyzer",
+  "character-counter": "textAnalyzer",
+  "duplicate-word-finder": "textAnalyzer",
+  "repeated-phrase-finder": "textAnalyzer",
+  "sentence-counter": "textAnalyzer",
+  "paragraph-counter": "textAnalyzer",
+  "line-counter": "textAnalyzer",
+  "social-character-counter": "textAnalyzer",
+  "image-convert": "imageConvertBg",
+  "batch-convert": "imageConvertBg",
+  "audio-fade": "audioFade",
+  "jpg-to-png": "imageConvertAlpha",
+  "png-to-webp": "imageConvertAlpha",
+  "jpg-to-webp": "imageConvertAlpha",
+  "webp-to-png": "imageConvertAlpha",
+  "avif-to-png": "imageConvertAlpha",
+  "bmp-to-png": "imageConvertAlpha",
+  "gif-to-png": "imageConvertAlpha",
+  "pdf-interleave": "pdfMosaic",
+  "pdf-n-up": "pdfMosaic",
+  "pdf-booklet": "pdfMosaic",
+  "batch-images": "batchImages",
+  "pdf-protect": "pdfProtect",
+  "pdf-change-password": "pdfChangePassword",
+  "pdf-restrict": "pdfRestrict",
+  "pdf-to-images": "pdfToImages",
+  "image-transform": "imageTransform",
+  "audio-joiner": "audioJoiner",
+  "image-watermark": "watermarkText",
+  "add-text-to-image": "watermarkText",
+  "meme-generator": "memeText",
+  "add-caption": "captionText",
+  "color-blindness-simulator": "colorBlindType",
+  "image-redact": "imageRedact",
+  "pdf-annotate": "pdfAnnotate",
+  "pdf-sign": "pdfSign",
+  "encrypt-file": "encryptPassword",
+  "decrypt-file": "encryptPassword",
+  "encrypt-text": "cipherText",
+  "decrypt-text": "cipherText",
+  "jwt-generator": "jwtGenerator",
+  "query-string-builder": "queryStringBuilder",
+  "utm-builder": "utmBuilder",
+  "conventional-commit": "conventionalCommit",
   // Unit converter aliases
   "length-converter": "unitLength",
   "weight-converter": "unitWeight",
@@ -1353,12 +1579,12 @@ const NO_INPUT_IMAGES = new Set([
 ]);
 const MULTI_IMAGES = new Set([
   "batch-resize", "batch-convert", "batch-compress", "batch-images", "batch-rotate",
-  "batch-crop", "image-combine", "contact-sheet", "screenshot-stitch-vertical",
+  "batch-crop", "image-combine", "contact-sheet", "screenshot-stitch-vertical", "image-transform",
   "screenshot-stitch-horizontal", "sprite-sheet-generator", "gif-maker",
   "gif-maker-media", "images-to-pdf", "video-to-gif",
 ]);
 const FOLDER_INPUT = new Set(["batch-images", "folder-inspector", "file-size-analyzer", "duplicate-files"]);
-const PDF_TEXT_INPUT = new Set(["text-to-pdf", "markdown-to-pdf", "docx-to-pdf", "pptx-to-pdf", "html-to-pdf"]);
+const PDF_TEXT_INPUT = new Set(["text-to-pdf", "markdown-to-pdf", "html-to-pdf"]);
 const PDF_MULTI = new Set(["pdf-merge", "pdf-interleave", "pdf-n-up", "pdf-booklet"]);
 const DEV_NO_INPUT = new Set([
   "http-status", "http-headers-reference", "ascii-table", "browser-info",
@@ -1408,7 +1634,19 @@ const STOP_WORDS = new Set([
   "each", "every", "between", "without", "some", "more", "than", "use", "using",
 ]);
 
+// Input overrides: generators that do not read the text input. Keyed by tool slug.
+const INPUT_OVERRIDES = {
+  "lorem-ipsum": "none",
+  "color-blindness-simulator": "text",
+  "mock-data-generator": "none",
+  "mock-json": "none",
+  "mock-csv": "none",
+  "hex-viewer": "file",
+  "pdf-compare": "files",
+};
+
 function inputFor(slug, cat) {
+  if (Object.hasOwn(INPUT_OVERRIDES, slug)) return INPUT_OVERRIDES[slug];
   if (slug === "file-hash") return "file";
   if (slug === "exif-viewer" || slug === "exif-remover") return "file";
   if (slug === "qr-scanner") return "file";
@@ -1444,6 +1682,7 @@ function inputFor(slug, cat) {
     if (slug === "voice-recorder") return "microphone";
     if (slug === "screen-recorder") return "screen";
     if (slug === "gif-maker-media") return "files";
+    if (slug === "audio-joiner") return "files";
     if (MEDIA_NO_INPUT.has(slug)) return "none";
     return "file";
   }
@@ -1454,6 +1693,7 @@ function acceptsFor(slug, cat, input) {
   if (input === "folder") return ["*/*"];
   if (input === "files") {
     if (slug === "gif-maker-media") return ["image/*"];
+    if (slug === "audio-joiner") return ["audio/*"];
     if (cat === "images") return ["image/*"];
     if (cat === "pdf") return ["application/pdf"];
     return ["*/*"];
@@ -1467,6 +1707,8 @@ function acceptsFor(slug, cat, input) {
       if (slug.startsWith("svg-") || slug === "svg-tools") return ["image/svg+xml", ".svg"];
       return ["image/*"];
     }
+    if (slug === "docx-to-pdf") return [".docx"];
+    if (slug === "pptx-to-pdf") return [".pptx"];
     if (cat === "pdf") return ["application/pdf"];
     if (cat === "design") return ["image/svg+xml", ".svg", ".woff", ".woff2", ".ttf"];
     if (cat === "files") return slug.startsWith("zip") ? [".zip"] : ["*/*"];
@@ -1489,6 +1731,7 @@ function acceptsFor(slug, cat, input) {
 function previewFor(slug, cat) {
   if (cat === "images") {
     if (["image-metadata", "image-dimensions", "exif-viewer", "image-compare"].includes(slug)) return "text";
+    if (slug === "color-blindness-simulator") return "html";
     return "image";
   }
   if (cat === "pdf") {
@@ -1539,7 +1782,127 @@ function previewFor(slug, cat) {
   return "none";
 }
 
+// MP4 stays hidden in every browser until a Firefox gate is approved.
+// Set to true only after that approval. While false, no tool may export "mp4".
+const MP4_EXPORT_ENABLED = false;
+
+// Name, description, and keywords overrides, keyed by tool slug.
+// The research report keeps the old WebM / MP4 text, so the generator overrides it here.
+// Example text for tools with a fixed input format. Emitted as the registry hint, shown as the input placeholder.
+const TOOL_HINTS = {
+  "utm-builder": "source=newsletter\nmedium=email\ncampaign=spring-sale",
+  "conventional-commit": "feat: add login page",
+};
+
+const COPY_OVERRIDES = {
+  "image-effects": {
+    description: "26 effects: duotone, halftone, sketch, emboss, edges, posterize and more",
+    keywords: ["image", "effects", "duotone", "halftone", "sketch", "emboss", "edges", "posterize"],
+  },
+  "color-blindness-simulator": {
+    description: "See a palette of colors as people with color vision deficiencies do",
+    keywords: ["color", "blindness", "simulator", "see", "palette", "colors", "people", "vision"],
+  },
+  "video-converter": {
+    name: "Video Converter (WebM)",
+    description: "Re-encode a video to WebM, whatever this browser can encode.",
+    keywords: ["video", "converter", "webm", "encode", "whatever", "browser", "can"],
+  },
+};
+
+// Tools with no real file to offer. An empty exports list is allowed only for these.
+const NO_FILE_EXPORT_TOOLS = new Set(["pomodoro-timer", "stopwatch", "timer"]);
+
+// Declared exports that the generator cannot derive. Keyed by tool slug.
+// Every entry is the output of the export rules. Edit here, then run --generate.
+const EXPORT_OVERRIDES = {
+  "css-pattern-generator": ["txt"],
+  "color-blindness-simulator": ["txt", "json"],
+  "metronome": ["wav"],
+  "noise-generator": ["wav"],
+  "pomodoro-timer": [],
+  "stopwatch": [],
+  "timer": [],
+  "tone-generator": ["wav"],
+  "yaml-json": ["json"],
+  "ascii-table": ["txt"],
+  "audio-inspector": ["txt", "json"],
+  "audio-spectrogram": ["png"],
+  "audio-waveform": ["png"],
+  "batch-compress": ["jpeg", "png", "webp", "zip"],
+  "batch-crop": ["png", "zip"],
+  "batch-convert": ["zip"],
+  "batch-images": ["png", "jpeg", "webp"],
+  "batch-resize": ["png", "zip"],
+  "batch-rename": ["zip"],
+  "batch-rotate": ["png", "zip"],
+  "browser-info": ["txt"],
+  "duplicate-files": ["txt", "json"],
+  "file-compare": ["txt", "json"],
+  "file-size-analyzer": ["txt", "json"],
+  "gif-frames": ["png", "zip"],
+  "gif-maker": ["gif"],
+  "git-commands": ["txt"],
+  "http-headers-reference": ["txt"],
+  "http-status": ["txt"],
+  "image-optimizer": ["webp"],
+  "image-transform": ["png", "zip"],
+  "image-to-ascii": ["txt", "html"],
+  "image-viewer": ["html"],
+  "keyboard-tester": ["json", "txt"],
+  "mime-lookup": ["txt"],
+  "mute-video": ["webm"],
+  "pdf-compare": ["txt", "json"],
+  "pdf-images": ["png", "zip"],
+  "pdf-presentation": ["html"],
+  "pdf-screenshot": ["png"],
+  "pdf-size-analyzer": ["txt", "json"],
+  "pdf-to-images": ["png", "jpeg"],
+  "pdf-to-jpg": ["jpeg"],
+  "pdf-to-png": ["png"],
+  "pdf-to-webp": ["webp"],
+  "qr-scanner": ["txt"],
+  "screen-recorder": ["webm"],
+  "video-compress": ["webm"],
+  "video-converter": ["webm"],
+  "video-crop": ["webm"],
+  "video-frames": ["png", "zip"],
+  "video-inspector": ["txt", "json"],
+  "video-resize": ["webm"],
+  "video-rotate": ["webm"],
+  "video-speed": ["webm"],
+  "video-thumbnails": ["png"],
+  "video-to-gif": ["gif"],
+  "video-trim": ["webm"],
+  "webcam-recorder": ["webm"],
+  "zip-browser": ["txt"],
+  "invoice-generator": ["pdf"],
+  "receipt-generator": ["pdf"],
+  "quote-generator": ["pdf"],
+  "bill-generator": ["pdf"],
+  "expense-report": ["pdf"],
+  "packing-slip": ["pdf"],
+  "invoice-hours": ["pdf"],
+  "purchase-order": ["pdf"],
+  "proforma-invoice": ["pdf"],
+  "credit-note": ["pdf"],
+  "javascript-playground": ["txt"],
+  "remove-metadata": ["png", "jpeg"],
+  "pdf-page-numbers": ["pdf"],
+  "barcode-generator": ["png"],
+  "ean-barcode": ["png"],
+  "upc-barcode": ["png"],
+  "svg-inspector": ["txt"],
+  "html-to-markdown": ["md"],
+  "json-diff": ["txt"],
+  "json-unescape": ["txt"],
+  "json-to-typescript": ["txt"],
+  "json-to-sql": ["txt"],
+  "css-noise-generator": ["txt"],
+};
+
 function exportsFor(slug, cat) {
+  if (Object.hasOwn(EXPORT_OVERRIDES, slug)) return [...EXPORT_OVERRIDES[slug]];
   if (cat === "images") {
     if (/-(?:webp|avif|gif|ico|svg)$/.test(slug) || slug === "text-favicon") {
       if (slug.endsWith("webp")) return ["webp"];
@@ -1603,7 +1966,7 @@ function exportsFor(slug, cat) {
   }
   if (cat === "media") {
     if (MEDIA_AUDIO.has(slug)) return ["wav"];
-    if (MEDIA_VIDEO.has(slug)) return ["webm", "mp4"];
+    if (MEDIA_VIDEO.has(slug)) return MP4_EXPORT_ENABLED ? ["webm", "mp4"] : ["webm"];
     if (slug.includes("gif")) return ["gif"];
     if (["audio-inspector", "video-inspector"].includes(slug)) return ["json"];
     return ["png"];
@@ -1727,11 +2090,15 @@ export function buildCatalogData() {
   }
   const tools = [];
   const slugList = [...cats.keys()];
+  for (const slug of Object.keys(TOOL_OPTION_OVERRIDES)) {
+    if (!cats.has(slug)) throw new Error(`Option override names unknown slug: ${slug}`);
+  }
   for (const slug of slugList) {
     const sourceCats = cats.get(slug);
     const primary = sourceCats[0];
     const alsoIn = sourceCats.slice(1);
-    const info = copy.get(slug);
+    const copyOverride = Object.hasOwn(COPY_OVERRIDES, slug) ? COPY_OVERRIDES[slug] : {};
+    const info = { ...copy.get(slug), ...copyOverride };
     const family = familyBySlug.get(slug);
     const impl = implBySlug.get(slug) ?? slug;
     const preset = family ? presetFor(family.mode, slug) : undefined;
@@ -1739,8 +2106,8 @@ export function buildCatalogData() {
       throw new Error(`Alias ${slug} -> ${impl} has no preset.`);
     }
     const input = inputFor(slug, primary);
-    const keywords = keywordsFor(info.name, slug, info.description);
-    const optKey = SLUG_OPTIONS[slug] ?? family?.opts;
+    const keywords = info.keywords ?? keywordsFor(info.name, slug, info.description);
+    const optKey = optionSetFor(slug, SLUG_OPTIONS[slug] ?? family?.opts);
     const tool = {
       id: slug,
       name: info.name,
@@ -1758,6 +2125,7 @@ export function buildCatalogData() {
       exports: exportsFor(slug, primary),
       ...(FEATURED_IDS.includes(slug) ? { featured: true, quick: true } : {}),
       ...(POPULAR_IDS.includes(slug) ? { popular: true } : {}),
+      ...(Object.hasOwn(TOOL_HINTS, slug) ? { hint: TOOL_HINTS[slug] } : {}),
     };
     tool._owner = family?.owner ?? ownerFor(slug, primary);
     tools.push(tool);
@@ -1842,6 +2210,7 @@ function emitRegistry(data) {
       `preview:${q(t.preview)}`, `exports:${q(t.exports)}`,
       ...(t.featured ? ["featured:true", "quick:true"] : []),
       ...(t.popular ? ["popular:true"] : []),
+      ...(t.hint ? [`hint:${q(t.hint)}`] : []),
     ];
     return `  { ${parts.join(",")} },`;
   }).join("\n");
@@ -1984,6 +2353,8 @@ export async function validate() {
     check(["text", "file", "files", "folder", "camera", "microphone", "screen", "none"].includes(t.input), `Bad input: ${t.id}`, errors);
     check(["none", "text", "html", "image", "pdf", "table", "chart", "code", "diff", "color", "audio", "video", "mixed"].includes(t.preview), `Bad preview: ${t.id}`, errors);
     check(Array.isArray(t.exports), `Missing exports: ${t.id}`, errors);
+    check((t.exports ?? []).length > 0 || NO_FILE_EXPORT_TOOLS.has(t.id), `Empty exports without an exception: ${t.id}`, errors);
+    check(MP4_EXPORT_ENABLED || !(t.exports ?? []).includes("mp4"), `MP4 export while MP4_EXPORT_ENABLED is false: ${t.id}`, errors);
     for (const e of t.exports ?? []) check(typeof e === "string", `Bad export: ${t.id}`, errors);
     check(/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(t.impl) && t.impl.length <= 48, `Bad impl id: ${t.id} -> ${t.impl}`, errors);
     if (t.preset !== undefined) {
@@ -2021,8 +2392,11 @@ export async function validate() {
     const expected = researchCopy.get(t.id);
     check(!!expected, `Tool not in research report: ${t.id}`, errors);
     if (expected) {
-      check(t.name === expected.name, `Name copy mismatch: ${t.id} -> ${t.name} != ${expected.name}`, errors);
-      check(t.description === expected.description, `Description copy mismatch: ${t.id}`, errors);
+      const override = Object.hasOwn(COPY_OVERRIDES, t.id) ? COPY_OVERRIDES[t.id] : {};
+      const wantName = override.name ?? expected.name;
+      const wantDescription = override.description ?? expected.description;
+      check(t.name === wantName, `Name copy mismatch: ${t.id} -> ${t.name} != ${wantName}`, errors);
+      check(t.description === wantDescription, `Description copy mismatch: ${t.id}`, errors);
     }
   }
 

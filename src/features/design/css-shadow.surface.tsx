@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Check, Copy, Plus, RotateCcw, Sparkles, Trash2 } from "lucide-react";
+import { Check, Copy, Download, Plus, RotateCcw, Sparkles, Trash2 } from "lucide-react";
 import type { FeatureSurface, FeatureSurfaceProps } from "../../core/ui-contract";
 import {
   blobCss, borderRadius, boxShadow, buttonCss, fluidClamp, glassCss,
@@ -31,7 +31,7 @@ const DEFAULT_TEXT_LAYERS: ShadowLayer[] = [
   { x: 5, y: 7, blur: 12, color: "rgba(0,0,0,0.35)" },
 ];
 
-function CssShadowSurface({ spec, input, status, error, setInput, run, copy }: FeatureSurfaceProps) {
+function CssShadowSurface({ spec, input, result, status, error, setInput, run, copy }: FeatureSurfaceProps) {
   const opts = (input.options ?? {}) as Record<string, unknown>;
   const modeRaw = String(opts.mode ?? spec.preset?.mode ?? "css-shadow");
   const mode: CssMode = (MODES as readonly string[]).includes(modeRaw) ? (modeRaw as CssMode) : "css-shadow";
@@ -105,6 +105,16 @@ function CssShadowSurface({ spec, input, status, error, setInput, run, copy }: F
     const t = Math.max(0, Math.min(1, (previewVw - minVw) / (maxVw - minVw)));
     return Math.round((minPx + t * (maxPx - minPx)) * 10) / 10;
   }, [fluidOpts]);
+
+  const downloadCss = () => {
+    const url = URL.createObjectURL(new Blob([liveCss], { type: "text/plain;charset=utf-8" }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${spec.id}.txt`;
+    document.body.append(a);
+    a.click();
+    window.setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1000);
+  };
 
   const handleCopy = () => {
     copy(liveCss);
@@ -305,6 +315,11 @@ function CssShadowSurface({ spec, input, status, error, setInput, run, copy }: F
             <button type="button" className="btn btn--quiet btn--sm" onClick={handleCopy}>
               {copied ? <Check size={14} /> : <Copy size={14} />} {copied ? "Copied CSS" : "Copy CSS"}
             </button>
+            {result && spec.exports?.includes("txt") && (
+              <button type="button" className="btn btn--quiet btn--sm" onClick={downloadCss}>
+                <Download size={14} /> Download CSS
+              </button>
+            )}
           </div>
         </div>
 

@@ -17,6 +17,8 @@ export interface FeatureSurfaceProps {
   cancel: () => void;
   download: (fileIndex?: number) => void;
   copy: (text?: string) => void;
+  /** Translate a UI key for the active locale. Surfaces fall back to English when absent. */
+  t?: (key: string, vars?: Record<string, string | number>) => string;
 }
 
 export interface FeatureSurfaceMeta {

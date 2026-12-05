@@ -1,0 +1,1453 @@
+{
+  "source": "git show bd726ff:reports/ui-redesign/export-matrix.md",
+  "rows": [
+    {
+      "tool": "add-caption",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "add-text-to-image",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "app-icon-generator",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "audio-converter",
+      "format": "wav",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "audio-fade",
+      "format": "wav",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "audio-inspector",
+      "format": "wav",
+      "kind": "generic",
+      "p0Action": "remove"
+    },
+    {
+      "tool": "audio-joiner",
+      "format": "wav",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "audio-pitch",
+      "format": "wav",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "audio-spectrogram",
+      "format": "wav",
+      "kind": "generic",
+      "p0Action": "remove"
+    },
+    {
+      "tool": "audio-speed",
+      "format": "wav",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "audio-tempo",
+      "format": "wav",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "audio-trimmer",
+      "format": "wav",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "audio-volume",
+      "format": "wav",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "audio-waveform",
+      "format": "wav",
+      "kind": "generic",
+      "p0Action": "remove"
+    },
+    {
+      "tool": "avif-to-jpg",
+      "format": "jpeg",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "avif-to-png",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "background-generator",
+      "format": "png",
+      "kind": "surface",
+      "p0Action": "hold"
+    },
+    {
+      "tool": "barcode-generator",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "batch-compress",
+      "format": "png",
+      "kind": "surface",
+      "p0Action": "hold"
+    },
+    {
+      "tool": "batch-convert",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "batch-crop",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "batch-images",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "remove"
+    },
+    {
+      "tool": "batch-rename",
+      "format": "blob",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "batch-resize",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "batch-rotate",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "bill-generator",
+      "format": "pdf",
+      "kind": "surface",
+      "p0Action": "hold"
+    },
+    {
+      "tool": "binaural-beats",
+      "format": "wav",
+      "kind": "surface",
+      "p0Action": "hold"
+    },
+    {
+      "tool": "blur-image",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "bmp-to-png",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "browser-mockup",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "circle-crop",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "code-to-image",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "color-blindness-simulator",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "color-extractor",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "colorize-image",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "contact-sheet",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "credit-note",
+      "format": "pdf",
+      "kind": "surface",
+      "p0Action": "hold"
+    },
+    {
+      "tool": "css-pattern-generator",
+      "format": "png",
+      "kind": "surface",
+      "p0Action": "hold"
+    },
+    {
+      "tool": "csv-chart",
+      "format": "png",
+      "kind": "surface",
+      "p0Action": "hold"
+    },
+    {
+      "tool": "decrypt-file",
+      "format": "blob",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "docx-to-pdf",
+      "format": "pdf",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "dtmf-generator",
+      "format": "wav",
+      "kind": "surface",
+      "p0Action": "hold"
+    },
+    {
+      "tool": "duotone-generator",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "duplicate-files",
+      "format": "blob",
+      "kind": "generic",
+      "p0Action": "remove"
+    },
+    {
+      "tool": "ean-barcode",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "edge-detection",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "emboss-image",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "encrypt-file",
+      "format": "blob",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "expense-report",
+      "format": "pdf",
+      "kind": "surface",
+      "p0Action": "hold"
+    },
+    {
+      "tool": "extract-audio",
+      "format": "wav",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "favicon-generator",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "file-compare",
+      "format": "blob",
+      "kind": "generic",
+      "p0Action": "remove"
+    },
+    {
+      "tool": "file-size-analyzer",
+      "format": "blob",
+      "kind": "generic",
+      "p0Action": "remove"
+    },
+    {
+      "tool": "film-grain",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "frequency-sweep",
+      "format": "wav",
+      "kind": "surface",
+      "p0Action": "hold"
+    },
+    {
+      "tool": "gamma-correction",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "gif-frames",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "remove"
+    },
+    {
+      "tool": "gif-maker",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "remove"
+    },
+    {
+      "tool": "gif-maker-media",
+      "format": "gif",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "gif-to-png",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "grayscale-image",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "green-screen-remover",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "halftone-generator",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "html-to-pdf",
+      "format": "pdf",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "hue-shift",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "image-border",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "image-color-blindness",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "image-combine",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "image-compare",
+      "format": "png",
+      "kind": "surface",
+      "p0Action": "hold"
+    },
+    {
+      "tool": "image-compress",
+      "format": "png",
+      "kind": "surface",
+      "p0Action": "hold"
+    },
+    {
+      "tool": "image-convert",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "image-crop",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "image-effects",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "image-filters",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "image-flip",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "image-optimizer",
+      "format": "png",
+      "kind": "surface",
+      "p0Action": "hold"
+    },
+    {
+      "tool": "image-palette",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "image-pixelate",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "image-redact",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "image-resize",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "image-rotate",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "image-split",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "image-to-ascii",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "remove"
+    },
+    {
+      "tool": "image-to-ico",
+      "format": "ico",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "image-to-ico",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "image-transform",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "image-viewer",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "change",
+      "changeTarget": "html"
+    },
+    {
+      "tool": "image-watermark",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "images-to-pdf",
+      "format": "pdf",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "instagram-post-image",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "instagram-story-image",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "invert-image",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "invoice-generator",
+      "format": "pdf",
+      "kind": "surface",
+      "p0Action": "hold"
+    },
+    {
+      "tool": "invoice-hours",
+      "format": "pdf",
+      "kind": "surface",
+      "p0Action": "hold"
+    },
+    {
+      "tool": "jpg-to-png",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "jpg-to-webp",
+      "format": "webp",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "laptop-mockup",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "linkedin-banner-image",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "linkedin-post-image",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "macos-window-frame",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "markdown-to-pdf",
+      "format": "pdf",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "meme-generator",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "mesh-gradient-generator",
+      "format": "png",
+      "kind": "surface",
+      "p0Action": "hold"
+    },
+    {
+      "tool": "mute-video",
+      "format": "mp4",
+      "kind": "generic",
+      "p0Action": "rebuild"
+    },
+    {
+      "tool": "mute-video",
+      "format": "webm",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "noise-texture-generator",
+      "format": "png",
+      "kind": "surface",
+      "p0Action": "hold"
+    },
+    {
+      "tool": "normalize-audio",
+      "format": "wav",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "og-image-maker",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "packing-slip",
+      "format": "pdf",
+      "kind": "surface",
+      "p0Action": "hold"
+    },
+    {
+      "tool": "pattern-generator",
+      "format": "png",
+      "kind": "surface",
+      "p0Action": "hold"
+    },
+    {
+      "tool": "pdf-add-date",
+      "format": "pdf",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "pdf-annotate",
+      "format": "pdf",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "pdf-bates",
+      "format": "pdf",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "pdf-booklet",
+      "format": "pdf",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "pdf-change-password",
+      "format": "pdf",
+      "kind": "generic",
+      "p0Action": "rebuild"
+    },
+    {
+      "tool": "pdf-compare",
+      "format": "pdf",
+      "kind": "generic",
+      "p0Action": "remove"
+    },
+    {
+      "tool": "pdf-compress",
+      "format": "pdf",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "pdf-crop",
+      "format": "pdf",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "pdf-delete-blank",
+      "format": "pdf",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "pdf-delete-pages",
+      "format": "pdf",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "pdf-duplicate",
+      "format": "pdf",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "pdf-editor",
+      "format": "pdf",
+      "kind": "surface",
+      "p0Action": "hold"
+    },
+    {
+      "tool": "pdf-extract",
+      "format": "pdf",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "pdf-extract-odd-even",
+      "format": "pdf",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "pdf-flatten",
+      "format": "pdf",
+      "kind": "surface",
+      "p0Action": "hold"
+    },
+    {
+      "tool": "pdf-header-footer",
+      "format": "pdf",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "pdf-images",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "remove"
+    },
+    {
+      "tool": "pdf-interleave",
+      "format": "pdf",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "pdf-margins",
+      "format": "pdf",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "pdf-merge",
+      "format": "pdf",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "pdf-n-up",
+      "format": "pdf",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "pdf-organizer",
+      "format": "pdf",
+      "kind": "surface",
+      "p0Action": "hold"
+    },
+    {
+      "tool": "pdf-presentation",
+      "format": "pdf",
+      "kind": "generic",
+      "p0Action": "change",
+      "changeTarget": "html"
+    },
+    {
+      "tool": "pdf-protect",
+      "format": "pdf",
+      "kind": "generic",
+      "p0Action": "rebuild"
+    },
+    {
+      "tool": "pdf-redact",
+      "format": "pdf",
+      "kind": "surface",
+      "p0Action": "hold"
+    },
+    {
+      "tool": "pdf-remove-metadata",
+      "format": "pdf",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "pdf-reorder",
+      "format": "pdf",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "pdf-resize",
+      "format": "pdf",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "pdf-restrict",
+      "format": "pdf",
+      "kind": "generic",
+      "p0Action": "rebuild"
+    },
+    {
+      "tool": "pdf-reverse",
+      "format": "pdf",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "pdf-rotate",
+      "format": "pdf",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "pdf-screenshot",
+      "format": "jpeg",
+      "kind": "generic",
+      "p0Action": "remove"
+    },
+    {
+      "tool": "pdf-screenshot",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "pdf-screenshot",
+      "format": "webp",
+      "kind": "generic",
+      "p0Action": "remove"
+    },
+    {
+      "tool": "pdf-sign",
+      "format": "pdf",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "pdf-size-analyzer",
+      "format": "pdf",
+      "kind": "generic",
+      "p0Action": "remove"
+    },
+    {
+      "tool": "pdf-split",
+      "format": "pdf",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "pdf-studio",
+      "format": "pdf",
+      "kind": "surface",
+      "p0Action": "hold"
+    },
+    {
+      "tool": "pdf-to-html",
+      "format": "html",
+      "kind": "html",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "pdf-to-images",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "remove"
+    },
+    {
+      "tool": "pdf-to-jpg",
+      "format": "jpeg",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "pdf-to-jpg",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "remove"
+    },
+    {
+      "tool": "pdf-to-jpg",
+      "format": "webp",
+      "kind": "generic",
+      "p0Action": "remove"
+    },
+    {
+      "tool": "pdf-to-png",
+      "format": "jpeg",
+      "kind": "generic",
+      "p0Action": "remove"
+    },
+    {
+      "tool": "pdf-to-png",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "pdf-to-png",
+      "format": "webp",
+      "kind": "generic",
+      "p0Action": "remove"
+    },
+    {
+      "tool": "pdf-to-webp",
+      "format": "jpeg",
+      "kind": "generic",
+      "p0Action": "remove"
+    },
+    {
+      "tool": "pdf-to-webp",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "remove"
+    },
+    {
+      "tool": "pdf-to-webp",
+      "format": "webp",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "pdf-unlock",
+      "format": "pdf",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "pdf-viewer",
+      "format": "pdf",
+      "kind": "surface",
+      "p0Action": "hold"
+    },
+    {
+      "tool": "pdf-watermark",
+      "format": "pdf",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "phone-mockup",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "photo-editor",
+      "format": "png",
+      "kind": "surface",
+      "p0Action": "hold"
+    },
+    {
+      "tool": "photo-to-sketch",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "pixel-art-maker",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "placeholder-image",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "png-to-jpg",
+      "format": "jpeg",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "png-to-webp",
+      "format": "webp",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "posterize-image",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "pptx-to-pdf",
+      "format": "pdf",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "profile-picture-maker",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "proforma-invoice",
+      "format": "pdf",
+      "kind": "surface",
+      "p0Action": "hold"
+    },
+    {
+      "tool": "purchase-order",
+      "format": "pdf",
+      "kind": "surface",
+      "p0Action": "hold"
+    },
+    {
+      "tool": "qr-generator",
+      "format": "png",
+      "kind": "surface",
+      "p0Action": "hold"
+    },
+    {
+      "tool": "qr-scanner",
+      "format": "png",
+      "kind": "surface",
+      "p0Action": "hold"
+    },
+    {
+      "tool": "quote-generator",
+      "format": "pdf",
+      "kind": "surface",
+      "p0Action": "hold"
+    },
+    {
+      "tool": "receipt-generator",
+      "format": "pdf",
+      "kind": "surface",
+      "p0Action": "hold"
+    },
+    {
+      "tool": "remove-background",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "remove-silence",
+      "format": "wav",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "remove-white-background",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "reverse-audio",
+      "format": "wav",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "rounded-corners",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "screen-recorder",
+      "format": "mp4",
+      "kind": "surface",
+      "p0Action": "hold"
+    },
+    {
+      "tool": "screen-recorder",
+      "format": "webm",
+      "kind": "surface",
+      "p0Action": "hold"
+    },
+    {
+      "tool": "screenshot-stitch-horizontal",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "screenshot-stitch-vertical",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "screenshot-studio",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "sepia-filter",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "sharpen-image",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "signature-extractor",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "social-image-maker",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "social-image-resizer",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "solarize-image",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "sprite-sheet-generator",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "stereo-to-mono",
+      "format": "wav",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "svg-to-png",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "text-favicon",
+      "format": "ico",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "text-favicon",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "text-to-pdf",
+      "format": "pdf",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "threshold-image",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "upc-barcode",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "vcard-qr",
+      "format": "png",
+      "kind": "surface",
+      "p0Action": "hold"
+    },
+    {
+      "tool": "video-compress",
+      "format": "mp4",
+      "kind": "generic",
+      "p0Action": "rebuild"
+    },
+    {
+      "tool": "video-compress",
+      "format": "webm",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "video-converter",
+      "format": "mp4",
+      "kind": "generic",
+      "p0Action": "rebuild"
+    },
+    {
+      "tool": "video-converter",
+      "format": "webm",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "video-crop",
+      "format": "mp4",
+      "kind": "generic",
+      "p0Action": "rebuild"
+    },
+    {
+      "tool": "video-crop",
+      "format": "webm",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "video-frames",
+      "format": "mp4",
+      "kind": "generic",
+      "p0Action": "remove"
+    },
+    {
+      "tool": "video-frames",
+      "format": "webm",
+      "kind": "generic",
+      "p0Action": "remove"
+    },
+    {
+      "tool": "video-inspector",
+      "format": "mp4",
+      "kind": "generic",
+      "p0Action": "remove"
+    },
+    {
+      "tool": "video-inspector",
+      "format": "webm",
+      "kind": "generic",
+      "p0Action": "remove"
+    },
+    {
+      "tool": "video-resize",
+      "format": "mp4",
+      "kind": "generic",
+      "p0Action": "rebuild"
+    },
+    {
+      "tool": "video-resize",
+      "format": "webm",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "video-rotate",
+      "format": "mp4",
+      "kind": "generic",
+      "p0Action": "rebuild"
+    },
+    {
+      "tool": "video-rotate",
+      "format": "webm",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "video-speed",
+      "format": "mp4",
+      "kind": "generic",
+      "p0Action": "rebuild"
+    },
+    {
+      "tool": "video-speed",
+      "format": "webm",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "video-thumbnails",
+      "format": "mp4",
+      "kind": "generic",
+      "p0Action": "remove"
+    },
+    {
+      "tool": "video-thumbnails",
+      "format": "webm",
+      "kind": "generic",
+      "p0Action": "remove"
+    },
+    {
+      "tool": "video-to-gif",
+      "format": "mp4",
+      "kind": "generic",
+      "p0Action": "remove"
+    },
+    {
+      "tool": "video-to-gif",
+      "format": "webm",
+      "kind": "generic",
+      "p0Action": "remove"
+    },
+    {
+      "tool": "video-trim",
+      "format": "mp4",
+      "kind": "generic",
+      "p0Action": "rebuild"
+    },
+    {
+      "tool": "video-trim",
+      "format": "webm",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "vignette-effect",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "voice-recorder",
+      "format": "wav",
+      "kind": "surface",
+      "p0Action": "hold"
+    },
+    {
+      "tool": "webcam-photo",
+      "format": "png",
+      "kind": "surface",
+      "p0Action": "hold"
+    },
+    {
+      "tool": "webcam-recorder",
+      "format": "mp4",
+      "kind": "surface",
+      "p0Action": "hold"
+    },
+    {
+      "tool": "webcam-recorder",
+      "format": "webm",
+      "kind": "surface",
+      "p0Action": "hold"
+    },
+    {
+      "tool": "webp-to-jpg",
+      "format": "jpeg",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "webp-to-png",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "wifi-qr",
+      "format": "png",
+      "kind": "surface",
+      "p0Action": "hold"
+    },
+    {
+      "tool": "windows-window-frame",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "x-header-image",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "x-post-image",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "youtube-banner-image",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "youtube-thumbnail-image",
+      "format": "png",
+      "kind": "generic",
+      "p0Action": "keep"
+    },
+    {
+      "tool": "zip-browser",
+      "format": "zip",
+      "kind": "surface",
+      "p0Action": "hold"
+    },
+    {
+      "tool": "zip-create",
+      "format": "zip",
+      "kind": "surface",
+      "p0Action": "hold"
+    },
+    {
+      "tool": "zip-tool",
+      "format": "zip",
+      "kind": "surface",
+      "p0Action": "hold"
+    }
+  ]
+}

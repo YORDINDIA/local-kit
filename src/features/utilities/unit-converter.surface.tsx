@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { ArrowLeftRight, Check, Copy, RotateCcw } from "lucide-react";
+import { ArrowLeftRight, Check, Copy, Download, RotateCcw } from "lucide-react";
 import type { FeatureSurface, FeatureSurfaceProps } from "../../core/ui-contract";
 import {
   area, bytes as bytesTable, convert, convertTemperature, length, speed, volume, weight, type FactorTable,
@@ -129,6 +129,16 @@ function UnitConverterSurface({ spec, input, error, setInput, run, copy }: Featu
     setTo(m.defaultTo);
   };
 
+  const downloadText = () => {
+    const url = URL.createObjectURL(new Blob([formatNumber(converted)], { type: "text/plain;charset=utf-8" }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${spec.id}.txt`;
+    document.body.append(a);
+    a.click();
+    window.setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1000);
+  };
+
   const copyText = (key: string, text: string) => {
     copy(text);
     setCopiedKey(key);
@@ -200,6 +210,9 @@ function UnitConverterSurface({ spec, input, error, setInput, run, copy }: Featu
                 {formatNumber(converted)} <span style={{ fontSize: 15, color: "var(--ink-2)" }}>{to}</span>
               </div>
             </div>
+            <button type="button" className="btn btn--quiet btn--sm" onClick={downloadText}>
+              <Download size={14} /> Download
+            </button>
             <button type="button" className="btn btn--quiet btn--sm" onClick={() => copyText("main", formatNumber(converted))}>
               {copiedKey === "main" ? <Check size={14} /> : <Copy size={14} />} {copiedKey === "main" ? "Copied" : "Copy"}
             </button>

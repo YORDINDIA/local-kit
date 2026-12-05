@@ -1,9 +1,10 @@
-// Shared helpers for the P0 export, no-network, and axe specs.
+// Shared helpers for the export, no-network, and axe specs.
 // Hook names come from the UI redesign plan. Each data-qa value must exist in src/ui.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { expect, type Page } from "@playwright/test";
+import { looksLikeHtml } from "../../src/features/pdf/helpers/html-sniff";
 
 export const FIXTURE_DIR = fileURLToPath(new URL("./fixtures/", import.meta.url));
 
@@ -143,10 +144,8 @@ export function formatMismatch(format: string, bytes: Buffer): string | null {
       return bytes[0] === 0 && bytes[1] === 0 && bytes[2] === 1 && bytes[3] === 0 ? null : fail("ICO header 00 00 01 00");
     case "zip":
       return bytes[0] === 0x50 && bytes[1] === 0x4b && bytes[2] === 0x03 && bytes[3] === 0x04 ? null : fail("ZIP signature 50 4B 03 04");
-    case "html": {
-      const text = bytes.toString("utf8").replace(/^\uFEFF/, "").trimStart().toLowerCase();
-      return text.startsWith("<") ? null : fail("text starting with < or <!doctype");
-    }
+    case "html":
+      return looksLikeHtml(bytes) ? null : fail("HTML document marker <!doctype html or <html in the first 512 bytes");
     case "lk-encrypted":
       return at(0, "YORD-ENC-v1\n") ? null : fail("YORD-ENC-v1 header");
     default:

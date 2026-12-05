@@ -84,7 +84,8 @@ export function stripJpegMetadata(bytes: Uint8Array): Uint8Array | null {
     offset += 2 + length;
   }
   if (!copiedTail && offset < bytes.length) parts.push(bytes.slice(offset));
-  if (!removed) return null;
+  // Nothing to remove: return the original bytes unchanged. The caller reports that pixels are unchanged.
+  if (!removed) return bytes;
   const size = parts.reduce((sum, part) => sum + part.length, 0);
   const output = new Uint8Array(size);
   let cursor = 0;
@@ -112,7 +113,8 @@ export function stripPngMetadata(bytes: Uint8Array): Uint8Array | null {
     offset += total;
     if (type === "IEND") break;
   }
-  if (!removed) return null;
+  // Nothing to remove: return the original bytes unchanged. The caller reports that pixels are unchanged.
+  if (!removed) return bytes;
   const size = parts.reduce((sum, part) => sum + part.length, 0);
   const output = new Uint8Array(size);
   let cursor = 0;
@@ -131,7 +133,13 @@ export async function stripMetadata(blob: Blob, name: string): Promise<StripResu
     : lower.endsWith(".png") || blob.type === "image/png"
       ? stripPngMetadata(bytes)
       : null;
-  if (stripped) return { blob: new Blob([stripped as BlobPart], { type: blob.type || "image/jpeg" }), method: "lossless chunk removal" };
+  if (stripped) {
+    const changed = stripped.length !== bytes.length;
+    return {
+      blob: new Blob([stripped as BlobPart], { type: blob.type || "image/jpeg" }),
+      method: changed ? "lossless chunk removal" : "no metadata found, file unchanged",
+    };
+  }
   throw new Error(
     `"${name}" is not JPEG or PNG, so metadata cannot be stripped without re-encoding. Use Image Converter first, then Remove Metadata.`,
   );

@@ -2,7 +2,7 @@
 // The original text layer is discarded, so redacted content cannot be recovered
 // from the output file.
 
-import { PDFDocument } from "pdf-lib";
+import { PDFDocument } from "@cantoo/pdf-lib";
 import type { ToolRunContext } from "../../../core/types";
 import { loadPdf, assertAlive, report, makeCanvas, canvasToBlob, safeName } from "./pdf";
 import { openWithEmptyPassword, destroy } from "./pdfjs";

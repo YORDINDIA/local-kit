@@ -142,7 +142,7 @@ test.describe("axe rule sets", () => {
   }
 
   test("not-found view: heading and home link", async ({ page }) => {
-    test.fail(true, "P5 adds the not-found view");
+    test.fail(true, "The not-found view is not built yet");
     await page.goto("/this-route-does-not-exist/", { waitUntil: "domcontentloaded" });
     await expect(page.locator("h1").filter({ hasText: /not found|page not found|404/i }).first()).toBeVisible({ timeout: 10000 });
     await expect(page.locator('a[href="/"]').first()).toBeVisible();

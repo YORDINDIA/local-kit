@@ -1,6 +1,6 @@
 // Shared page-stamping primitives for PDF tools. No DOM access at module load.
 
-import { PDFDocument, PDFPage, rgb, StandardFonts, PDFFont, degrees } from "pdf-lib";
+import { PDFDocument, PDFPage, rgb, StandardFonts, PDFFont, degrees } from "@cantoo/pdf-lib";
 import type { ToolRunContext } from "../../../core/types";
 import { assertAlive, boolOpt, numberOpt, report, stringOpt } from "./pdf";
 

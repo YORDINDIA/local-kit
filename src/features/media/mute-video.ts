@@ -1,5 +1,6 @@
 import type { ToolImplementation } from "../../core/types";
 import { asyncImpl, num, str, bool, round, progress } from "../utilities/helpers/core";
+import { qualityBitrate, wantsMp4, mp4Result, optionalNumber, mp4Transform } from "./helpers/mp4-output";
 import { loadVideo, releaseVideo, seekVideo, canvasOf, drawFrame, canvasToBlob, detectCodecs, assertEncodable, reencodeVideo } from "./helpers/video";
 
 const impl: ToolImplementation = asyncImpl(async (input, ctx) => {
@@ -10,7 +11,8 @@ const impl: ToolImplementation = asyncImpl(async (input, ctx) => {
   const width = Math.round(num(o, "width", source.width));
   const height = Math.round(num(o, "height", source.height));
   releaseVideo(source);
-  const result = await reencodeVideo(file, { start: num(o, "start", 0), end: num(o, "end", 1e9), width, height, fps: num(o, "fps", 30), signal: ctx.signal, onProgress: ctx.onProgress });
+  if (wantsMp4(o)) return mp4Result(file, "silent.mp4", { startSeconds: optionalNumber(o, "start"), endSeconds: optionalNumber(o, "end"), width, height, frameRate: num(o, "fps", 30), muteAudio: true, bitrate: qualityBitrate(o) }, ctx, { muted: true });
+  const result = await reencodeVideo(file, { start: num(o, "start", 0), end: num(o, "end", 1e9), width, height, fps: num(o, "fps", 30), bitrate: qualityBitrate(o), signal: ctx.signal, onProgress: ctx.onProgress });
   const ext = result.mimeType.includes("mp4") ? "mp4" : "webm";
   return { files: [{ name: `silent.${ext}`, blob: result.blob }], preview: { kind: "video", data: URL.createObjectURL(result.blob), mime: result.mimeType }, json: { muted: true, mimeType: result.mimeType, bytes: result.blob.size } };
 });

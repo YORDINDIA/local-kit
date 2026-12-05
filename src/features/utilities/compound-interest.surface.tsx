@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Calculator, Check, Copy, RotateCcw } from "lucide-react";
+import { Calculator, Check, Copy, Download, RotateCcw } from "lucide-react";
 import type { FeatureSurface, FeatureSurfaceProps } from "../../core/ui-contract";
 
 function buildDefaults(spec: FeatureSurfaceProps["spec"]): Record<string, unknown> {
@@ -10,7 +10,7 @@ function buildDefaults(spec: FeatureSurfaceProps["spec"]): Record<string, unknow
   return out;
 }
 
-function CompoundInterestSurface({ spec, input, result, status, error, setInput, run, copy }: FeatureSurfaceProps) {
+function CompoundInterestSurface({ spec, input, result, status, error, setInput, run, copy, download }: FeatureSurfaceProps) {
   const mode = String(spec.preset?.mode ?? input.options?.mode ?? "compound-interest");
   const [fields, setFields] = useState<Record<string, unknown>>(() => buildDefaults(spec));
   const [copied, setCopied] = useState(false);
@@ -155,6 +155,11 @@ function CompoundInterestSurface({ spec, input, result, status, error, setInput,
             {result?.text && (
               <button type="button" className="btn btn--quiet btn--sm" onClick={handleCopy}>
                 {copied ? <Check size={14} /> : <Copy size={14} />} {copied ? "Copied" : "Copy"}
+              </button>
+            )}
+            {result?.text && (
+              <button type="button" className="btn btn--quiet btn--sm" onClick={() => download()}>
+                <Download size={14} /> Download
               </button>
             )}
           </div>

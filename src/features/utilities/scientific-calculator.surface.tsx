@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Calculator, Check, Copy, RotateCcw } from "lucide-react";
+import { Calculator, Check, Copy, Download, RotateCcw } from "lucide-react";
 import type { FeatureSurface, FeatureSurfaceProps } from "../../core/ui-contract";
 
 const SCI_OPS = [
@@ -17,7 +17,7 @@ function buildInitialOptions(spec: FeatureSurfaceProps["spec"]): Record<string, 
   return out;
 }
 
-function ScientificCalculatorSurface({ spec, input, result, status, error, setInput, run, copy }: FeatureSurfaceProps) {
+function ScientificCalculatorSurface({ spec, input, result, status, error, setInput, run, copy, download }: FeatureSurfaceProps) {
   const mode = String(spec.preset?.mode ?? input.options?.mode ?? "scientific-calculator");
   const isSci = mode === "scientific-calculator";
   const [fields, setFields] = useState<Record<string, unknown>>(() => buildInitialOptions(spec));
@@ -170,6 +170,11 @@ function ScientificCalculatorSurface({ spec, input, result, status, error, setIn
             {result?.text && (
               <button type="button" className="btn btn--quiet btn--sm" onClick={handleCopy}>
                 {copied ? <Check size={14} /> : <Copy size={14} />} {copied ? "Copied" : "Copy"}
+              </button>
+            )}
+            {result?.text && (
+              <button type="button" className="btn btn--quiet btn--sm" onClick={() => download()}>
+                <Download size={14} /> Download
               </button>
             )}
           </div>

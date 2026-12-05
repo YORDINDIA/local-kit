@@ -62,6 +62,17 @@ interface ConsoleEntry {
   text: string;
 }
 
+// Writes the console text held in React state. Used by the javascript console only.
+function downloadConsoleText(entries: ConsoleEntry[]): void {
+  const blob = new Blob([entries.map((entry) => entry.text).join("\n") + "\n"], { type: "text/plain" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "javascript-playground.txt";
+  link.click();
+  URL.revokeObjectURL(url);
+}
+
 function buildJsSandboxDoc(code: string, runId: number): string {
   const escaped = code.replace(/<\/script/gi, "<\\/script");
   return `<!doctype html>
@@ -222,6 +233,18 @@ export function PlaygroundStudioSurface(props: FeatureSurfaceProps) {
     window.setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1000);
   };
 
+  // CSS mode only: the preview document (sanitizedHtmlDoc) wrapped as a complete HTML file.
+  const downloadHtml = () => {
+    const page = `<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8" />\n<meta name="viewport" content="width=device-width, initial-scale=1" />\n<title>${props.spec.name}</title>\n</head>\n<body>\n${sanitizedHtmlDoc}\n</body>\n</html>\n`;
+    const url = URL.createObjectURL(new Blob([page], { type: "text/html;charset=utf-8" }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${props.spec.id}.html`;
+    document.body.append(a);
+    a.click();
+    window.setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1000);
+  };
+
   return (
     <section className="feature-surface dsh-feature-surface dsh-feature-playground" aria-label={`${lang.toUpperCase()} Playground`}>
       <div className="dsh-feature-toolbar">
@@ -264,6 +287,11 @@ export function PlaygroundStudioSurface(props: FeatureSurfaceProps) {
           <button type="button" className="btn btn--quiet btn--sm" disabled={!code} onClick={downloadFile}>
             <Download size={14} /> Download
           </button>
+          {lang === "css" && (
+            <button type="button" className="btn btn--quiet btn--sm" disabled={!code} onClick={downloadHtml}>
+              <Download size={14} /> Download HTML
+            </button>
+          )}
         </div>
       </div>
 
@@ -325,6 +353,11 @@ export function PlaygroundStudioSurface(props: FeatureSurfaceProps) {
                     <Terminal size={12} /> Console ({logs.length})
                     {execMs !== null && ` · ${execMs} ms`}
                   </span>
+                  {logs.length > 0 && (
+                    <button type="button" className="btn btn--quiet btn--sm" style={{ minHeight: 26, fontSize: 11 }} onClick={() => downloadConsoleText(logs)}>
+                      Download txt
+                    </button>
+                  )}
                   <button type="button" className="btn btn--quiet btn--sm" style={{ minHeight: 26, fontSize: 11 }} onClick={() => setLogs([])}>
                     <Trash2 size={12} /> Clear console
                   </button>

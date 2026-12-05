@@ -1,5 +1,6 @@
 import type { ToolImplementation } from "../../core/types";
 import { asyncImpl, num, str, bool, round, progress } from "../utilities/helpers/core";
+import { qualityBitrate, wantsMp4, mp4Result, optionalNumber, mp4Transform } from "./helpers/mp4-output";
 import { loadVideo, releaseVideo, reencodeVideo } from "./helpers/video";
 import { decodeAudio, channelsOf, timeStretch } from "./helpers/audio";
 const impl: ToolImplementation = asyncImpl(async (input, ctx) => {
@@ -11,6 +12,7 @@ const impl: ToolImplementation = asyncImpl(async (input, ctx) => {
   const width = Math.round(num(o, "width", source.width));
   const height = Math.round(num(o, "height", source.height));
   releaseVideo(source);
+  if (wantsMp4(o)) return mp4Result(file, `speed-${speed}x.mp4`, { startSeconds: optionalNumber(o, "start"), endSeconds: optionalNumber(o, "end"), width, height, frameRate: num(o, "fps", 30), speed, bitrate: qualityBitrate(o) }, ctx, { speed, width, height }, speed === 1 ? undefined : "MP4 output has no soundtrack when the speed changes.");
   let audioTrack: MediaStreamTrack | undefined;
   let audioContext: AudioContext | undefined;
   let audioSource: AudioBufferSourceNode | undefined;
@@ -32,7 +34,7 @@ const impl: ToolImplementation = asyncImpl(async (input, ctx) => {
     audioTrack = undefined;
   }
   try {
-    const result = await reencodeVideo(file, { start: num(o, "start", 0), end: num(o, "end", 1e9), width, height, fps: num(o, "fps", 30), speed, audioTrack, signal: ctx.signal, onProgress: ctx.onProgress });
+    const result = await reencodeVideo(file, { start: num(o, "start", 0), end: num(o, "end", 1e9), width, height, fps: num(o, "fps", 30), speed, audioTrack, bitrate: qualityBitrate(o), signal: ctx.signal, onProgress: ctx.onProgress });
     const ext = result.mimeType.includes("mp4") ? "mp4" : "webm";
     return { files: [{ name: `speed-${speed}x.${ext}`, blob: result.blob }], preview: { kind: "video", data: URL.createObjectURL(result.blob), mime: result.mimeType }, json: { speed, audioPitchPreserved: Boolean(audioTrack), mimeType: result.mimeType }, notice: audioTrack ? undefined : "The soundtrack could not be decoded; the output is silent." };
   } finally {

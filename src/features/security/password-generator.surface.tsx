@@ -42,11 +42,11 @@ function PasswordGeneratorSurface(props: FeatureSurfaceProps) {
       props.download();
       return;
     }
-    const blob = new Blob([props.result.text + "\n"], { type: "text/plain;charset=utf-8" });
+    const blob = new Blob([props.result.text], { type: "text/plain;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `${props.spec.id}-${mode}.txt`;
+    a.download = `${props.spec.id}.txt`;
     document.body.append(a);
     a.click();
     window.setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1000);

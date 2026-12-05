@@ -52,6 +52,7 @@ const impl: ToolImplementation = async (input, ctx): Promise<ToolResult> => {
     return {
       text: lines.join("\n"),
       json: report,
+      files: [{ name: "svg-inspector.txt", blob: new Blob([lines.join("\n")], { type: "text/plain" }) }],
       preview: { kind: "text", data: lines.join("\n") },
       metadata: { valid: report.valid, bytes: report.bytes, width: report.dimensions.width, height: report.dimensions.height },
     };

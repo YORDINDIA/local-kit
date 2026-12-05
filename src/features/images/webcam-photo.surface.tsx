@@ -15,6 +15,14 @@ function WebcamPhotoSurface({ input, result, status, error, setInput, run, downl
   const [camError, setCamError] = useState("");
   const [countdown, setCountdown] = useState(0);
   const [delay, setDelay] = useState(() => Number(input.options?.countdown ?? 3));
+  // run() reads the input from the last render. Start the run after the render that carries the new file.
+  const [runPending, setRunPending] = useState(false);
+  useEffect(() => {
+    if (!runPending) return;
+    setRunPending(false);
+    run();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [runPending, input.files]);
 
   useEffect(() => () => {
     streamRef.current?.getTracks().forEach((track) => track.stop());
@@ -72,7 +80,7 @@ function WebcamPhotoSurface({ input, result, status, error, setInput, run, downl
       const blob = await capturedFrameToBlob(video);
       const file = new File([blob], `photo-${Date.now()}.png`, { type: "image/png" });
       setInput({ files: [file], options: { ...(input.options ?? {}), countdown: seconds } });
-      run();
+      setRunPending(true);
     } catch (cause) {
       setCamError(cause instanceof Error ? cause.message : "The frame could not be captured.");
     }
@@ -82,7 +90,7 @@ function WebcamPhotoSurface({ input, result, status, error, setInput, run, downl
     if (!file) return;
     setCamError("");
     setInput({ files: [file] });
-    run();
+    setRunPending(true);
   };
 
   return (

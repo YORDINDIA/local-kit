@@ -1,15 +1,24 @@
 import type { ToolImplementation, ToolResult } from "../../core/types";
 import { buildZip } from "./helpers/batch";
-import { get2d, parseFormat, parseNumber, report } from "./helpers/canvas";
+import { get2d, parseNumber, report } from "./helpers/canvas";
 import { resizeCanvas } from "./helpers/geometry";
 import { baseName, encodeCanvas, getFiles, loadImages } from "./helpers/tool-kit";
+
+const BATCH_FORMATS = ["webp", "png", "jpeg"] as const;
+type BatchFormat = (typeof BATCH_FORMATS)[number];
+
+/** Reads the `format` option. Accepts webp (default), png, jpeg (jpg alias). Any other value uses webp. */
+export function batchFormat(value: unknown): BatchFormat {
+  const raw = String(value ?? "").trim().toLowerCase().replace(/^image\//, "").replace("jpg", "jpeg");
+  return (BATCH_FORMATS as readonly string[]).includes(raw) ? (raw as BatchFormat) : "webp";
+}
 
 // Batch Image Processor: resize, convert and compress many images to a ZIP.
 const impl: ToolImplementation = async (input, ctx): Promise<ToolResult> => {
   const options = input.options ?? {};
   const files = getFiles(input, 1, 1000);
   const images = await loadImages(files, ctx.signal, ctx);
-  const format = parseFormat(options.format ?? options.to, "webp");
+  const format = batchFormat(options.format);
   const quality = parseNumber(options.quality, 0.85, 0.01, 1);
   const width = Number(options.width), height = Number(options.height);
   const outputs: Array<{ name: string; blob: Blob }> = [];

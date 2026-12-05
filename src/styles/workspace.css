@@ -118,6 +118,15 @@
 .toggle.is-on span { transform: translateX(calc(19px * var(--dir))); }
 .option-field > .link { align-self: flex-start; }
 
+/* Run gating, notices, output focus */
+.btn[aria-disabled="true"], .btn[aria-disabled="true"]:hover { opacity: 0.55; cursor: not-allowed; transform: none; box-shadow: none; }
+.run-hint { margin-top: 10px; font-size: 12px; line-height: 1.5; color: var(--ink-2); }
+.output-note { font-size: 13px; color: var(--ink-2); }
+.workspace-notice { margin-bottom: 14px; padding: 10px 14px; border-radius: var(--r-key); font-size: 13px; line-height: 1.5; }
+.workspace-notice--error { color: var(--danger-ink); background: var(--card); border: 1px solid color-mix(in srgb, var(--danger) 35%, transparent); }
+.workspace-notice--info { color: var(--ink-2); background: var(--inset); border: 1px solid var(--rule); }
+.pane__head [tabindex="-1"]:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; border-radius: 4px; }
+
 /* Status, related, graph-paper notes */
 .tool-status { display: flex; align-items: center; gap: 14px; margin-top: 14px; padding: 10px 16px; border: 1px solid var(--rule); border-radius: var(--r-pill); background: var(--card); font-size: 12px; color: var(--ink-2); }
 .tool-status__state { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: var(--ink); }

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
-import { ArrowUpRight, Command, CornerDownLeft, FileText, FolderOpen, Search, Star } from "lucide-react";
+import { ArrowUpRight, ClipboardPaste, Command, CornerDownLeft, FileText, FolderOpen, Search, Star } from "lucide-react";
 import type { CategoryId } from "../../core/types";
 import { registry, search, type SearchItem } from "../lib/bridge";
 import { visibleCategories } from "../lib/catalogCounts";
@@ -21,7 +21,10 @@ export function CommandPalette() {
     favorites, recentTools, recentFiles, locale, limit: 40,
   }), [query, api, favorites, recentTools, recentFiles, locale]);
 
-  const flat = useMemo(() => result.groups.flatMap((group) => group.items), [result]);
+  // Paste is a fixed command. It shows only when the query matches its label, so Enter on an empty palette still opens the first tool.
+  const pasteLabel = t("palette.paste");
+  const showPaste = Boolean(query.trim()) && pasteLabel.toLowerCase().includes(query.trim().toLowerCase());
+  const flat: Array<SearchItem | "paste"> = [...(showPaste ? ["paste" as const] : []), ...result.groups.flatMap((group) => group.items)];
   const activeIndex = Math.min(active, Math.max(0, flat.length - 1));
 
   // Remember the element that opened the palette, then return focus to it on close.
@@ -32,14 +35,22 @@ export function CommandPalette() {
       if (opener && opener !== document.body && document.contains(opener)) opener.focus();
     };
   }, []);
-  useEffect(() => { setActive(0); }, [query]);
+  // An empty query starts on the first tool. A typed query starts on its first result.
+  const firstToolIndex = Math.max(0, flat.findIndex((item) => item !== "paste" && Boolean(item.toolId)));
+  useEffect(() => { setActive(query.trim() ? 0 : firstToolIndex); }, [query]);
   useEffect(() => {
     const node = listRef.current?.querySelector<HTMLElement>(`[data-index="${activeIndex}"]`);
     node?.scrollIntoView({ block: "nearest", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   }, [activeIndex]);
 
-  const choose = (item: SearchItem | undefined) => {
+  const choose = (item: SearchItem | "paste" | undefined) => {
     if (!item) return;
+    if (item === "paste") {
+      // The shell reads the clipboard through the same path as Cmd/Ctrl+V. The palette does not read it.
+      setPaletteOpen(false);
+      window.dispatchEvent(new Event("lk:paste"));
+      return;
+    }
     setPaletteOpen(false);
     if (item.toolId) openTool(item.toolId);
     else if (item.categoryId) openCategory(item.categoryId as CategoryId);
@@ -79,7 +90,7 @@ export function CommandPalette() {
     nodes[next].focus();
   };
 
-  let index = -1;
+  let index = showPaste ? 0 : -1;
   return (
     <div className="palette-backdrop" onMouseDown={() => setPaletteOpen(false)}>
       <div
@@ -108,6 +119,26 @@ export function CommandPalette() {
           <kbd>{t("palette.esc")}</kbd>
         </div>
         <div className="palette__results" id="palette-results" ref={listRef} role="listbox" aria-label={t("palette.results")}>
+          {showPaste && (
+            <div className="palette__group">
+              <p className="palette__group-label micro">{t("palette.actions")}</p>
+              <button
+                id="palette-option-0"
+                data-index={0} data-qa="palette-paste"
+                role="option"
+                aria-selected={activeIndex === 0}
+                className={`palette__item${activeIndex === 0 ? " is-active" : ""}`}
+                onMouseEnter={() => setActive(0)}
+                onClick={() => choose("paste")}
+              >
+                <span className="palette__item-icon"><ClipboardPaste size={16} /></span>
+                <span className="palette__item-text">
+                  <strong>{pasteLabel}</strong>
+                </span>
+                {activeIndex === 0 ? <CornerDownLeft className="icon-flip" size={15} /> : <ArrowUpRight className="icon-flip" size={15} />}
+              </button>
+            </div>
+          )}
           {result.groups.map((group) => (
             <div className="palette__group" key={group.id}>
               <p className="palette__group-label micro">{group.label}</p>

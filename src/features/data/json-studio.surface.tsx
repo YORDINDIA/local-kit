@@ -210,6 +210,7 @@ function JsonStudioSurface(props: FeatureSurfaceProps) {
   const indentOpt = String(opts.indent ?? "2");
   const indentValue: number | string = indentOpt === "tab" ? "\t" : Number(indentOpt) || 2;
   const doSortKeys = Boolean(opts.sortKeys);
+  const hasOpt = (key: string) => (props.spec.options ?? []).some((o) => o.key === key);
   const pathQuery = typeof opts.path === "string" ? opts.path : "$.store.books[*].title";
   const second = typeof opts.second === "string" ? opts.second : "";
   const yamlDir = String(opts.direction ?? "auto");
@@ -320,7 +321,7 @@ function JsonStudioSurface(props: FeatureSurfaceProps) {
         const e = parsed.error;
         if (view === "validate") {
           return {
-            outputText: `Invalid JSON at line ${e.line}, column ${e.column}: ${e.message}`,
+            outputText: JSON.stringify({ valid: false, error: e.message, line: e.line, column: e.column, bytes: new TextEncoder().encode(text).length }, null, 2),
             errorMsg: `Line ${e.line}, column ${e.column}: ${e.message}`,
             diffRows: [], tableRows: [], tableHeaders: [], minifyStats: null,
           };
@@ -336,7 +337,8 @@ function JsonStudioSurface(props: FeatureSurfaceProps) {
       const val = doSortKeys ? sortKeys(rawVal) : rawVal;
 
       if (view === "validate") {
-        return { outputText: "Valid JSON.", errorMsg: null, diffRows: [], tableRows: [], tableHeaders: [], minifyStats: null };
+        const report = { valid: true, bytes: new TextEncoder().encode(text).length };
+        return { outputText: JSON.stringify(report, null, 2), errorMsg: null, diffRows: [], tableRows: [], tableHeaders: [], minifyStats: null };
       }
       if (view === "minify") {
         const before = new TextEncoder().encode(JSON.stringify(val, null, 2)).length;
@@ -350,7 +352,7 @@ function JsonStudioSurface(props: FeatureSurfaceProps) {
         };
       }
       if (view === "sort") {
-        return { outputText: JSON.stringify(sortKeys(rawVal), null, indentValue), errorMsg: null, diffRows: [], tableRows: [], tableHeaders: [], minifyStats: null };
+        return { outputText: JSON.stringify(doSortKeys ? sortKeys(rawVal) : rawVal, null, indentValue), errorMsg: null, diffRows: [], tableRows: [], tableHeaders: [], minifyStats: null };
       }
       if (view === "schema") {
         return { outputText: JSON.stringify(inferSchema(val), null, indentValue), errorMsg: null, diffRows: [], tableRows: [], tableHeaders: [], minifyStats: null };
@@ -402,7 +404,7 @@ function JsonStudioSurface(props: FeatureSurfaceProps) {
       props.download();
       return;
     }
-    const ext = view === "typescript" ? "ts" : view === "yaml" && /^[^[{]/.test(displayedText.trim()) ? "yaml" : "json";
+    const ext = view === "typescript" || view === "diff" || view === "unescape" ? "txt" : view === "yaml" && /^[^[{]/.test(displayedText.trim()) ? "yaml" : "json";
     const blob = new Blob([displayedText], { type: "text/plain;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -534,6 +536,7 @@ function JsonStudioSurface(props: FeatureSurfaceProps) {
           </select>
         </label>
 
+        {hasOpt("sortKeys") && (
         <button
           type="button"
           className={`chip${doSortKeys ? " is-active" : ""}`}
@@ -542,6 +545,7 @@ function JsonStudioSurface(props: FeatureSurfaceProps) {
         >
           Sort keys
         </button>
+        )}
       </div>
 
       {/* Mode-specific inline bar */}

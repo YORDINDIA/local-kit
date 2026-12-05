@@ -1,6 +1,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Check, Copy, Download, FileImage, RotateCcw, Sparkles, Square, Upload, X } from "lucide-react";
 import type { FeatureSurface, FeatureSurfaceProps } from "../../core/ui-contract";
+import { t as coreT } from "../../core/i18n";
+import { canEncode } from "./helpers/canvas";
+import { resolveAvifFormat } from "./helpers/avif-fallback";
+
+type Translate = (key: string, vars?: Record<string, string | number>) => string;
+
+const englishT: Translate = (key, vars) => coreT(key, "en", vars);
 
 interface ImageDims {
   width: number;
@@ -85,7 +92,8 @@ function resolveQualityPct(options: Record<string, unknown> | undefined): number
   return raw <= 1 ? Math.round(raw * 100) : Math.min(100, Math.max(1, Math.round(raw)));
 }
 
-function ImageCompressSurface({ spec, input, result, status, progress, error, setInput, run, cancel, download, copy }: FeatureSurfaceProps) {
+function ImageCompressSurface({ spec, input, result, status, progress, error, setInput, run, cancel, download, copy, t: translate }: FeatureSurfaceProps) {
+  const t: Translate = translate ?? englishT;
   const fileRef = useRef<HTMLInputElement>(null);
   const isBatch = spec.multiple || spec.id === "batch-compress" || Boolean(spec.preset?.batch);
   const [qualityPct, setQualityPct] = useState<number>(() => resolveQualityPct(input.options));
@@ -93,6 +101,11 @@ function ImageCompressSurface({ spec, input, result, status, progress, error, se
   const [sourceDims, setSourceDims] = useState<Record<string, ImageDims>>({});
   const [outputDims, setOutputDims] = useState<ImageDims | null>(null);
   const [copied, setCopied] = useState(false);
+  // null = probe pending, true = this browser encodes AVIF, false = it does not.
+  const [avifOk, setAvifOk] = useState<boolean | null>(null);
+  const [webpOk, setWebpOk] = useState<boolean | null>(null);
+  // True when AVIF was moved to JPEG because this browser cannot encode AVIF. Drives the notice.
+  const [avifFellBack, setAvifFellBack] = useState(false);
 
   const files = input.files ?? [];
 
@@ -104,13 +117,16 @@ function ImageCompressSurface({ spec, input, result, status, progress, error, se
     setFormat(fmt);
     const currentQ = Number(input.options?.quality);
     const currentFmt = String(input.options?.format ?? "");
-    if (currentQ !== Number((pct / 100).toFixed(2)) || currentFmt !== fmt) {
+    // image-optimizer must write WebP. Without a fallback, an unsupported WebP encode fails instead of writing JPEG.
+    const strictWebp = spec.id === "image-optimizer";
+    if (currentQ !== Number((pct / 100).toFixed(2)) || currentFmt !== fmt || (strictWebp && input.options?.allowFallback !== false)) {
       setInput({
         options: {
           ...(input.options ?? {}),
           quality: Number((pct / 100).toFixed(2)),
           format: fmt,
           batch: isBatch || undefined,
+          allowFallback: strictWebp ? false : input.options?.allowFallback,
         },
       });
     }
@@ -168,6 +184,30 @@ function ImageCompressSurface({ spec, input, result, status, progress, error, se
     });
   }, [input.options, isBatch, setInput]);
 
+  useEffect(() => {
+    let active = true;
+    void canEncode("avif").then((ok) => {
+      if (active) setAvifOk(ok);
+    });
+    return () => { active = false; };
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    void canEncode("webp").then((ok) => {
+      if (active) setWebpOk(ok);
+    });
+    return () => { active = false; };
+  }, []);
+
+  // A saved or preset AVIF choice moves to JPEG when this browser cannot encode AVIF. The notice says so.
+  useEffect(() => {
+    const resolved = resolveAvifFormat(format, avifOk);
+    if (!resolved.fellBack) return;
+    setAvifFellBack(true);
+    updateControls(qualityPct, resolved.format);
+  }, [avifOk, format, qualityPct, updateControls]);
+
   const addFiles = (incoming: File[]) => {
     const imageFiles = incoming.filter((f) => f.type.startsWith("image/") || /\.(png|jpe?g|webp|avif|gif|bmp|svg)$/i.test(f.name));
     if (!imageFiles.length) return;
@@ -191,9 +231,12 @@ function ImageCompressSurface({ spec, input, result, status, progress, error, se
   const outputBytes = outputFile?.blob.size ?? 0;
   const savedPct = totalOriginalBytes > 0 && outputBytes > 0 ? Math.round((1 - outputBytes / totalOriginalBytes) * 100) : 0;
   const firstDims = files[0] ? sourceDims[files[0].name + files[0].size] : undefined;
+  const changeLabel = savedPct >= 0
+    ? t("image.compress.smaller", { percent: savedPct })
+    : t("image.compress.larger", { percent: Math.abs(savedPct) });
 
   const summaryText = outputFile
-    ? `${outputFile.name}: ${formatBytes(totalOriginalBytes)} -> ${formatBytes(outputBytes)} (${savedPct >= 0 ? `${savedPct}% smaller` : `${Math.abs(savedPct)}% larger`})${outputDims ? ` · ${outputDims.width}×${outputDims.height}` : ""}`
+    ? `${t("image.compress.summary", { name: outputFile.name, before: formatBytes(totalOriginalBytes), after: formatBytes(outputBytes), change: changeLabel })}${outputDims ? ` · ${outputDims.width}×${outputDims.height}` : ""}`
     : "";
 
   const handleCopy = () => {
@@ -204,7 +247,7 @@ function ImageCompressSurface({ spec, input, result, status, progress, error, se
   };
 
   return (
-    <section className="feature-surface image-compress" aria-label="Image compression studio">
+    <section className="feature-surface image-compress" aria-label={t("image.compress.label")}>
       <div className="generic-surface">
         <div className="pane pane--input">
           <input
@@ -213,7 +256,7 @@ function ImageCompressSurface({ spec, input, result, status, progress, error, se
             accept="image/*"
             multiple={isBatch}
             className="sr-only"
-            aria-label="Choose image files"
+            aria-label={t("image.compress.chooseAria")}
             onChange={(e) => {
               addFiles(Array.from(e.target.files ?? []));
               e.target.value = "";
@@ -222,8 +265,8 @@ function ImageCompressSurface({ spec, input, result, status, progress, error, se
 
           <div className="pane__head">
             <div>
-              <span className="micro">Compression</span>
-              <strong>{isBatch ? "Batch image optimizer" : spec.name}</strong>
+              <span className="micro">{t("image.compress.eyebrow")}</span>
+              <strong>{isBatch ? t("image.compress.batchTitle") : spec.name}</strong>
             </div>
             <span className="chip tnum">{qualityPct}% · {format.toUpperCase()}</span>
           </div>
@@ -239,20 +282,22 @@ function ImageCompressSurface({ spec, input, result, status, progress, error, se
             <Upload size={22} />
             <strong>
               {files.length
-                ? `${files.length} image${files.length === 1 ? "" : "s"} ready (${formatBytes(totalOriginalBytes)})`
-                : isBatch ? "Drop images or a folder of photos" : "Drop an image to compress"}
+                ? files.length === 1
+                  ? t("image.compress.readyOne", { size: formatBytes(totalOriginalBytes) })
+                  : t("image.compress.readyMany", { count: files.length, size: formatBytes(totalOriginalBytes) })
+                : isBatch ? t("image.compress.dropBatch") : t("image.compress.dropOne")}
             </strong>
-            <span className="muted">PNG, JPEG, WebP, or AVIF. Processed locally in your browser.</span>
+            <span className="muted">{t("image.compress.formats")}</span>
             <div className="dropzone__actions">
               <button type="button" className="btn btn--quiet btn--sm" onClick={() => fileRef.current?.click()}>
-                <FileImage size={14} /> Choose {isBatch ? "images" : "image"}
+                <FileImage size={14} /> {t(isBatch ? "image.compress.chooseBatch" : "image.compress.chooseOne")}
               </button>
               <button type="button" className="btn btn--quiet btn--sm" onClick={() => void loadSample()}>
-                <Sparkles size={14} /> Sample
+                <Sparkles size={14} /> {t("image.compress.sample")}
               </button>
               {files.length > 0 && (
                 <button type="button" className="btn btn--quiet btn--sm" onClick={resetAll}>
-                  <X size={14} /> Clear
+                  <X size={14} /> {t("action.clear")}
                 </button>
               )}
             </div>
@@ -270,7 +315,7 @@ function ImageCompressSurface({ spec, input, result, status, progress, error, se
                     </li>
                   );
                 })}
-                {files.length > 6 && <li className="muted">+{files.length - 6} more images</li>}
+                {files.length > 6 && <li className="muted">{t("image.compress.moreImages", { count: files.length - 6 })}</li>}
               </ul>
             )}
           </div>
@@ -279,7 +324,7 @@ function ImageCompressSurface({ spec, input, result, status, progress, error, se
             <div style={{ display: "grid", gridTemplateColumns: "1fr 140px", gap: 12, alignItems: "end" }}>
               <label className="option-field">
                 <span className="option-label" style={{ display: "flex", justifyContent: "space-between" }}>
-                  <span>Quality</span>
+                  <span>{t("image.compress.quality")}</span>
                   <span className="micro tnum">{qualityPct}%</span>
                 </span>
                 <input
@@ -294,36 +339,58 @@ function ImageCompressSurface({ spec, input, result, status, progress, error, se
               </label>
 
               <label className="option-field">
-                <span className="option-label">Format</span>
-                <select className="field" value={format} onChange={(e) => updateControls(qualityPct, e.target.value)}>
+                <span className="option-label">{t("image.compress.format")}</span>
+                <select
+                  className="field"
+                  value={format}
+                  onChange={(e) => {
+                    setAvifFellBack(false);
+                    updateControls(qualityPct, e.target.value);
+                  }}
+                >
                   <option value="jpeg">JPEG</option>
-                  <option value="webp">WebP</option>
-                  <option value="png">PNG (lossless)</option>
-                  <option value="avif">AVIF</option>
+                  {(webpOk === true || format === "webp") && <option value="webp">WebP</option>}
+                  <option value="png">PNG</option>
+                  {(avifOk === true || format === "avif") && <option value="avif">AVIF</option>}
                 </select>
               </label>
             </div>
 
+            <label className="option-field">
+              <span className="option-label">Longest side (px)</span>
+              <input
+                type="number"
+                className="field"
+                min={1}
+                placeholder="Leave empty for original size"
+                value={input.options?.maxDimension === undefined ? "" : String(input.options.maxDimension)}
+                onChange={(e) => setInput({ options: { ...(input.options ?? {}), maxDimension: e.target.value === "" ? undefined : Number(e.target.value) } })}
+              />
+            </label>
+
             {format === "png" && (
-              <p className="micro">PNG is lossless — switch to WebP or JPEG for quality-based size reduction.</p>
+              <p className="micro">{t("image.compress.pngNote")}</p>
             )}
             {format === "avif" && (
-              <p className="micro">AVIF export uses native browser canvas support; falls back or errors honestly if unsupported.</p>
+              <p className="micro">{t("image.compress.avifNote")}</p>
+            )}
+            {avifFellBack && (
+              <p className="output-notice" role="status" data-qa="avif-fallback-notice">{t("image.compress.avifFallback")}</p>
             )}
           </div>
 
           <div className="pane__actions">
             {status === "running" ? (
               <button type="button" className="btn btn--quiet" onClick={cancel}>
-                <Square size={14} /> Cancel
+                <Square size={14} /> {t("action.cancel")}
               </button>
             ) : (
               <button type="button" className="btn btn--primary" disabled={!files.length} onClick={run}>
-                Compress
+                {t("image.compress.compress")}
               </button>
             )}
-            <button type="button" className="btn btn--quiet btn--sm" onClick={resetAll} title="Reset options and files">
-              <RotateCcw size={14} /> Reset
+            <button type="button" className="btn btn--quiet btn--sm" onClick={resetAll} title={t("image.compress.resetTitle")}>
+              <RotateCcw size={14} /> {t("action.reset")}
             </button>
           </div>
 
@@ -332,7 +399,7 @@ function ImageCompressSurface({ spec, input, result, status, progress, error, se
               <div className="progress-track">
                 <div className="progress-fill" style={{ width: `${Math.max(5, progress)}%` }} />
               </div>
-              <span className="micro tnum">{Math.round(progress)}% compressing</span>
+              <span className="micro tnum">{t("image.compress.compressing", { percent: Math.round(progress) })}</span>
             </div>
           )}
         </div>
@@ -340,31 +407,31 @@ function ImageCompressSurface({ spec, input, result, status, progress, error, se
         <div className="pane pane--output" aria-live="polite">
           <div className="pane__head">
             <div>
-              <span className="micro">Output</span>
-              <strong>{outputFile ? (isBatch || files.length > 1 ? "Archive ready" : "Compressed image") : "Waiting to compress"}</strong>
+              <span className="micro">{t("tool.output")}</span>
+              <strong>{outputFile ? (isBatch || files.length > 1 ? t("image.compress.archiveReady") : t("image.compress.compressedImage")) : t("image.compress.waiting")}</strong>
             </div>
             {outputFile && (
               <span className="chip tnum" style={{ color: savedPct > 0 ? "var(--success-ink)" : undefined }}>
-                {savedPct >= 0 ? `${savedPct}% smaller` : `${Math.abs(savedPct)}% larger`}
+                {changeLabel}
               </span>
             )}
           </div>
 
           {error ? (
             <div className="output-error card">
-              <strong>Compression stopped</strong>
+              <strong>{t("image.compress.stopped")}</strong>
               <p className="muted">{error}</p>
-              <button type="button" className="btn btn--quiet btn--sm" onClick={run}>Try again</button>
+              <button type="button" className="btn btn--quiet btn--sm" onClick={run}>{t("action.tryAgain")}</button>
             </div>
           ) : result ? (
             <>
               <div className="output-actions">
                 <button type="button" className="btn btn--quiet btn--sm" onClick={handleCopy}>
-                  {copied ? <Check size={14} /> : <Copy size={14} />} {copied ? "Copied" : "Copy stats"}
+                  {copied ? <Check size={14} /> : <Copy size={14} />} {copied ? t("tool.copied") : t("image.compress.copyStats")}
                 </button>
                 {(result.files ?? []).map((f, idx) => (
                   <button key={f.name} type="button" className="btn btn--primary btn--sm" onClick={() => download(idx)}>
-                    <Download size={14} /> Download {f.name}
+                    <Download size={14} /> {t("action.download")} {f.name}
                   </button>
                 ))}
               </div>
@@ -373,7 +440,7 @@ function ImageCompressSurface({ spec, input, result, status, progress, error, se
 
               {previewUrl ? (
                 <div className="preview preview--image">
-                  <img src={previewUrl} alt="Compressed result" />
+                  <img src={previewUrl} alt={t("image.compress.resultAlt")} />
                 </div>
               ) : (
                 <div className="preview preview--mixed">
@@ -383,7 +450,7 @@ function ImageCompressSurface({ spec, input, result, status, progress, error, se
                       <span>{f.name}</span>
                       <span className="muted tnum" style={{ marginLeft: "auto" }}>{formatBytes(f.blob.size)}</span>
                       <button type="button" className="btn btn--quiet btn--sm" onClick={() => download(idx)}>
-                        <Download size={13} /> Save
+                        <Download size={13} /> {t("action.save")}
                       </button>
                     </div>
                   ))}
@@ -392,16 +459,16 @@ function ImageCompressSurface({ spec, input, result, status, progress, error, se
 
               <dl className="metadata-grid">
                 <div>
-                  <dt className="micro">Original size</dt>
+                  <dt className="micro">{t("image.compress.originalSize")}</dt>
                   <dd className="tnum">{formatBytes(totalOriginalBytes)}</dd>
                 </div>
                 <div>
-                  <dt className="micro">Compressed size</dt>
+                  <dt className="micro">{t("image.compress.compressedSize")}</dt>
                   <dd className="tnum">{formatBytes(outputBytes)}</dd>
                 </div>
                 {(firstDims || outputDims) && (
                   <div>
-                    <dt className="micro">Dimensions</dt>
+                    <dt className="micro">{t("image.compress.dimensions")}</dt>
                     <dd className="tnum">
                       {firstDims ? `${firstDims.width}×${firstDims.height}` : "—"}
                       {outputDims ? ` → ${outputDims.width}×${outputDims.height}` : ""}
@@ -409,7 +476,7 @@ function ImageCompressSurface({ spec, input, result, status, progress, error, se
                   </div>
                 )}
                 <div>
-                  <dt className="micro">Settings</dt>
+                  <dt className="micro">{t("image.compress.settings")}</dt>
                   <dd className="tnum">{format.toUpperCase()} · {qualityPct}%</dd>
                 </div>
               </dl>
@@ -417,8 +484,8 @@ function ImageCompressSurface({ spec, input, result, status, progress, error, se
           ) : (
             <div className="pane__placeholder">
               <span className="empty-glyph"><FileImage size={20} /></span>
-              <strong>Ready to compress</strong>
-              <p className="muted">Drop or pick an image, set quality (1–100%) and format, then click Compress.</p>
+              <strong>{t("image.compress.readyTitle")}</strong>
+              <p className="muted">{t("image.compress.readyBody")}</p>
             </div>
           )}
         </div>

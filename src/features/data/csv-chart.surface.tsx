@@ -65,7 +65,9 @@ export function InteractiveChartPanel({
   onXChange,
   onYChange,
   onTitleChange,
+  fileBase,
 }: {
+  fileBase: string;
   headers: string[];
   rows: Record<string, string>[];
   chartType: ChartKind;
@@ -127,7 +129,7 @@ export function InteractiveChartPanel({
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "chart.svg";
+    a.download = `${fileBase}.svg`;
     document.body.append(a);
     a.click();
     window.setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1000);
@@ -154,7 +156,7 @@ export function InteractiveChartPanel({
           const pngUrl = URL.createObjectURL(png);
           const a = document.createElement("a");
           a.href = pngUrl;
-          a.download = "chart.png";
+          a.download = `${fileBase}.png`;
           document.body.append(a);
           a.click();
           window.setTimeout(() => { URL.revokeObjectURL(pngUrl); a.remove(); }, 1000);
@@ -512,6 +514,7 @@ function CsvChartSurface(props: FeatureSurfaceProps) {
 
         <div className="pane pane--output" style={{ minHeight: 360 }}>
           <InteractiveChartPanel
+            fileBase="csv-chart"
             headers={parsed.headers}
             rows={parsed.rows}
             chartType={chartType}

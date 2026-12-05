@@ -185,10 +185,10 @@ export default function App() {
     setNotice(translate(result.kind === "blocked" ? "drop.clipboardBlocked" : "drop.clipboardEmpty", locale));
   }, [locale]);
 
+  // One paste path. The shell reads the clipboard once and shares the result as a handoff.
+  // The drop card on home shows that handoff. Tool pages consume it.
   const handlePasteShortcut = useCallback(() => {
-    // The drop card on home cancels this event and reads the clipboard itself.
-    const unhandled = window.dispatchEvent(new CustomEvent("lk:paste-request", { cancelable: true }));
-    if (unhandled) void pasteIntoShell();
+    void pasteIntoShell();
   }, [pasteIntoShell]);
 
   // Ctrl+O or Cmd+O: open the file chooser of the active tool, or the drop card's chooser on home.

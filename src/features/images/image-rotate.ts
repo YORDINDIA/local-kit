@@ -4,6 +4,17 @@ import { checkCancelled, get2d, parseFormat, parseNumber, report } from "./helpe
 import { transformCanvas } from "./helpers/geometry";
 import { baseName, encodeCanvas, getFiles, loadImages } from "./helpers/tool-kit";
 
+/** Flip flags from the Flip select (none, horizontal, vertical) and the older boolean keys.
+ * Image Flipper (mode flip) mirrors horizontally when the select is left on None. */
+export function resolveFlip(options: Record<string, unknown>, mode = "rotate"): { flipH: boolean; flipV: boolean } {
+  const flip = String(options.flip ?? "none");
+  const effective = mode === "flip" && flip === "none" ? "horizontal" : flip;
+  return {
+    flipH: options.flipH === true || options.horizontal === true || effective === "horizontal",
+    flipV: options.flipV === true || options.vertical === true || effective === "vertical",
+  };
+}
+
 // Image Rotator, Image Flipper, Batch Rotate and Rotate/Flip/Crop/Frame.
 const impl: ToolImplementation = async (input, ctx): Promise<ToolResult> => {
   const options = input.options ?? {};
@@ -17,8 +28,7 @@ const impl: ToolImplementation = async (input, ctx): Promise<ToolResult> => {
     const image = images[index];
     const transform = transformCanvas(image.canvas, {
       degrees: mode === "flip" ? 0 : parseNumber(options.degrees ?? options.angle, 90, -360, 360),
-      flipH: options.flipH === true || options.horizontal === true,
-      flipV: options.flipV === true || options.vertical === true,
+      ...resolveFlip(options, mode),
       background: String(options.background ?? "#ffffff"),
       cropToBounds: options.cropToBounds !== false,
     }, ctx.signal);
@@ -28,11 +38,11 @@ const impl: ToolImplementation = async (input, ctx): Promise<ToolResult> => {
     output.push(await encodeCanvas(image.canvas, `${baseName(image.name)}-rotated`, parseFormat(options.format, "png"), parseNumber(options.quality, 0.95, 0.01, 1), ctx.signal));
     report(ctx, 20 + ((index + 1) / images.length) * 75, `Transformed ${index + 1}/${images.length}`);
   }
-  if (batch || output.length > 1) return { files: [{ name: "transformed-images.zip", blob: await buildZip(output, ctx.signal, ctx) }] };
+  if (output.length > 1) return { files: [{ name: "transformed-images.zip", blob: await buildZip(output, ctx.signal, ctx) }] };
   return {
     files: output,
     preview: { kind: "image", data: output[0].blob, mime: output[0].blob.type, caption: output[0].name },
-    metadata: { mode, degrees: parseNumber(options.degrees ?? options.angle, 90, -360, 360), flipH: options.flipH === true, flipV: options.flipV === true },
+    metadata: { mode, degrees: parseNumber(options.degrees ?? options.angle, 90, -360, 360), ...resolveFlip(options, mode) },
   };
 };
 export default impl;

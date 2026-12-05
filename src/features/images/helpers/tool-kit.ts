@@ -5,7 +5,7 @@
 import type { ToolImplementation, ToolResult, ToolRunContext, ToolRunInput } from "../../../core/types";
 import {
   canvasToBlob, checkCancelled, decodeImage, FORMAT_EXT, get2d, imagePreview, makeCanvas,
-  parseFormat, parseNumber, report, requireEncodeFormat, type CanvasLike, type ImageFormat,
+  assertCanEncode, parseFormat, parseNumber, report, type CanvasLike, type ImageFormat,
 } from "./canvas";
 
 export interface LoadedImage {
@@ -56,7 +56,7 @@ export async function encodeCanvas(
   quality = 1,
   signal?: AbortSignal,
 ): Promise<{ name: string; blob: Blob }> {
-  await requireEncodeFormat(format);
+  await assertCanEncode(format);
   const blob = await canvasToBlob(canvas, format, quality, signal);
   return { name: `${baseName(name)}.${FORMAT_EXT[format]}`, blob };
 }

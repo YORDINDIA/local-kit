@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Archive, Check, Copy, Download, FileArchive, FolderUp, RotateCcw, Square, Upload, X } from "lucide-react";
 import type { FeatureSurface, FeatureSurfaceProps } from "../../core/ui-contract";
+import { entryBlob, readZip, type UnzippedFile } from "./helpers/zip";
+import { t as coreT } from "../../core/i18n";
 
 interface ZipRow {
   name: string;
@@ -20,7 +22,22 @@ function formatBytes(value: number): string {
   return `${size >= 100 || i === 0 ? Math.round(size) : size.toFixed(1)} ${units[i]}`;
 }
 
-function ZipToolSurface({ spec, input, result, status, progress, error, setInput, run, cancel, download, copy }: FeatureSurfaceProps) {
+function saveBlob(blob: Blob, name: string): void {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = name;
+  document.body.append(a);
+  a.click();
+  window.setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1000);
+}
+
+function baseFileName(path: string): string {
+  return path.split("/").pop() || path;
+}
+
+function ZipToolSurface({ spec, input, result, status, progress, error, setInput, run, cancel, download, copy, t: translate }: FeatureSurfaceProps) {
+  const t = translate ?? ((key: string, vars?: Record<string, string | number>) => coreT(key, "en", vars));
   const fileRef = useRef<HTMLInputElement>(null);
   const folderRef = useRef<HTMLInputElement>(null);
   const opts = (input.options ?? {}) as Record<string, unknown>;
@@ -31,6 +48,9 @@ function ZipToolSurface({ spec, input, result, status, progress, error, setInput
   const files = input.files ?? [];
   const rows = (result?.json as ZipRow[] | undefined) ?? [];
   const [copied, setCopied] = useState(false);
+  const [entries, setEntries] = useState<UnzippedFile[]>([]);
+  const [entryError, setEntryError] = useState("");
+  const chosenEntries = selected.length ? entries.filter((e) => selected.includes(e.name)) : entries;
 
   const setOpt = (key: string, value: unknown) => {
     setInput({ options: { ...opts, tab, [key]: value } });
@@ -42,6 +62,20 @@ function ZipToolSurface({ spec, input, result, status, progress, error, setInput
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [spec.id]);
+
+  // Extract mode lists each entry from the selected archive and saves it under its own name.
+  const archive = files[0];
+  useEffect(() => {
+    let active = true;
+    setEntries([]);
+    setEntryError("");
+    if (tab !== "extract" || !archive) return;
+    void archive.arrayBuffer()
+      .then((buffer) => readZip(new Uint8Array(buffer)))
+      .then((list) => { if (active) setEntries(list); })
+      .catch((err: unknown) => { if (active) setEntryError(err instanceof Error ? err.message : "This archive could not be opened."); });
+    return () => { active = false; };
+  }, [tab, archive]);
 
   const addFiles = (incoming: File[]) => {
     if (!incoming.length) return;
@@ -63,6 +97,9 @@ function ZipToolSurface({ spec, input, result, status, progress, error, setInput
     setCopied(true);
     window.setTimeout(() => setCopied(false), 1600);
   };
+
+  // Extract shows each entry as its own Save row. A header button repeats a row only when the name matches.
+  const savedNames = new Set(chosenEntries.map((e) => baseFileName(e.name)));
 
   const actionLabel = tab === "create" ? "Create ZIP" : tab === "browse" ? "Browse archive" : selected.length ? `Extract (${selected.length})` : "Extract all";
 
@@ -225,11 +262,20 @@ function ZipToolSurface({ spec, input, result, status, progress, error, setInput
                     {copied ? <Check size={14} /> : <Copy size={14} />} {copied ? "Copied" : "Copy list"}
                   </button>
                 )}
-                {(result.files ?? []).map((f, idx) => (
-                  <button key={f.name} type="button" className="btn btn--primary btn--sm" onClick={() => download(idx)}>
-                    <Download size={14} /> Download {f.name}
+                {tab === "browse" && rows.length > 0 && (
+                  <button
+                    type="button"
+                    className="btn btn--primary btn--sm"
+                    onClick={() => saveBlob(new Blob([rows.map((r) => `${r.name}\t${r.bytes ?? ""}`).join("\n") + "\n"], { type: "text/plain;charset=utf-8" }), `${spec.id}.txt`)}
+                  >
+                    <Download size={14} /> Download listing (.txt)
                   </button>
-                ))}
+                )}
+                {(result.files ?? []).map((f, idx) => (tab === "extract" && savedNames.has(f.name) ? null : (
+                  <button key={f.name} type="button" className="btn btn--primary btn--sm" onClick={() => download(idx)}>
+                    <Download size={14} /> {t("action.download")} {f.name}
+                  </button>
+                )))}
               </div>
 
               {result.notice && <p className="output-notice">{result.notice}</p>}
@@ -266,7 +312,19 @@ function ZipToolSurface({ spec, input, result, status, progress, error, setInput
                 </div>
               ) : (
                 <div className="preview preview--mixed">
-                  {(result.files ?? []).map((f, idx) => (
+                  {tab === "extract" ? (
+                    <>
+                      {entryError && <p className="output-error">{entryError}</p>}
+                      {chosenEntries.map((e) => (
+                        <div key={e.name} className="preview-file">
+                          <span className="micro">FILE</span>
+                          <span>{baseFileName(e.name)}</span>
+                          <span className="muted tnum" style={{ marginLeft: "auto" }}>{formatBytes(e.data.length)}</span>
+                          <button type="button" className="btn btn--quiet btn--sm" onClick={() => saveBlob(entryBlob(e), baseFileName(e.name))}>Save</button>
+                        </div>
+                      ))}
+                    </>
+                  ) : (result.files ?? []).map((f, idx) => (
                     <div key={f.name} className="preview-file">
                       <span className="micro">ZIP</span>
                       <span>{f.name}</span>

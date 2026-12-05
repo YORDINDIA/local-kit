@@ -5,6 +5,7 @@ import * as pdfjs from "pdfjs-dist";
 import workerUrl from "pdfjs-dist/build/pdf.worker.min.mjs?url";
 import type { ToolRunContext } from "../../../core/types";
 import { assertAlive, canvasToBlob, makeCanvas, PdfInvalidError, PdfProtectedError, PdfUnsupportedError, report } from "./pdf";
+import { canEncode } from "../../images/helpers/canvas";
 
 pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
 
@@ -151,6 +152,9 @@ export async function renderPages(
     const scale = opts.dpi ? opts.dpi / 72 : opts.scale ?? 1.5;
     const format = opts.format ?? "png";
     const mime = format === "jpeg" ? "image/jpeg" : format === "webp" ? "image/webp" : "image/png";
+    if (format === "webp" && !(await canEncode("webp"))) {
+      throw new PdfUnsupportedError("This browser cannot save WebP images. Choose PNG or JPEG.");
+    }
     for (let idx = 0; idx < targets.length; idx++) {
       assertAlive(ctx);
       const page = await doc.getPage(targets[idx]);

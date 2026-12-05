@@ -1,0 +1,385 @@
+{
+  "byTool": [
+    {
+      "id": "csv-studio",
+      "unread": [
+        "delimiter",
+        "hasHeader"
+      ]
+    },
+    {
+      "id": "json-studio",
+      "unread": [
+        "sortKeys"
+      ]
+    },
+    {
+      "id": "json-formatter",
+      "unread": [
+        "sortKeys"
+      ]
+    },
+    {
+      "id": "csv-analyzer",
+      "unread": [
+        "delimiter",
+        "hasHeader"
+      ]
+    },
+    {
+      "id": "csv-cleaner",
+      "unread": [
+        "delimiter",
+        "hasHeader"
+      ]
+    },
+    {
+      "id": "csv-chart",
+      "unread": [
+        "delimiter",
+        "hasHeader"
+      ]
+    },
+    {
+      "id": "csv-duplicates",
+      "unread": [
+        "delimiter",
+        "hasHeader"
+      ]
+    },
+    {
+      "id": "csv-missing",
+      "unread": [
+        "delimiter",
+        "hasHeader"
+      ]
+    },
+    {
+      "id": "csv-split-column",
+      "unread": [
+        "delimiter",
+        "hasHeader"
+      ]
+    },
+    {
+      "id": "csv-merge-columns",
+      "unread": [
+        "delimiter",
+        "hasHeader"
+      ]
+    },
+    {
+      "id": "csv-sort-filter",
+      "unread": [
+        "delimiter",
+        "hasHeader"
+      ]
+    },
+    {
+      "id": "csv-to-json",
+      "unread": [
+        "delimiter",
+        "hasHeader"
+      ]
+    },
+    {
+      "id": "json-to-csv",
+      "unread": [
+        "delimiter",
+        "hasHeader"
+      ]
+    },
+    {
+      "id": "json-validator",
+      "unread": [
+        "sortKeys"
+      ]
+    },
+    {
+      "id": "json-viewer",
+      "unread": [
+        "sortKeys"
+      ]
+    },
+    {
+      "id": "json-schema",
+      "unread": [
+        "sortKeys"
+      ]
+    },
+    {
+      "id": "json-diff",
+      "unread": [
+        "sortKeys"
+      ]
+    },
+    {
+      "id": "tsv-to-csv",
+      "unread": [
+        "delimiter",
+        "hasHeader"
+      ]
+    },
+    {
+      "id": "csv-to-tsv",
+      "unread": [
+        "delimiter",
+        "hasHeader"
+      ]
+    },
+    {
+      "id": "csv-delimiter-converter",
+      "unread": [
+        "delimiter",
+        "hasHeader"
+      ]
+    },
+    {
+      "id": "csv-validator",
+      "unread": [
+        "delimiter",
+        "hasHeader"
+      ]
+    },
+    {
+      "id": "csv-formatter",
+      "unread": [
+        "delimiter",
+        "hasHeader"
+      ]
+    },
+    {
+      "id": "yaml-json",
+      "unread": [
+        "sortKeys"
+      ]
+    },
+    {
+      "id": "json-minifier",
+      "unread": [
+        "sortKeys"
+      ]
+    },
+    {
+      "id": "json-sort-keys",
+      "unread": [
+        "sortKeys"
+      ]
+    },
+    {
+      "id": "json-flatten",
+      "unread": [
+        "sortKeys"
+      ]
+    },
+    {
+      "id": "json-unflatten",
+      "unread": [
+        "sortKeys"
+      ]
+    },
+    {
+      "id": "json-escape",
+      "unread": [
+        "sortKeys"
+      ]
+    },
+    {
+      "id": "json-unescape",
+      "unread": [
+        "sortKeys"
+      ]
+    },
+    {
+      "id": "json-path",
+      "unread": [
+        "sortKeys"
+      ]
+    },
+    {
+      "id": "json-to-typescript",
+      "unread": [
+        "sortKeys"
+      ]
+    },
+    {
+      "id": "csv-to-sql",
+      "unread": [
+        "delimiter",
+        "hasHeader"
+      ]
+    },
+    {
+      "id": "json-to-sql",
+      "unread": [
+        "delimiter",
+        "hasHeader"
+      ]
+    },
+    {
+      "id": "word-counter",
+      "unread": [
+        "focus",
+        "wpm"
+      ]
+    },
+    {
+      "id": "text-analyzer",
+      "unread": [
+        "focus",
+        "wpm"
+      ]
+    },
+    {
+      "id": "character-counter",
+      "unread": [
+        "focus",
+        "wpm"
+      ]
+    },
+    {
+      "id": "reading-time",
+      "unread": [
+        "focus",
+        "wpm"
+      ]
+    },
+    {
+      "id": "duplicate-word-finder",
+      "unread": [
+        "focus",
+        "wpm"
+      ]
+    },
+    {
+      "id": "repeated-phrase-finder",
+      "unread": [
+        "focus",
+        "wpm"
+      ]
+    },
+    {
+      "id": "sentence-counter",
+      "unread": [
+        "focus",
+        "wpm"
+      ]
+    },
+    {
+      "id": "paragraph-counter",
+      "unread": [
+        "focus",
+        "wpm"
+      ]
+    },
+    {
+      "id": "line-counter",
+      "unread": [
+        "focus",
+        "wpm"
+      ]
+    },
+    {
+      "id": "vcard-qr",
+      "unread": [
+        "address"
+      ]
+    },
+    {
+      "id": "markup-calculator",
+      "unread": [
+        "markup"
+      ]
+    },
+    {
+      "id": "break-even-calculator",
+      "unread": [
+        "fixedCosts",
+        "variableCost"
+      ]
+    },
+    {
+      "id": "revenue-calculator",
+      "unread": [
+        "customers",
+        "arpu",
+        "growth",
+        "months"
+      ]
+    },
+    {
+      "id": "commission-calculator",
+      "unread": [
+        "sales",
+        "tierRate",
+        "threshold"
+      ]
+    },
+    {
+      "id": "roas-calculator",
+      "unread": [
+        "revenue",
+        "spend"
+      ]
+    },
+    {
+      "id": "conversion-rate",
+      "unread": [
+        "conversions",
+        "visitors"
+      ]
+    },
+    {
+      "id": "ctr-calculator",
+      "unread": [
+        "clicks",
+        "impressions"
+      ]
+    },
+    {
+      "id": "cpm-calculator",
+      "unread": [
+        "impressions"
+      ]
+    },
+    {
+      "id": "cpc-calculator",
+      "unread": [
+        "clicks"
+      ]
+    },
+    {
+      "id": "social-character-counter",
+      "unread": [
+        "focus",
+        "wpm"
+      ]
+    },
+    {
+      "id": "audio-volume",
+      "unread": [
+        "fadeIn",
+        "fadeOut"
+      ]
+    },
+    {
+      "id": "audio-fade",
+      "unread": [
+        "fadeIn",
+        "fadeOut"
+      ]
+    },
+    {
+      "id": "image-convert",
+      "unread": [
+        "background"
+      ]
+    },
+    {
+      "id": "batch-convert",
+      "unread": [
+        "background"
+      ]
+    }
+  ]
+}

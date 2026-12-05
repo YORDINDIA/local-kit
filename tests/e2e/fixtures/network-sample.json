@@ -92,7 +92,7 @@
   {
    "id": "audio-joiner",
    "surface": false,
-   "input": "file",
+   "input": "files",
    "reasons": [
     "file-input"
    ]
@@ -324,9 +324,9 @@
   {
    "id": "color-blindness-simulator",
    "surface": false,
-   "input": "file",
+   "input": "text",
    "reasons": [
-    "file-input"
+    "text-palette"
    ]
   },
   {
@@ -1113,7 +1113,7 @@
   {
    "id": "image-transform",
    "surface": false,
-   "input": "file",
+   "input": "files",
    "reasons": [
     "file-input"
    ]
@@ -1498,7 +1498,7 @@
   {
    "id": "mock-csv",
    "surface": false,
-   "input": "text",
+   "input": "none",
    "reasons": [
     "category:data"
    ]
@@ -1666,7 +1666,7 @@
   {
    "id": "pdf-compare",
    "surface": false,
-   "input": "file",
+   "input": "files",
    "reasons": [
     "file-input"
    ]

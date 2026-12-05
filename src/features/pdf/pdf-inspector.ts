@@ -3,7 +3,7 @@
 import type { ToolImplementation, ToolResult } from "../../core/types";
 import { humanBytes, loadPdf, parseOptions, readBytes, requireFiles, safeName, savePdf, stringOpt, zipBlobs } from "./helpers/pdf";
 import { inspectStructure, analyzeSize, formatSizeTable, extractAttachments } from "./helpers/inspect";
-import { PDFName } from "pdf-lib";
+import { PDFName } from "@cantoo/pdf-lib";
 
 const impl: ToolImplementation = async (input, ctx): Promise<ToolResult> => {
   const file = requireFiles(input)[0];
@@ -33,7 +33,8 @@ const impl: ToolImplementation = async (input, ctx): Promise<ToolResult> => {
   }
   if (mode === "attachments") {
     const attachments = await extractAttachments(doc, ctx);
-    if (!attachments.length) return { text: "No embedded file attachments were found.", metadata: { attachments: 0 } };
+    // An empty list is a real result. json: [] lets the JSON export offer it.
+    if (!attachments.length) return { text: "No embedded file attachments were found.", json: [], metadata: { attachments: 0 } };
     const files = attachments.length === 1
       ? attachments
       : [{ name: "attachments.zip", blob: await zipBlobs(attachments, ctx) }];

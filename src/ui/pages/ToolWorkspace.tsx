@@ -15,8 +15,13 @@ import type {
 import { registry, storage } from "../lib/bridge";
 import { categoryVisual, toolIcon } from "../lib/categoryMeta";
 import { useApp } from "../lib/context";
-import { bytes, fileExtension, filenameBase } from "../lib/format";
+import { bytes, fileExtension } from "../lib/format";
 import { AccentHeading, StatusPulse } from "../components/Primitives";
+import { ExportMenu } from "../components/ExportMenu";
+import {
+  buildExportOptions, copyableText, ExportError, materialize, pickPrimary, probeEncodeSupport, resolveFormatSource, saveBlob,
+  type EncodeSupport, type ExportOption, type ExportSource,
+} from "../components/exportOptions";
 
 function defaults(spec: ToolSpec): Record<string, unknown> {
   return {
@@ -28,11 +33,19 @@ function defaults(spec: ToolSpec): Record<string, unknown> {
   };
 }
 
-const EXTENSIONS: Partial<Record<ExportFormat, string>> = {
-  txt: "txt", json: "json", csv: "csv", html: "html", md: "md", svg: "svg",
-  png: "png", jpeg: "jpg", webp: "webp", avif: "avif", gif: "gif", ico: "ico",
-  pdf: "pdf", zip: "zip", wav: "wav", webm: "webm", mp4: "mp4", blob: "bin",
-};
+interface Notice {
+  tone: "error" | "info";
+  text: string;
+}
+
+// Accept string for a file input. Omitted for an empty list or any type.
+function acceptValue(accepts: unknown): string | undefined {
+  const list = Array.isArray(accepts)
+    ? accepts.filter((item): item is string => typeof item === "string").map((item) => item.trim()).filter(Boolean)
+    : [];
+  if (list.length === 0 || list.includes("*/*")) return undefined;
+  return list.join(",");
+}
 
 export function ToolWorkspace({ spec }: { spec: ToolSpec }) {
   const { locale, effectiveTheme, favorites, toggleFavorite, navigate, openTool, handoff, setHandoff, t, prefs, setPrefs } = useApp();
@@ -49,6 +62,7 @@ export function ToolWorkspace({ spec }: { spec: ToolSpec }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [relatedOpen, setRelatedOpen] = useState(false);
   const [activeTab, setActiveTab] = useState<"text" | "files">("text");
+  const [notice, setNotice] = useState<Notice | null>(null);
   const abortRef = useRef<AbortController | null>(null);
   const runRef = useRef<() => void>(() => undefined);
   const fileRef = useRef<HTMLInputElement>(null);
@@ -119,36 +133,12 @@ export function ToolWorkspace({ spec }: { spec: ToolSpec }) {
     return () => window.removeEventListener("paste", onPaste);
   }, []);
 
+  // App.tsx sends lk:run-tool for Cmd+Enter. Cmd+O is handled in App.tsx.
   useEffect(() => {
-    const onPasteNow = async (event: Event) => {
-      event.preventDefault();
-      try {
-        const pasted = await navigator.clipboard.readText();
-        if (pasted) { setText(pasted); setActiveTab("text"); }
-      } catch { /* clipboard permission denied */ }
-    };
-    window.addEventListener("lk:paste-now", onPasteNow);
-    return () => window.removeEventListener("lk:paste-now", onPasteNow);
-  }, []);
-
-  useEffect(() => {
-    const onOpen = () => {
-      const hasFiles = ["file", "files", "folder", "camera", "microphone", "screen", "mixed"].includes(spec.input);
-      if (!hasFiles) {
-        document.querySelector<HTMLTextAreaElement>(".tool-textarea")?.focus();
-        return;
-      }
-      setActiveTab("files");
-      fileRef.current?.click();
-    };
     const onRun = () => runRef.current();
-    window.addEventListener("lk:open-file", onOpen);
     window.addEventListener("lk:run-tool", onRun);
-    return () => {
-      window.removeEventListener("lk:open-file", onOpen);
-      window.removeEventListener("lk:run-tool", onRun);
-    };
-  }, [spec.input]);
+    return () => window.removeEventListener("lk:run-tool", onRun);
+  }, []);
 
   useEffect(() => () => { abortRef.current?.abort(); }, []);
 
@@ -157,7 +147,7 @@ export function ToolWorkspace({ spec }: { spec: ToolSpec }) {
     const controller = new AbortController();
     abortRef.current = controller;
     const started = performance.now();
-    setStatus("running"); setError(null); setProgress(0); setProgressLabel(""); setResult(null); setCopied(false);
+    setStatus("running"); setError(null); setProgress(0); setProgressLabel(""); setResult(null); setCopied(false); setNotice(null);
     try {
       const output = await runTool(spec, {
         text: text || undefined,
@@ -184,9 +174,9 @@ export function ToolWorkspace({ spec }: { spec: ToolSpec }) {
         setProgressLabel(t("status.cancelled"));
         return;
       }
-      const message = caught instanceof Error ? caught.message : "The local runner could not complete.";
+      const message = caught instanceof Error ? caught.message : t("tool.runner.fallbackError");
       setError(message.includes("No implementation registered")
-        ? `${spec.name} is listed in the catalog, but its local runner is not loaded in this build. Try another tool or reload the app.`
+        ? t("tool.runner.unavailable", { name: spec.name })
         : message);
       setStatus("error");
       setElapsed(Math.round(performance.now() - started));
@@ -195,33 +185,76 @@ export function ToolWorkspace({ spec }: { spec: ToolSpec }) {
     }
   }, [status, spec, text, files, options, locale, t]);
 
-  useEffect(() => { runRef.current = () => void run(); }, [run]);
+
 
   const cancel = () => { abortRef.current?.abort(); setStatus("idle"); setProgress(0); setProgressLabel(t("status.cancelled")); };
 
+  const [encodeSupport, setEncodeSupport] = useState<EncodeSupport | undefined>(undefined);
+  useEffect(() => {
+    let live = true;
+    void probeEncodeSupport().then((support) => { if (live) setEncodeSupport(support); });
+    return () => { live = false; };
+  }, []);
+  const convertedDetail = t("tool.export.convertedDetail");
+  const exportOptions = useMemo(() => buildExportOptions(spec, result, encodeSupport, convertedDetail), [spec, result, encodeSupport, convertedDetail]);
+  const primaryOption = useMemo(() => pickPrimary(exportOptions, prefs.exportFormats[spec.id]), [exportOptions, prefs.exportFormats, spec.id]);
+
   const copy = useCallback(async (value?: string) => {
-    const content = value ?? result?.text ?? (result?.json !== undefined ? JSON.stringify(result.json, null, 2) : result?.html ?? "");
-    if (!content) return;
+    const content = value ?? copyableText(result);
+    if (!content) {
+      setNotice({ tone: "info", text: t("tool.notice.noTextToCopy") });
+      return;
+    }
     try {
       await navigator.clipboard.writeText(content);
       setCopied(true);
+      setNotice(null);
       window.setTimeout(() => setCopied(false), 1800);
-    } catch { setError("Clipboard access was blocked. Select the output and copy it manually."); }
-  }, [result]);
+    } catch {
+      setNotice({ tone: "error", text: t("tool.notice.copyBlocked") });
+    }
+  }, [result, t]);
+
+  // The preference is saved only after the download starts.
+  const saveSource = useCallback(async (source: ExportSource, preference?: string) => {
+    try {
+      const { blob, name } = await materialize(source);
+      if (blob.size === 0) {
+        setNotice({ tone: "error", text: t("tool.notice.emptyOutput") });
+        return;
+      }
+      saveBlob(name, blob);
+      setMenuOpen(false);
+      setNotice(null);
+      if (preference) void setPrefs({ exportFormats: { ...prefs.exportFormats, [spec.id]: preference } });
+    } catch (caught) {
+      const detail = caught instanceof ExportError ? t(caught.key, caught.vars) : caught instanceof Error ? caught.message : t("tool.notice.fileFallback");
+      setNotice({ tone: "error", text: t("tool.notice.saveFailed", { detail }) });
+    }
+  }, [prefs.exportFormats, setPrefs, spec.id, t]);
 
   const download = useCallback((fileIndex?: number, format?: ExportFormat) => {
-    const chosen = fileIndex !== undefined ? result?.files?.[fileIndex] : undefined;
-    const blob = chosen?.blob ?? new Blob([result?.text ?? (result?.json !== undefined ? JSON.stringify(result.json, null, 2) : "")], { type: "text/plain;charset=utf-8" });
-    const extension = format ? EXTENSIONS[format] ?? format : chosen ? fileExtension(chosen.name).toLowerCase() : "txt";
-    const name = chosen ? `${filenameBase(chosen.name)}.${extension}` : `${spec.id}.${extension}`;
-    const url = URL.createObjectURL(blob);
-    const anchor = document.createElement("a");
-    anchor.href = url; anchor.download = name;
-    document.body.append(anchor); anchor.click();
-    window.setTimeout(() => { URL.revokeObjectURL(url); anchor.remove(); }, 1000);
-    setMenuOpen(false);
-    if (format) void setPrefs({ exportFormats: { ...prefs.exportFormats, [spec.id]: format } });
-  }, [result, spec.id, prefs.exportFormats, setPrefs]);
+    if (format) {
+      const source = resolveFormatSource(format, result, spec.id);
+      if (!source) {
+        setNotice({ tone: "info", text: t("tool.notice.formatUnavailable", { format: format.toUpperCase() }) });
+        return;
+      }
+      void saveSource(source, format);
+      return;
+    }
+    const chosen = fileIndex !== undefined ? exportOptions.find((option) => option.fileIndex === fileIndex) : undefined;
+    const option = chosen ?? primaryOption;
+    if (!option) {
+      setNotice({ tone: "info", text: t("tool.notice.noFile") });
+      return;
+    }
+    void saveSource(option.source);
+  }, [result, spec.id, exportOptions, primaryOption, saveSource, t]);
+
+  const savePick = useCallback((option: ExportOption) => {
+    void saveSource(option.source, option.kind === "format" ? option.format : undefined);
+  }, [saveSource]);
 
   const category = registry().CATEGORY_META.find((item) => item.id === spec.category);
   const visual = categoryVisual(spec.category);
@@ -234,18 +267,34 @@ export function ToolWorkspace({ spec }: { spec: ToolSpec }) {
     if (patch.text !== undefined) setText(patch.text);
     if (patch.files !== undefined) setFiles(patch.files);
     if (patch.options !== undefined) setOptions((current) => ({ ...current, ...patch.options }));
-  }, run, cancel, download, copy };
+  }, run, cancel, download, copy, t };
+
+  // Generic tools whose declared input is "text" need text before Run. Tools with no input stay runnable.
+  const requiresText = spec.input === "text";
+  const requiresFiles = spec.input === "file" || spec.input === "files" || spec.input === "folder";
+  const inputReady = requiresText ? text.trim().length > 0 : !requiresFiles || files.length > 0 || text.trim().length > 0;
+  const inputHint = requiresText
+    ? t("tool.inputHint.text")
+    : spec.input === "folder"
+    ? t("tool.inputHint.folder")
+    : spec.input === "file"
+      ? t("tool.inputHint.file")
+      : t("tool.inputHint.files");
+  // Surfaces check their own input. The generic workspace checks input here.
+  const guardedRun = useCallback(() => { if (surface || inputReady) void run(); }, [surface, inputReady, run]);
+
+  useEffect(() => { runRef.current = () => guardedRun(); }, [guardedRun]);
 
   const howToSteps = useMemo(() => {
     const step1 = spec.input === "none"
-      ? `Open ${spec.name} and review the default configuration.`
+      ? t("tool.howTo.openTool", { name: spec.name })
       : spec.input === "text"
-        ? "Type or paste your text directly into the input pane."
-        : `Drop ${spec.input === "folder" ? "a folder" : "your file(s)"} into the input dropzone, or press ⌘O to browse.`;
+        ? t("tool.howTo.typeText")
+        : spec.input === "folder" ? t("tool.howTo.dropFolder") : t("tool.howTo.dropFiles");
     const step2 = managesOptions || (spec.options?.length ?? 0) === 0
-      ? "Adjust any controls inside the workbench if needed."
-      : "Adjust the controls in the options panel on the right.";
-    const step3 = `Click ${t("action.run")} (or press ⌘↵) and copy or download the result locally.`;
+      ? t("tool.howTo.optionsWorkbench")
+      : t("tool.howTo.optionsPanel");
+    const step3 = t("tool.howTo.runStep", { run: t("action.run") });
     return [step1, step2, step3];
   }, [spec.name, spec.input, spec.options, managesOptions, t]);
 
@@ -259,7 +308,7 @@ export function ToolWorkspace({ spec }: { spec: ToolSpec }) {
             <AccentHeading as="h1">{spec.name}</AccentHeading>
             <p className="lede">{spec.description}</p>
             <div className="tool-hero__meta">
-              <span className="pulse-dot" /> Runs locally in this browser <span>·</span> {spec.input === "none" ? t("tool.noInputRequired") : `Accepts ${spec.input}`}
+              <span className="pulse-dot" /> {t("tool.runsLocally")} <span>·</span> {spec.input === "none" ? t("tool.noInputRequired") : t("tool.accepts", { kind: spec.input })}
             </div>
           </div>
           <div className="tool-hero__side">
@@ -281,7 +330,7 @@ export function ToolWorkspace({ spec }: { spec: ToolSpec }) {
                 </button>
                 {relatedOpen && (
                   <div className="menu-popover menu-popover--wide related-popover__panel" role="dialog" aria-label={t("tool.related")}>
-                    <p className="menu-popover__title">You may also need</p>
+                    <p className="menu-popover__title">{t("tool.related.alsoNeed")}</p>
                     <div className="menu-popover__list">
                       {related.map((tool) => {
                         const Icon = toolIcon(tool);
@@ -311,6 +360,9 @@ export function ToolWorkspace({ spec }: { spec: ToolSpec }) {
         </div>
       </section>
 
+      {notice && (
+        <p className={`workspace-notice workspace-notice--${notice.tone}`} role={notice.tone === "error" ? "alert" : "status"} data-qa="tool-notice">{notice.text}</p>
+      )}
       <section className={`workspace${managesOptions ? " workspace--full" : ""}`}>
         <div className="workspace__main">
           {surface ? (
@@ -321,7 +373,9 @@ export function ToolWorkspace({ spec }: { spec: ToolSpec }) {
               activeTab={activeTab} setActiveTab={setActiveTab} fileRef={fileRef} folderRef={folderRef}
               status={status} progress={progress} progressLabel={progressLabel} result={result}
               error={error} copied={copied} menuOpen={setMenuOpen} menuIsOpen={menuOpen}
-              run={run} cancel={cancel} copy={copy} download={download} t={t}
+              run={guardedRun} cancel={cancel} copy={copy} download={download} t={t}
+              exportOptions={exportOptions} savePick={savePick} copyable={Boolean(copyableText(result))}
+              inputReady={inputReady} inputHint={inputHint}
             />
           )}
         </div>
@@ -416,6 +470,11 @@ interface GenericProps {
   cancel: () => void;
   copy: (value?: string) => void;
   download: (index?: number, format?: ExportFormat) => void;
+  exportOptions: ExportOption[];
+  savePick: (option: ExportOption) => void;
+  copyable: boolean;
+  inputReady: boolean;
+  inputHint: string;
   t: (key: string, vars?: Record<string, string | number>) => string;
 }
 
@@ -423,29 +482,22 @@ function GenericToolSurface(props: GenericProps) {
   const {
     spec, text, setText, files, setFiles, activeTab, setActiveTab, fileRef, folderRef,
     status, progress, progressLabel, result, error, copied, menuOpen, menuIsOpen, run, cancel,
-    copy, download, t,
+    copy, download, t, exportOptions, savePick, copyable, inputReady, inputHint,
   } = props;
-  const exportRef = useRef<HTMLDivElement>(null);
+  const outputHeading = useRef<HTMLElement>(null);
+  const lastStatus = useRef(status);
+  const accept = acceptValue(spec.accepts);
   const needsInput = spec.input !== "none";
   const canFiles = ["file", "files", "folder", "camera", "microphone", "screen", "mixed"].includes(spec.input);
   const canText = ["text", "file", "files", "folder", "camera", "microphone", "screen"].includes(spec.input);
   const multiple = spec.multiple || spec.input === "files" || spec.input === "folder";
 
+  // Move focus to the output heading when a run finishes.
   useEffect(() => {
-    if (!menuIsOpen) return;
-    const onDown = (event: PointerEvent) => {
-      if (exportRef.current && !exportRef.current.contains(event.target as Node)) menuOpen(false);
-    };
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") { event.stopPropagation(); menuOpen(false); }
-    };
-    document.addEventListener("pointerdown", onDown);
-    document.addEventListener("keydown", onKey, true);
-    return () => {
-      document.removeEventListener("pointerdown", onDown);
-      document.removeEventListener("keydown", onKey, true);
-    };
-  }, [menuIsOpen, menuOpen]);
+    const previous = lastStatus.current;
+    lastStatus.current = status;
+    if (previous === "running" && (status === "done" || status === "error")) outputHeading.current?.focus();
+  }, [status]);
 
   const addFiles = (event: ChangeEvent<HTMLInputElement>) => {
     const incoming = Array.from(event.target.files ?? []);
@@ -456,7 +508,7 @@ function GenericToolSurface(props: GenericProps) {
   return (
     <div className="generic-surface">
       <div className="pane pane--input">
-        <input ref={fileRef} type="file" multiple={multiple} className="sr-only" onChange={addFiles} aria-label="Choose files" data-qa="tool-file-input" />
+        <input ref={fileRef} type="file" multiple={multiple} className="sr-only" accept={accept} onChange={addFiles} aria-label="Choose files" data-qa="tool-file-input" />
         <input ref={folderRef} type="file" multiple className="sr-only" {...{ webkitdirectory: "" }} onChange={addFiles} aria-label="Choose folder" />
         <div className="pane__head">
           <div><span className="micro">{t("tool.input")}</span><strong>{spec.input === "none" ? t("tool.readyToRun") : t("tool.input")}</strong></div>
@@ -475,7 +527,7 @@ function GenericToolSurface(props: GenericProps) {
                 className="field tool-textarea" data-qa="tool-input"
                 value={text}
                 onChange={(event) => setText(event.target.value)}
-                placeholder="Type, paste, or press ⌘V anywhere on this page…"
+                placeholder={spec.hint ?? "Type, paste, or press ⌘V anywhere on this page…"}
                 spellCheck={false}
                 aria-label="Text input"
               />
@@ -485,11 +537,11 @@ function GenericToolSurface(props: GenericProps) {
                 onDrop={(event) => { event.preventDefault(); const incoming = Array.from(event.dataTransfer.files); if (incoming.length) setFiles(multiple ? [...files, ...incoming] : incoming.slice(0, 1)); }}
               >
                 <Upload size={22} />
-                <strong>{files.length ? `${files.length} file${files.length === 1 ? "" : "s"} selected` : t("action.dropFiles")}</strong>
-                <span className="muted">Drop here, or choose below. Files stay in this tab.</span>
+                <strong>{files.length === 1 ? t("tool.files.selectedOne") : files.length > 1 ? t("tool.files.selectedMany", { count: files.length }) : t("action.dropFiles")}</strong>
+                <span className="muted">{t("tool.dropzone.hint")}</span>
                 <div className="dropzone__actions">
                   <button className="btn btn--quiet btn--sm" onClick={() => fileRef.current?.click()}><FileUp size={14} /> {t("tool.files")}</button>
-                  {(multiple || spec.input === "folder") && <button className="btn btn--quiet btn--sm" onClick={() => folderRef.current?.click()}><FolderUp size={14} /> Folder</button>}
+                  {(multiple || spec.input === "folder") && <button className="btn btn--quiet btn--sm" onClick={() => folderRef.current?.click()}><FolderUp size={14} /> {t("tool.folderButton")}</button>}
                   {files.length > 0 && <button className="btn btn--quiet btn--sm" onClick={() => setFiles([])}><X size={14} /> {t("action.clear")}</button>}
                 </div>
                 {files.length > 0 && (
@@ -497,7 +549,7 @@ function GenericToolSurface(props: GenericProps) {
                     {files.slice(0, 6).map((file, index) => (
                       <li key={`${file.name}-${index}`}><span className="file-list__ext micro">{fileExtension(file.name)}</span><span>{file.name}</span><span className="muted tnum">{bytes(file.size)}</span></li>
                     ))}
-                    {files.length > 6 && <li className="muted">+{files.length - 6} more</li>}
+                    {files.length > 6 && <li className="muted">{t("tool.files.more", { count: files.length - 6 })}</li>}
                   </ul>
                 )}
               </div>
@@ -509,11 +561,12 @@ function GenericToolSurface(props: GenericProps) {
           {status === "running" ? (
             <button className="btn btn--quiet" onClick={cancel}><Square size={14} /> {t("action.cancel")}</button>
           ) : (
-            <button className="btn btn--primary" data-qa="tool-run" onClick={run}><Play size={15} /> {t("action.run")}</button>
+            <button className="btn btn--primary" data-qa="tool-run" aria-disabled={!inputReady} aria-describedby={inputReady ? undefined : "tool-run-hint"} onClick={run}><Play size={15} /> {t("action.run")}</button>
           )}
           <span className="micro"><kbd>⌘</kbd><kbd>↵</kbd> {t("tool.runShortcut")}</span>
           {(status === "done" || files.length > 0 || text) && <button className="icon-btn" onClick={() => { setText(""); setFiles([]); }} aria-label={t("tool.resetInput")} title={t("tool.resetInput")}><RotateCcw size={15} /></button>}
         </div>
+        {!inputReady && status !== "running" && <p className="run-hint" id="tool-run-hint">{inputHint}</p>}
         {status === "running" && (
           <div className="workspace-progress">
             <div className="progress-track"><div className={`progress-fill${progress <= 0 ? " is-indeterminate" : ""}`} style={{ width: `${Math.max(progress, 4)}%` }} /></div>
@@ -524,28 +577,15 @@ function GenericToolSurface(props: GenericProps) {
 
       <div className="pane pane--output" aria-live="polite" data-qa="tool-output">
         <div className="pane__head">
-          <div><span className="micro">{t("tool.output")}</span><strong>{status === "done" ? t("tool.outputReady") : status === "error" ? t("tool.outputError") : t("tool.outputWaiting")}</strong></div>
-          {status === "done" && (
-            <div className="export-menu" data-qa="tool-export" ref={exportRef}>
-              <button
-                className="btn btn--quiet btn--sm"
-                onClick={() => menuOpen(!menuIsOpen)}
-                aria-expanded={menuIsOpen}
-                aria-haspopup="menu"
-              >
-                <Download size={14} /> {t("action.download")} <ChevronDown size={13} />
-              </button>
-              {menuIsOpen && (
-                <div className="menu-popover" role="menu">
-                  {result?.files?.map((file, index) => (
-                    <button key={`${file.name}-${index}`} className="menu-popover__item" role="menuitem" data-qa="tool-export-item" data-format={fileExtension(file.name).toLowerCase()} onClick={() => download(index)}>{file.name}<span>{bytes(file.blob.size)}</span></button>
-                  ))}
-                  {(spec.exports ?? ["txt"]).map((format) => (
-                    <button key={format} className="menu-popover__item" role="menuitem" data-qa="tool-export-item" data-format={format} onClick={() => download(undefined, format)}>{format.toUpperCase()}<span>{t("action.save")}</span></button>
-                  ))}
-                </div>
-              )}
-            </div>
+          <div><span className="micro">{t("tool.output")}</span><strong ref={outputHeading} tabIndex={-1}>{status === "done" ? t("tool.outputReady") : status === "error" ? t("tool.outputError") : t("tool.outputWaiting")}</strong></div>
+          {status === "done" && exportOptions.length > 0 && (
+            <ExportMenu
+              label={t("action.download")}
+              options={exportOptions}
+              open={menuIsOpen}
+              onOpenChange={menuOpen}
+              onPick={savePick}
+            />
           )}
         </div>
         {status === "error" ? (
@@ -553,8 +593,9 @@ function GenericToolSurface(props: GenericProps) {
         ) : status === "done" ? (
           <>
             <div className="output-actions" data-qa="tool-output-actions">
-              <button className="btn btn--quiet btn--sm" onClick={() => void copy()}><Copy size={14} /> {copied ? t("tool.copied") : t("action.copy")}</button>
-              <button className="btn btn--primary btn--sm" onClick={() => download(0)}><Download size={14} /> {t("action.download")}</button>
+              {copyable && <button className="btn btn--quiet btn--sm" onClick={() => void copy()}><Copy size={14} /> {copied ? t("tool.copied") : t("action.copy")}</button>}
+              {exportOptions.length > 0 && <button className="btn btn--primary btn--sm" onClick={() => download()}><Download size={14} /> {t("action.download")}</button>}
+              {!copyable && exportOptions.length === 0 && <p className="output-note">{t("tool.output.noActions")}</p>}
             </div>
             {result?.notice && <p className="output-notice">{result.notice}</p>}
             <Preview spec={spec} result={result} />
@@ -565,7 +606,7 @@ function GenericToolSurface(props: GenericProps) {
             )}
           </>
         ) : (
-          <div className="pane__placeholder"><span className="empty-glyph"><Sparkles size={20} /></span><strong>{status === "running" ? t("tool.working") : t("status.empty")}</strong><p className="muted">{status === "running" ? progressLabel || "The tool is processing your input." : "Set your input, then run the tool. The result appears here."}</p></div>
+          <div className="pane__placeholder"><span className="empty-glyph"><Sparkles size={20} /></span><strong>{status === "running" ? t("tool.working") : t("status.empty")}</strong><p className="muted">{status === "running" ? progressLabel || t("tool.placeholder.running") : t("tool.placeholder.idle")}</p></div>
         )}
       </div>
     </div>
@@ -576,15 +617,16 @@ function GenericToolSurface(props: GenericProps) {
 
 function OptionsPanel({ spec, options, setOptions, t }: { spec: ToolSpec; options: Record<string, unknown>; setOptions: Dispatch<SetStateAction<Record<string, unknown>>>; t: (key: string) => string }) {
   const set = (key: string, value: unknown) => setOptions((current) => ({ ...current, [key]: value }));
+  const accept = acceptValue(spec.accepts);
   const fields = (spec.options ?? []).filter((option) => !option.showWhen || String(options[option.showWhen.key]) === String(option.showWhen.equals));
   return (
     <div className="options-panel card">
-      <div className="pane__head"><div><span className="micro">Controls</span><strong>{t("tool.options")}</strong></div><span className="pulse-dot" /></div>
+      <div className="pane__head"><div><span className="micro">{t("tool.controls")}</span><strong>{t("tool.options")}</strong></div><span className="pulse-dot" /></div>
       {fields.length === 0 ? (
         <p className="muted">{t("tool.noControls")}</p>
       ) : (
         <div className="options-panel__fields">
-          {fields.map((option) => <OptionField key={option.key} option={option} value={options[option.key]} set={(value) => set(option.key, value)} />)}
+          {fields.map((option) => <OptionField key={option.key} option={option.label.startsWith("tool.option.") ? { ...option, label: t(option.label) } : option} value={options[option.key]} set={(value) => set(option.key, value)} accept={accept} toolId={spec.id} t={t} />)}
         </div>
       )}
       <button className="link btn btn--sm" onClick={() => setOptions(defaults(spec))}><RotateCcw size={13} /> {t("tool.resetControls")}</button>
@@ -592,10 +634,19 @@ function OptionsPanel({ spec, options, setOptions, t }: { spec: ToolSpec; option
   );
 }
 
-function OptionField({ option, value, set }: { option: OptionSpec; value: unknown; set: (value: unknown) => void }) {
+// Tools that open an existing protected file take the current password. Other password fields set a new one.
+function passwordAutoComplete(toolId: string, key: string): "current-password" | "new-password" {
+  if (/current|existing|unlock|decrypt/i.test(key) || /unlock|decrypt/.test(toolId)) return "current-password";
+  return "new-password";
+}
+
+function OptionField({ option, value, set, accept, toolId, t }: { option: OptionSpec; value: unknown; set: (value: unknown) => void; accept?: string; toolId: string; t: (key: string) => string }) {
   const id = `option-${option.key}`;
   const label = <label htmlFor={id} className="option-label">{option.label}</label>;
-  const help = option.help ? <p className="option-help">{option.help}</p> : null;
+  // Password values stay in component state only. The note tells the reader that.
+  const help = option.type === "password"
+    ? <p className="option-help">{t("tool.option.passwordLocal")}</p>
+    : option.help ? <p className="option-help">{option.help}</p> : null;
   let control: ReactNode = null;
   switch (option.type) {
     case "select":
@@ -603,6 +654,23 @@ function OptionField({ option, value, set }: { option: OptionSpec; value: unknow
       break;
     case "text":
       control = <input id={id} className="field" type="text" value={String(value ?? "")} placeholder={option.placeholder} onChange={(event) => set(event.target.value)} />;
+      break;
+    case "password":
+      // The value stays in component state. It is not saved to preferences, history, or storage.
+      control = (
+        <input
+          id={id}
+          className="field"
+          type="password"
+          value={String(value ?? "")}
+          placeholder={option.placeholder}
+          autoComplete={passwordAutoComplete(toolId, option.key)}
+          autoCapitalize="none"
+          autoCorrect="off"
+          spellCheck={false}
+          onChange={(event) => set(event.target.value)}
+        />
+      );
       break;
     case "textarea":
       control = <textarea id={id} className="field" value={String(value ?? "")} placeholder={option.placeholder} onChange={(event) => set(event.target.value)} />;
@@ -629,30 +697,81 @@ function OptionField({ option, value, set }: { option: OptionSpec; value: unknow
       ))}</div>;
       break;
     }
-    case "keyvalue": {
-      const pairs = value && typeof value === "object" && !Array.isArray(value) ? Object.entries(value as Record<string, string>) : [];
-      control = <div className="option-kv">
-        {pairs.map(([key, val], index) => (
-          <div className="option-kv__row" key={`${key}-${index}`}>
-            <input className="field" value={key} aria-label={`${option.label} key ${index + 1}`} onChange={(event) => { const next = pairs.map((entry, i) => i === index ? [event.target.value, entry[1]] : entry); set(Object.fromEntries(next)); }} />
-            <input className="field" value={val} aria-label={`${option.label} value ${index + 1}`} onChange={(event) => { const next = pairs.map((entry, i) => i === index ? [entry[0], event.target.value] : entry); set(Object.fromEntries(next)); }} />
-            <button className="icon-btn" aria-label="Remove row" onClick={() => set(Object.fromEntries(pairs.filter((_, i) => i !== index)))}><X size={14} /></button>
-          </div>
-        ))}
-        <button className="btn btn--quiet btn--sm" onClick={() => set(Object.fromEntries([...pairs, ["", ""]]))}>Add row</button>
-      </div>;
+    case "keyvalue":
+      control = <KeyValueField option={option} value={value} set={set} />;
       break;
-    }
     case "file":
-      control = <input id={id} className="field" type="file" onChange={(event) => set(event.target.files?.[0] ?? null)} />;
+      control = <input id={id} className="field" type="file" accept={accept} onChange={(event) => set(event.target.files?.[0] ?? null)} />;
       break;
   }
   return <div className="option-field" data-qa="tool-option">{label}{control}{help}{option.resettable && <button className="link micro" onClick={() => set(option.default ?? "")}>Reset</button>}</div>;
 }
 
+interface KeyValueRow {
+  id: number;
+  key: string;
+  val: string;
+}
+
+let keyValueSeq = 0;
+
+function rowsFromValue(value: unknown): KeyValueRow[] {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return [];
+  return Object.entries(value as Record<string, unknown>).map(([key, val]) => ({ id: ++keyValueSeq, key, val: String(val ?? "") }));
+}
+
+// Rows with an empty key stay on screen but are not stored.
+function recordFromRows(rows: KeyValueRow[]): Record<string, string> {
+  return Object.fromEntries(rows.filter((row) => row.key !== "").map((row) => [row.key, row.val]));
+}
+
+// Each row keeps its own id. Editing a key never merges rows or reorders them.
+function KeyValueField({ option, value, set }: { option: OptionSpec; value: unknown; set: (value: unknown) => void }) {
+  const [rows, setRows] = useState<KeyValueRow[]>(() => rowsFromValue(value));
+  const rowsRef = useRef(rows);
+
+  // Reload rows only when the stored record changes from outside, such as Reset controls.
+  useEffect(() => {
+    if (JSON.stringify(recordFromRows(rowsFromValue(value))) !== JSON.stringify(recordFromRows(rowsRef.current))) {
+      rowsRef.current = rowsFromValue(value);
+      setRows(rowsRef.current);
+    }
+  }, [value]);
+
+  const commit = (next: KeyValueRow[]) => {
+    rowsRef.current = next;
+    setRows(next);
+    set(recordFromRows(next));
+  };
+
+  return (
+    <div className="option-kv">
+      {rows.map((row, index) => (
+        <div className="option-kv__row" key={row.id}>
+          <input
+            className="field"
+            value={row.key}
+            aria-label={`${option.label} key ${index + 1}`}
+            onChange={(event) => commit(rowsRef.current.map((entry) => (entry.id === row.id ? { ...entry, key: event.target.value } : entry)))}
+          />
+          <input
+            className="field"
+            value={row.val}
+            aria-label={`${option.label} value ${index + 1}`}
+            onChange={(event) => commit(rowsRef.current.map((entry) => (entry.id === row.id ? { ...entry, val: event.target.value } : entry)))}
+          />
+          <button className="icon-btn" aria-label="Remove row" onClick={() => commit(rowsRef.current.filter((entry) => entry.id !== row.id))}><X size={14} /></button>
+        </div>
+      ))}
+      <button className="btn btn--quiet btn--sm" onClick={() => commit([...rowsRef.current, { id: ++keyValueSeq, key: "", val: "" }])}>Add row</button>
+    </div>
+  );
+}
+
 /* ------------------------------- preview ---------------------------------- */
 
 function Preview({ spec, result }: { spec: ToolSpec; result: ToolResult | null }) {
+  const { t } = useApp();
   const kind: PreviewKind = result?.preview?.kind ?? spec.preview ?? "none";
   const urls = useMemo(() => (result?.files ?? []).filter((file) => /^(image|audio|video|application\/pdf)/.test(file.blob.type)).slice(0, 4)
     .map((file) => ({ name: file.name, type: file.blob.type, url: URL.createObjectURL(file.blob) })), [result]);
@@ -663,41 +782,41 @@ function Preview({ spec, result }: { spec: ToolSpec; result: ToolResult | null }
   if (kind === "image") {
     const image = urls.find((url) => url.type.startsWith("image/"));
     const data = typeof result.preview?.data === "string" ? result.preview.data : null;
-    return <div className="preview preview--image">{image ? <img src={image.url} alt="Result preview" /> : data ? <img src={data} alt="Result preview" /> : <p className="muted">No image preview available. Download the result to view it.</p>}</div>;
+    return <div className="preview preview--image">{image ? <img src={image.url} alt={t("tool.preview.resultAlt")} /> : data ? <img src={data} alt={t("tool.preview.resultAlt")} /> : text ? <p>{text}</p> : <p className="muted">{t("tool.preview.noImage")}</p>}</div>;
   }
   if (kind === "html") {
     const html = result.html ?? (typeof result.preview?.data === "string" ? result.preview.data : "");
-    return <iframe className="preview preview--frame" title="HTML preview" sandbox="" srcDoc={DOMPurify.sanitize(html)} />;
+    return <iframe className="preview preview--frame" title={t("tool.preview.htmlTitle")} sandbox="" srcDoc={DOMPurify.sanitize(html)} />;
   }
   if (kind === "pdf") {
     const pdf = urls.find((url) => url.type === "application/pdf");
-    return pdf ? <iframe className="preview preview--frame" title="PDF preview" src={pdf.url} /> : <p className="muted">Download the PDF to inspect every page.</p>;
+    return pdf ? <iframe className="preview preview--frame" title={t("tool.preview.pdfTitle")} src={pdf.url} /> : <p className="muted">{t("tool.preview.downloadPdf")}</p>;
   }
   if (kind === "table") {
     const rows = tableRows(result);
-    return <div className="preview preview--table card"><table><thead><tr>{Object.keys(rows[0] ?? {}).map((header) => <th key={header}>{header}</th>)}</tr></thead><tbody>{rows.slice(0, 8).map((row, index) => <tr key={index}>{Object.values(row).map((value, i) => <td key={i}>{String(value)}</td>)}</tr>)}</tbody></table>{rows.length > 8 && <p className="micro">Showing 8 of {rows.length} rows</p>}</div>;
+    return <div className="preview preview--table card"><table><thead><tr>{Object.keys(rows[0] ?? {}).map((header) => <th key={header}>{header}</th>)}</tr></thead><tbody>{rows.slice(0, 8).map((row, index) => <tr key={index}>{Object.values(row).map((value, i) => <td key={i}>{String(value)}</td>)}</tr>)}</tbody></table>{rows.length > 8 && <p className="micro">{t("tool.preview.rowsShown", { total: rows.length })}</p>}</div>;
   }
   if (kind === "chart") {
     const values = chartValues(result);
     const max = Math.max(1, ...values.map((entry) => entry.value));
-    return <div className="preview preview--chart card">{values.length ? values.slice(0, 10).map((entry, index) => <div key={`${entry.label}-${index}`} className="chart-row"><span>{entry.label}</span><span className="chart-bar"><i style={{ width: `${Math.max(2, entry.value / max * 100)}%` }} /></span><span className="tnum">{entry.value}</span></div>) : <p className="muted">No numeric data to chart.</p>}</div>;
+    return <div className="preview preview--chart card">{values.length ? values.slice(0, 10).map((entry, index) => <div key={`${entry.label}-${index}`} className="chart-row"><span>{entry.label}</span><span className="chart-bar"><i style={{ width: `${Math.max(2, entry.value / max * 100)}%` }} /></span><span className="tnum">{entry.value}</span></div>) : <p className="muted">{t("tool.preview.noChartData")}</p>}</div>;
   }
   if (kind === "diff") {
     return <pre className="preview preview--diff">{text.split("\n").slice(0, 120).map((line, index) => <span key={index} className={line.startsWith("+") ? "is-add" : line.startsWith("-") ? "is-remove" : ""}>{line}{"\n"}</span>)}</pre>;
   }
   if (kind === "color") {
     const color = typeof result.preview?.data === "string" ? result.preview.data : text.trim();
-    return <div className="preview preview--color"><span className="color-swatch" style={{ background: /^#[0-9a-f]{3,8}$/i.test(color) ? color : "#ff5a1f" }} /><code>{color || "No color returned"}</code></div>;
+    return <div className="preview preview--color"><span className="color-swatch" style={{ background: /^#[0-9a-f]{3,8}$/i.test(color) ? color : "#ff5a1f" }} /><code>{color || t("tool.preview.noColor")}</code></div>;
   }
   if (kind === "audio" || kind === "video") {
     const url = urls.find((entry) => entry.type.startsWith(kind));
-    return url ? <div className="preview preview--media">{kind === "audio" ? <audio controls src={url.url} /> : <video controls src={url.url} />}</div> : <p className="muted">Download the result to play it.</p>;
+    return url ? <div className="preview preview--media">{kind === "audio" ? <audio controls src={url.url} /> : <video controls src={url.url} />}</div> : <p className="muted">{t("tool.preview.downloadMedia")}</p>;
   }
   if (kind === "mixed") {
-    return <div className="preview preview--mixed">{urls.length ? urls.map((entry) => <a key={entry.url} href={entry.url} download={entry.name} className="preview-file"><span className="micro">{fileExtension(entry.name)}</span>{entry.name}<Download size={14} /></a>) : <p className="muted">The result has no downloadable preview.</p>}</div>;
+    return <div className="preview preview--mixed">{urls.length ? urls.map((entry) => <a key={entry.url} href={entry.url} download={entry.name} className="preview-file"><span className="micro">{fileExtension(entry.name)}</span>{entry.name}<Download size={14} /></a>) : <p className="muted">{t("tool.preview.noDownloadable")}</p>}</div>;
   }
-  if (kind === "none") return <div className="preview preview--none"><Check size={18} /><span>Complete. Use the output controls to copy or save.</span></div>;
-  return <pre className="preview preview--text">{text || "The runner returned no text output."}</pre>;
+  if (kind === "none") return <div className="preview preview--none"><Check size={18} /><span>{t("tool.preview.complete")}</span></div>;
+  return <pre className="preview preview--text">{text || t("tool.preview.noText")}</pre>;
 }
 
 function tableRows(result: ToolResult): Array<Record<string, unknown>> {

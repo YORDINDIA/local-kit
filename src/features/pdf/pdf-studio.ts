@@ -1,6 +1,6 @@
 // Canonical impl for the combined PDF workspace and its aliases.
 
-import { PDFDocument } from "pdf-lib";
+import { PDFDocument } from "@cantoo/pdf-lib";
 import type { ToolImplementation, ToolResult } from "../../core/types";
 import {
   loadPdf, parseOptions, readBytes, requireFiles, report, savePdf, safeName, stringOpt,

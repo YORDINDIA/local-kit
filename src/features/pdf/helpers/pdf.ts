@@ -1,7 +1,7 @@
 // Shared PDF primitives. No DOM access at module load time.
 // All functions validate inputs, honour cancellation and throw specific errors.
 
-import { PDFDocument, PDFName, PDFDict, PDFRawStream, decodePDFRawStream } from "pdf-lib";
+import { PDFDocument, PDFName, PDFDict, PDFRawStream, decodePDFRawStream } from "@cantoo/pdf-lib";
 import type { ToolRunContext, ToolRunInput } from "../../../core/types";
 
 export class PdfProtectedError extends Error {
@@ -147,7 +147,7 @@ export interface EmbeddedImage {
 }
 
 /**
- * Extract embedded raster images using pdf-lib's low-level XObject access.
+ * Extract embedded raster images using @cantoo/pdf-lib's low-level XObject access.
  * DCTDecode (JPEG) and JPXDecode are returned verbatim. FlateDecode raw
  * pixel data is converted to PNG via an OffscreenCanvas when available.
  */

@@ -46,7 +46,7 @@ export async function readClipboard(): Promise<ClipboardRead> {
 }
 
 export function UniversalDrop() {
-  const { setHandoff, openTool, t, navigate, refreshRecentFiles } = useApp();
+  const { setHandoff, openTool, t, navigate, refreshRecentFiles, handoff: sharedHandoff } = useApp();
   const [files, setFiles] = useState<File[]>([]);
   const [text, setText] = useState("");
   const [notice, setNotice] = useState("");
@@ -85,6 +85,18 @@ export function UniversalDrop() {
     setNotice(t(result.kind === "blocked" ? "drop.clipboardBlocked" : "drop.clipboardEmpty"));
   }, [acceptFiles, setHandoff, t]);
 
+  // Cmd+V and lk:paste store the clipboard result as the shared handoff. Show a paste in this card.
+  // Start empty, so a handoff set before this card mounts (during app boot) still shows.
+  const seenHandoff = useRef<typeof sharedHandoff>(null);
+  useEffect(() => {
+    if (!sharedHandoff || sharedHandoff === seenHandoff.current) return;
+    seenHandoff.current = sharedHandoff;
+    if (sharedHandoff.source !== "paste") return;
+    setNotice("");
+    setFiles(sharedHandoff.files ?? []);
+    setText(sharedHandoff.text ?? "");
+  }, [sharedHandoff]);
+
   useEffect(() => {
     const onPaste = (event: ClipboardEvent) => {
       const target = event.target as HTMLElement | null;
@@ -102,15 +114,11 @@ export function UniversalDrop() {
       setFiles([]);
       setHandoff({ text: pasted, source: "paste", at: Date.now() });
     };
-    // App sends this when Cmd+V or Ctrl+V is pressed. Cancelling the event tells the shell not to read the clipboard again.
-    const onPasteRequest = (event: Event) => { event.preventDefault(); void paste(); };
     window.addEventListener("paste", onPaste);
-    window.addEventListener("lk:paste-request", onPasteRequest);
     return () => {
       window.removeEventListener("paste", onPaste);
-      window.removeEventListener("lk:paste-request", onPasteRequest);
     };
-  }, [setHandoff, paste, acceptFiles]);
+  }, [setHandoff, acceptFiles]);
 
   const detected = detectFiles(files);
   const handoff = files.length ? { files, source: "drop" as const, at: Date.now() } : text ? { text, source: "paste" as const, at: Date.now() } : null;

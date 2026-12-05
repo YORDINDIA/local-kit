@@ -1,4 +1,4 @@
-import { PDFDocument } from "pdf-lib";
+import { PDFDocument } from "@cantoo/pdf-lib";
 import type { ToolImplementation } from "../../core/types";
 import { assertAlive, canvasToBlob, makeCanvas, parseOptions, readBytes, requireFiles, report, stringOpt } from "./helpers/pdf";
 

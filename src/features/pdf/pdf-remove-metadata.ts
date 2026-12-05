@@ -1,4 +1,4 @@
-import { PDFName } from "pdf-lib";
+import { PDFName } from "@cantoo/pdf-lib";
 import type { ToolImplementation } from "../../core/types";
 import { loadPdf, readBytes, requireFiles, savePdf, safeName } from "./helpers/pdf";
 

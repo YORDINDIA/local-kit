@@ -24,7 +24,8 @@ const impl: ToolImplementation = async (input, ctx): Promise<ToolResult> => {
   const file = getFiles(input, 1, 1)[0];
   const [image] = await loadImages([file], ctx.signal, ctx);
   const mode = String(options.mode ?? "fill") as "fill" | "blur" | "pixelate";
-  await applyRegions(image.canvas, readRegions(options.regions), mode, {
+  const regions = readRegions(options.regions ?? [{ x: options.x, y: options.y, width: options.width, height: options.height }]);
+  await applyRegions(image.canvas, regions, mode, {
     color: String(options.color ?? "#000000"),
     radius: parseNumber(options.radius, 18, 1, 100),
     size: parseNumber(options.size, 14, 2, 128),
@@ -34,7 +35,7 @@ const impl: ToolImplementation = async (input, ctx): Promise<ToolResult> => {
   return {
     files: [output],
     preview: { kind: "image", data: output.blob, mime: output.blob.type, caption: output.name },
-    metadata: { mode, regions: readRegions(options.regions).length },
+    metadata: { mode, regions: regions.length },
   };
 };
 export default impl;

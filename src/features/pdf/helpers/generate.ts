@@ -1,7 +1,7 @@
 // Document-to-PDF generation helpers. Parsing is done locally with DOMParser
 // and fflate; no network access. No DOM access at module load.
 
-import { PDFDocument, StandardFonts, rgb, PDFFont, PDFPage } from "pdf-lib";
+import { PDFDocument, StandardFonts, rgb, PDFFont, PDFPage } from "@cantoo/pdf-lib";
 import { unzipSync as unzipSyncSync } from "fflate";
 import type { ToolRunContext } from "../../../core/types";
 import { assertAlive, report } from "./pdf";

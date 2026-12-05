@@ -112,8 +112,8 @@ describe("directory sort comparator", () => {
   });
 });
 
-describe("P3 locale keys", () => {
-  const P3_KEYS = [
+describe("redesign locale keys", () => {
+  const REDESIGN_KEYS = [
     "home.foldersNote", "home.statUploads", "home.savedCopy", "home.noRecentTitle", "home.noRecentBody",
     "home.seeRecentTools", "home.favoritesDetail", "home.starTitle", "home.starBody", "home.mostUsedDetail",
     "home.browseDetail", "category.toolsHeading", "shell.tools", "shell.workspace", "shell.toggleTheme",
@@ -128,9 +128,9 @@ describe("P3 locale keys", () => {
     "kind.mic", "kind.screen", "kind.none", "home.workspaceNumbers",
     "home.footerNav", "home.allFavorites",
   ];
-  it("every P3 key exists in all 8 locales and none is removed", () => {
+  it("every redesign key exists in all 8 locales and none is removed", () => {
     for (const [locale, dict] of Object.entries(DICTIONARIES)) {
-      for (const key of P3_KEYS) expect(dict[key], `${locale} ${key}`).toBeTruthy();
+      for (const key of REDESIGN_KEYS) expect(dict[key], `${locale} ${key}`).toBeTruthy();
       expect(dict["home.setDefaults"], `${locale} setDefaults`).toBeUndefined();
     }
   });

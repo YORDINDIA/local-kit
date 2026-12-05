@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
+import { PDFDocument, StandardFonts, rgb } from "@cantoo/pdf-lib";
 import {
   ArrowLeft, ArrowRight, Check, Copy, Download, FileText, RotateCcw, RotateCw,
   Sparkles, Square, Trash2, Upload, X,
@@ -189,6 +189,19 @@ function PdfStudioSurface({ spec, input, result, status, progress, error, setInp
   const thumbByPage = useMemo(() => new Map(thumbs.map((t) => [t.page, t])), [thumbs]);
   const activeThumb = thumbByPage.get(activePage);
   const activeInfo = pageInfos.find((p) => p.page === activePage);
+
+  // The viewer makes no new file. Its real export is the loaded PDF, saved unchanged.
+  const saveOriginal = () => {
+    const source = input.files?.[0];
+    if (!source) return;
+    const url = URL.createObjectURL(source);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = source.name;
+    document.body.append(a);
+    a.click();
+    window.setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1000);
+  };
 
   const handleCopy = () => {
     const text = result?.text ?? (result?.metadata ? JSON.stringify(result.metadata, null, 2) : "");
@@ -533,6 +546,11 @@ function PdfStudioSurface({ spec, input, result, status, progress, error, setInp
             {result && (
               <div style={{ display: "grid", gap: 10 }}>
                 <div className="output-actions" style={{ marginBottom: 0 }}>
+                  {mode === "viewer" && input.files?.[0] && (
+                    <button type="button" className="btn btn--primary btn--sm" onClick={saveOriginal}>
+                      <Download size={14} /> Download {input.files[0].name}
+                    </button>
+                  )}
                   {(result.files ?? []).map((f, i) => (
                     <button key={f.name} type="button" className="btn btn--primary btn--sm" onClick={() => download(i)}>
                       <Download size={14} /> Download {f.name}

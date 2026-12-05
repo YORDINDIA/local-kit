@@ -1,5 +1,5 @@
 import { singleImage } from "./helpers/tool-kit";
-import { EFFECT_NAMES, applyEffect, type EffectOptions } from "./helpers/effects";
+import { EFFECT_NAMES, applyEffect, effectStrength, type EffectOptions } from "./helpers/effects";
 
 // Every single-effect slug in the Images section is an alias of this module.
 // The catalog supplies a preset such as {"effect":"sepia-filter"}.
@@ -42,6 +42,7 @@ function effectOptions(options: Record<string, unknown>): EffectOptions {
     highlight: options.highlight === undefined ? undefined : String(options.highlight),
     type: options.type === undefined ? undefined : String(options.type),
     monochrome: options.monochrome !== false,
+    strength: effectStrength(options),
   };
 }
 
@@ -61,6 +62,7 @@ export default singleImage({
   },
   metadata: (_canvas, options) => ({
     effect: String(options.effect ?? "grayscale"),
+    strength: effectStrength(options),
     availableEffects: EFFECT_NAMES.length,
     filmLooks: FILM_LOOKS.length,
   }),

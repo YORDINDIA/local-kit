@@ -38,7 +38,7 @@ const impl: ToolImplementation = async (input, ctx): Promise<ToolResult> => {
     outputs.push(await encodeCanvas(image.canvas, `${baseName(image.name)}-cropped`, parseFormat(options.format, "png"), parseNumber(options.quality, 0.95, 0.01, 1), ctx.signal));
     report(ctx, 20 + ((index + 1) / images.length) * 75, `Cropped ${index + 1}/${images.length}`);
   }
-  if (batch || outputs.length > 1) return { files: [{ name: "cropped-images.zip", blob: await buildZip(outputs, ctx.signal, ctx) }] };
+  if (outputs.length > 1) return { files: [{ name: "cropped-images.zip", blob: await buildZip(outputs, ctx.signal, ctx) }] };
   return {
     files: outputs,
     preview: { kind: "image", data: outputs[0].blob, mime: outputs[0].blob.type, caption: outputs[0].name },

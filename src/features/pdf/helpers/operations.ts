@@ -1,6 +1,6 @@
 // Page-level PDF operations shared by multiple tool modules.
 
-import { PDFDocument, degrees } from "pdf-lib";
+import { PDFDocument, degrees } from "@cantoo/pdf-lib";
 import type { ToolRunContext, ToolRunInput } from "../../../core/types";
 import {
   assertAlive, boolOpt, loadPdf, numberOpt, parseOptions, parsePageRanges,
@@ -11,6 +11,7 @@ export type Output = ReturnType<typeof pdfResult>;
 
 export async function mergePdfs(input: ToolRunInput, ctx: ToolRunContext): Promise<Output> {
   const files = requireFiles(input);
+  const o = parseOptions(input);
   const out = await PDFDocument.create();
   for (let i = 0; i < files.length; i++) {
     assertAlive(ctx);
@@ -20,7 +21,7 @@ export async function mergePdfs(input: ToolRunInput, ctx: ToolRunContext): Promi
     pages.forEach((p) => out.addPage(p));
     report(ctx, ((i + 1) / files.length) * 100, `Merged ${files[i].name}`);
   }
-  const file = await savePdf(out, "merged.pdf", ctx);
+  const file = await savePdf(out, outputName(o, "merged.pdf"), ctx);
   return pdfResult([file], { pages: out.getPageCount(), sources: files.length });
 }
 
@@ -161,6 +162,13 @@ function normalizeAngle(angle: number): number {
 }
 function degreesFrom(n: number): ReturnType<typeof degrees> { return degrees(n); }
 
+// The typed name, with .pdf appended when missing. Empty input keeps the fallback name.
+function outputName(o: Record<string, unknown>, fallback: string): string {
+  const raw = String(o.outputName ?? "").trim();
+  if (!raw) return fallback;
+  return /\.pdf$/i.test(raw) ? raw : raw + ".pdf";
+}
+
 export async function mosaicPages(
   input: ToolRunInput,
   ctx: ToolRunContext,
@@ -205,7 +213,7 @@ export async function mosaicPages(
     }
   }
   const suffix = op === "n-up" ? "n-up" : op === "booklet" ? "booklet" : "interleaved";
-  return pdfResult([await savePdf(out, safeName(files[0].name, suffix), ctx)], { pages: out.getPageCount() });
+  return pdfResult([await savePdf(out, outputName(o, safeName(files[0].name, suffix)), ctx)], { pages: out.getPageCount() });
 }
 
 function arrangeBooklet<T>(pages: T[]): T[] {
@@ -225,8 +233,8 @@ function arrangeBooklet<T>(pages: T[]): T[] {
 /** Place copied source pages onto a larger sheet using embedded form XObjects. */
 async function placePagesOnSheet(
   out: PDFDocument,
-  sheet: import("pdf-lib").PDFPage,
-  pages: import("pdf-lib").PDFPage[],
+  sheet: import("@cantoo/pdf-lib").PDFPage,
+  pages: import("@cantoo/pdf-lib").PDFPage[],
   perSheet: number,
 ): Promise<void> {
   const [first] = pages;

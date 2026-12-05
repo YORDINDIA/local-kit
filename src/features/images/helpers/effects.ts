@@ -28,6 +28,7 @@ export interface EffectOptions {
   hue?: number;
   type?: string;
   monochrome?: boolean;
+  strength?: number;
 }
 
 type Pixels = Uint8ClampedArray;
@@ -46,6 +47,15 @@ function setGray(data: Pixels, index: number, value: number): void {
 function num(value: unknown, fallback: number): number {
   const parsed = typeof value === "number" ? value : Number.parseFloat(String(value ?? ""));
   return Number.isFinite(parsed) ? parsed : fallback;
+}
+
+const LOOK_STRENGTH: Record<string, number> = { subtle: 0.5, default: 1, strong: 1.5 };
+
+/** Strength from the Intensity (0 to 100) and Look (subtle, default, strong) controls. */
+export function effectStrength(options: Record<string, unknown>): number {
+  const intensity = Math.min(100, Math.max(0, num(options.intensity, 100)));
+  const look = LOOK_STRENGTH[String(options.preset ?? "default")] ?? 1;
+  return (intensity / 100) * look;
 }
 
 function convolve(
@@ -142,6 +152,16 @@ function colorblindMatrix(type: string): number[][] | null {
 export function applyEffectToPixels(
   data: Pixels, width: number, height: number, effect: string, options: EffectOptions = {}, signal?: AbortSignal,
 ): void {
+  const strength = options.strength;
+  if (strength !== undefined && strength !== 1) {
+    // Blend the effect result with the source. Values above 1 push past the effect.
+    const original = new Uint8ClampedArray(data);
+    applyEffectToPixels(data, width, height, effect, { ...options, strength: undefined }, signal);
+    for (let i = 0; i < data.length; i += 4) {
+      for (let c = 0; c < 3; c++) data[i + c] = clampByte(original[i + c] + (data[i + c] - original[i + c]) * strength);
+    }
+    return;
+  }
   const amount = num(options.amount, 1);
   checkCancelled(signal);
   switch (effect) {

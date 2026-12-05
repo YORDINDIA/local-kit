@@ -9,6 +9,39 @@ export interface VideoSource {
   height: number;
 }
 
+/**
+ * Returns the media duration. MediaRecorder WebM files carry no Duration element,
+ * so video.duration is Infinity or NaN until the element seeks to the end.
+ * Finite durations return at once. Otherwise: seek far past the end, wait for the
+ * duration to resolve (5 s timeout), then seek back to 0 (5 s timeout).
+ */
+const SEEK_WAIT_MS = 5000;
+
+async function readDuration(video: HTMLVideoElement, signal?: AbortSignal): Promise<number> {
+  if (Number.isFinite(video.duration)) return video.duration;
+  if (signal?.aborted) throw new DOMException("The operation was cancelled.", "AbortError");
+  await new Promise<void>((resolve) => {
+    const finish = () => {
+      clearTimeout(timer);
+      video.removeEventListener("durationchange", check);
+      video.removeEventListener("timeupdate", check);
+      resolve();
+    };
+    const check = () => { if (Number.isFinite(video.duration)) finish(); };
+    const timer = setTimeout(finish, SEEK_WAIT_MS);
+    video.addEventListener("durationchange", check);
+    video.addEventListener("timeupdate", check);
+    video.currentTime = 1e101;
+  });
+  const duration = video.duration;
+  await new Promise<void>((resolve) => {
+    const finish = () => { clearTimeout(timer); video.removeEventListener("seeked", finish); resolve(); };
+    const timer = setTimeout(finish, SEEK_WAIT_MS);
+    video.addEventListener("seeked", finish);
+    video.currentTime = 0;
+  });
+  return duration;
+}
 export async function loadVideo(file: File, signal?: AbortSignal): Promise<VideoSource> {
   if (typeof document === "undefined" || typeof HTMLVideoElement === "undefined") {
     throw new Error("Video tools need a browser document.");
@@ -34,8 +67,9 @@ export async function loadVideo(file: File, signal?: AbortSignal): Promise<Video
       video.addEventListener("error", failed, { once: true });
       if (signal?.aborted) cancelled();
     });
-    if (!Number.isFinite(video.duration) || video.duration <= 0) throw new Error("The video has no readable duration.");
-    return { video, url, duration: video.duration, width: video.videoWidth, height: video.videoHeight };
+    const duration = await readDuration(video, signal);
+    if (!Number.isFinite(duration) || duration <= 0) throw new Error("The video has no readable duration.");
+    return { video, url, duration, width: video.videoWidth, height: video.videoHeight };
   } catch (error) {
     URL.revokeObjectURL(url);
     throw error;

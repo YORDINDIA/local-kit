@@ -135,11 +135,13 @@ function MarkdownEditorSurface(props: FeatureSurfaceProps) {
       props.download();
       return;
     }
-    const blob = new Blob([content], { type: kind === "html" ? "text/html;charset=utf-8" : "text/markdown;charset=utf-8" });
+    const isDocument = /^\s*<(!doctype|html)/i.test(content);
+    const doc = kind === "html" && !isDocument ? `<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<title>${props.spec.name}</title>\n</head>\n<body>\n${content}\n</body>\n</html>\n` : content;
+    const blob = new Blob([doc], { type: kind === "html" ? "text/html;charset=utf-8" : "text/markdown;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `${props.spec.id}.${kind}`;
+    a.download = `${props.spec.id}.${kind === "html" ? "html" : props.spec.exports?.includes("txt") ? "txt" : "md"}`;
     document.body.append(a);
     a.click();
     window.setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1000);
@@ -201,8 +203,13 @@ function MarkdownEditorSurface(props: FeatureSurfaceProps) {
             disabled={!text && !props.result}
             onClick={() => downloadFile(isHtmlToMd || isToc || isFormatter ? "md" : "html")}
           >
-            <Download size={14} /> Download
+            <Download size={14} /> {isHtmlToMd || isToc || isFormatter ? "Download" : "Download HTML"}
           </button>
+          {props.spec.id === "markdown-editor" && (
+            <button type="button" className="btn btn--quiet btn--sm" disabled={!text} onClick={() => downloadFile("md")}>
+              <Download size={14} /> Download MD
+            </button>
+          )}
         </div>
       </div>
 

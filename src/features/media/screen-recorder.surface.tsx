@@ -3,8 +3,19 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Camera, Download, Mic, Monitor, Square, Video } from "lucide-react";
 import type { FeatureSurface, FeatureSurfaceProps } from "../../core/ui-contract";
 import { detectCodecs } from "./helpers/video";
+import { channelsOf, decodeAudio, encodeWav } from "./helpers/audio";
 
 type RecorderMode = "screen-recorder" | "webcam-recorder" | "voice-recorder";
+
+// MediaRecorder writes WebM or M4A, never WAV. Decode the clip and encode 16-bit PCM WAV.
+async function toWav(source: Blob): Promise<Blob> {
+  const decoded = await decodeAudio(new File([source], "recording"));
+  try {
+    return encodeWav(channelsOf(decoded.buffer), decoded.buffer.sampleRate);
+  } finally {
+    void decoded.context.close();
+  }
+}
 
 function resolveMode(specId: string, presetMode?: unknown): RecorderMode {
   const m = String(presetMode ?? specId);
@@ -165,7 +176,28 @@ function ScreenRecorderSurface({ spec, input, result, status, error, setInput, r
 
   const activeClip = savedClip ?? resultClip;
 
-  const downloadClip = () => {
+  const saveBlob = (blob: Blob, name: string) => {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = name;
+    document.body.append(a);
+    a.click();
+    window.setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1000);
+  };
+
+  const downloadClip = async () => {
+    if (mode === "voice-recorder") {
+      const source = savedClip ?? resultClip;
+      if (!source) return;
+      try {
+        const wav = await toWav(source.blob);
+        saveBlob(wav, `${spec.id}.wav`);
+      } catch {
+        setLocalError("This browser could not convert the recording to WAV. Try a different browser.");
+      }
+      return;
+    }
     if (resultClip && !savedClip) {
       download(0);
       return;

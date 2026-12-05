@@ -1,5 +1,5 @@
 // Shared PDF document builder for business documents. No DOM access at module load.
-import { PDFDocument, StandardFonts, rgb, type PDFFont, type PDFPage } from "pdf-lib";
+import { PDFDocument, StandardFonts, rgb, type PDFFont, type PDFPage } from "@cantoo/pdf-lib";
 import type { Options } from "../../utilities/helpers/core";
 import { num, str, list } from "../../utilities/helpers/core";
 

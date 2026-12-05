@@ -13,7 +13,7 @@ const impl: ToolImplementation = asyncImpl(async (input, ctx) => {
     const rendered = await renderOffline(buffer, (offline, node) => {
       const gain = offline.createGain();
       const now = 0;
-      gain.gain.setValueAtTime(gainValue, now);
+      gain.gain.setValueAtTime(fadeIn > 0 ? 0.0001 : gainValue, now);
       if (fadeIn > 0) gain.gain.linearRampToValueAtTime(gainValue, Math.min(buffer.duration, fadeIn));
       if (fadeOut > 0) gain.gain.setValueAtTime(gainValue, Math.max(0, buffer.duration - fadeOut));
       if (fadeOut > 0) gain.gain.linearRampToValueAtTime(0.0001, buffer.duration);

@@ -30,6 +30,10 @@ const impl: ToolImplementation = async (input, ctx): Promise<ToolResult> => {
     case "annotate":
     default: {
       const marks = parseMarks(o);
+      const note = stringOpt(o, "text", "").trim();
+      if (!marks.length && note) {
+        marks.push({ type: "note", page: 1, x: numberOpt(o, "x", 60), y: numberOpt(o, "y", 80), width: 200, height: 20, text: note });
+      }
       if (!marks.length) throw new Error("No annotations were provided. Add at least one highlight, underline, note or ink mark.");
       await applyMarks(doc, marks, ctx);
       break;

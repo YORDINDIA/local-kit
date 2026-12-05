@@ -124,7 +124,18 @@ export function KeyboardTesterSurface(props: FeatureSurfaceProps) {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "keyboard-snapshot.json";
+    a.download = "keyboard-tester.json";
+    document.body.append(a);
+    a.click();
+    window.setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1000);
+  };
+
+  const downloadLog = () => {
+    const body = history.map((h) => `${h.at}\t${h.type ?? "keydown"}\tkey=${h.key}\tcode=${h.code}`).join("\n") + "\n";
+    const url = URL.createObjectURL(new Blob([body], { type: "text/plain;charset=utf-8" }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "keyboard-tester.txt";
     document.body.append(a);
     a.click();
     window.setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1000);
@@ -162,7 +173,10 @@ export function KeyboardTesterSurface(props: FeatureSurfaceProps) {
             {copied ? "Copied" : "Copy"}
           </button>
           <button type="button" className="btn btn--quiet btn--sm" onClick={downloadReport}>
-            <Download size={14} /> Download
+            <Download size={14} /> Download JSON
+          </button>
+          <button type="button" className="btn btn--quiet btn--sm" disabled={!history.length} onClick={downloadLog}>
+            <Download size={14} /> Download log (.txt)
           </button>
         </div>
       </div>

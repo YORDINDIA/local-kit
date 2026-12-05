@@ -25,8 +25,19 @@ function initialTab(specId: string, kind?: unknown): ContentTab {
   return "link";
 }
 
+function saveText(text: string, name: string): void {
+  const url = URL.createObjectURL(new Blob([text], { type: "text/plain;charset=utf-8" }));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = name;
+  document.body.append(a);
+  a.click();
+  window.setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1000);
+}
+
 function QrGeneratorSurface({ spec, input, result, status, error, setInput, run, cancel, copy }: FeatureSurfaceProps) {
   const isScanner = spec.id === "qr-scanner" || spec.preset?.kind === "qr-scanner";
+  const scannedCodes = ((result?.json as { codes?: string[] } | undefined)?.codes) ?? [];
   const fileRef = useRef<HTMLInputElement>(null);
 
   const [tab, setTab] = useState<ContentTab>(() => initialTab(spec.id, spec.preset?.kind));
@@ -154,7 +165,7 @@ function QrGeneratorSurface({ spec, input, result, status, error, setInput, run,
     const url = URL.createObjectURL(out.blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `qr-code.${fmt}`;
+    a.download = `${spec.id}.${fmt}`;
     document.body.append(a);
     a.click();
     window.setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1000);
@@ -265,6 +276,14 @@ function QrGeneratorSurface({ spec, input, result, status, error, setInput, run,
                   <button type="button" className="btn btn--quiet btn--sm" onClick={() => handleCopy(result.text ?? "")}>
                     {copied ? <Check size={14} /> : <Copy size={14} />} {copied ? "Copied" : "Copy payload"}
                   </button>
+                  <button
+                    type="button"
+                    className="btn btn--primary btn--sm"
+                    disabled={!scannedCodes.length}
+                    onClick={() => saveText(scannedCodes.join("\n") + "\n", "qr-scanner.txt")}
+                  >
+                    <Download size={14} /> Download text
+                  </button>
                 </div>
                 {result.notice && <p className="output-notice">{result.notice}</p>}
                 <pre className="preview preview--text">{result.text}</pre>
@@ -333,7 +352,7 @@ function QrGeneratorSurface({ spec, input, result, status, error, setInput, run,
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 130px", gap: 10 }}>
                   <label className="option-field">
                     <span className="option-label">Password</span>
-                    <input type="text" className="field" value={wifiPass} placeholder="Optional if open" onChange={(e) => setWifiPass(e.target.value)} />
+                    <input type="password" className="field" value={wifiPass} placeholder="Optional if open" autoComplete="off" autoCapitalize="off" spellCheck={false} onChange={(e) => setWifiPass(e.target.value)} />
                   </label>
                   <label className="option-field">
                     <span className="option-label">Security</span>

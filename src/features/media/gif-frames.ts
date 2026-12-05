@@ -21,9 +21,11 @@ const impl: ToolImplementation = asyncImpl(async (input, ctx) => {
     const blob = await new Promise<Blob>((resolve, reject) => canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("Frame export failed."))), "image/png"));
     const name = `frame-${String(i + 1).padStart(3, "0")}.png`;
     entries[name] = new Uint8Array(await blob.arrayBuffer());
-    if (frames.length <= 12) blobs.push({ name, blob });
+    if (frames.length === 1) blobs.push({ name, blob });
   }
   const zip = new Blob([zipSync(entries) as BlobPart], { type: "application/zip" });
-  return { files: frames.length <= 12 ? blobs : [{ name: "gif-frames.zip", blob: zip }], preview: { kind: "image", data: URL.createObjectURL(blobs[0]?.blob ?? zip), mime: blobs[0] ? "image/png" : "application/zip", caption: `${frames.length} GIF frames` }, json: { frames: frames.length, width: frames[0]?.width, height: frames[0]?.height, delays: frames.map((f) => f.delay) } };
+  // One frame: a PNG. Two or more frames: one ZIP of PNG files.
+  const first = entries["frame-001.png"];
+  return { files: frames.length === 1 ? blobs : [{ name: "gif-frames.zip", blob: zip }], preview: { kind: "image", data: URL.createObjectURL(first ? new Blob([first as BlobPart], { type: "image/png" }) : zip), mime: first ? "image/png" : "application/zip", caption: `${frames.length} GIF frames` }, json: { frames: frames.length, width: frames[0]?.width, height: frames[0]?.height, delays: frames.map((f) => f.delay) } };
 });
 export default impl;

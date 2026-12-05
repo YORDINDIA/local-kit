@@ -89,6 +89,10 @@ describe("catalog input/accepts rules and option schemas", () => {
       "browser-info",
       "css-shadow",
       "keyboard-tester",
+      "lorem-ipsum",
+      "mock-csv",
+      "mock-data-generator",
+      "mock-json",
       "text-shadow-generator",
     ]);
   });

@@ -44,6 +44,17 @@ function KeyPairSurface(props: FeatureSurfaceProps) {
       ? [["rsa", "RSA (SPKI / PKCS#8)"]]
       : [["ed25519", "Ed25519 (SSH / PEM)"], ["rsa", "RSA (PKCS#8)"], ["ecdsa", "ECDSA P-256"]];
 
+  const downloadText = () => {
+    if (!activeText) return;
+    const url = URL.createObjectURL(new Blob([activeText], { type: "text/plain;charset=utf-8" }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${props.spec.id}.txt`;
+    document.body.append(a);
+    a.click();
+    window.setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1000);
+  };
+
   return (
     <section className="feature-surface key-pair-surface" aria-label="Key pair generator">
       <div className="pane__head" style={{ marginBottom: 4 }}>
@@ -65,7 +76,7 @@ function KeyPairSurface(props: FeatureSurfaceProps) {
             {copied ? "Copied" : "Copy"}
           </button>
           {(props.result?.files?.length ?? 0) > 0 && (
-            <button type="button" className="btn btn--quiet btn--sm" onClick={() => props.download(0)}>
+            <button type="button" className="btn btn--quiet btn--sm" onClick={downloadText}>
               <Download size={14} /> Download
             </button>
           )}

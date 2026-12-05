@@ -1,10 +1,21 @@
 import type { ToolImplementation, ToolResult } from "../../core/types";
 import { buildZip } from "./helpers/batch";
-import { getCapabilities, parseFormat, parseNumber, report } from "./helpers/canvas";
+import { canvasSize, getCapabilities, parseFormat, parseNumber, report, type CanvasLike } from "./helpers/canvas";
+import { resizeCanvas } from "./helpers/geometry";
 import { baseName, encodeCanvas, getFiles, loadImages } from "./helpers/tool-kit";
 
 // Image Compressor, Image Optimizer and Batch Compressor share this module.
 // Every file is decoded and honestly re-encoded at the requested quality.
+// Scales the canvas down so its longest side is at most `limit` pixels. Smaller images are not enlarged.
+function capLongestSide(canvas: CanvasLike, limit: unknown, signal?: AbortSignal): CanvasLike {
+  const max = Number(limit);
+  if (!Number.isFinite(max) || max <= 0) return canvas;
+  const { width, height } = canvasSize(canvas);
+  const scale = Math.min(1, max / Math.max(width, height));
+  if (scale >= 1) return canvas;
+  return resizeCanvas(canvas, Math.max(1, Math.round(width * scale)), Math.max(1, Math.round(height * scale)), "stretch", "#ffffff", signal);
+}
+
 const impl: ToolImplementation = async (input, ctx): Promise<ToolResult> => {
   const options = input.options ?? {};
   const batch = options.batch === true;
@@ -27,11 +38,12 @@ const impl: ToolImplementation = async (input, ctx): Promise<ToolResult> => {
   const encoded: Array<{ name: string; blob: Blob }> = [];
   for (let index = 0; index < images.length; index++) {
     const image = images[index];
-    const item = await encodeCanvas(image.canvas, `${baseName(image.name)}-compressed`, format, quality, ctx.signal);
+    const item = await encodeCanvas(capLongestSide(image.canvas, options.maxDimension, ctx.signal), `${baseName(image.name)}-compressed`, format, quality, ctx.signal);
     encoded.push(item);
     report(ctx, 20 + ((index + 1) / images.length) * 75, `Compressed ${index + 1}/${images.length}`);
   }
-  if (batch || encoded.length > 1) {
+  // One image: its real format. Two or more: one ZIP. This follows the mode rule.
+  if (encoded.length > 1) {
     return { files: [{ name: "compressed-images.zip", blob: await buildZip(encoded, ctx.signal, ctx) }], notice };
   }
   const file = encoded[0];

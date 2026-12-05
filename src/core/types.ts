@@ -22,7 +22,7 @@ export type ExportFormat =
 
 export type OptionType =
   | "select" | "text" | "textarea" | "number" | "boolean"
-  | "range" | "color" | "multiselect" | "keyvalue" | "file";
+  | "range" | "color" | "multiselect" | "keyvalue" | "file" | "password";
 
 export interface OptionSpec {
   key: string;

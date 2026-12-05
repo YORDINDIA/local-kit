@@ -11,7 +11,7 @@ export default defineConfig({
       output: {
         manualChunks(id) {
           if (id.includes("node_modules/pdfjs-dist")) return "vendor-pdfjs";
-          if (id.includes("node_modules/pdf-lib")) return "vendor-pdflib";
+          if (id.includes("node_modules/@cantoo/pdf-lib")) return "vendor-pdflib";
           if (id.includes("node_modules/@fontsource-variable")) return "fonts";
           if (id.includes("node_modules/react-dom") || id.includes("node_modules/react")) return "vendor-react";
         },

@@ -126,6 +126,17 @@ function UserAgentSurface(props: FeatureSurfaceProps) {
             {copied ? <Check size={14} /> : <Copy size={14} />}
             {copied ? "Copied" : "Copy"}
           </button>
+          <button type="button" className="btn btn--quiet btn--sm" disabled={!copyPayload} onClick={() => {
+            const url = URL.createObjectURL(new Blob([copyPayload], { type: "text/plain;charset=utf-8" }));
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `${props.spec.id}.txt`;
+            document.body.append(a);
+            a.click();
+            window.setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1000);
+          }}>
+            <Download size={14} /> Download
+          </button>
         </div>
       </div>
 

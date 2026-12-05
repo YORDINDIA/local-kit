@@ -139,6 +139,15 @@ function BackgroundGeneratorSurface({ spec, input, result, status, error, setInp
     window.setTimeout(() => setCopied(false), 1600);
   };
 
+  const downloadCss = () => {
+    const url = URL.createObjectURL(new Blob([liveCss], { type: "text/plain;charset=utf-8" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `${spec.id}.txt`;
+    link.click();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+
   const isPatternMode = mode === "pattern-generator" || mode === "css-pattern-generator" || (mode === "background-generator" && style === "pattern");
   const isNoiseMode = mode === "noise-texture-generator" || mode === "css-noise-generator" || (mode === "background-generator" && style === "noise");
   const isMeshMode = mode === "mesh-gradient-generator" || (mode === "background-generator" && style === "mesh");
@@ -351,6 +360,11 @@ function BackgroundGeneratorSurface({ spec, input, result, status, error, setInp
             <button type="button" className="btn btn--quiet btn--sm" onClick={handleCopy}>
               {copied ? <Check size={14} /> : <Copy size={14} />} {copied ? "Copied CSS" : "Copy CSS"}
             </button>
+            {(mode === "css-pattern-generator" || mode === "css-noise-generator" || mode === "gradient-generator") && (
+              <button type="button" className="btn btn--quiet btn--sm" onClick={downloadCss}>
+                <Download size={14} /> Download CSS
+              </button>
+            )}
           </div>
         </div>
 

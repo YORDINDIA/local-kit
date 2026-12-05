@@ -1,10 +1,10 @@
-// Low-level PDF structure inspection using pdf-lib object access.
+// Low-level PDF structure inspection using @cantoo/pdf-lib object access.
 
-import { PDFArray, PDFDict, PDFDocument, PDFName, PDFRawStream, decodePDFRawStream } from "pdf-lib";
+import { PDFArray, PDFDict, PDFDocument, PDFName, PDFRawStream, decodePDFRawStream } from "@cantoo/pdf-lib";
 import type { ToolRunContext } from "../../../core/types";
 import { assertAlive, humanBytes, report } from "./pdf";
 
-// pdf-lib's typed lookup() throws when a key is absent. Inspection must be
+// @cantoo/pdf-lib's typed lookup() throws when a key is absent. Inspection must be
 // tolerant of partial PDFs, so look the key up untyped and check its class.
 function dictAt(node: PDFDict, key: string): PDFDict | undefined {
   try {

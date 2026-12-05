@@ -155,9 +155,8 @@ function der(tag: number, content: Uint8Array): Uint8Array {
 }
 
 function pem(label: string, derBytes: Uint8Array): string {
-  let s = "";
-  for (let i = 0; i < derBytes.length; i += 48) s += String.fromCharCode(...derBytes.subarray(i, i + 48)) + "\n";
-  return `-----BEGIN ${label}-----\n${s}-----END ${label}-----\n`;
+  const body = (btoa(String.fromCharCode(...derBytes)).match(/.{1,64}/g) ?? []).join("\n");
+  return `-----BEGIN ${label}-----\n${body}\n-----END ${label}-----\n`;
 }
 
 function jwkToPem(jwk: JsonWebKey, privateKey: boolean): string {

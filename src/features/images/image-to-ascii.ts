@@ -32,7 +32,18 @@ const impl: ToolImplementation = async (input, ctx): Promise<ToolResult> => {
     lines.push(line);
   }
   const text = lines.join("\n");
-  const html = `<pre style="background:#111820;color:#e6edf3;line-height:0.8;font-size:10px;padding:16px;overflow:auto">${escapeHtml(text)}</pre>`;
+  const pre = `<pre style="background:#111820;color:#e6edf3;line-height:0.8;font-size:10px;padding:16px;overflow:auto">${escapeHtml(text)}</pre>`;
+  const html = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ASCII art</title>
+</head>
+<body>
+${pre}
+</body>
+</html>
+`;
   ctx.onProgress?.(100, "ASCII art ready");
   return {
     text,

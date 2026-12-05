@@ -891,7 +891,7 @@ T["utm-cleaner"] = async (input, ctx) => {
 };
 
 T["query-string-builder"] = async (input, ctx) => {
-  const raw = input.options?.params ?? input.options?.values;
+  const raw = input.options?.params ?? input.options?.values ?? input.text;
   const params = new URLSearchParams();
   if (raw && typeof raw === "object") {
     for (const [k, v] of Object.entries(raw as Record<string, unknown>)) {
@@ -905,7 +905,9 @@ T["query-string-builder"] = async (input, ctx) => {
     }
   } else throw new Error("Supply query parameters as a key/value object.");
   tick(ctx, Array.from(params.keys()).length, 1, "Building");
-  return output(params.toString() ? `?${params.toString()}` : "");
+  const query = params.toString();
+  const encoded = sopt(input, "spaceEncoding", "+") === "%20" ? query.replace(/\+/g, "%20") : query;
+  return output(encoded ? `?${encoded}` : "");
 };
 
 T["query-string-parser"] = async (input, ctx) => {
@@ -919,15 +921,23 @@ T["query-string-parser"] = async (input, ctx) => {
 };
 
 T["utm-builder"] = async (input, ctx) => {
-  const base = sopt(input, "url", "");
+  // Text lines use key=value. Option values take precedence over text lines.
+  const fields: Record<string, string> = {};
+  for (const line of (input.text ?? "").split(/\r?\n/)) {
+    const at = line.indexOf("=");
+    if (at > 0) fields[line.slice(0, at).trim()] = line.slice(at + 1).trim();
+  }
+  const pick = (key: string) => sopt(input, key, fields[key] ?? "");
+  const value = (key: string) => (bopt(input, "lowercase", false) ? pick(key).toLowerCase() : pick(key));
+  const base = pick("url");
   if (!base) throw new Error("A base URL is required.");
   let url: URL;
   try { url = new URL(base); } catch (err) { throw new Error(`Invalid base URL: ${(err as Error).message}`); }
-  url.searchParams.set("utm_source", sopt(input, "source", ""));
-  url.searchParams.set("utm_medium", sopt(input, "medium", ""));
-  url.searchParams.set("utm_campaign", sopt(input, "campaign", ""));
-  const term = sopt(input, "term", "");
-  const content = sopt(input, "content", "");
+  url.searchParams.set("utm_source", value("source"));
+  url.searchParams.set("utm_medium", value("medium"));
+  url.searchParams.set("utm_campaign", value("campaign"));
+  const term = value("term");
+  const content = value("content");
   if (term) url.searchParams.set("utm_term", term);
   if (content) url.searchParams.set("utm_content", content);
   tick(ctx, 1, 1, "Building");
@@ -1021,7 +1031,7 @@ T["conventional-commit"] = async (input, ctx) => {
   if (!/^[a-z]+$/.test(type)) throw new Error("Commit type must be lowercase letters only.");
   const scope = sopt(input, "scope", "");
   const breaking = bopt(input, "breaking", false);
-  const description = sopt(input, "description", "");
+  const description = sopt(input, "description", (input.text ?? "").trim());
   if (!description) throw new Error("A commit description is required.");
   const body = sopt(input, "body", "");
   const footer = sopt(input, "footer", "");

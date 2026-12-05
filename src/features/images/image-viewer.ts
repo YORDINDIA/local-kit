@@ -22,6 +22,7 @@ const impl: ToolImplementation = async (input, ctx): Promise<ToolResult> => {
   </style></head><body><main>${items}</main></body></html>`;
   return {
     html,
+    files: [{ name: "image-viewer.html", blob: new Blob([html], { type: "text/html" }) }],
     preview: { kind: "html", data: html, caption: `${images.length} image${images.length === 1 ? "" : "s"}` },
     metadata: { images: images.length },
     notice: "Use the workspace arrow keys to move between images when a viewer surface is available.",
